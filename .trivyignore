@@ -1,0 +1,2 @@
+# Von Trivy ignorierte Schwachstellen (CVE-IDs), jeweils mit Begründung darüber.
+# Wird von der Action trivy (.github/workflows/trivy.yml) erwartet, auch wenn sie leer ist.
