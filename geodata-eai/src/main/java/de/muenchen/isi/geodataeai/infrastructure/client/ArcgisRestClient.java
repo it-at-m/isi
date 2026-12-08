@@ -72,7 +72,8 @@ public class ArcgisRestClient {
     ) throws ArcgisNonRequestException, ClientRequestException, ClientNonRequestException {
         final var requestBody = this.createRequestBody(layer, operation, geometry);
         try {
-            return this.webClient.post()
+            return this.webClient
+                .post()
                 .uri(URI.create(this.featureServerUri))
                 .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                 .body(BodyInserters.fromFormData(requestBody))
@@ -85,12 +86,10 @@ public class ArcgisRestClient {
                             clientResponse.statusCode()
                         );
                         log.error(message);
-                        return clientResponse
-                            .createException()
-                            .flatMap(webClientResponseException -> {
-                                log.error(webClientResponseException.getMessage());
-                                return Mono.error(new ClientRequestException(message, webClientResponseException));
-                            });
+                        return clientResponse.createException().flatMap(webClientResponseException -> {
+                            log.error(webClientResponseException.getMessage());
+                            return Mono.error(new ClientRequestException(message, webClientResponseException));
+                        });
                     }
                 )
                 .bodyToMono(typeRef)

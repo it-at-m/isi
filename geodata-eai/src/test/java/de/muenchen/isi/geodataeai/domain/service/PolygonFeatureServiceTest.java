@@ -92,14 +92,12 @@ class PolygonFeatureServiceTest {
         throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException, FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(10.646196, 49.641926),
-                    new Coordinate(11.693760, 49.619309),
-                    new Coordinate(10.995384, 49.157142),
-                    new Coordinate(10.646196, 49.641926),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(10.646196, 49.641926),
+                new Coordinate(11.693760, 49.619309),
+                new Coordinate(10.995384, 49.157142),
+                new Coordinate(10.646196, 49.641926),
+            })
         );
         final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Stadtbezirk>>>>() {};
 
@@ -181,14 +179,12 @@ class PolygonFeatureServiceTest {
         throws FeatureRequestFailedException, ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(10.646196, 49.641926),
-                    new Coordinate(11.693760, 49.619309),
-                    new Coordinate(10.995384, 49.157142),
-                    new Coordinate(10.646196, 49.641926),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(10.646196, 49.641926),
+                new Coordinate(11.693760, 49.619309),
+                new Coordinate(10.995384, 49.157142),
+                new Coordinate(10.646196, 49.641926),
+            })
         );
         final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Gemarkung>>>>() {};
 
@@ -265,14 +261,12 @@ class PolygonFeatureServiceTest {
         throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, FeatureRequestFailedException, GeometryOperationFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(10.646196, 49.641926),
-                    new Coordinate(11.693760, 49.619309),
-                    new Coordinate(10.995384, 49.157142),
-                    new Coordinate(10.646196, 49.641926),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(10.646196, 49.641926),
+                new Coordinate(11.693760, 49.619309),
+                new Coordinate(10.995384, 49.157142),
+                new Coordinate(10.646196, 49.641926),
+            })
         );
         final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {};
 
@@ -354,15 +348,13 @@ class PolygonFeatureServiceTest {
         throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, FeatureRequestFailedException, GeometryOperationFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(0, 0),
-                    new Coordinate(0, 10),
-                    new Coordinate(10, 10),
-                    new Coordinate(10, 0),
-                    new Coordinate(0, 0),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(0, 0),
+                new Coordinate(0, 10),
+                new Coordinate(10, 10),
+                new Coordinate(10, 0),
+                new Coordinate(0, 0),
+            })
         );
         final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {};
 
@@ -448,14 +440,12 @@ class PolygonFeatureServiceTest {
         throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException, FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(10.646196, 49.641926),
-                    new Coordinate(11.693760, 49.619309),
-                    new Coordinate(10.995384, 49.157142),
-                    new Coordinate(10.646196, 49.641926),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(10.646196, 49.641926),
+                new Coordinate(11.693760, 49.619309),
+                new Coordinate(10.995384, 49.157142),
+                new Coordinate(10.646196, 49.641926),
+            })
         );
         final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Schulstandort>>>>() {};
 
@@ -518,14 +508,12 @@ class PolygonFeatureServiceTest {
         throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException, FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(10.646196, 49.641926),
-                    new Coordinate(11.693760, 49.619309),
-                    new Coordinate(10.995384, 49.157142),
-                    new Coordinate(10.646196, 49.641926),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(10.646196, 49.641926),
+                new Coordinate(11.693760, 49.619309),
+                new Coordinate(10.995384, 49.157142),
+                new Coordinate(10.646196, 49.641926),
+            })
         );
         final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Bezirksteil>>>>() {};
 
@@ -607,14 +595,12 @@ class PolygonFeatureServiceTest {
         throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException, FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(10.646196, 49.641926),
-                    new Coordinate(11.693760, 49.619309),
-                    new Coordinate(10.995384, 49.157142),
-                    new Coordinate(10.646196, 49.641926),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(10.646196, 49.641926),
+                new Coordinate(11.693760, 49.619309),
+                new Coordinate(10.995384, 49.157142),
+                new Coordinate(10.646196, 49.641926),
+            })
         );
         final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Grundschulsprengel>>>>() {};
 
@@ -699,14 +685,12 @@ class PolygonFeatureServiceTest {
         throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException, FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(10.646196, 49.641926),
-                    new Coordinate(11.693760, 49.619309),
-                    new Coordinate(10.995384, 49.157142),
-                    new Coordinate(10.646196, 49.641926),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(10.646196, 49.641926),
+                new Coordinate(11.693760, 49.619309),
+                new Coordinate(10.995384, 49.157142),
+                new Coordinate(10.646196, 49.641926),
+            })
         );
         final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Mittelschulsprengel>>>>() {};
 
@@ -791,14 +775,12 @@ class PolygonFeatureServiceTest {
         throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException, FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(10.646196, 49.641926),
-                    new Coordinate(11.693760, 49.619309),
-                    new Coordinate(10.995384, 49.157142),
-                    new Coordinate(10.646196, 49.641926),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(10.646196, 49.641926),
+                new Coordinate(11.693760, 49.619309),
+                new Coordinate(10.995384, 49.157142),
+                new Coordinate(10.646196, 49.641926),
+            })
         );
         final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Kitaplanungsbereich>>>>() {};
 
@@ -880,14 +862,12 @@ class PolygonFeatureServiceTest {
         throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException, FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(10.646196, 49.641926),
-                    new Coordinate(11.693760, 49.619309),
-                    new Coordinate(10.995384, 49.157142),
-                    new Coordinate(10.646196, 49.641926),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(10.646196, 49.641926),
+                new Coordinate(11.693760, 49.619309),
+                new Coordinate(10.995384, 49.157142),
+                new Coordinate(10.646196, 49.641926),
+            })
         );
         final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Viertel>>>>() {};
 
@@ -964,14 +944,12 @@ class PolygonFeatureServiceTest {
         throws FeatureRequestFailedException, ArcgisNonRequestException, ClientNonRequestException, ClientRequestException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(10.646196, 49.641926),
-                    new Coordinate(11.693760, 49.619309),
-                    new Coordinate(10.995384, 49.157142),
-                    new Coordinate(10.646196, 49.641926),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(10.646196, 49.641926),
+                new Coordinate(11.693760, 49.619309),
+                new Coordinate(10.995384, 49.157142),
+                new Coordinate(10.646196, 49.641926),
+            })
         );
         final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Stadtbezirk>>>>() {};
 

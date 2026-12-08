@@ -8,12 +8,10 @@ import jakarta.validation.constraints.NotEmpty;
 import lombok.Data;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
-@JsonSubTypes(
-    {
-        @JsonSubTypes.Type(value = MultiPolygonGeometryDto.class, name = "MultiPolygon"),
-        @JsonSubTypes.Type(value = PointGeometryDto.class, name = "Point"),
-    }
-)
+@JsonSubTypes({
+    @JsonSubTypes.Type(value = MultiPolygonGeometryDto.class, name = "MultiPolygon"),
+    @JsonSubTypes.Type(value = PointGeometryDto.class, name = "Point"),
+})
 @Schema(
     description = "GeometryDto",
     discriminatorProperty = "type",

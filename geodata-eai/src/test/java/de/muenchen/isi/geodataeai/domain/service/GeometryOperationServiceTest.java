@@ -203,82 +203,71 @@ class GeometryOperationServiceTest {
 
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var outerPolygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(7.141113, 50.937662),
-                    new Coordinate(13.689957, 50.953180),
-                    new Coordinate(15.236460, 47.166554),
-                    new Coordinate(7.234987, 46.891562),
-                    new Coordinate(7.141113, 50.937662),
-                }
-            ),
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(7.141113, 50.937662),
+                new Coordinate(13.689957, 50.953180),
+                new Coordinate(15.236460, 47.166554),
+                new Coordinate(7.234987, 46.891562),
+                new Coordinate(7.141113, 50.937662),
+            }),
             new LinearRing[] {
-                geometryFactory.createLinearRing(
-                    new Coordinate[] {
-                        new Coordinate(13.123630, 50.938756),
-                        new Coordinate(13.170224, 50.876023),
-                        new Coordinate(13.229412, 50.918119),
-                        new Coordinate(13.123630, 50.938756),
-                    }
-                ),
-                geometryFactory.createLinearRing(
-                    new Coordinate[] {
-                        new Coordinate(7.980725, 50.515826),
-                        new Coordinate(8.306634, 48.157662),
-                        new Coordinate(14.219555, 48.079957),
-                        new Coordinate(12.857721, 50.589781),
-                        new Coordinate(7.980725, 50.515826),
-                    }
-                ),
+                geometryFactory.createLinearRing(new Coordinate[] {
+                    new Coordinate(13.123630, 50.938756),
+                    new Coordinate(13.170224, 50.876023),
+                    new Coordinate(13.229412, 50.918119),
+                    new Coordinate(13.123630, 50.938756),
+                }),
+                geometryFactory.createLinearRing(new Coordinate[] {
+                    new Coordinate(7.980725, 50.515826),
+                    new Coordinate(8.306634, 48.157662),
+                    new Coordinate(14.219555, 48.079957),
+                    new Coordinate(12.857721, 50.589781),
+                    new Coordinate(7.980725, 50.515826),
+                }),
             }
         );
 
         final var innerPolygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(10.646196, 49.641926),
-                    new Coordinate(11.693760, 49.619309),
-                    new Coordinate(10.995384, 49.157142),
-                    new Coordinate(10.646196, 49.641926),
-                }
-            ),
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(10.646196, 49.641926),
+                new Coordinate(11.693760, 49.619309),
+                new Coordinate(10.995384, 49.157142),
+                new Coordinate(10.646196, 49.641926),
+            }),
             new LinearRing[] {
-                geometryFactory.createLinearRing(
-                    new Coordinate[] {
-                        new Coordinate(11.047947, 49.463455),
-                        new Coordinate(11.078777, 49.428879),
-                        new Coordinate(11.102284, 49.465209),
-                        new Coordinate(11.047947, 49.463455),
-                    }
-                ),
+                geometryFactory.createLinearRing(new Coordinate[] {
+                    new Coordinate(11.047947, 49.463455),
+                    new Coordinate(11.078777, 49.428879),
+                    new Coordinate(11.102284, 49.465209),
+                    new Coordinate(11.047947, 49.463455),
+                }),
             }
         );
 
         final var innerInnerPolygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(11.069689, 49.452338),
-                    new Coordinate(11.081406, 49.452293),
-                    new Coordinate(11.076365, 49.448086),
-                    new Coordinate(11.069689, 49.452338),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(11.069689, 49.452338),
+                new Coordinate(11.081406, 49.452293),
+                new Coordinate(11.076365, 49.448086),
+                new Coordinate(11.069689, 49.452338),
+            })
         );
 
         final var externalPolygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(8.700144, 57.872815),
-                    new Coordinate(11.493650, 57.854240),
-                    new Coordinate(9.677872, 55.336981),
-                    new Coordinate(8.700144, 57.872815),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(8.700144, 57.872815),
+                new Coordinate(11.493650, 57.854240),
+                new Coordinate(9.677872, 55.336981),
+                new Coordinate(8.700144, 57.872815),
+            })
         );
 
-        final var expected = geometryFactory.createMultiPolygon(
-            new Polygon[] { outerPolygon, innerPolygon, innerInnerPolygon, externalPolygon }
-        );
+        final var expected = geometryFactory.createMultiPolygon(new Polygon[] {
+            outerPolygon,
+            innerPolygon,
+            innerInnerPolygon,
+            externalPolygon,
+        });
 
         assertThat(resultMultiPolygon, is(expected));
     }
@@ -406,15 +395,13 @@ class GeometryOperationServiceTest {
         final LinearRing result = this.geometryOperationService.createLinearRing(ring);
 
         final LinearRing expected = new LinearRing(
-            CoordinateArraySequenceFactory.instance().create(
-                new Coordinate[] {
-                    new Coordinate(7.141113, 50.937662),
-                    new Coordinate(13.689957, 50.953180),
-                    new Coordinate(15.236460, 47.166554),
-                    new Coordinate(7.234987, 46.891562),
-                    new Coordinate(7.141113, 50.937662),
-                }
-            ),
+            CoordinateArraySequenceFactory.instance().create(new Coordinate[] {
+                new Coordinate(7.141113, 50.937662),
+                new Coordinate(13.689957, 50.953180),
+                new Coordinate(15.236460, 47.166554),
+                new Coordinate(7.234987, 46.891562),
+                new Coordinate(7.141113, 50.937662),
+            }),
             JTSFactoryFinder.getGeometryFactory()
         );
 
@@ -440,14 +427,12 @@ class GeometryOperationServiceTest {
     void createMultiPolygonGeometryModel() throws GeometryOperationFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(8.700144, 57.872815),
-                    new Coordinate(11.493650, 57.854240),
-                    new Coordinate(9.677872, 55.336981),
-                    new Coordinate(8.700144, 57.872815),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(8.700144, 57.872815),
+                new Coordinate(11.493650, 57.854240),
+                new Coordinate(9.677872, 55.336981),
+                new Coordinate(8.700144, 57.872815),
+            })
         );
 
         final var multiPolygon = geometryFactory.createMultiPolygon(new Polygon[] { polygon });
@@ -497,14 +482,12 @@ class GeometryOperationServiceTest {
 
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(8.700144, 57.872815),
-                    new Coordinate(11.493650, 57.854240),
-                    new Coordinate(9.677872, 55.336981),
-                    new Coordinate(8.700144, 57.872815),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(8.700144, 57.872815),
+                new Coordinate(11.493650, 57.854240),
+                new Coordinate(9.677872, 55.336981),
+                new Coordinate(8.700144, 57.872815),
+            })
         );
         List<Polygon> expected = List.of(polygon);
 
@@ -523,14 +506,12 @@ class GeometryOperationServiceTest {
     void getPolygonsFromMultipolygon() {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(8.700144, 57.872815),
-                    new Coordinate(11.493650, 57.854240),
-                    new Coordinate(9.677872, 55.336981),
-                    new Coordinate(8.700144, 57.872815),
-                }
-            )
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(8.700144, 57.872815),
+                new Coordinate(11.493650, 57.854240),
+                new Coordinate(9.677872, 55.336981),
+                new Coordinate(8.700144, 57.872815),
+            })
         );
         final var multipolygon = geometryFactory.createMultiPolygon(new Polygon[] { polygon });
 
@@ -543,56 +524,46 @@ class GeometryOperationServiceTest {
     void getHoles() {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(7.141113, 50.937662),
-                    new Coordinate(13.689957, 50.953180),
-                    new Coordinate(15.236460, 47.166554),
-                    new Coordinate(7.234987, 46.891562),
-                    new Coordinate(7.141113, 50.937662),
-                }
-            ),
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(7.141113, 50.937662),
+                new Coordinate(13.689957, 50.953180),
+                new Coordinate(15.236460, 47.166554),
+                new Coordinate(7.234987, 46.891562),
+                new Coordinate(7.141113, 50.937662),
+            }),
             new LinearRing[] {
-                geometryFactory.createLinearRing(
-                    new Coordinate[] {
-                        new Coordinate(13.123630, 50.938756),
-                        new Coordinate(13.170224, 50.876023),
-                        new Coordinate(13.229412, 50.918119),
-                        new Coordinate(13.123630, 50.938756),
-                    }
-                ),
-                geometryFactory.createLinearRing(
-                    new Coordinate[] {
-                        new Coordinate(7.980725, 50.515826),
-                        new Coordinate(8.306634, 48.157662),
-                        new Coordinate(14.219555, 48.079957),
-                        new Coordinate(12.857721, 50.589781),
-                        new Coordinate(7.980725, 50.515826),
-                    }
-                ),
+                geometryFactory.createLinearRing(new Coordinate[] {
+                    new Coordinate(13.123630, 50.938756),
+                    new Coordinate(13.170224, 50.876023),
+                    new Coordinate(13.229412, 50.918119),
+                    new Coordinate(13.123630, 50.938756),
+                }),
+                geometryFactory.createLinearRing(new Coordinate[] {
+                    new Coordinate(7.980725, 50.515826),
+                    new Coordinate(8.306634, 48.157662),
+                    new Coordinate(14.219555, 48.079957),
+                    new Coordinate(12.857721, 50.589781),
+                    new Coordinate(7.980725, 50.515826),
+                }),
             }
         );
 
         final LinearRing[] result = this.geometryOperationService.getHoles(polygon);
 
         final LinearRing[] expected = new LinearRing[] {
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(13.123630, 50.938756),
-                    new Coordinate(13.170224, 50.876023),
-                    new Coordinate(13.229412, 50.918119),
-                    new Coordinate(13.123630, 50.938756),
-                }
-            ),
-            geometryFactory.createLinearRing(
-                new Coordinate[] {
-                    new Coordinate(7.980725, 50.515826),
-                    new Coordinate(8.306634, 48.157662),
-                    new Coordinate(14.219555, 48.079957),
-                    new Coordinate(12.857721, 50.589781),
-                    new Coordinate(7.980725, 50.515826),
-                }
-            ),
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(13.123630, 50.938756),
+                new Coordinate(13.170224, 50.876023),
+                new Coordinate(13.229412, 50.918119),
+                new Coordinate(13.123630, 50.938756),
+            }),
+            geometryFactory.createLinearRing(new Coordinate[] {
+                new Coordinate(7.980725, 50.515826),
+                new Coordinate(8.306634, 48.157662),
+                new Coordinate(14.219555, 48.079957),
+                new Coordinate(12.857721, 50.589781),
+                new Coordinate(7.980725, 50.515826),
+            }),
         };
 
         assertThat(result, is(expected));

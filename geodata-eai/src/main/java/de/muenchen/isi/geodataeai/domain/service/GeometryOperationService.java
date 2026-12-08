@@ -127,29 +127,27 @@ public class GeometryOperationService {
         final List<LinearRing> holes = new ArrayList<>();
 
         // Ermitteln der Polygone und der Polygonlöcher.
-        rings
-            .getRings()
-            .forEach(ring -> {
-                final var linearRing = createLinearRing(ring);
-                /*
-                 * CCW (Couter Clock Wise):
-                 * Wenn das innere der Kurve links und das Kurvenäußere rechts ist.
-                 * Die Koordinaten des linearen Rings sind somit der Reihe nach gegen den Uhrzeigersinn angeordnet.
-                 *
-                 * CW (Clock Wise):
-                 * Wenn das innere der Kurve rechts und das Kurvenäußere links ist.
-                 * Die Koordinaten des linearen Rings sind somit der Reihe nach im Uhrzeigersinn angeordnet.
-                 */
-                final var isCCW = CoordinateSequences.isCCW(linearRing.getCoordinateSequence());
-                if (isCCW) {
-                    // Loch im Polygon bei Anordnung der Ringkoordinaten GEGEN den Uhrzeigersinn.
-                    holes.add(linearRing);
-                } else {
-                    // Polygon bei Anordnung der Ringkoordinaten IM Uhrzeigersinn.
-                    final var polygon = geometryFactory.createPolygon(linearRing);
-                    polygons.add(polygon);
-                }
-            });
+        rings.getRings().forEach(ring -> {
+            final var linearRing = createLinearRing(ring);
+            /*
+             * CCW (Couter Clock Wise):
+             * Wenn das innere der Kurve links und das Kurvenäußere rechts ist.
+             * Die Koordinaten des linearen Rings sind somit der Reihe nach gegen den Uhrzeigersinn angeordnet.
+             *
+             * CW (Clock Wise):
+             * Wenn das innere der Kurve rechts und das Kurvenäußere links ist.
+             * Die Koordinaten des linearen Rings sind somit der Reihe nach im Uhrzeigersinn angeordnet.
+             */
+            final var isCCW = CoordinateSequences.isCCW(linearRing.getCoordinateSequence());
+            if (isCCW) {
+                // Loch im Polygon bei Anordnung der Ringkoordinaten GEGEN den Uhrzeigersinn.
+                holes.add(linearRing);
+            } else {
+                // Polygon bei Anordnung der Ringkoordinaten IM Uhrzeigersinn.
+                final var polygon = geometryFactory.createPolygon(linearRing);
+                polygons.add(polygon);
+            }
+        });
 
         // Suchen des zum Loch passenden Polygons und anfügen an Polygon.
         for (final var hole : holes) {
@@ -252,7 +250,10 @@ public class GeometryOperationService {
     }
 
     public LinearRing createLinearRing(final List<List<BigDecimal>> linearRing) {
-        final var coordinatesLinearRing = linearRing.stream().map(this::createCoordinate).toArray(Coordinate[]::new);
+        final var coordinatesLinearRing = linearRing
+            .stream()
+            .map(this::createCoordinate)
+            .toArray(Coordinate[]::new);
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         return geometryFactory.createLinearRing(coordinatesLinearRing);
     }

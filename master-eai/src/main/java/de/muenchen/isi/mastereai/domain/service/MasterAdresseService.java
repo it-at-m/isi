@@ -33,7 +33,8 @@ public class MasterAdresseService {
     public MuenchenAdressenModel getAdressen(final AdressSucheModel adressSuche) throws MasterClientRequestException {
         try {
             return new MuenchenAdressenModel(
-                this.adressenMnchenApi.searchAdressen1(
+                this.adressenMnchenApi
+                    .searchAdressen1(
                         adressSuche.getQuery(),
                         null,
                         null,

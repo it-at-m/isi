@@ -30,8 +30,7 @@ public class IsValidMultiPolygonValidator implements ConstraintValidator<IsValid
                                 return (
                                     CollectionUtils.isNotEmpty(polygon) &&
                                     // Ein linearer Ring eines Polygons benötigt mindestens 4 Vertices.
-                                    polygon.size() >
-                                    3 &&
+                                    polygon.size() > 3 &&
                                     polygon
                                         .stream()
                                         .map(latLng -> {

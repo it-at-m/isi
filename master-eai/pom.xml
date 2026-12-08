@@ -17,6 +17,9 @@
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <spring.boot.version>3.5.13</spring.boot.version>
         <spring.cloud.version>2025.0.1</spring.cloud.version>
+        <jackson-bom.override.version>2.21.7</jackson-bom.override.version>
+        <httpclient5.override.version>5.6.3</httpclient5.override.version>
+        <httpcore5.override.version>5.4.3</httpcore5.override.version>
         <logstash.encoder>9.0</logstash.encoder>
         <apache.commons.collections4>4.5.0</apache.commons.collections4>
         <apache.commons.io>2.21.0</apache.commons.io>
@@ -44,6 +47,30 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- Sicherheitskorrekturen, solange Spring Boot 3.5 ältere Versionen vorgibt.
+            Müssen vor spring-boot-dependencies stehen, damit sie Vorrang haben. Beim Wechsel auf Spring Boot 4 entfernen. -->
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson-bom.override.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents.client5</groupId>
+                <artifactId>httpclient5</artifactId>
+                <version>${httpclient5.override.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents.core5</groupId>
+                <artifactId>httpcore5</artifactId>
+                <version>${httpcore5.override.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents.core5</groupId>
+                <artifactId>httpcore5-h2</artifactId>
+                <version>${httpcore5.override.version}</version>
+            </dependency>
             <dependency>
                 <!-- Import dependency management from Spring Boot -->
                 <groupId>org.springframework.boot</groupId>
