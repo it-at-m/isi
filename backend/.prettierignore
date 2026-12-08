@@ -1,0 +1,11 @@
+# Build-Ordner
+target
+
+# yml-Datieien könnnen evtl. zu Fehlern führen
+*.yml
+
+# Interne Dateien
+src/**/DatabaseFiller.java
+
+# MD Dateien
+*.md

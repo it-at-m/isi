@@ -1,0 +1,117 @@
+# Profil "stack" des isi-backend im Container (podman compose --profile app up).
+# Alle Hostnamen sind Dienstnamen aus ../../docker-compose.yml.
+server:
+  # Das Gateway erwartet das Backend auf 8089.
+  port: 8089
+
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres_backend:5432/postgres_backend
+    username: isidbuser
+    password: isidbuser
+  flyway:
+    schemas: isidbuser
+    create-schemas: true
+  jpa:
+    properties:
+      hibernate:
+        default_schema: isidbuser
+        search:
+          # Der Index wird bei jedem Start neu aufgebaut.
+          reindex-database: true
+          schema_management:
+            strategy: drop-and-create
+          backend:
+            hosts: elasticsearch:9200
+            protocol: http
+            username: elastic
+            password: elastic
+  mail:
+    host: mailpit
+    port: 1025
+    username: isi-stack@example.org
+    password: ""
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls.enable: false
+    receiver:
+      rbs: rbs@example.org
+      soz: soz@example.org
+      sobon: sobon@example.org
+      sachbearbeitung: sachbearbeitung@example.org
+      kommentar-bauvorhaben: kommentar@example.org
+  security:
+    logging.requests: none
+    oauth2:
+      resource.user-info-uri: http://keycloak:8100/auth/realms/ISI/protocol/openid-connect/userinfo
+      resourceserver:
+        jwt:
+          issuer-uri: http://keycloak:8100/auth/realms/ISI
+          jwk-set-uri: http://keycloak:8100/auth/realms/ISI/protocol/openid-connect/certs
+      client:
+        # Für die Aufrufe an die Reporting-EAI (Client Credentials).
+        registration:
+          server-to-server:
+            provider: keycloak
+            client-id: isi
+            client-secret: isi-local-secret
+            authorization-grant-type: client_credentials
+        provider:
+          keycloak:
+            token-uri: http://keycloak:8100/auth/realms/ISI/protocol/openid-connect/token
+
+isi:
+  reporting:
+    url: http://reporting-eai:8088
+  environment:
+    url: http://localhost:12345
+
+stammdaten:
+  csv-locations:
+    import-files: true
+    # Beispieldateien aus ../../stammdaten/csv (aus den Backend-Tests), per loader.path im Klassenpfad.
+    sobon-orientierungswerte-sozialinfrastruktur: csv/SoBoNOrientierungswerteSozialeInfrastruktur.csv
+    staedtebauliche-orientierungswerte: csv/StaedtebaulicheOrientierungswerte.csv
+
+de.muenchen.isi:
+  cronjob:
+    shedlock: 1m
+    s3.cleanup:
+      # Löscht verwaiste Dateien im S3 jede Nacht um 3 Uhr.
+      orphan-files: "0 0 3 * * *"
+
+refarch.s3:
+  # S3 (SeaweedFS) aus dem Stack. Der Browser lädt Dateien direkt über Presigned-URLs,
+  # deshalb muss "s3" wie "keycloak" in der hosts-Datei auf 127.0.0.1 zeigen.
+  url: http://s3:8333
+  bucket-name: isi-local
+  access-key: isilocal
+  secret-key: isilocal-secret
+  file-expiration-time: 1
+  initial-connection-test: false
+
+metabase:
+  # Metabase gehört nicht zum Stack, die Report-Links zeigen ins Leere.
+  reporting:
+    url: http://localhost:3000
+    reports:
+      global: collection/root
+      report.ergebnisse.planungsursaechlich: dashboard/1
+      report.ergebnisse.sobonursaechlich: dashboard/1
+      report.wohneinheiten: dashboard/1
+      report.bauratendatei: collection/1
+      report.kitaplanungsbereichKrippe: collection/1
+      report.kitaplanungsbereichKiga: collection/1
+      report.andere: collection/1
+
+search:
+  totalHitCountThreshold: 1000
+
+logging:
+  level:
+    root: WARN
+    de.muenchen.isi: INFO
+    org.flywaydb: INFO
+    org.springframework.boot.web: INFO

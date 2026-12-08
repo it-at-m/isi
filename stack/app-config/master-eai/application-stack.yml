@@ -1,0 +1,3 @@
+# Profil "stack" der isi-master-eai im Container (podman compose --profile app up).
+# Der Adressdienst gehört nicht zum Stack. Die URL kommt aus .env (ISI_MASTER_URL, in application.yml eingebunden),
+# Anforderungen siehe ../../../master-eai/README.md. Weitere Einstellungen braucht die EAI im Stack nicht.

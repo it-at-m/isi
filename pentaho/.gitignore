@@ -1,0 +1,6 @@
+.idea
+.spoonrc
+.xml
+configs/local/.kettle/db.cache-*
+configs/local/.kettle/*.backup
+configs/local/.kettle/xulSettings.properties

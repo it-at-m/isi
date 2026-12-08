@@ -1,0 +1,11 @@
+# Profil "stack" der isi-geodata-eai im Container (podman compose --profile app up).
+# Der Geodatendienst (ArcGIS-FeatureServer) gehört nicht zum Stack. Die URL kommt aus .env
+# (ISI_GEODATA_FEATURE_SERVER_URI, in application.yml eingebunden), Anforderungen siehe ../../../geodata-eai/README.md.
+spring:
+  security:
+    logging.requests: none
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://keycloak:8100/auth/realms/ISI
+          jwk-set-uri: http://keycloak:8100/auth/realms/ISI/protocol/openid-connect/certs

@@ -1,0 +1,55 @@
+# Baut die isi-reporting-eai aus einem exportierten Git-Stand (Build-Kontext = Quellcode des jeweiligen Branches).
+# Der Parent muenchen-pom liegt in einem internen Repository und wird für den Build entfernt.
+
+FROM docker.io/library/maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /src
+COPY . .
+RUN sed -i '/<parent>/,/<\/parent>/d' pom.xml
+# Optionaler Proxy für Maven. Maven ignoriert HTTP(S)_PROXY, deshalb wird daraus eine globale settings.xml erzeugt
+# (-gs), die mit der Projekt-settings.xml zusammengeführt wird. Quelle des Proxys, in dieser Reihenfolge:
+#   1. Build-Argumente MAVEN_PROXY_* (von run-comparison.sh aus MAVEN_PROXY gesetzt)
+#   2. HTTPS_PROXY/HTTP_PROXY und NO_PROXY, die Podman automatisch in den Build durchreicht
+# Die Datei liegt nur in der Build-Stufe, nicht im fertigen Image.
+ARG MAVEN_PROXY_HOST=""
+ARG MAVEN_PROXY_PORT="8080"
+ARG MAVEN_PROXY_USER=""
+ARG MAVEN_PROXY_PASSWORD=""
+ARG MAVEN_NON_PROXY_HOSTS="localhost"
+RUN bash -ec ' \
+    host="$MAVEN_PROXY_HOST"; port="$MAVEN_PROXY_PORT"; user="$MAVEN_PROXY_USER"; pass="$MAVEN_PROXY_PASSWORD"; \
+    nonproxy="$MAVEN_NON_PROXY_HOSTS"; \
+    url="${HTTPS_PROXY:-${https_proxy:-${HTTP_PROXY:-${http_proxy:-}}}}"; \
+    if [[ -z "$host" && -n "$url" ]]; then \
+        rest="${url#*://}"; rest="${rest%%/*}"; \
+        if [[ "$rest" == *@* ]]; then \
+            ui="${rest%@*}"; rest="${rest##*@}"; user="${ui%%:*}"; \
+            if [[ "$ui" == *:* ]]; then pass="${ui#*:}"; fi; \
+            user="$(printf "%b" "${user//%/\\x}")"; pass="$(printf "%b" "${pass//%/\\x}")"; \
+        fi; \
+        host="${rest%:*}"; port="${rest##*:}"; \
+        if [[ "$port" == "$rest" ]]; then port=80; fi; \
+        np="${NO_PROXY:-${no_proxy:-localhost}}"; np="${np// /}"; np="${np//,/|}"; \
+        nonproxy="$(sed -E "s/(^|\|)\./\1*./g" <<<"$np")"; \
+    fi; \
+    if [[ -n "$host" ]]; then \
+        echo "Maven-Proxy: $host:$port"; \
+        { echo "<settings><proxies>"; \
+          for proto in https http; do \
+            printf "<proxy><id>lt-%s</id><active>true</active><protocol>%s</protocol><host>%s</host><port>%s</port><username>%s</username><password>%s</password><nonProxyHosts>%s</nonProxyHosts></proxy>" \
+              "$proto" "$proto" "$host" "$port" "$user" "$pass" "$nonproxy"; \
+          done; \
+          echo "</proxies></settings>"; } > /tmp/maven-proxy-settings.xml; \
+    else \
+        echo "Kein Proxy gesetzt, Maven greift direkt zu."; \
+        echo "<settings/>" > /tmp/maven-proxy-settings.xml; \
+    fi'
+RUN --mount=type=cache,target=/root/.m2/repository \
+    mvn -B -q -gs /tmp/maven-proxy-settings.xml -DskipTests -Dmaven.buildNumber.skip=true -Djacoco.skip=true package \
+    && find target -maxdepth 1 -name 'isi-reporting-eai-*.jar' ! -name '*-plain.jar' -exec cp {} /app.jar \;
+
+FROM docker.io/library/eclipse-temurin:21-jre
+WORKDIR /app
+COPY --from=build /app.jar /app/app.jar
+ENV JAVA_OPTS=""
+EXPOSE 8088
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]

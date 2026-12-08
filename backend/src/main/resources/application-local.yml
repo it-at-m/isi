@@ -1,69 +1,134 @@
+# Profil "local": Start aus der IDE bzw. mit runLocal.sh gegen die lokale Umgebung aus ../stack.
+# Voraussetzungen: Stack läuft ("docker compose up -d" in ../stack), hosts-Eintrag "127.0.0.1 keycloak s3".
+# Alle Zugangsdaten gelten nur für den lokalen Stack.
 server:
-  port: 8086
+  port: 8089
+
+search:
+  totalHitCountThreshold: 500
 
 spring:
   # Spring JPA
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres_backend
+    username: isidbuser
+    password: isidbuser
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration/
+    validate-migration-naming: true
+    schemas: isidbuser
+    create-schemas: true
   jpa:
-    # Logging for database operation
-    show-sql: true
+    database: postgresql
+    hibernate:
+      # Muss zur Strategy bei spring.jpa.properties.hibernate.search.schema_management.strategy passen.
+      ddl-auto: validate
+    show-sql: false
     properties:
       hibernate:
+        default_schema: isidbuser
         format_sql: true
-  datasource:
-    url: jdbc:postgresql://localhost:5432/postgres
-    password: admin
-    username: admin
-  flyway:
-    locations:
-      - classpath:db/migration/schema
-      - classpath:db/migration/testdata
+        # https://docs.jboss.org/hibernate/search/6.2/reference/en-US/html_single/#backend-elasticsearch-configuration-client
+        search:
+          # Die Entitäten werden beim Start neu indiziert, so passt der Index auch nach einem Branch-Wechsel.
+          reindex-database: true
+          schema_management:
+            strategy: drop-and-create
+          backend:
+            hosts: localhost:9200
+            protocol: http
+            username: elastic
+            password: elastic
+            request_timeout: 30000
+            connection_timeout: 1000
+            read_timeout: 30000
+
+  # Mailpit aus dem Stack, Oberfläche: http://localhost:8025
+  mail:
+    host: localhost
+    port: 1025
+    username: isi-local@example.org
+    password: ""
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls.enable: false
+    receiver:
+      sachbearbeitung: sachbearbeitung@example.org
+      rbs: rbs@example.org
+      soz: soz@example.org
+      sobon: sobon@example.org
+      kommentar-bauvorhaben: kommentar@example.org
+
   security:
+    # possible values: none, all, changing (With changing, only changing requests such as POST, PUT, DELETE are logged)
+    logging.requests: changing
     oauth2:
+      resource:
+        user-info-uri: ${keycloak.auth-server-url}/realms/${realm}/protocol/openid-connect/userinfo
       resourceserver:
         jwt:
-          jwk-set-uri: ${sso.url}/auth/realms/${sso.realm}/protocol/openid-connect/certs
-          # adds audience verification - https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html#_supplying_audiences
-          # requires client to be in audience claim, see https://www.keycloak.org/docs/latest/server_admin/#_audience_resolve
-          audiences:
-            - ${sso.client}
-  jmx:
-    enabled: true # additionally must set -Djava.rmi.server.hostname=localhost to use local debugging via JMX+RMI
+          issuer-uri: ${keycloak.auth-server-url}/realms/${realm}
+          jwk-set-uri: ${keycloak.auth-server-url}/realms/${realm}/protocol/openid-connect/certs
+      client:
+        provider:
+          server-to-server:
+            token-uri: ${keycloak.auth-server-url}/realms/${realm}/protocol/openid-connect/token
+        registration:
+          # Für die Aufrufe an die Reporting-EAI (Client Credentials)
+          server-to-server:
+            client-id: isi
+            client-secret: isi-local-secret
+            authorization-grant-type: client_credentials
+            client-authentication-method: client_secret_post
 
-management:
-  endpoints:
-    access:
-      default: unrestricted
-  endpoint:
-    health:
-      show-details: always
+# Lokaler Keycloak aus ../stack (Realm ISI, Testbenutzer siehe ../stack/README.md)
+realm: ISI
+keycloak:
+  auth-server-url: http://keycloak:8100/auth
 
-# Enable swagger-ui
-springdoc:
-  swagger-ui:
-    enabled: true
-  api-docs:
-    enabled: true
+de.muenchen.isi:
+  cronjob:
+    shedlock: 1m # Muss niedriger sein als die Periode von orphan-files!
+    s3.cleanup:
+      # CronExpression: https://docs.spring.io/spring-framework/docs/current/reference/html/integration.html#scheduling-cron-expression
+      orphan-files: "0 0/2 * * * *" # alle 2 Minuten
 
-logging:
-  include-application-group: false # disabled because application group is only relevant when deployed
-  structured:
-    format:
-      console: # set to empty to disable structured logging locally
-  level:
-    root: INFO
-    de.muenchen.oss.refarch: DEBUG
-    org.springframework.cache: TRACE
-    org.springframework.web: DEBUG
+# S3 (SeaweedFS) aus dem Stack. Der Browser lädt Dateien direkt über Presigned-URLs, deshalb "s3" statt localhost.
+refarch.s3:
+  url: http://s3:8333
+  file-expiration-time: 1 # 1 minute
+  bucket-name: isi-local
+  access-key: isilocal
+  secret-key: isilocal-secret
+  initial-connection-test: false
 
-# Define the local keycloak configuration here
-# Deduplication-only property
-sso:
-  url: http://keycloak:8100
-  realm: local_realm
-  client: local
+# Beispiel-Orientierungswerte aus ../stack/stammdaten/csv. runLocal.sh nimmt den Ordner in den Klassenpfad auf.
+stammdaten:
+  csv-locations:
+    import-files: true
+    sobon-orientierungswerte-sozialinfrastruktur: csv/SoBoNOrientierungswerteSozialeInfrastruktur.csv
+    staedtebauliche-orientierungswerte: csv/StaedtebaulicheOrientierungswerte.csv
 
-refarch:
-  security:
-    logging-mode: all
-    client-id: ${sso.client}
-    permissions-uri: ${sso.url}/auth/realms/${sso.realm}/protocol/openid-connect/token
+isi:
+  reporting:
+    url: http://localhost:8088
+  environment:
+    url: "http://localhost:12345"
+
+# Metabase gehört nicht zum Stack, die Report-Links zeigen ins Leere.
+metabase:
+  reporting:
+    url: http://localhost:3000
+    reports:
+      global: collection/root
+      report.ergebnisse.planungsursaechlich: dashboard/1
+      report.ergebnisse.sobonursaechlich: dashboard/1
+      report.wohneinheiten: dashboard/1
+      report.bauratendatei: collection/1
+      report.kitaplanungsbereichKrippe: collection/1
+      report.kitaplanungsbereichKiga: collection/1
+      report.andere: collection/1

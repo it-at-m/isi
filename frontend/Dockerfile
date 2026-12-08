@@ -1,13 +1,14 @@
-# Note: For base images an architecture-agnostic SHA is always preferred, see https://refarch.oss.muenchen.de/templates/deploy.html#docker-images for more info.
+# Laufzeit-Image wie bisher im OpenShift-S2I-Build (helm: build.imageSource registry.redhat.io/ubi10/nginx-126).
+# Vor dem Livegang auf Tag + Digest pinnen (Renovate aktualisiert ihn dann).
+# Doku zum Basis-Image: https://github.com/sclorg/nginx-container
+FROM registry.access.redhat.com/ubi10/nginx-126:latest
 
-# For documentation see https://github.com/sclorg/nginx-container
-FROM registry.access.redhat.com/ubi10/nginx-126:10.2-1794217665@sha256:903aca1f9fa61c438f3629b35e5e66bbeac25e370608c9875cf996123dfb62e1
-
-# Copy built web application
+# Gebautes Frontend (npm run build -> dist/). Die Laufzeit-Konfiguration config.js wird in OpenShift
+# per ConfigMap nach /opt/app-root/src/config.js gemountet.
 COPY dist .
 
-# Copy custom nginx configurations
+# Zusätzliche nginx-Konfiguration (Health-Endpoint). Der Router nutzt Hash-History,
+# deshalb ist kein try_files-Fallback auf index.html nötig.
 COPY docker/nginx/*.conf "${NGINX_DEFAULT_CONF_PATH}"
 
-# Start the web server
 CMD ["nginx", "-g", "daemon off;"]

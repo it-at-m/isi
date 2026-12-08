@@ -1,44 +1,66 @@
 <template>
   <v-dialog
-    :model-value="modelValue"
+    v-model="dialogOpen"
     persistent
-    width="800"
+    width="50%"
   >
-    <template #activator="{ props: open }">
-      <v-btn
-        v-if="buttontext"
-        color="primary"
-        data-test="yesno-dialog-btn-open"
-        v-bind="open"
-        :text="buttontext"
-      />
-      <v-icon-btn
-        v-else-if="icontext"
-        color="primary"
-        data-test="yesno-dialog-btn-open"
-        v-bind="open"
-        :icon="icontext"
-      />
+    <template #activator="{ props: activatorProps }">
+      <template v-if="buttontext">
+        <v-btn
+          id="yes_no_dialog_buttontext"
+          color="primary"
+          v-bind="activatorProps"
+        >
+          {{ buttontext }}
+        </v-btn>
+      </template>
+      <template v-else-if="icontext">
+        <v-btn
+          variant="text"
+          color="primary"
+          v-bind="activatorProps"
+        >
+          <v-icon size="large">
+            {{ icontext }}
+          </v-icon>
+        </v-btn>
+      </template>
     </template>
-    <v-card
-      :title="dialogtitle"
-      :text="dialogtext"
-    >
+    <v-card class="overflow-x-hidden">
+      <v-card-title>
+        {{ dialogtitle }}
+      </v-card-title>
+      <v-card-text>
+        {{ dialogtext }}
+      </v-card-text>
+      <v-textarea
+        v-if="anmerkungMaxLength > 0"
+        id="yes_no_dialog-text-area"
+        ref="textarea"
+        class="textarea"
+        variant="underlined"
+        label="Anmerkung"
+        auto-grow
+        rows="1"
+        :maxlength="anmerkungMaxLength"
+        @update:model-value="anmerkung"
+      >
+      </v-textarea>
       <v-card-actions>
         <v-spacer />
         <v-btn
-          data-test="yesnodialog-btn-no"
-          variant="text"
+          id="yes_no_dialog-btn-no"
           @click="no"
         >
-          {{ t("common.no") }}
+          {{ noText }}
         </v-btn>
         <v-btn
-          data-test="yesnodialog-btn-yes"
+          id="yes_no_dialog-btn-yes"
+          variant="elevated"
           color="primary"
           @click="yes"
         >
-          {{ t("common.yes") }}
+          {{ yesText }}
         </v-btn>
       </v-card-actions>
     </v-card>
@@ -46,51 +68,82 @@
 </template>
 
 <script setup lang="ts">
-import { useI18n } from "vue-i18n";
-
-const { t } = useI18n();
+import { ref } from "vue";
+import type { VTextarea } from "vuetify/components";
 
 /**
- * The YesNo dialog is a generic dialog for yes/no queries to the user.
- * For example, it can be used to confirm the deletion of an entity.
+ * Der YesNo-Dialog ist ein generischer Dialog zur binären Abfrage beim Nutzer.
+ * So kann z.B. die Bestätigung für das Löschen einer Entität damit realisiert werden.
  *
- * As confirming an action is usually associated with a button, the YesNoDialog offers this at the same time. This can be configured via `buttontext` and `icontext`.
+ * Da das Bestätigen einer Aktion in der Regel mit einem Button zusammenhängt, bietet der
+ * YesNoDialog diesen gleich mit an. Über `buttontext` und `icontext` kann dieser konfiguriert werden.
  *
- * If both `buttontext` and `icontext` are not set, the YesNoDialog can also be used as a pure dialog. In this case, the value is passed through from the dialog.
+ * Wenn sowohl kein `buttontext` als auch `icontext` nicht gesetzt sind, kann der YesNoDialog auch
+ * als reiner Dialog verwendet werden. Hierzu wird das Value vom Dialog durchgereicht.
  *
- * Confirmation of the dialog is signalled via a `yes` event. Similarly, the
- * rejection is signaled by a `no` event.
+ * Der Text des "Ja"- bzw. des "Nein"-Buttons kann über `yes-text` bzw. `no-text` gesetzt werden.
  *
- * Example:
- * <yes-no-dialog
+ * Die Bestätigung des Dialogs wird über ein `yes` Event signalisiert. Analog erfolgt die
+ * Signalisierung der Abweisung durch ein `no` Event.
+ *
+ * `anmerkung-max-length` sagt aus, wie viele Zeichen maximal in dem Anmerkungsfeld sein können.
+ * Beim Default-Wert 0 wird kein Anmerkungsfeld angeboten.
+ *
+ * Beispiel:
+ * <yes-no-dialogJ
  *    v-model="deleteDialog"
- *    buttontext="Delete"
- *    dialogtitle="Delete?"
- *    dialogtext="Do you really want to delete the entity?"
+ *    buttontext="Löschen"
+ *    dialogtitle="Löschen?"
+ *    dialogtext="Wollen Sie die Entität wirklich löschen?"
  *    @no="deleteDialog = false"
- *    @yes="deleteSome"></yes-no-dialog>
+ *    @yes="deleteSome">
+ * </yes-no-dialog>
  */
 
-defineProps<{
-  /**
-   * Control flag for dialog
-   */
-  modelValue: boolean;
-  buttontext?: string;
-  icontext?: string;
+interface Props {
   dialogtitle: string;
   dialogtext: string;
-}>();
+  yesText?: string;
+  noText?: string;
+  anmerkungMaxLength?: number;
+  buttontext?: string;
+  icontext?: string;
+}
 
-const emit = defineEmits<{
-  no: [];
-  yes: [];
-}>();
+interface Emits {
+  (event: "no", value: void): void;
+  (event: "yes", value: void): void;
+  (event: "anmerkung", value: string): void;
+}
+
+const emit = defineEmits<Emits>();
+const dialogOpen = defineModel<boolean>({ required: true });
+const textarea = ref<VTextarea | null>(null);
+
+withDefaults(defineProps<Props>(), { yesText: "Ja", noText: "Nein", anmerkungMaxLength: 0 });
 
 function no(): void {
   emit("no");
 }
+
 function yes(): void {
   emit("yes");
 }
+
+function anmerkung(value: string): void {
+  emit("anmerkung", value);
+}
+
+function resetTextarea(): void {
+  textarea.value?.reset();
+}
+
+defineExpose({ resetTextarea });
 </script>
+
+<style scoped>
+.textarea {
+  max-width: 700px;
+  margin-left: 25px;
+}
+</style>

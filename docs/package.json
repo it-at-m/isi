@@ -3,6 +3,15 @@
   "overrides": {
     "vitepress": {
       "vite": "6.4.5"
+    },
+    "vitepress-plugin-mermaid": {
+      "mermaid": "$mermaid"
+    },
+    "micromark-extension-math": {
+      "katex": "0.19.1"
+    },
+    "markdownlint": {
+      "re2js": "2.10.0"
     }
   },
   "name": "refarch-templates-docs",
@@ -11,21 +20,20 @@
   "private": true,
   "license": "MIT",
   "engines": {
-    "node": ">=26.13 <27",
-    "npm": ">=11.20 <12"
+    "node": ">=24.11 <27",
+    "npm": ">=11.6 <13"
   },
   "scripts": {
     "dev": "vitepress dev",
     "build": "vitepress build",
-    "preview": "vitepress preview",
     "lint": "prettier . --check --cache && markdownlint .",
     "fix": "prettier . --write --cache && markdownlint -f ."
   },
   "devDependencies": {
     "@muenchen/prettier-codeformat": "1.0.2",
-    "markdownlint-cli": "0.50.1",
-    "mermaid": "11.17.2",
-    "prettier": "3.10.1",
+    "markdownlint-cli": "0.50.0",
+    "mermaid": "12.3.0",
+    "prettier": "3.9.10",
     "vitepress": "1.6.4",
     "vitepress-plugin-mermaid": "2.0.17"
   }

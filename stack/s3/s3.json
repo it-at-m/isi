@@ -1,0 +1,9 @@
+{
+  "identities": [
+    {
+      "name": "isi",
+      "credentials": [{ "accessKey": "isilocal", "secretKey": "isilocal-secret" }],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

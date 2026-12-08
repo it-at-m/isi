@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/kettle/executeJob/?"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/xml"
+    },
+    "body": "<webresult><result>OK</result><message>Job started</message><id>loadtest</id></webresult>",
+    "fixedDelayMilliseconds": 20
+  }
+}

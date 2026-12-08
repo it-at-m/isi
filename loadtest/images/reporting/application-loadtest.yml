@@ -1,0 +1,24 @@
+# Konfiguration der isi-reporting-eai für den Lasttest. Identisch für beide Varianten (main und Optimierung).
+spring:
+  datasource:
+    url: jdbc:postgresql://db-reporting:5432/isi_reporting
+    username: isidbuser
+    password: isidbuser
+  flyway:
+    # Die Migrationen erwarten das Schema "isidbuser" (über den Postgres-Suchpfad "$user"). Flyway legt es an.
+    schemas: isidbuser
+    create-schemas: true
+
+isi:
+  pentaho:
+    # Pentaho wird durch einen WireMock-Stub ersetzt.
+    url: http://pentaho-stub:8080
+    user: cluster
+    password: cluster
+    job.home: /jobs
+
+logging:
+  level:
+    root: WARN
+    de.muenchen.isi: WARN
+    org.springframework.boot.web: INFO

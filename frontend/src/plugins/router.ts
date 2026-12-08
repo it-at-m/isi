@@ -1,55 +1,48 @@
-import { mdiShieldLock } from "@mdi/js";
-import { createRouter, createWebHistory } from "vue-router";
-import {
-  routes as fileBasedRoutes,
-  handleHotUpdate,
-} from "vue-router/auto-routes";
-
-import { hasAnyRole } from "@/composables/useHasAnyRole";
-import { STATUS_INDICATORS } from "@/constants";
-import { useSnackbarStore } from "@/stores/snackbar";
-import { useUserInfoStore } from "@/stores/userinfo";
-
-const routes = [
-  ...fileBasedRoutes,
-  { path: "/:catchAll(.*)*", redirect: "/" }, // CatchAll route
-];
+import { createRouter, createWebHashHistory } from "vue-router";
+import Main from "../views/Main.vue";
+import Abfrage from "../views/Abfrage.vue";
+import Bauvorhaben from "../views/Bauvorhaben.vue";
+import Infrastruktureinrichtung from "../views/Infrastruktureinrichtung.vue";
+import { setSearchResultList } from "@/utils/RouterUtil";
 
 const router = createRouter({
-  history: createWebHistory(),
-  routes,
+  history: createWebHashHistory(import.meta.env.BASE_URL),
+  // https://router.vuejs.org/guide/advanced/scroll-behavior#Scroll-Behavior
+  scrollBehavior(to, from, savedPosition) {
+    return { top: 0, left: 0 };
+  },
+  routes: [
+    {
+      path: "/",
+      component: Main,
+      beforeEnter: [setSearchResultList],
+    },
+    {
+      path: "/abfrage",
+      component: Abfrage,
+    },
+    {
+      path: "/abfrage/:id",
+      component: Abfrage,
+    },
+    {
+      path: "/bauvorhaben",
+      component: Bauvorhaben,
+    },
+    {
+      path: "/bauvorhaben/:id",
+      component: Bauvorhaben,
+    },
+    {
+      path: "/infrastruktureinrichtung",
+      component: Infrastruktureinrichtung,
+    },
+    {
+      path: "/infrastruktureinrichtung/:id",
+      component: Infrastruktureinrichtung,
+    },
+    { path: "/:catchAll(.*)*", redirect: "/" },
+  ],
 });
-
-router.beforeEach(async (to, from) => {
-  const userInfoStore = useUserInfoStore();
-  const snackbarStore = useSnackbarStore();
-  if (!userInfoStore.userInfo) {
-    await userInfoStore.fetchUserInfo();
-  }
-
-  if (
-    !to.meta.hasAnyRole ||
-    hasAnyRole(to.meta.hasAnyRole, userInfoStore.currentRoles)
-  ) {
-    return true;
-  }
-
-  snackbarStore.push({
-    color: STATUS_INDICATORS.ERROR,
-    text: "Du hast nicht die erforderlichen Berechtigungen, um diese Seite anzuzeigen.",
-    icon: mdiShieldLock,
-  });
-
-  // Check if application was already running in browser
-  if (from.name) {
-    return false;
-  }
-
-  return { path: "/" };
-});
-
-if (import.meta.hot) {
-  handleHotUpdate(router);
-}
 
 export default router;

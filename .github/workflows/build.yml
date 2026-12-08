@@ -1,4 +1,6 @@
 # Workflow for building NPM/Maven projects and Docker images
+# Based on it-at-m/refarch-templates. Difference: the build type is chosen per folder instead of via hashFiles,
+# because the Java projects also contain a package.json (Prettier) and the frontend contains a pom.xml.
 name: build
 
 on:
@@ -18,26 +20,27 @@ jobs:
       # Expose matched filters as job 'packages' output variable
       packages: ${{ steps.filter.outputs.changes }}
     steps:
-      - uses: it-at-m/lhm_actions/action-templates/actions/action-checkout@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
+      - uses: it-at-m/lhm_actions/action-templates/actions/action-checkout@87a254fa39e1555ffbbc8317af71b4d5ca7d4a3b # v1.6.4
       # For pull requests it's not necessary to checkout the code
-      - uses: it-at-m/lhm_actions/action-templates/actions/action-filter@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
+      - uses: it-at-m/lhm_actions/action-templates/actions/action-filter@87a254fa39e1555ffbbc8317af71b4d5ca7d4a3b # v1.6.4
         id: filter
         with:
           base: ${{ github.ref }}
           filters: |
-            backend: 
+            backend:
               - backend/**
               - .github/workflows/build.yml
-            frontend: 
+            frontend:
               - frontend/**
-              - backend/api-spec/**
               - .github/workflows/build.yml
-            webcomponent: 
-              - webcomponent/**
-              - backend/api-spec/**
+            geodata-eai:
+              - geodata-eai/**
               - .github/workflows/build.yml
-            eai: 
-              - eai/**
+            master-eai:
+              - master-eai/**
+              - .github/workflows/build.yml
+            reporting-eai:
+              - reporting-eai/**
               - .github/workflows/build.yml
       - run: |
           echo ${{ toJSON(steps.filter.outputs.changes) }}
@@ -53,19 +56,26 @@ jobs:
       matrix:
         app-path: ${{ fromJSON(needs.build-check-changed-files.outputs.packages) }}
     steps:
-      - uses: it-at-m/lhm_actions/action-templates/actions/action-checkout@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
+      - uses: it-at-m/lhm_actions/action-templates/actions/action-checkout@87a254fa39e1555ffbbc8317af71b4d5ca7d4a3b # v1.6.4
       - id: node # required for steps.* syntax
-        if: ${{ hashFiles(format('./{0}/package.json', matrix.app-path)) != '' }}
-        uses: it-at-m/lhm_actions/action-templates/actions/action-npm-build@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
+        if: ${{ matrix.app-path == 'frontend' }}
+        uses: it-at-m/lhm_actions/action-templates/actions/action-npm-build@87a254fa39e1555ffbbc8317af71b4d5ca7d4a3b # v1.6.4
         with:
           app-path: ${{ matrix.app-path }}
       - id: maven # required for steps.* syntax
-        if: ${{ hashFiles(format('./{0}/pom.xml', matrix.app-path)) != '' }}
-        uses: it-at-m/lhm_actions/action-templates/actions/action-maven-build@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
+        if: ${{ matrix.app-path != 'frontend' }}
+        uses: it-at-m/lhm_actions/action-templates/actions/action-maven-build@87a254fa39e1555ffbbc8317af71b4d5ca7d4a3b # v1.6.4
         with:
           app-path: ${{ matrix.app-path }}
+      # The Java projects check their formatting with Prettier (prettier-plugin-java)
+      - if: ${{ matrix.app-path != 'frontend' && hashFiles(format('./{0}/package.json', matrix.app-path)) != '' }}
+        name: Check formatting
+        working-directory: ./${{ matrix.app-path }}
+        run: |
+          npm ci --ignore-scripts
+          npm run lint
       - if: ${{ github.ref == 'refs/heads/main' && (steps.node.outcome == 'success' || steps.maven.outcome == 'success') && hashFiles(format('./{0}/Dockerfile', matrix.app-path)) != '' }}
-        uses: it-at-m/lhm_actions/action-templates/actions/action-build-image@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
+        uses: it-at-m/lhm_actions/action-templates/actions/action-build-image@87a254fa39e1555ffbbc8317af71b4d5ca7d4a3b # v1.6.4
         with:
           path: ${{ matrix.app-path }}
           artifact-name: ${{ join(steps.*.outputs.artifact-name) }}

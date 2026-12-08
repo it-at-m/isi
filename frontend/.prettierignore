@@ -1,5 +1,11 @@
-# Used for Prettier and ESLint
+# Build-Ordner
 dist
-node_modules
-route-map.d.ts
-src/apis/generated/*/**
+target
+
+# Generierte Datieien
+src/api/api-client
+auto-imports.d.ts
+components.d.ts
+
+# yml-Datieien könnnen evtl. zu Fehlern führen
+*.yml

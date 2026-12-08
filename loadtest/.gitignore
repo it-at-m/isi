@@ -1,0 +1,16 @@
+# Exportierte Quellstände von isi-backend und isi-reporting-eai, die run-comparison.sh für den Image-Build anlegt
+.work/
+
+# Ergebnisse der Lasttest-Läufe (werden bei jedem Lauf neu erzeugt)
+results/
+
+# Python (tools/report.py, tools/compare.py)
+__pycache__/
+*.pyc
+
+# Editoren und Betriebssystem
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

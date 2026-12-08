@@ -1,0 +1,14 @@
+package de.muenchen.isi.domain.model.filter;
+
+import java.util.UUID;
+import lombok.Data;
+
+@Data
+public class PersonalFilterRequestModel {
+
+    private UUID id;
+
+    private String filterName;
+
+    private FilterSettingsModel filterSettings;
+}
