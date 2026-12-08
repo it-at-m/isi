@@ -130,11 +130,15 @@ podman compose up -d
 ### Tests und Formatierung
 
 ```bash
-mvn verify          # Java: Build und Tests
+mvn verify          # Java: Build, Tests und Prüfung der Formatierung
+mvn spotless:apply  # Java: Formatierung korrigieren
 npm run test        # Frontend: Tests
-npm run lint        # Formatierung prüfen, so wie die Prüfung bei Pull Requests
-npm run fix         # Formatierung korrigieren
+npm run lint        # Frontend und Doku: Formatierung prüfen, so wie die Prüfung bei Pull Requests
+npm run fix         # Frontend und Doku: Formatierung korrigieren
 ```
+
+Java wird wie in den refarch-templates mit Spotless formatiert (früher Prettier; gewechselt, um näher an der
+Referenzarchitektur zu sein). Frontend und Doku nutzen weiterhin Prettier.
 
 Die Java-Tests starten Datenbanken mit [Testcontainers](https://testcontainers.com/) und brauchen dafür Podman oder
 Docker. Mit Podman muss Testcontainers den Podman-Socket finden, siehe unten.

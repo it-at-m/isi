@@ -1,6 +1,7 @@
 # Workflow for building NPM/Maven projects and Docker images
 # Based on it-at-m/refarch-templates. Difference: the build type is chosen per folder instead of via hashFiles,
-# because the Java projects also contain a package.json (Prettier) and the frontend contains a pom.xml.
+# because the frontend also contains a pom.xml (generation of the API clients).
+# The Java projects check their formatting with Spotless during the Maven build, as in refarch-templates.
 name: build
 
 on:
@@ -67,13 +68,6 @@ jobs:
         uses: it-at-m/lhm_actions/action-templates/actions/action-maven-build@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
         with:
           app-path: ${{ matrix.app-path }}
-      # The Java projects check their formatting with Prettier (prettier-plugin-java)
-      - if: ${{ matrix.app-path != 'frontend' && hashFiles(format('./{0}/package.json', matrix.app-path)) != '' }}
-        name: Check formatting
-        working-directory: ./${{ matrix.app-path }}
-        run: |
-          npm ci --ignore-scripts
-          npm run lint
       - if: ${{ github.ref == 'refs/heads/main' && (steps.node.outcome == 'success' || steps.maven.outcome == 'success') && hashFiles(format('./{0}/Dockerfile', matrix.app-path)) != '' }}
         uses: it-at-m/lhm_actions/action-templates/actions/action-build-image@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
         with:

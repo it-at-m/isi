@@ -100,12 +100,17 @@ mvn clean package
 mvn verify
 ```
 
-### Codeformatierung mit Prettier
+### Codeformatierung mit Spotless
+
+Formatiert wird wie in den [refarch-templates](https://github.com/it-at-m/refarch-templates) mit
+[Spotless](https://github.com/diffplug/spotless) und dem Eclipse-Format der Stadt
+([itm-java-codeformat](https://github.com/it-at-m/itm-java-codeformat)). Früher lief das über Prettier; wir haben auf
+Spotless gewechselt, um näher an der Referenzarchitektur zu sein. Der Maven-Build prüft die Formatierung
+(`mvn verify` schlägt bei Abweichungen fehl), Node.js wird dafür nicht gebraucht.
 
 ```
-npm install
-npm run lint   # prüfen (wie in der CI)
-npm run fix    # formatieren
+mvn spotless:check   # prüfen (läuft auch in mvn verify und in der CI)
+mvn spotless:apply   # formatieren
 ```
 
 ### Image bauen

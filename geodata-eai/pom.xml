@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xmlns="http://maven.apache.org/POM/4.0.0"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>de.muenchen.isi</groupId>
@@ -10,8 +8,18 @@
     <name>isi_geodata_eai</name>
     <description>EAI für Geodatenabfragen</description>
 
+    <scm>
+        <connection>scm:git:https://github.com/it-at-m/isi.git</connection>
+        <developerConnection>scm:git:https://github.com/it-at-m/isi.git</developerConnection>
+        <tag>HEAD</tag>
+        <url>https://github.com/it-at-m/isi</url>
+    </scm>
+
     <properties>
         <java.version>21</java.version>
+        <!-- Codeformatierung wie in it-at-m/refarch-templates -->
+        <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
+        <itm-java-codeformat.version>1.0.10</itm-java-codeformat.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <maven.compiler.release>${java.version}</maven.compiler.release>
@@ -40,18 +48,6 @@
         <mapstruct.version>1.6.3</mapstruct.version>
         <geotools.version>34.3</geotools.version>
     </properties>
-
-    <!-- GeoTools liegt nicht auf Maven Central, sondern im OSGeo-Repository. -->
-    <repositories>
-        <repository>
-            <id>osgeo</id>
-            <name>OSGeo Release Repository</name>
-            <url>https://repo.osgeo.org/repository/release/</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
 
     <dependencyManagement>
         <dependencies>
@@ -223,7 +219,6 @@
             <version>${logstash.encoder}</version>
         </dependency>
 
-
         <!-- apache commons -->
         <dependency>
             <groupId>org.apache.commons</groupId>
@@ -280,7 +275,6 @@
             <version>${geotools.version}</version>
         </dependency>
 
-
         <!-- Configuration Processor -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -290,18 +284,23 @@
 
     </dependencies>
 
-    <scm>
-        <connection>scm:git:https://github.com/it-at-m/isi.git</connection>
-        <developerConnection>scm:git:https://github.com/it-at-m/isi.git</developerConnection>
-        <url>https://github.com/it-at-m/isi</url>
-        <tag>HEAD</tag>
-    </scm>
+    <!-- GeoTools liegt nicht auf Maven Central, sondern im OSGeo-Repository. -->
+    <repositories>
+        <repository>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <id>osgeo</id>
+            <name>OSGeo Release Repository</name>
+            <url>https://repo.osgeo.org/repository/release/</url>
+        </repository>
+    </repositories>
 
     <build>
         <resources>
             <resource>
-                <directory>src/main/resources</directory>
                 <filtering>true</filtering>
+                <directory>src/main/resources</directory>
             </resource>
         </resources>
         <plugins>
@@ -377,10 +376,10 @@
                     </execution>
                     <execution>
                         <id>report</id>
-                        <phase>prepare-package</phase>
                         <goals>
                             <goal>report</goal>
                         </goals>
+                        <phase>prepare-package</phase>
                     </execution>
                 </executions>
             </plugin>
@@ -391,14 +390,66 @@
                 <version>1.4</version>
                 <executions>
                     <execution>
-                        <phase>validate</phase>
                         <goals>
                             <goal>create</goal>
                         </goals>
+                        <phase>validate</phase>
                     </execution>
                 </executions>
             </plugin>
 
+            <!-- Linting: Codeformatierung wie in it-at-m/refarch-templates (mvn spotless:apply formatiert) -->
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>${spotless-maven-plugin.version}</version>
+                <configuration>
+                    <pom>
+                        <sortPom>
+                            <expandEmptyElements>false</expandEmptyElements>
+                            <nrOfIndentSpace>4</nrOfIndentSpace>
+                            <!-- Required for proper Maven release -->
+                            <spaceBeforeCloseEmptyElement>true</spaceBeforeCloseEmptyElement>
+                        </sortPom>
+                    </pom>
+                    <java>
+                        <includes>
+                            <!-- Check application code -->
+                            <include>src/main/java/**/*.java</include>
+                            <!-- Check application tests code -->
+                            <include>src/test/java/**/*.java</include>
+                        </includes>
+                        <eclipse>
+                            <file>itm-java-codeformat/java_codestyle_formatter.xml</file>
+                        </eclipse>
+                        <trimTrailingWhitespace />
+                        <endWithNewline />
+                        <shortenFullyQualifiedTypes />
+                        <importOrder />
+                        <removeUnusedImports />
+                        <expandWildcardImports />
+                        <forbidWildcardImports />
+                        <formatAnnotations />
+                    </java>
+                    <lintSuppressions>
+                        <!-- Add your own Spotless suppressions, see https://github.com/diffplug/spotless/tree/main/plugin-maven#suppressing-lint-errors -->
+                    </lintSuppressions>
+                </configuration>
+                <dependencies>
+                    <dependency>
+                        <groupId>de.muenchen.oss</groupId>
+                        <artifactId>itm-java-codeformat</artifactId>
+                        <version>${itm-java-codeformat.version}</version>
+                    </dependency>
+                </dependencies>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
 

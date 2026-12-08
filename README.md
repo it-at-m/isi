@@ -164,9 +164,10 @@ will, startet den Stack ohne `--profile app`.
 Details, Tests und Formatierung stehen in den READMEs der Anwendungen. Für alle gilt:
 
 ```bash
-mvn verify                # Java: Build und Tests (Testcontainers braucht Podman oder Docker)
-npm run lint              # Formatierung prüfen wie in der CI (in jedem Ordner mit package.json)
-npm run fix               # Formatierung korrigieren
+mvn verify                # Java: Build, Tests und Formatierung prüfen (Testcontainers braucht Podman oder Docker)
+mvn spotless:apply        # Java: Formatierung korrigieren (Spotless wie in den refarch-templates)
+npm run lint              # Frontend und Doku: Formatierung prüfen wie in der CI
+npm run fix               # Frontend und Doku: Formatierung korrigieren
 ```
 
 ### Selbst gebaute Images im Stack
