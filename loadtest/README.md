@@ -40,7 +40,7 @@ Für einen sinnvollen Vergleich mindestens eine Variante auf einen anderen Stand
 `BASE_BACKEND_REF=v1.2.0 BASE_REPORTING_REF=v1.2.0 bash run-comparison.sh`. Beide Varianten laufen mit identischer
 Umgebung, identischen Container-Limits und denselben, reproduzierbar erzeugten Testdaten.
 
-Das Projekt ist Teil des [ISI-Monorepos](/.github/README.md). Wie alle Teile zusammenspielen und wie man ISI lokal startet,
+Das Projekt ist Teil des [ISI-Monorepos](/README.md). Wie alle Teile zusammenspielen und wie man ISI lokal startet,
 steht dort.
 
 <p align="right">(<a href="#top">nach oben</a>)</p>
@@ -267,7 +267,7 @@ Vielen Dank, dass du diesem Projekt einen _Star_ vergibst!
 5. **Push** in den Feature Branch (`git push origin feature/AmazingFeature`)
 6. Erstelle einen **Pull Request**
 
-Mehr dazu in der Datei [CODE_OF_CONDUCT](/.github/CODE_OF_CONDUCT.md).
+Mehr dazu in der Datei [CODE_OF_CONDUCT](/CODE_OF_CONDUCT.md).
 
 <p align="right">(<a href="#top">nach oben</a>)</p>
 

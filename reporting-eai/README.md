@@ -28,7 +28,7 @@ kommunale Pflichtaufgabe zur Planung einer bedarfs- und zeitgerechten Versorgung
 
 Diese EAI nimmt vom Backend die Daten für das Reporting entgegen, speichert sie in einer eigenen Datenbank und stößt die ETL-Jobs in Pentaho an. Die Auswertungen selbst laufen in Metabase.
 
-Das Projekt ist Teil des [ISI-Monorepos](/.github/README.md). Wie alle Teile zusammenspielen und wie man ISI lokal startet,
+Das Projekt ist Teil des [ISI-Monorepos](/README.md). Wie alle Teile zusammenspielen und wie man ISI lokal startet,
 steht dort.
 
 <p align="right">(<a href="#top">nach oben</a>)</p>
@@ -156,7 +156,7 @@ Vielen Dank, dass du diesem Projekt einen _Star_ vergibst!
 5. **Push** in den Feature Branch (`git push origin feature/AmazingFeature`)
 6. Erstelle einen **Pull Request**
 
-Mehr dazu in der Datei [CODE_OF_CONDUCT](/.github/CODE_OF_CONDUCT.md).
+Mehr dazu in der Datei [CODE_OF_CONDUCT](/CODE_OF_CONDUCT.md).
 
 <p align="right">(<a href="#top">nach oben</a>)</p>
 

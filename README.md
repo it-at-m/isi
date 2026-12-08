@@ -4,7 +4,7 @@
 [new-issue]: https://github.com/it-at-m/isi/issues/new/choose
 [documentation]: https://isi.oss.muenchen.de/
 [itm-opensource]: https://opensource.muenchen.de/
-[license]: ../LICENSE
+[license]: LICENSE
 [code-of-conduct]: ./CODE_OF_CONDUCT.md
 
 <!-- Shields.io links -->
@@ -74,15 +74,15 @@ Workflows aus [lhm_actions](https://github.com/it-at-m/lhm_actions).
 
 | Ordner                            | Inhalt                                                                               | Technologie                |
 | --------------------------------- | ------------------------------------------------------------------------------------ | -------------------------- |
-| [frontend](../frontend)           | Oberfläche                                                                           | Vue 3, TypeScript, Vuetify |
-| [backend](../backend)             | API: Abfragen, Bauvorhaben, Infrastruktureinrichtungen, Stammdaten, Suche, Dokumente | Java 21, Spring Boot       |
-| [geodata-eai](../geodata-eai)     | Geodaten zu Punkten und Flächen aus einem ArcGIS-FeatureServer                       | Java 21, Spring Boot       |
-| [master-eai](../master-eai)       | Adresssuche über einen Adressdienst                                                  | Java 21, Spring Boot       |
-| [reporting-eai](../reporting-eai) | Datenübergabe ans Reporting, Start der ETL-Jobs                                      | Java 21, Spring Boot       |
-| [pentaho](../pentaho)             | ETL-Jobs für das Reporting                                                           | Pentaho Data Integration   |
-| [stack](../stack)                 | lokale Umgebung: Keycloak, Datenbanken, S3, Gateway, alle Anwendungen                | Podman / Docker Compose    |
-| [loadtest](../loadtest)           | Lasttest für Backend und Reporting-EAI                                               | k6                         |
-| [docs](../docs)                   | Dokumentation, veröffentlicht unter <https://isi.oss.muenchen.de>                    | VitePress                  |
+| [frontend](frontend)           | Oberfläche                                                                           | Vue 3, TypeScript, Vuetify |
+| [backend](backend)             | API: Abfragen, Bauvorhaben, Infrastruktureinrichtungen, Stammdaten, Suche, Dokumente | Java 21, Spring Boot       |
+| [geodata-eai](geodata-eai)     | Geodaten zu Punkten und Flächen aus einem ArcGIS-FeatureServer                       | Java 21, Spring Boot       |
+| [master-eai](master-eai)       | Adresssuche über einen Adressdienst                                                  | Java 21, Spring Boot       |
+| [reporting-eai](reporting-eai) | Datenübergabe ans Reporting, Start der ETL-Jobs                                      | Java 21, Spring Boot       |
+| [pentaho](pentaho)             | ETL-Jobs für das Reporting                                                           | Pentaho Data Integration   |
+| [stack](stack)                 | lokale Umgebung: Keycloak, Datenbanken, S3, Gateway, alle Anwendungen                | Podman / Docker Compose    |
+| [loadtest](loadtest)           | Lasttest für Backend und Reporting-EAI                                               | k6                         |
+| [docs](docs)                   | Dokumentation, veröffentlicht unter <https://isi.oss.muenchen.de>                    | VitePress                  |
 
 So hängen die Teile zusammen:
 
@@ -116,7 +116,7 @@ Voraussetzungen: Podman (oder Docker) mit Compose, rund 8 GB freier Arbeitsspeic
    ```
 
 3. <http://localhost:12345> öffnen und anmelden, z. B. mit `admin` / `test`. Weitere Testbenutzer je Rolle stehen in
-   der [README des Stacks](../stack/README.md#testbenutzer).
+   der [README des Stacks](stack/README.md#testbenutzer).
 
 Die Images kommen aus der GitHub Container Registry (`ghcr.io/it-at-m/isi/<anwendung>`). Datenbanken, S3 und Keycloak
 laufen lokal, Beispiel-Stammdaten werden beim ersten Start eingespielt. Mails landen in Mailpit (<http://localhost:8025>).
@@ -190,11 +190,11 @@ Zwei Dienste stellt die Stadt bereit, sie sind nicht Teil des Repositorys und ni
 
 | Dienst                                         | gebraucht von | ohne den Dienst                                                       | Anforderungen                                          |
 | ---------------------------------------------- | ------------- | --------------------------------------------------------------------- | ------------------------------------------------------ |
-| ArcGIS-FeatureServer mit den Münchner Geodaten | geodata-eai   | Geodaten-Abfragen (Stadtbezirk, Flurstück, Sprengel …) liefern Fehler | [geodata-eai](../geodata-eai/README.md#geodatendienst) |
-| Adressdienst                                   | master-eai    | die Adresssuche liefert Fehler                                        | [master-eai](../master-eai/README.md#adressdienst)     |
+| ArcGIS-FeatureServer mit den Münchner Geodaten | geodata-eai   | Geodaten-Abfragen (Stadtbezirk, Flurstück, Sprengel …) liefern Fehler | [geodata-eai](geodata-eai/README.md#geodatendienst) |
+| Adressdienst                                   | master-eai    | die Adresssuche liefert Fehler                                        | [master-eai](master-eai/README.md#adressdienst)     |
 
 Alles andere startet und lässt sich bedienen. Wer einen passenden Dienst hat, trägt die URL in
-[stack/.env](../stack/.env) ein. Die Karte lädt die Hintergrundkarte direkt vom öffentlichen `geoportal.muenchen.de`.
+[stack/.env](stack/.env) ein. Die Karte lädt die Hintergrundkarte direkt vom öffentlichen `geoportal.muenchen.de`.
 Die Fachebenen kommen von `gsp.muenchen.de` und sind nur im Netz der Stadt sichtbar. Was ohne die Dienste genau fehlt,
 steht in der Doku unter [Externe Dienste](https://isi.oss.muenchen.de/externe-dienste).
 
@@ -223,22 +223,22 @@ Die Workflows sind die der RefArch-Templates und nutzen [lhm_actions](https://gi
 
 | Workflow                                                                                                                                             | Auslöser                                  | Ergebnis                                                                                           |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| [build](workflows/build.yml)                                                                                                                         | Pull Request, Push auf `main`             | Build und Tests der geänderten Anwendungen, auf `main` Image `ghcr.io/it-at-m/isi/<anwendung>:dev` |
-| [release-maven](workflows/release-maven.yml)                                                                                                         | manuell                                   | Release einer Java-Anwendung: Version, Tag `<anwendung>-<version>`, Image mit Version und `latest` |
-| [release-npm](workflows/release-npm.yml)                                                                                                             | manuell                                   | dasselbe für das Frontend                                                                          |
-| [deploy-docs](workflows/deploy-docs.yml)                                                                                                             | Push auf `main` mit Änderungen in `docs/` | Dokumentation auf GitHub Pages                                                                     |
-| [codeql](workflows/codeql.yml), [trivy](workflows/trivy.yml), [dependency-review](workflows/dependency-review.yml)                                   | Pull Request, `main`, täglich             | Sicherheits- und Lizenzprüfungen                                                                   |
-| [actionlint](workflows/actionlint.yml), [pr-labeler](workflows/pr-labeler.yml), [dockercompose-healthcheck](workflows/dockercompose-healthcheck.yml) | Pull Request                              | Prüfung der Workflows, Labels, Start des Stacks                                                    |
+| [build](.github/workflows/build.yml)                                                                                                                         | Pull Request, Push auf `main`             | Build und Tests der geänderten Anwendungen, auf `main` Image `ghcr.io/it-at-m/isi/<anwendung>:dev` |
+| [release-maven](.github/workflows/release-maven.yml)                                                                                                         | manuell                                   | Release einer Java-Anwendung: Version, Tag `<anwendung>-<version>`, Image mit Version und `latest` |
+| [release-npm](.github/workflows/release-npm.yml)                                                                                                             | manuell                                   | dasselbe für das Frontend                                                                          |
+| [deploy-docs](.github/workflows/deploy-docs.yml)                                                                                                             | Push auf `main` mit Änderungen in `docs/` | Dokumentation auf GitHub Pages                                                                     |
+| [codeql](.github/workflows/codeql.yml), [trivy](.github/workflows/trivy.yml), [dependency-review](.github/workflows/dependency-review.yml)                                   | Pull Request, `main`, täglich             | Sicherheits- und Lizenzprüfungen                                                                   |
+| [actionlint](.github/workflows/actionlint.yml), [pr-labeler](.github/workflows/pr-labeler.yml), [dockercompose-healthcheck](.github/workflows/dockercompose-healthcheck.yml) | Pull Request                              | Prüfung der Workflows, Labels, Start des Stacks                                                    |
 
 Jede Anwendung hat ein `Dockerfile` (Red Hat UBI mit OpenJDK 21 bzw. nginx). Die Images enthalten keine
 umgebungsabhängigen Werte. Die Stadt zieht sie aus ghcr.io und setzt beim Deployment ihre Konfiguration,
-siehe [Build und Deployment](../docs/images-mit-github-actions.md).
+siehe [Build und Deployment](docs/images-mit-github-actions.md).
 
 <p align="right">(<a href="#top">nach oben</a>)</p>
 
 ## Dokumentation
 
-Die Dokumentation befindet sich unter [isi.oss.muenchen.de][documentation], der Quelltext im Ordner [docs](../docs).
+Die Dokumentation befindet sich unter [isi.oss.muenchen.de][documentation], der Quelltext im Ordner [docs](docs).
 Lokal ansehen:
 
 ```bash
