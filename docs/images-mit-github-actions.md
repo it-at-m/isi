@@ -16,6 +16,7 @@ GitLab (intern) ── mvn package / npm run build
 GitHub (it-at-m/isi, öffentlich), Workflows wie in it-at-m/refarch-templates
   build.yml          PR             → Build + Tests, kein Image
                      Push main      → ghcr.io/it-at-m/isi/<app>:dev
+                     manuell        → ghcr.io/it-at-m/isi/<app>:<branchname> (Feature-Branch vor dem Merge testen)
   release-maven.yml  manuell je App → Version, Git-Tag <app>-<version>, ghcr.io/it-at-m/isi/<app>:<version> und :latest
   release-npm.yml    manuell        → dasselbe für das Frontend
 
@@ -57,6 +58,14 @@ ein Image von ghcr.io dorthin, und zwar an die Stelle, an der bisher der S2I-Bui
 ```bash
 skopeo copy docker://ghcr.io/it-at-m/isi/backend:1.2.3 docker://<interne-registry>/<organisation>/isi-backend:latest
 ```
+
+### Feature-Branch vor dem Merge deployen
+
+Für einen Feature-Branch baut GitHub nur auf Anforderung ein Image: unter _Actions_ → _build_ → _Run workflow_ den
+Branch auswählen und die gewünschten Anwendungen angeben. Das Image bekommt den Branchnamen als Tag, z. B.
+`ghcr.io/it-at-m/isi/backend:ISI2-208`. Zeichen, die in Tags nicht erlaubt sind (etwa `/`), werden zu `-`. Branches mit
+den Namen `main`, `dev`, `latest` oder einer Versionsnummer lehnt der Workflow ab, damit keine offiziellen Images
+überschrieben werden. Im städtischen GitLab setzt man dann `ISI_VERSION` auf den Branchnamen und deployt nach dev.
 
 Ab dort bleibt alles wie bisher: Die Deploy-Jobs taggen das Image weiter (`latest` → `dev` → `test` → `demo` →
 `prod`) und rollen es aus. In den Helm-Values ist `build.enabled: false`, eine S2I-BuildConfig gibt es nicht mehr.
