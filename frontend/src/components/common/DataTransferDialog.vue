@@ -91,7 +91,6 @@ import {
   SearchQueryAndSortingDtoSortOrderEnum,
   StatusAbfrage,
 } from "@/api/api-client/isi-backend";
-import { createBauleitplanverfahrenDto } from "@/utils/Factories";
 import { useLookupStore } from "@/stores/LookupStore";
 import { useSearchStore } from "@/stores/SearchStore";
 import { useSearchApi } from "@/composables/requests/search/SearchApi";
@@ -435,8 +434,7 @@ async function abfrageUebernehmen(): Promise<void> {
   }
 
   try {
-    let selectedAbfrage: AbfrageDto = createBauleitplanverfahrenDto();
-    selectedAbfrage = await getById(pendingSelectedAbfrageId.value);
+    const selectedAbfrage: AbfrageDto = await getById(pendingSelectedAbfrageId.value);
 
     clearSearch();
     emit("abfrageUebernehmen", selectedAbfrage);

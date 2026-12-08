@@ -30,7 +30,7 @@ export function min4(v: string | Nil): Result {
 }
 
 export function hausnummer(v: string | Nil): Result {
-  return !v || /^[a-zA-Z 0-9 \s]*$/.test(v) || "Nur Buchstaben und Zahlen erlaubt";
+  return !v || /^[a-zA-Z0-9\s]*$/.test(v) || "Nur Buchstaben und Zahlen erlaubt";
 }
 
 export function datum(format: string): (v: string | Nil) => Result {

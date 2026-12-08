@@ -5,7 +5,7 @@ export function isAdresseEqual(thisAdresse: AdresseDto, otherAdresse: AdresseDto
   if (_.isNil(thisAdresse) && _.isNil(otherAdresse)) {
     return true;
   }
-  if (!_.isNil(otherAdresse) && !_.isNil(otherAdresse)) {
+  if (!_.isNil(thisAdresse) && !_.isNil(otherAdresse)) {
     return (
       thisAdresse.plz === otherAdresse.plz &&
       thisAdresse.strasse === otherAdresse.strasse &&

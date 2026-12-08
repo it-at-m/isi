@@ -213,12 +213,13 @@ import DatePicker from "@/components/common/DatePicker.vue";
 import { useLookupStore } from "@/stores/LookupStore";
 import { useSaveLeave } from "@/composables/SaveLeave";
 
-const { getBauvorhabenById } = useBauvorhabenApi();
 import { useAbfrageSecurity } from "@/composables/security/AbfrageSecurity";
 import _ from "lodash";
 import AuswahlBauvorhabenDialog from "@/components/common/AuswahlBauvorhabenDialog.vue";
 import { useBauvorhabenApi } from "@/composables/requests/BauvorhabenApi";
 import { createBauvorhabenDto } from "@/utils/Factories";
+
+const { getBauvorhabenById } = useBauvorhabenApi();
 
 interface Props {
   isEditable?: boolean;
