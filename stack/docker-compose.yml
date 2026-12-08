@@ -379,6 +379,9 @@ services:
       - "8086:8086"
     volumes:
       - "./app-config/master-eai:/config:ro"
+    depends_on:
+      keycloak:
+        condition: service_healthy
 
   frontend:
     image: ${ISI_IMAGE_REGISTRY:-ghcr.io/it-at-m/isi}/frontend:${ISI_IMAGE_TAG:-dev}
