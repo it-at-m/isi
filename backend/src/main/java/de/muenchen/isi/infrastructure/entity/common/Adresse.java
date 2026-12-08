@@ -21,7 +21,7 @@ import org.hibernate.search.mapper.pojo.mapping.definition.annotation.NonStandar
 @AllArgsConstructor
 @NoArgsConstructor
 @Embeddable
-public class Adresse implements Cloneable, Serializable {
+public class Adresse implements Serializable {
 
     @FullTextField
     @NonStandardField(

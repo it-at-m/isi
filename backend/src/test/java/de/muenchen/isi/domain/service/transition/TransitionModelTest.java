@@ -193,10 +193,7 @@ public class TransitionModelTest {
 
         expected.add(thirdPossibleTransition);
 
-        assertThat(possibleTransitions.size(), is(3));
-        assertThat(possibleTransitions.get(0), is(firstPossibleTransition));
-        assertThat(possibleTransitions.get(1), is(secondPossibleTransition));
-        assertThat(possibleTransitions.get(2), is(thirdPossibleTransition));
+        assertThat(possibleTransitions, is(expected));
     }
 
     @Test
@@ -239,10 +236,7 @@ public class TransitionModelTest {
 
         expected.add(thirdPossibleTransition);
 
-        assertThat(possibleTransitions.size(), is(3));
-        assertThat(possibleTransitions.get(0), is(firstPossibleTransition));
-        assertThat(possibleTransitions.get(1), is(secondPossibleTransition));
-        assertThat(possibleTransitions.get(2), is(thirdPossibleTransition));
+        assertThat(possibleTransitions, is(expected));
     }
 
     @Test
@@ -326,11 +320,7 @@ public class TransitionModelTest {
 
         expected.add(fourthPossibleTransition);
 
-        assertThat(possibleTransitions.size(), is(4));
-        assertThat(possibleTransitions.get(0), is(firstPossibleTransition));
-        assertThat(possibleTransitions.get(1), is(secondPossibleTransition));
-        assertThat(possibleTransitions.get(2), is(thirdPossibleTransition));
-        assertThat(possibleTransitions.get(3), is(fourthPossibleTransition));
+        assertThat(possibleTransitions, is(expected));
     }
 
     @Test
@@ -380,11 +370,7 @@ public class TransitionModelTest {
 
         expected.add(fourthPossibleTransition);
 
-        assertThat(possibleTransitions.size(), is(4));
-        assertThat(possibleTransitions.get(0), is(firstPossibleTransition));
-        assertThat(possibleTransitions.get(1), is(secondPossibleTransition));
-        assertThat(possibleTransitions.get(2), is(thirdPossibleTransition));
-        assertThat(possibleTransitions.get(3), is(fourthPossibleTransition));
+        assertThat(possibleTransitions, is(expected));
     }
 
     @Test
@@ -460,10 +446,7 @@ public class TransitionModelTest {
 
         expected.add(thirdPossibleTransition);
 
-        assertThat(possibleTransitions.size(), is(3));
-        assertThat(possibleTransitions.get(0), is(firstPossibleTransition));
-        assertThat(possibleTransitions.get(1), is(secondPossibleTransition));
-        assertThat(possibleTransitions.get(2), is(thirdPossibleTransition));
+        assertThat(possibleTransitions, is(expected));
     }
 
     @Test
@@ -505,10 +488,7 @@ public class TransitionModelTest {
 
         expected.add(thirdPossibleTransition);
 
-        assertThat(possibleTransitions.size(), is(3));
-        assertThat(possibleTransitions.get(0), is(firstPossibleTransition));
-        assertThat(possibleTransitions.get(1), is(secondPossibleTransition));
-        assertThat(possibleTransitions.get(2), is(thirdPossibleTransition));
+        assertThat(possibleTransitions, is(expected));
     }
 
     @Test
@@ -576,9 +556,7 @@ public class TransitionModelTest {
 
         expected.add(secondPossibleTransition);
 
-        assertThat(possibleTransitions.size(), is(2));
-        assertThat(possibleTransitions.get(0), is(firstPossibleTransition));
-        assertThat(possibleTransitions.get(1), is(secondPossibleTransition));
+        assertThat(possibleTransitions, is(expected));
     }
 
     @Test
@@ -605,8 +583,7 @@ public class TransitionModelTest {
 
         expected.add(firstPossibleTransition);
 
-        assertThat(possibleTransitions.size(), is(1));
-        assertThat(possibleTransitions.get(0), is(firstPossibleTransition));
+        assertThat(possibleTransitions, is(expected));
     }
 
     @Test
@@ -633,8 +610,7 @@ public class TransitionModelTest {
 
         expected.add(firstPossibleTransition);
 
-        assertThat(possibleTransitions.size(), is(1));
-        assertThat(possibleTransitions.get(0), is(firstPossibleTransition));
+        assertThat(possibleTransitions, is(expected));
     }
 
     @Test
@@ -678,8 +654,7 @@ public class TransitionModelTest {
         );
         expected.add(firstPossibleTransition);
 
-        assertThat(possibleTransitions.size(), is(1));
-        assertThat(possibleTransitions.get(0), is(firstPossibleTransition));
+        assertThat(possibleTransitions, is(expected));
     }
 
     @Test
@@ -707,8 +682,7 @@ public class TransitionModelTest {
         );
         expected.add(firstPossibleTransition);
 
-        assertThat(possibleTransitions.size(), is(1));
-        assertThat(possibleTransitions.get(0), is(firstPossibleTransition));
+        assertThat(possibleTransitions, is(expected));
     }
 
     @Test
@@ -736,8 +710,7 @@ public class TransitionModelTest {
         );
         expected.add(firstPossibleTransition);
 
-        assertThat(possibleTransitions.size(), is(1));
-        assertThat(possibleTransitions.get(0), is(firstPossibleTransition));
+        assertThat(possibleTransitions, is(expected));
     }
 
     @Test
@@ -765,8 +738,7 @@ public class TransitionModelTest {
         );
         expected.add(firstPossibleTransition);
 
-        assertThat(possibleTransitions.size(), is(1));
-        assertThat(possibleTransitions.get(0), is(firstPossibleTransition));
+        assertThat(possibleTransitions, is(expected));
     }
 
     @Test
