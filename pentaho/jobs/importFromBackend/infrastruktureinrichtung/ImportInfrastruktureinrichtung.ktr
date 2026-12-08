@@ -812,6 +812,26 @@
       <to>Log Insert Mittelschule into Reporting</to>
       <enabled>Y</enabled>
     </hop>
+    <hop>
+      <from>ReadNachbarschaftstreff</from>
+      <to>Log Read from Backend Nachbarschaftstreff</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Insert / update Nachbarschaftstreff</from>
+      <to>Log Insert Nachbarschaftstreff</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>infrastruktureinrichtungTyp</from>
+      <to>ReadNachbarschaftstreff</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Log Read from Backend Nachbarschaftstreff</from>
+      <to>Insert / update Nachbarschaftstreff</to>
+      <enabled>Y</enabled>
+    </hop>
   </order>
   <step>
     <name>DEFAULT_DUMMY</name>
@@ -833,8 +853,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>816</xloc>
-      <yloc>1008</yloc>
+      <xloc>784</xloc>
+      <yloc>1104</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1057,6 +1077,11 @@
         <rename>id_kibig_web</rename>
         <update>Y</update>
       </value>
+      <value>
+        <name>anlass_planung</name>
+        <rename>anlass_planung</rename>
+        <update>Y</update>
+      </value>
     </lookup>
     <attributes/>
     <cluster_schema/>
@@ -1254,6 +1279,11 @@
       <value>
         <name>id_kibig_web</name>
         <rename>id_kibig_web</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>anlass_planung</name>
+        <rename>anlass_planung</rename>
         <update>Y</update>
       </value>
     </lookup>
@@ -1490,6 +1520,11 @@
         <rename>kategorie</rename>
         <update>Y</update>
       </value>
+      <value>
+        <name>anlass_planung</name>
+        <rename>anlass_planung</rename>
+        <update>Y</update>
+      </value>
     </lookup>
     <attributes/>
     <cluster_schema/>
@@ -1692,6 +1727,11 @@
       <value>
         <name>id_kibig_web</name>
         <rename>id_kibig_web</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>anlass_planung</name>
+        <rename>anlass_planung</rename>
         <update>Y</update>
       </value>
     </lookup>
@@ -1898,6 +1938,11 @@
         <rename>id_kibig_web</rename>
         <update>Y</update>
       </value>
+      <value>
+        <name>anlass_planung</name>
+        <rename>anlass_planung</rename>
+        <update>Y</update>
+      </value>
     </lookup>
     <attributes/>
     <cluster_schema/>
@@ -2097,6 +2142,11 @@
         <rename>id_kibig_web</rename>
         <update>Y</update>
       </value>
+      <value>
+        <name>anlass_planung</name>
+        <rename>anlass_planung</rename>
+        <update>Y</update>
+      </value>
     </lookup>
     <attributes/>
     <cluster_schema/>
@@ -2109,6 +2159,713 @@
     <GUI>
       <xloc>1536</xloc>
       <yloc>912</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Insert / update Nachbarschaftstreff</name>
+    <type>InsertUpdate</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>isi-reporting</connection>
+    <commit>100</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>${isi-target-schema}</schema>
+      <table>infrastruktureinrichtung</table>
+      <key>
+        <name>id</name>
+        <field>id</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>infrastruktureinrichtung_typ</name>
+        <field>infrastruktureinrichtung_typ</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>id</name>
+        <rename>id</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>infrastruktureinrichtung_typ</name>
+        <rename>infrastruktureinrichtung_typ</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>created_date_time</name>
+        <rename>created_date_time</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>last_modified_date_time</name>
+        <rename>last_modified_date_time</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>angabe_lage_ergaenzende_adressinformation</name>
+        <rename>angabe_lage_ergaenzende_adressinformation</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>latitude</name>
+        <rename>latitude</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>longitude</name>
+        <rename>longitude</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>zone</name>
+        <rename>zone</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>east</name>
+        <rename>east</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>north</name>
+        <rename>north</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>hausnummer</name>
+        <rename>hausnummer</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>ort</name>
+        <rename>ort</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>plz</name>
+        <rename>plz</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>strasse</name>
+        <rename>strasse</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>fertigstellungsjahr</name>
+        <rename>fertigstellungsjahr</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>lfd_nr</name>
+        <rename>lfd_nr</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>name_einrichtung</name>
+        <rename>name_einrichtung</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>status</name>
+        <rename>status</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>bauvorhaben_id</name>
+        <rename>bauvorhaben_id</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>verortung</name>
+        <rename>verortung</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>bearbeitende_person_email</name>
+        <rename>bearbeitende_person_email</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>bearbeitende_person_name</name>
+        <rename>bearbeitende_person_name</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>bearbeitende_person_organisationseinheit</name>
+        <rename>bearbeitende_person_organisationseinheit</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_kibig_web</name>
+        <rename>id_kibig_web</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>kooperation</name>
+        <rename>kooperation</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>kooperation_freie_eingabe</name>
+        <rename>kooperation_freie_eingabe</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>sobon_relevant</name>
+        <rename>sobon_relevant</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1552</xloc>
+      <yloc>1008</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Log Insert GS Nachmittag Betreuung into Reporting</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1792</xloc>
+      <yloc>592</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Log Insert Grundschule into Reporting</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1792</xloc>
+      <yloc>800</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Log Insert Haus für Kinder into Reporting</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1792</xloc>
+      <yloc>688</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Log Insert Kindergarten into Reporting</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1792</xloc>
+      <yloc>480</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Log Insert Kinderkrippe into Reporting</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1792</xloc>
+      <yloc>368</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Log Insert Mittelschule into Reporting</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1792</xloc>
+      <yloc>912</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Log Insert Nachbarschaftstreff</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1808</xloc>
+      <yloc>1008</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Log Read from Backend GS Nachmittag Betreuung</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Read from backend table gs_nachmittag_betreuung</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1056</xloc>
+      <yloc>592</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Log Read from Backend Grundschule</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Read from backend table grundschule</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1056</xloc>
+      <yloc>800</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Log Read from Backend Haus für Kinder</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Read from backend table haus_fuer_kinder</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1056</xloc>
+      <yloc>688</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Log Read from Backend Kindergarten</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Read from backend table kindergarten</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1056</xloc>
+      <yloc>480</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Log Read from Backend Kinderkrippe</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Read from backend table kinderkrippe</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1056</xloc>
+      <yloc>368</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Log Read from Backend Mittelschule</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Read from backend table mittelschule</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1056</xloc>
+      <yloc>912</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Log Read from Backend Nachbarschaftstreff</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Read from backend table nachbarschaftstreff</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1072</xloc>
+      <yloc>1008</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Read from Backend Infrastruktureinrichtung</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>Read from backend table infrastruktureinrichtung</logmessage>
+    <fields>
+      <field>
+        <name>id</name>
+      </field>
+      <field>
+        <name>infrastruktureinrichtung_typ</name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>400</xloc>
+      <yloc>592</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -2151,6 +2908,7 @@
       , infrastruktureinrichtung.bearbeitende_person_name
       , infrastruktureinrichtung.bearbeitende_person_organisationseinheit
       , infrastruktureinrichtung.id_kibig_web
+	  , infrastruktureinrichtung.anlass_planung
       , grundschule.anzahl_klassen
       , grundschule.anzahl_plaetze
       , grundschule.einrichtungstraeger
@@ -2700,7 +3458,7 @@
         <storagetype>normal</storagetype>
         <name>verortung</name>
         <length>-1</length>
-        <precision>-1</precision>
+        <precision>0</precision>
         <origin>ReadGrundschule</origin>
         <comments>verortung</comments>
         <conversion_Mask/>
@@ -2795,6 +3553,29 @@
         <precision>-1</precision>
         <origin>ReadGrundschule</origin>
         <comments>id_kibig_web</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>anlass_planung</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadGrundschule</origin>
+        <comments>anlass_planung</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
@@ -2933,6 +3714,7 @@
       , infrastruktureinrichtung.bearbeitende_person_name
       , infrastruktureinrichtung.bearbeitende_person_organisationseinheit
       , infrastruktureinrichtung.id_kibig_web
+	  , infrastruktureinrichtung.anlass_planung
       , gs_nachmittag_betreuung.anzahl_hort_gruppen
       , gs_nachmittag_betreuung.anzahl_hort_plaetze
       , gs_nachmittag_betreuung.art_gs_nachmittag_betreuung
@@ -3595,6 +4377,29 @@
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
       <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>anlass_planung</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadGsNachmittagBetreuung</origin>
+        <comments>anlass_planung</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
         <name>anzahl_hort_gruppen</name>
@@ -3763,6 +4568,7 @@
       , infrastruktureinrichtung.bearbeitende_person_name
       , infrastruktureinrichtung.bearbeitende_person_organisationseinheit
       , infrastruktureinrichtung.id_kibig_web
+	  , infrastruktureinrichtung.anlass_planung
       , haus_fuer_kinder.anzahl_hort_gruppen
       , haus_fuer_kinder.anzahl_hort_plaetze
       , haus_fuer_kinder.anzahl_kindergarten_gruppen
@@ -4318,7 +5124,7 @@
         <storagetype>normal</storagetype>
         <name>verortung</name>
         <length>-1</length>
-        <precision>-1</precision>
+        <precision>0</precision>
         <origin>ReadHausFuerKinder</origin>
         <comments>verortung</comments>
         <conversion_Mask/>
@@ -4413,6 +5219,29 @@
         <precision>-1</precision>
         <origin>ReadHausFuerKinder</origin>
         <comments>id_kibig_web</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>anlass_planung</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>anlass_planung</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
@@ -4798,6 +5627,7 @@
       , infrastruktureinrichtung.bearbeitende_person_name
       , infrastruktureinrichtung.bearbeitende_person_organisationseinheit
       , infrastruktureinrichtung.id_kibig_web
+	  , infrastruktureinrichtung.anlass_planung
       , kindergarten.anzahl_kindergarten_gruppen
       , kindergarten.anzahl_kindergarten_plaetze
       , kindergarten.einrichtungstraeger
@@ -5458,6 +6288,29 @@
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
       <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>anlass_planung</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>anlass_planung</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
         <name>anzahl_kindergarten_gruppen</name>
@@ -5603,10 +6456,11 @@
       , infrastruktureinrichtung.bearbeitende_person_name
       , infrastruktureinrichtung.bearbeitende_person_organisationseinheit
       , infrastruktureinrichtung.id_kibig_web
+	  , infrastruktureinrichtung.anlass_planung
       , kinderkrippe.anzahl_kinderkrippe_gruppen
       , kinderkrippe.anzahl_kinderkrippe_plaetze
       , kinderkrippe.einrichtungstraeger
-      , kinderkrippe.wohnungsnahe_kinderkrippe_plaetze
+      , kinderkrippe.wohnungsnahe_kinderkrippe_plaetze      
       FROM isidbuser.infrastruktureinrichtung
       INNER JOIN isidbuser.kinderkrippe ON
       isidbuser.infrastruktureinrichtung.id=isidbuser.kinderkrippe.id
@@ -6264,6 +7118,29 @@
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
       <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>anlass_planung</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>anlass_planung</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
         <name>anzahl_kinderkrippe_gruppen</name>
@@ -6409,6 +7286,7 @@
       , infrastruktureinrichtung.bearbeitende_person_name
       , infrastruktureinrichtung.bearbeitende_person_organisationseinheit
       , infrastruktureinrichtung.id_kibig_web
+	  , infrastruktureinrichtung.anlass_planung
       , mittelschule.anzahl_klassen
       , mittelschule.anzahl_plaetze
       , mittelschule.einrichtungstraeger
@@ -6959,7 +7837,7 @@
         <storagetype>normal</storagetype>
         <name>verortung</name>
         <length>-1</length>
-        <precision>-1</precision>
+        <precision>0</precision>
         <origin>ReadMittelschule</origin>
         <comments>verortung</comments>
         <conversion_Mask/>
@@ -7070,6 +7948,29 @@
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
       <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>anlass_planung</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadMittelschule</origin>
+        <comments>anlass_planung</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
         <name>anzahl_klassen</name>
@@ -7150,6 +8051,740 @@
     <GUI>
       <xloc>816</xloc>
       <yloc>912</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>ReadNachbarschaftstreff</name>
+    <type>TableInput</type>
+    <description/>
+    <distribute>N</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>isi-backend</connection>
+    <sql>SELECT
+      infrastruktureinrichtung.id
+      , infrastruktureinrichtung.infrastruktureinrichtung_typ
+      , infrastruktureinrichtung.created_date_time
+      , infrastruktureinrichtung.last_modified_date_time
+      , infrastruktureinrichtung.angabe_lage_ergaenzende_adressinformation
+      , infrastruktureinrichtung.latitude
+      , infrastruktureinrichtung.longitude
+      , infrastruktureinrichtung.zone
+      , infrastruktureinrichtung.east
+      , infrastruktureinrichtung.north
+      , infrastruktureinrichtung.hausnummer
+      , infrastruktureinrichtung.ort
+      , infrastruktureinrichtung.plz
+      , infrastruktureinrichtung.strasse
+      , infrastruktureinrichtung.fertigstellungsjahr
+      , infrastruktureinrichtung.lfd_nr
+      , infrastruktureinrichtung.name_einrichtung
+      , infrastruktureinrichtung.status
+      , infrastruktureinrichtung.bauvorhaben_id
+      , infrastruktureinrichtung.verortung
+      , infrastruktureinrichtung.bearbeitende_person_email
+      , infrastruktureinrichtung.bearbeitende_person_name
+      , infrastruktureinrichtung.bearbeitende_person_organisationseinheit
+      , infrastruktureinrichtung.id_kibig_web
+      , nachbarschaftstreff.kooperation
+      , nachbarschaftstreff.kooperation_freie_eingabe
+      , nachbarschaftstreff.sobon_relevant
+      FROM isidbuser.infrastruktureinrichtung
+      INNER JOIN isidbuser.nachbarschaftstreff ON
+      isidbuser.infrastruktureinrichtung.id=isidbuser.nachbarschaftstreff.id
+      where isidbuser.infrastruktureinrichtung.id ='${id}';
+    </sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>Y</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <cached_row_meta_active>N</cached_row_meta_active>
+    <row-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>id</name>
+        <length>36</length>
+        <precision>-1</precision>
+        <origin>ReadInfrastruktureinrichtungItemByIdFromBackend</origin>
+        <comments>id</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>infrastruktureinrichtung_typ</name>
+        <length>31</length>
+        <precision>-1</precision>
+        <origin>ReadInfrastruktureinrichtungItemByIdFromBackend</origin>
+        <comments>infrastruktureinrichtung_typ</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>id_1</name>
+        <length>36</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>id</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>infrastruktureinrichtung_typ_1</name>
+        <length>31</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>infrastruktureinrichtung_typ</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Timestamp</type>
+        <storagetype>normal</storagetype>
+        <name>created_date_time</name>
+        <length>6</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>created_date_time</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Timestamp</type>
+        <storagetype>normal</storagetype>
+        <name>last_modified_date_time</name>
+        <length>6</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>last_modified_date_time</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>angabe_lage_ergaenzende_adressinformation</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>angabe_lage_ergaenzende_adressinformation</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>latitude</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>latitude</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>longitude</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>longitude</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>zone</name>
+        <length>3</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>zone</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>east</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>east</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>north</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>north</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>hausnummer</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>hausnummer</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>ort</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>ort</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>plz</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>plz</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>strasse</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>strasse</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>fertigstellungsjahr</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>fertigstellungsjahr</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>lfd_nr</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>lfd_nr</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>name_einrichtung</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>name_einrichtung</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>status</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>status</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>bauvorhaben_id</name>
+        <length>36</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>bauvorhaben_id</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>verortung</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>verortung</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>bearbeitende_person_email</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>bearbeitende_person_email</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>bearbeitende_person_name</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>bearbeitende_person_name</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>bearbeitende_person_organisationseinheit</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>bearbeitende_person_organisationseinheit</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>id_kibig_web</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>id_kibig_web</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>kooperation</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>kooperation</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>kooperation_freie_eingabe</name>
+        <length>1000</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>kooperation_freie_eingabe</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>sobon_relevant</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadNachbarschaftstreff</origin>
+        <comments>sobon_relevant</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+    </row-meta>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>816</xloc>
+      <yloc>1008</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -7316,6 +8951,11 @@
       <variablemapping>
         <variable>id_kibig_web</variable>
         <field>id_kibig_web</field>
+        <input/>
+      </variablemapping>
+      <variablemapping>
+        <variable>anlass_planung</variable>
+        <field>anlass_planung</field>
         <input/>
       </variablemapping>
       <inherit_all_vars>Y</inherit_all_vars>
@@ -7522,6 +9162,12 @@
       <length>-1</length>
       <precision>-1</precision>
     </result_rows_field>
+    <result_rows_field>
+      <name>anlass_planung</name>
+      <type>String</type>
+      <length>-1</length>
+      <precision>-1</precision>
+    </result_rows_field>
     <result_files_target_step/>
     <result_files_file_name_field>FileName</result_files_file_name_field>
     <executors_output_step/>
@@ -7712,6 +9358,11 @@
       <variablemapping>
         <variable>id_kibig_web</variable>
         <field>id_kibig_web</field>
+        <input/>
+      </variablemapping>
+      <variablemapping>
+        <variable>anlass_planung</variable>
+        <field>anlass_planung</field>
         <input/>
       </variablemapping>
       <inherit_all_vars>Y</inherit_all_vars>
@@ -7926,6 +9577,12 @@
     </result_rows_field>
     <result_rows_field>
       <name>id_kibig_web</name>
+      <type>String</type>
+      <length>-1</length>
+      <precision>-1</precision>
+    </result_rows_field>
+    <result_rows_field>
+      <name>anlass_planung</name>
       <type>String</type>
       <length>-1</length>
       <precision>-1</precision>
@@ -8145,6 +9802,11 @@
       <variablemapping>
         <variable>id_kibig_web</variable>
         <field>id_kibig_web</field>
+        <input/>
+      </variablemapping>
+      <variablemapping>
+        <variable>anlass_planung</variable>
+        <field>anlass_planung</field>
         <input/>
       </variablemapping>
       <inherit_all_vars>Y</inherit_all_vars>
@@ -8393,6 +10055,12 @@
       <length>-1</length>
       <precision>-1</precision>
     </result_rows_field>
+    <result_rows_field>
+      <name>anlass_planung</name>
+      <type>String</type>
+      <length>-1</length>
+      <precision>-1</precision>
+    </result_rows_field>
     <result_files_target_step/>
     <result_files_file_name_field>FileName</result_files_file_name_field>
     <executors_output_step/>
@@ -8578,6 +10246,11 @@
       <variablemapping>
         <variable>id_kibig_web</variable>
         <field>id_kibig_web</field>
+        <input/>
+      </variablemapping>
+      <variablemapping>
+        <variable>anlass_planung</variable>
+        <field>anlass_planung</field>
         <input/>
       </variablemapping>
       <inherit_all_vars>Y</inherit_all_vars>
@@ -8786,7 +10459,13 @@
     </result_rows_field>
     <result_rows_field>
       <name>id_kibig_web</name>
-      <type>None</type>
+      <type>String</type>
+      <length>-1</length>
+      <precision>-1</precision>
+    </result_rows_field>
+    <result_rows_field>
+      <name>anlass_planung</name>
+      <type>String</type>
       <length>-1</length>
       <precision>-1</precision>
     </result_rows_field>
@@ -8975,6 +10654,11 @@
       <variablemapping>
         <variable>id_kibig_web</variable>
         <field>id_kibig_web</field>
+        <input/>
+      </variablemapping>
+      <variablemapping>
+        <variable>anlass_planung</variable>
+        <field>anlass_planung</field>
         <input/>
       </variablemapping>
       <inherit_all_vars>Y</inherit_all_vars>
@@ -9187,6 +10871,12 @@
       <length>-1</length>
       <precision>-1</precision>
     </result_rows_field>
+    <result_rows_field>
+      <name>anlass_planung</name>
+      <type>String</type>
+      <length>-1</length>
+      <precision>-1</precision>
+    </result_rows_field>
     <result_files_target_step/>
     <result_files_file_name_field>FileName</result_files_file_name_field>
     <executors_output_step/>
@@ -9367,6 +11057,11 @@
       <variablemapping>
         <variable>id_kibig_web</variable>
         <field>id_kibig_web</field>
+        <input/>
+      </variablemapping>
+      <variablemapping>
+        <variable>anlass_planung</variable>
+        <field>anlass_planung</field>
         <input/>
       </variablemapping>
       <inherit_all_vars>Y</inherit_all_vars>
@@ -9573,6 +11268,12 @@
       <length>-1</length>
       <precision>-1</precision>
     </result_rows_field>
+    <result_rows_field>
+      <name>anlass_planung</name>
+      <type>String</type>
+      <length>-1</length>
+      <precision>-1</precision>
+    </result_rows_field>
     <result_files_target_step/>
     <result_files_file_name_field>FileName</result_files_file_name_field>
     <executors_output_step/>
@@ -9633,6 +11334,10 @@
         <value>MITTELSCHULE</value>
         <target_step>ReadMittelschule</target_step>
       </case>
+      <case>
+        <value>NACHBARSCHAFTSTREFF</value>
+        <target_step>ReadNachbarschaftstreff</target_step>
+      </case>
     </cases>
     <attributes/>
     <cluster_schema/>
@@ -9645,464 +11350,6 @@
     <GUI>
       <xloc>608</xloc>
       <yloc>592</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Read from Backend Infrastruktureinrichtung</name>
-    <type>WriteToLog</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <loglevel>log_level_basic</loglevel>
-    <displayHeader>Y</displayHeader>
-    <limitRows>N</limitRows>
-    <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Read from backend table infrastruktureinrichtung</logmessage>
-    <fields>
-      <field>
-        <name>id</name>
-      </field>
-      <field>
-        <name>infrastruktureinrichtung_typ</name>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>400</xloc>
-      <yloc>592</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Log Read from Backend Kinderkrippe</name>
-    <type>WriteToLog</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <loglevel>log_level_basic</loglevel>
-    <displayHeader>Y</displayHeader>
-    <limitRows>N</limitRows>
-    <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Read from backend table kinderkrippe</logmessage>
-    <fields>
-      <field>
-        <name>id</name>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>1056</xloc>
-      <yloc>368</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Log Read from Backend Kindergarten</name>
-    <type>WriteToLog</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <loglevel>log_level_basic</loglevel>
-    <displayHeader>Y</displayHeader>
-    <limitRows>N</limitRows>
-    <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Read from backend table kindergarten</logmessage>
-    <fields>
-      <field>
-        <name>id</name>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>1056</xloc>
-      <yloc>480</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Log Read from Backend Haus für Kinder</name>
-    <type>WriteToLog</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <loglevel>log_level_basic</loglevel>
-    <displayHeader>Y</displayHeader>
-    <limitRows>N</limitRows>
-    <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Read from backend table haus_fuer_kinder</logmessage>
-    <fields>
-      <field>
-        <name>id</name>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>1056</xloc>
-      <yloc>688</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Log Read from Backend GS Nachmittag Betreuung</name>
-    <type>WriteToLog</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <loglevel>log_level_basic</loglevel>
-    <displayHeader>Y</displayHeader>
-    <limitRows>N</limitRows>
-    <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Read from backend table gs_nachmittag_betreuung</logmessage>
-    <fields>
-      <field>
-        <name>id</name>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>1056</xloc>
-      <yloc>592</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Log Read from Backend Grundschule</name>
-    <type>WriteToLog</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <loglevel>log_level_basic</loglevel>
-    <displayHeader>Y</displayHeader>
-    <limitRows>N</limitRows>
-    <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Read from backend table grundschule</logmessage>
-    <fields>
-      <field>
-        <name>id</name>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>1056</xloc>
-      <yloc>800</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Log Read from Backend Mittelschule</name>
-    <type>WriteToLog</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <loglevel>log_level_basic</loglevel>
-    <displayHeader>Y</displayHeader>
-    <limitRows>N</limitRows>
-    <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Read from backend table mittelschule</logmessage>
-    <fields>
-      <field>
-        <name>id</name>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>1056</xloc>
-      <yloc>912</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Log Insert Kinderkrippe into Reporting</name>
-    <type>WriteToLog</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <loglevel>log_level_basic</loglevel>
-    <displayHeader>Y</displayHeader>
-    <limitRows>N</limitRows>
-    <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
-    <fields>
-      <field>
-        <name>id</name>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>1792</xloc>
-      <yloc>368</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Log Insert Kindergarten into Reporting</name>
-    <type>WriteToLog</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <loglevel>log_level_basic</loglevel>
-    <displayHeader>Y</displayHeader>
-    <limitRows>N</limitRows>
-    <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
-    <fields>
-      <field>
-        <name>id</name>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>1792</xloc>
-      <yloc>480</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Log Insert GS Nachmittag Betreuung into Reporting</name>
-    <type>WriteToLog</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <loglevel>log_level_basic</loglevel>
-    <displayHeader>Y</displayHeader>
-    <limitRows>N</limitRows>
-    <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
-    <fields>
-      <field>
-        <name>id</name>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>1792</xloc>
-      <yloc>592</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Log Insert Haus für Kinder into Reporting</name>
-    <type>WriteToLog</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <loglevel>log_level_basic</loglevel>
-    <displayHeader>Y</displayHeader>
-    <limitRows>N</limitRows>
-    <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
-    <fields>
-      <field>
-        <name>id</name>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>1792</xloc>
-      <yloc>688</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Log Insert Grundschule into Reporting</name>
-    <type>WriteToLog</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <loglevel>log_level_basic</loglevel>
-    <displayHeader>Y</displayHeader>
-    <limitRows>N</limitRows>
-    <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
-    <fields>
-      <field>
-        <name>id</name>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>1792</xloc>
-      <yloc>800</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Log Insert Mittelschule into Reporting</name>
-    <type>WriteToLog</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <loglevel>log_level_basic</loglevel>
-    <displayHeader>Y</displayHeader>
-    <limitRows>N</limitRows>
-    <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
-    <fields>
-      <field>
-        <name>id</name>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>1792</xloc>
-      <yloc>912</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

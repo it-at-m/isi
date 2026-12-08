@@ -28,8 +28,14 @@ import de.muenchen.isi.reportingeai.infrastructure.entity.bauratendatei.Bauraten
 import de.muenchen.isi.reportingeai.infrastructure.entity.common.Bearbeitungshistorie;
 import de.muenchen.isi.reportingeai.infrastructure.entity.enums.ArtBedarf;
 import de.muenchen.isi.reportingeai.infrastructure.entity.enums.Ursaechlichkeit;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.apache.commons.collections4.ListUtils;
@@ -343,13 +349,103 @@ public interface ReportingDomainMapper {
     })
     Abfrage entity2TargetEntity(final Abfrage source, @MappingTarget final Abfrage target);
 
+    /**
+     * Gleicht die Abfragevarianten der bereits gespeicherten Abfrage mit denen der übergebenen Abfrage ab.
+     * <p>
+     * Bestehende Abfragevarianten, Wohneinheiten und Bedarfe werden anhand ihres fachlichen Schlüssels
+     * aktualisiert statt gelöscht und neu angelegt. Nicht mehr vorhandene Einträge werden entfernt und
+     * neue Einträge hinzugefügt. Dadurch müssen bei einer Aktualisierung nicht alle abhängigen Zeilen
+     * gelöscht und neu eingefügt werden.
+     */
     @AfterMapping
     default void afterMappingEntity2TargetEntity(final Abfrage source, @MappingTarget final Abfrage target) {
         if (target.getAbfragevarianten() == null) {
             target.setAbfragevarianten(source.getAbfragevarianten());
         } else {
-            target.getAbfragevarianten().clear();
-            target.getAbfragevarianten().addAll(source.getAbfragevarianten());
+            mergeList(
+                target.getAbfragevarianten(),
+                source.getAbfragevarianten(),
+                abfragevariante ->
+                    Arrays.asList(abfragevariante.getAbfragevarianteId(), abfragevariante.getArtAbfragevariante()),
+                this::mergeAbfragevariante
+            );
         }
+    }
+
+    @Mappings({
+        @Mapping(target = "id", ignore = true),
+        @Mapping(target = "createdDateTime", ignore = true),
+        @Mapping(target = "lastModifiedDateTime", ignore = true),
+        @Mapping(target = "wohneinheiten", ignore = true),
+        @Mapping(target = "bedarfe", ignore = true),
+    })
+    void entity2TargetEntity(final Abfragevariante source, @MappingTarget final Abfragevariante target);
+
+    default void mergeAbfragevariante(final Abfragevariante source, final Abfragevariante target) {
+        entity2TargetEntity(source, target);
+        if (target.getWohneinheiten() == null) {
+            target.setWohneinheiten(source.getWohneinheiten());
+        } else {
+            mergeList(
+                target.getWohneinheiten(),
+                source.getWohneinheiten(),
+                wohneinheiten ->
+                    Arrays.asList(
+                        wohneinheiten.getUrsaechlichkeit(),
+                        wohneinheiten.getJahr(),
+                        wohneinheiten.getFoerderart()
+                    ),
+                (sourceWohneinheiten, targetWohneinheiten) ->
+                    targetWohneinheiten.setWohneinheiten(sourceWohneinheiten.getWohneinheiten())
+            );
+        }
+        if (target.getBedarfe() == null) {
+            target.setBedarfe(source.getBedarfe());
+        } else {
+            mergeList(
+                target.getBedarfe(),
+                source.getBedarfe(),
+                bedarf -> Arrays.asList(bedarf.getUrsaechlichkeit(), bedarf.getArtBedarf(), bedarf.getJahr()),
+                (sourceBedarf, targetBedarf) -> {
+                    targetBedarf.setAnzahlPersonenGesamt(sourceBedarf.getAnzahlPersonenGesamt());
+                    targetBedarf.setAnzahlPersonenZuVersorgen(sourceBedarf.getAnzahlPersonenZuVersorgen());
+                    targetBedarf.setAnzahlGruppen(sourceBedarf.getAnzahlGruppen());
+                }
+            );
+        }
+    }
+
+    /**
+     * Gleicht die Zielliste anhand eines fachlichen Schlüssels mit der Quellliste ab: Einträge ohne Gegenstück
+     * in der Quellliste werden entfernt, vorhandene Einträge mit den Werten aus der Quellliste aktualisiert
+     * und neue Einträge hinzugefügt. Die Zielliste wird dabei in-place verändert.
+     *
+     * @param target zu aktualisierende Liste.
+     * @param source Liste mit den aktuellen Einträgen.
+     * @param keyExtractor ermittelt den fachlichen Schlüssel eines Eintrags.
+     * @param update überträgt die Werte eines Quell-Eintrags auf den zugehörigen Ziel-Eintrag.
+     */
+    default <T> void mergeList(
+        final List<T> target,
+        final List<T> source,
+        final Function<T, List<?>> keyExtractor,
+        final BiConsumer<T, T> update
+    ) {
+        final Map<List<?>, T> sourceByKey = new LinkedHashMap<>();
+        ListUtils.emptyIfNull(source).forEach(element -> sourceByKey.put(keyExtractor.apply(element), element));
+
+        target.removeIf(element -> !sourceByKey.containsKey(keyExtractor.apply(element)));
+
+        final Map<List<?>, T> targetByKey = new HashMap<>();
+        target.forEach(element -> targetByKey.put(keyExtractor.apply(element), element));
+
+        sourceByKey.forEach((key, sourceElement) -> {
+            final T targetElement = targetByKey.get(key);
+            if (targetElement == null) {
+                target.add(sourceElement);
+            } else {
+                update.accept(sourceElement, targetElement);
+            }
+        });
     }
 }

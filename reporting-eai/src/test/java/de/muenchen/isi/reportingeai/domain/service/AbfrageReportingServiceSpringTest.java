@@ -1,6 +1,7 @@
 package de.muenchen.isi.reportingeai.domain.service;
 
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.comparesEqualTo;
 import static org.hamcrest.Matchers.is;
 
 import de.muenchen.isi.TestConstants;
@@ -17,8 +18,12 @@ import de.muenchen.isi.reportingeai.domain.model.PersonenProJahrModel;
 import de.muenchen.isi.reportingeai.domain.model.WeiteresVerfahrenModel;
 import de.muenchen.isi.reportingeai.domain.model.WohneinheitenProFoerderartProJahrModel;
 import de.muenchen.isi.reportingeai.infrastructure.entity.Abfrage;
+import de.muenchen.isi.reportingeai.infrastructure.entity.Abfragevariante;
+import de.muenchen.isi.reportingeai.infrastructure.entity.BedarfProJahr;
 import de.muenchen.isi.reportingeai.infrastructure.entity.enums.ArtAbfrage;
+import de.muenchen.isi.reportingeai.infrastructure.entity.enums.ArtBedarf;
 import de.muenchen.isi.reportingeai.infrastructure.repository.AbfrageReportingRepository;
+import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -51,6 +56,9 @@ class AbfrageReportingServiceSpringTest {
 
     @Autowired
     ReportingDomainMapper reportingDomainMapper;
+
+    @Autowired
+    EntityManager entityManager;
 
     @Test
     @Transactional
@@ -872,5 +880,148 @@ class AbfrageReportingServiceSpringTest {
         abfrageReportingService.deleteById(abfrage.getId(), abfrage.getArtAbfrage());
 
         assertThat(abfrageReportingRepository.findById(abfrage.getId()), is(Optional.empty()));
+    }
+
+    @Test
+    @Transactional
+    void saveExistingAbfrageUpdatesAbfragevariantenInPlace() {
+        final var abfrage = new BauleitplanverfahrenModel();
+        abfrage.setId(UUID.randomUUID());
+        abfrage.setArtAbfrage(ArtAbfrage.BAULEITPLANVERFAHREN);
+        abfrage.setName("Das Bauleitplanverfahren");
+
+        final var varianteA = createAbfragevariante(1);
+        final var bedarfA = varianteA.getLangfristigerPlanungsursaechlicherBedarf();
+        bedarfA.setWohneinheiten(List.of(createWohneinheiten("2023", "förderart 1", BigDecimal.TEN)));
+        bedarfA.setBedarfKinderkrippe(
+            List.of(
+                createInfrastrukturbedarf("2023", BigDecimal.ONE),
+                createInfrastrukturbedarf("2024", BigDecimal.TWO)
+            )
+        );
+        final var varianteB = createAbfragevariante(2);
+        abfrage.setAbfragevariantenBauleitplanverfahren(List.of(varianteA, varianteB));
+
+        abfrageReportingService.save(abfrage);
+        entityManager.clear();
+
+        final var savedVarianteA = findAbfragevariante(abfrage, varianteA.getId());
+        final var savedVarianteAId = savedVarianteA.getId();
+        final var savedWohneinheitenId = savedVarianteA.getWohneinheiten().get(0).getId();
+        final var savedKinderkrippe2023Id = findBedarf(savedVarianteA, ArtBedarf.KINDERKRIPPE, "2023").getId();
+        assertThat(savedVarianteA.getBedarfe().size(), is(2));
+
+        // Änderungen: Werte von Variante A ändern, Bedarf 2024 entfernen, Kindergarten hinzufügen,
+        // Variante B entfernen und Variante C hinzufügen.
+        varianteA.setName("Geänderte Variante A");
+        bedarfA.setWohneinheiten(List.of(createWohneinheiten("2023", "förderart 1", BigDecimal.valueOf(20))));
+        bedarfA.setBedarfKinderkrippe(List.of(createInfrastrukturbedarf("2023", BigDecimal.valueOf(5))));
+        bedarfA.setBedarfKindergarten(List.of(createInfrastrukturbedarf("2023", BigDecimal.valueOf(7))));
+        final var varianteC = createAbfragevariante(3);
+        abfrage.setAbfragevariantenBauleitplanverfahren(List.of(varianteA, varianteC));
+
+        abfrageReportingService.save(abfrage);
+        entityManager.clear();
+
+        final var updatedAbfrage = abfrageReportingRepository
+            .findByAbfrageIdAndArtAbfrage(abfrage.getId(), abfrage.getArtAbfrage())
+            .orElseThrow();
+        assertThat(updatedAbfrage.getAbfragevarianten().size(), is(2));
+        assertThat(
+            updatedAbfrage
+                .getAbfragevarianten()
+                .stream()
+                .anyMatch(variante -> variante.getAbfragevarianteId().equals(varianteB.getId())),
+            is(false)
+        );
+        assertThat(
+            updatedAbfrage
+                .getAbfragevarianten()
+                .stream()
+                .anyMatch(variante -> variante.getAbfragevarianteId().equals(varianteC.getId())),
+            is(true)
+        );
+
+        final var updatedVarianteA = findAbfragevariante(abfrage, varianteA.getId());
+        assertThat(updatedVarianteA.getId(), is(savedVarianteAId));
+        assertThat(updatedVarianteA.getName(), is("Geänderte Variante A"));
+
+        assertThat(updatedVarianteA.getWohneinheiten().size(), is(1));
+        assertThat(updatedVarianteA.getWohneinheiten().get(0).getId(), is(savedWohneinheitenId));
+        assertThat(
+            updatedVarianteA.getWohneinheiten().get(0).getWohneinheiten(),
+            comparesEqualTo(BigDecimal.valueOf(20))
+        );
+
+        assertThat(updatedVarianteA.getBedarfe().size(), is(2));
+        final var updatedKinderkrippe2023 = findBedarf(updatedVarianteA, ArtBedarf.KINDERKRIPPE, "2023");
+        assertThat(updatedKinderkrippe2023.getId(), is(savedKinderkrippe2023Id));
+        assertThat(updatedKinderkrippe2023.getAnzahlPersonenGesamt(), comparesEqualTo(BigDecimal.valueOf(5)));
+        assertThat(
+            findBedarf(updatedVarianteA, ArtBedarf.KINDERGARTEN, "2023").getAnzahlPersonenGesamt(),
+            comparesEqualTo(BigDecimal.valueOf(7))
+        );
+        assertThat(
+            updatedVarianteA
+                .getBedarfe()
+                .stream()
+                .anyMatch(bedarf -> bedarf.getArtBedarf() == ArtBedarf.KINDERKRIPPE && "2024".equals(bedarf.getJahr())),
+            is(false)
+        );
+    }
+
+    private AbfragevarianteBauleitplanverfahrenModel createAbfragevariante(final int abfragevariantenNr) {
+        final var abfragevariante = new AbfragevarianteBauleitplanverfahrenModel();
+        abfragevariante.setId(UUID.randomUUID());
+        abfragevariante.setArtAbfragevariante(ArtAbfrage.BAULEITPLANVERFAHREN);
+        abfragevariante.setName("Variante " + abfragevariantenNr);
+        abfragevariante.setAbfragevariantenNr(abfragevariantenNr);
+        abfragevariante.setLangfristigerPlanungsursaechlicherBedarf(new LangfristigerBedarfModel());
+        return abfragevariante;
+    }
+
+    private WohneinheitenProFoerderartProJahrModel createWohneinheiten(
+        final String jahr,
+        final String foerderart,
+        final BigDecimal anzahl
+    ) {
+        final var wohneinheiten = new WohneinheitenProFoerderartProJahrModel();
+        wohneinheiten.setJahr(jahr);
+        wohneinheiten.setFoerderart(foerderart);
+        wohneinheiten.setWohneinheiten(anzahl);
+        return wohneinheiten;
+    }
+
+    private InfrastrukturbedarfProJahrModel createInfrastrukturbedarf(final String jahr, final BigDecimal anzahl) {
+        final var bedarf = new InfrastrukturbedarfProJahrModel();
+        bedarf.setJahr(jahr);
+        bedarf.setAnzahlPersonenGesamt(anzahl);
+        bedarf.setAnzahlPersonenZuVersorgen(anzahl);
+        bedarf.setAnzahlGruppen(anzahl);
+        return bedarf;
+    }
+
+    private Abfragevariante findAbfragevariante(final BauleitplanverfahrenModel abfrage, final UUID abfragevarianteId) {
+        return abfrageReportingRepository
+            .findByAbfrageIdAndArtAbfrage(abfrage.getId(), abfrage.getArtAbfrage())
+            .orElseThrow()
+            .getAbfragevarianten()
+            .stream()
+            .filter(variante -> variante.getAbfragevarianteId().equals(abfragevarianteId))
+            .findFirst()
+            .orElseThrow();
+    }
+
+    private BedarfProJahr findBedarf(
+        final Abfragevariante abfragevariante,
+        final ArtBedarf artBedarf,
+        final String jahr
+    ) {
+        return abfragevariante
+            .getBedarfe()
+            .stream()
+            .filter(bedarf -> bedarf.getArtBedarf() == artBedarf && jahr.equals(bedarf.getJahr()))
+            .findFirst()
+            .orElseThrow();
     }
 }

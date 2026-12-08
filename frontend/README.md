@@ -115,9 +115,14 @@ npm run fix    # formatieren
 | ------------------ | ----------------------------- |
 | `.env.development` | `npm run dev`                 |
 | `.env.production`  | `npm run build` und das Image |
+| `public/config.js` | Laufzeit-Konfiguration        |
 
 Die Werte in den `.env`-Dateien landen beim Build fest im JavaScript-Bundle. Sie dürfen deshalb keine Geheimnisse enthalten.
 Das Image wird einmal gebaut und in allen Umgebungen gleich verwendet.
+
+Werte, die sich je Umgebung unterscheiden (derzeit `VITE_ARCGIS_URL`), liest das Frontend zur Laufzeit aus `config.js`
+(`window.__ISI_CONFIG__`, siehe `src/utils/RuntimeConfig.ts`). Lokal ist die Datei leer, dann gilt der Wert aus der
+`.env`-Datei. Im Betrieb wird sie je Umgebung ersetzt, z. B. durch eine ConfigMap.
 
 ### Image bauen
 

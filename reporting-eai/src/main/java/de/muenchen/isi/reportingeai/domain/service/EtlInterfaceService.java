@@ -24,6 +24,8 @@ import tools.jackson.core.JacksonException;
 @Slf4j
 public class EtlInterfaceService {
 
+    private static final XmlMapper XML_MAPPER = new XmlMapper();
+
     private final PentahoApi pentahoApi;
 
     @Value("${isi.pentaho.job.home:/home/default/pentaho/dev/data/jobs}")
@@ -73,8 +75,7 @@ public class EtlInterfaceService {
 
     protected EtlInterfaceResponseModel checkResponse(String response) throws EtlInterfaceResponseException {
         try {
-            XmlMapper mapper = new XmlMapper();
-            return mapper.readValue(response, EtlInterfaceResponseModel.class);
+            return XML_MAPPER.readValue(response, EtlInterfaceResponseModel.class);
         } catch (IllegalArgumentException | JsonProcessingException exception) {
             throw new EtlInterfaceResponseException(
                 String.format("Es ist ein Fehler beim ETL-Interface Aufruf aufgetreten: %s", exception.getCause()),

@@ -210,6 +210,7 @@ Ebenfalls nicht im Stack: Metabase für die Auswertungen. Statt Pentaho läuft e
 | `<anwendung>/src/main/resources/application-local.yml` | Profil `local` für den Start aus der IDE gegen den Stack            |
 | `stack/app-config/<anwendung>/application-stack.yml`   | Profil `stack` für die Anwendungen im Container                     |
 | `frontend/.env.development`, `.env.production`         | Build-Werte des Frontends (keine Geheimnisse, sie landen im Bundle) |
+| `frontend/public/config.js`                            | Laufzeit-Konfiguration des Frontends, wird je Umgebung ersetzt      |
 
 Zugangsdaten im Repository gelten nur für die lokale Umgebung. Für den Betrieb setzt man Werte über
 Umgebungsvariablen oder Secrets (Spring Boot liest z. B. `SPRING_DATASOURCE_URL`). Geheimnisse gehören nie ins Repository.

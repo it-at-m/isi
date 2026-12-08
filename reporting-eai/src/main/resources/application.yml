@@ -16,6 +16,19 @@ spring:
       whitelabel:
         enabled: false
 
+  jpa:
+    # Der Persistence-Context endet mit der Transaktion und nicht erst nach dem Schreiben der Response.
+    open-in-view: false
+    properties:
+      hibernate:
+        # Lädt Lazy-Collections gebündelt statt einzeln (verhindert N+1-Abfragen).
+        default_batch_fetch_size: 50
+        # Schreibt gleichartige INSERTs/UPDATEs gebündelt, z. B. für Wohneinheiten und Bedarfe.
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+
 server:
   shutdown: "graceful"
   port: 8088
