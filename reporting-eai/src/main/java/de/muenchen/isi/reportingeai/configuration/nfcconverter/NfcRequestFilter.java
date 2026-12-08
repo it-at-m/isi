@@ -80,12 +80,12 @@ public class NfcRequestFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
         throws ServletException, IOException {
         log.debug("Request-Type={}", request.getClass().getName());
-        log.debug("Intercepting request for URI {}", request.getRequestURI().replaceAll("[\\r\\n]", ""));
+        log.debug("Intercepting request for URI {}", request.getRequestURI().replaceAll("\\R", ""));
 
         final String contentType = request.getContentType();
         log.debug("ContentType for request with URI: \"{}\"", contentType);
         if (contentTypes != null && contentTypes.contains(contentType)) {
-            log.debug("Processing request {}.", request.getRequestURI().replaceAll("[\\r\\n]", ""));
+            log.debug("Processing request {}.", request.getRequestURI().replaceAll("\\R", ""));
             filterChain.doFilter(new NfcRequest(request, contentTypes), response);
         } else {
             log.debug(

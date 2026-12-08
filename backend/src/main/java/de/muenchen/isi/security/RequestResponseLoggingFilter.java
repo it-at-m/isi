@@ -70,7 +70,7 @@ public class RequestResponseLoggingFilter implements Filter {
                 "User {} executed {} on URI {} with http status {}",
                 authenticationUtils.getUsername(),
                 httpRequest.getMethod(),
-                httpRequest.getRequestURI().replaceAll("[\\r\\n]", ""),
+                httpRequest.getRequestURI().replaceAll("\\R", ""),
                 httpResponse.getStatus()
             );
         }

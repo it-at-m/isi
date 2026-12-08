@@ -43,9 +43,9 @@ public class NfcHelper {
         final String nfcConvertedContent = Normalizer.normalize(in, Normalizer.Form.NFC);
         if (log.isDebugEnabled()) {
             // Zeilenumbrüche entfernen, damit Eingaben keine zusätzlichen Logzeilen erzeugen können
-            log.debug("String BEFORE nfc conversion: \"{}\".", in.replaceAll("[\\r\\n]", ""));
+            log.debug("String BEFORE nfc conversion: \"{}\".", in.replaceAll("\\R", ""));
             log.debug("Length of String BEFORE nfc conversion: {}.", in.length());
-            log.debug("String AFTER nfc conversion: \"{}\".", nfcConvertedContent.replaceAll("[\\r\\n]", ""));
+            log.debug("String AFTER nfc conversion: \"{}\".", nfcConvertedContent.replaceAll("\\R", ""));
             log.debug("Length of String AFTER nfc conversion: {}.", nfcConvertedContent.length());
         }
         return nfcConvertedContent;
