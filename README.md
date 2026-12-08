@@ -72,8 +72,8 @@ Workflows aus [lhm_actions](https://github.com/it-at-m/lhm_actions).
 
 ## Aufbau des Repositorys
 
-| Ordner                            | Inhalt                                                                               | Technologie                |
-| --------------------------------- | ------------------------------------------------------------------------------------ | -------------------------- |
+| Ordner                         | Inhalt                                                                               | Technologie                |
+| ------------------------------ | ------------------------------------------------------------------------------------ | -------------------------- |
 | [frontend](frontend)           | Oberfläche                                                                           | Vue 3, TypeScript, Vuetify |
 | [backend](backend)             | API: Abfragen, Bauvorhaben, Infrastruktureinrichtungen, Stammdaten, Suche, Dokumente | Java 21, Spring Boot       |
 | [geodata-eai](geodata-eai)     | Geodaten zu Punkten und Flächen aus einem ArcGIS-FeatureServer                       | Java 21, Spring Boot       |
@@ -188,8 +188,8 @@ kommen aus Maven Central, dem OSGeo-Repository (GeoTools) und npmjs.
 
 Zwei Dienste stellt die Stadt bereit, sie sind nicht Teil des Repositorys und nicht des Stacks:
 
-| Dienst                                         | gebraucht von | ohne den Dienst                                                       | Anforderungen                                          |
-| ---------------------------------------------- | ------------- | --------------------------------------------------------------------- | ------------------------------------------------------ |
+| Dienst                                         | gebraucht von | ohne den Dienst                                                       | Anforderungen                                       |
+| ---------------------------------------------- | ------------- | --------------------------------------------------------------------- | --------------------------------------------------- |
 | ArcGIS-FeatureServer mit den Münchner Geodaten | geodata-eai   | Geodaten-Abfragen (Stadtbezirk, Flurstück, Sprengel …) liefern Fehler | [geodata-eai](geodata-eai/README.md#geodatendienst) |
 | Adressdienst                                   | master-eai    | die Adresssuche liefert Fehler                                        | [master-eai](master-eai/README.md#adressdienst)     |
 
@@ -221,12 +221,12 @@ Umgebungsvariablen oder Secrets (Spring Boot liest z. B. `SPRING_DATASOURCE_URL`
 
 Die Workflows sind die der RefArch-Templates und nutzen [lhm_actions](https://github.com/it-at-m/lhm_actions):
 
-| Workflow                                                                                                                                             | Auslöser                                  | Ergebnis                                                                                           |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| [build](.github/workflows/build.yml)                                                                                                                         | Pull Request, Push auf `main`             | Build und Tests der geänderten Anwendungen, auf `main` Image `ghcr.io/it-at-m/isi/<anwendung>:dev` |
-| [release-maven](.github/workflows/release-maven.yml)                                                                                                         | manuell                                   | Release einer Java-Anwendung: Version, Tag `<anwendung>-<version>`, Image mit Version und `latest` |
-| [release-npm](.github/workflows/release-npm.yml)                                                                                                             | manuell                                   | dasselbe für das Frontend                                                                          |
-| [deploy-docs](.github/workflows/deploy-docs.yml)                                                                                                             | Push auf `main` mit Änderungen in `docs/` | Dokumentation auf GitHub Pages                                                                     |
+| Workflow                                                                                                                                                                     | Auslöser                                  | Ergebnis                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| [build](.github/workflows/build.yml)                                                                                                                                         | Pull Request, Push auf `main`             | Build und Tests der geänderten Anwendungen, auf `main` Image `ghcr.io/it-at-m/isi/<anwendung>:dev` |
+| [release-maven](.github/workflows/release-maven.yml)                                                                                                                         | manuell                                   | Release einer Java-Anwendung: Version, Tag `<anwendung>-<version>`, Image mit Version und `latest` |
+| [release-npm](.github/workflows/release-npm.yml)                                                                                                                             | manuell                                   | dasselbe für das Frontend                                                                          |
+| [deploy-docs](.github/workflows/deploy-docs.yml)                                                                                                                             | Push auf `main` mit Änderungen in `docs/` | Dokumentation auf GitHub Pages                                                                     |
 | [codeql](.github/workflows/codeql.yml), [trivy](.github/workflows/trivy.yml), [dependency-review](.github/workflows/dependency-review.yml)                                   | Pull Request, `main`, täglich             | Sicherheits- und Lizenzprüfungen                                                                   |
 | [actionlint](.github/workflows/actionlint.yml), [pr-labeler](.github/workflows/pr-labeler.yml), [dockercompose-healthcheck](.github/workflows/dockercompose-healthcheck.yml) | Pull Request                              | Prüfung der Workflows, Labels, Start des Stacks                                                    |
 

@@ -67,11 +67,11 @@ Siehe auch unter [open issues](https://github.com/it-at-m/isi/issues) die Liste 
 
 ### Ordnerstruktur
 
-| Ordner                       | Inhalt                                                                                                                                                                                             |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `jobs`                       | Jobs (`.kjb`) und Transformationen (`.ktr`)                                                                                                                                                        |
-| `files`                      | Dateien für die Jobs, z. B. CSV-Importe. Im Repository stehen nur die Kopfzeilen, die Daten liefert der Fachbereich.                                                                               |
-| `configs/local/.kettle` | `kettle.properties` für den lokalen Stack. Die Konfiguration der Umgebungen der Stadt liegt nicht im Repository. |
+| Ordner                  | Inhalt                                                                                                               |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `jobs`                  | Jobs (`.kjb`) und Transformationen (`.ktr`)                                                                          |
+| `files`                 | Dateien für die Jobs, z. B. CSV-Importe. Im Repository stehen nur die Kopfzeilen, die Daten liefert der Fachbereich. |
+| `configs/local/.kettle` | `kettle.properties` für den lokalen Stack. Die Konfiguration der Umgebungen der Stadt liegt nicht im Repository.     |
 
 ### Starten
 
