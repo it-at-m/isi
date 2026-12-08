@@ -31,21 +31,20 @@ class SearchwordSuggesterRepositoryTest {
     void createMultisearchResponseRequestBody() {
         final Map<Class<? extends BaseEntity>, Set<String>> attributesForSearchableEntities = new HashMap<>();
         attributesForSearchableEntities.put(
-            Bauvorhaben.class,
-            Set.of("attribute1", "attribut2.subattribut1", "attribut3")
-        );
+                Bauvorhaben.class,
+                Set.of("attribute1", "attribut2.subattribut1", "attribut3"));
         attributesForSearchableEntities.put(Grundschule.class, Set.of("attribut5.subattribut1"));
         attributesForSearchableEntities.put(Mittelschule.class, Set.of("attribute6"));
         final var result = searchwordSuggesterRepository
-            .createMultisearchResponseRequestBody(attributesForSearchableEntities, "die-query")
-            .toMultiSearchRequestBody();
+                .createMultisearchResponseRequestBody(attributesForSearchableEntities, "die-query")
+                .toMultiSearchRequestBody();
 
-        /* Before migration
-        final var expected =
-            "{\"index\":\"bauvorhaben-read\"}\n{\"_source\":\"unknown\",\"suggest\":{\"attribute1\":{\"text\":\"die-query\",\"completion\":{\"field\":\"attribute1\",\"size\":5,\"fuzzy\":{\"fuzziness\":\"AUTO\"}}},\"attribut2.subattribut1\":{\"text\":\"die-query\",\"completion\":{\"field\":\"attribut2.subattribut1\",\"size\":5,\"fuzzy\":{\"fuzziness\":\"AUTO\"}}},\"attribut3\":{\"text\":\"die-query\",\"completion\":{\"field\":\"attribut3\",\"size\":5,\"fuzzy\":{\"fuzziness\":\"AUTO\"}}}}}\n{\"index\":\"mittelschule-read\"}\n{\"_source\":\"unknown\",\"suggest\":{\"attribute6\":{\"text\":\"die-query\",\"completion\":{\"field\":\"attribute6\",\"size\":5,\"fuzzy\":{\"fuzziness\":\"AUTO\"}}}}}\n{\"index\":\"grundschule-read\"}\n{\"_source\":\"unknown\",\"suggest\":{\"attribut5.subattribut1\":{\"text\":\"die-query\",\"completion\":{\"field\":\"attribut5.subattribut1\",\"size\":5,\"fuzzy\":{\"fuzziness\":\"AUTO\"}}}}}\n";
+        /*
+         * Before migration
+         * final var expected =
+         * "{\"index\":\"bauvorhaben-read\"}\n{\"_source\":\"unknown\",\"suggest\":{\"attribute1\":{\"text\":\"die-query\",\"completion\":{\"field\":\"attribute1\",\"size\":5,\"fuzzy\":{\"fuzziness\":\"AUTO\"}}},\"attribut2.subattribut1\":{\"text\":\"die-query\",\"completion\":{\"field\":\"attribut2.subattribut1\",\"size\":5,\"fuzzy\":{\"fuzziness\":\"AUTO\"}}},\"attribut3\":{\"text\":\"die-query\",\"completion\":{\"field\":\"attribut3\",\"size\":5,\"fuzzy\":{\"fuzziness\":\"AUTO\"}}}}}\n{\"index\":\"mittelschule-read\"}\n{\"_source\":\"unknown\",\"suggest\":{\"attribute6\":{\"text\":\"die-query\",\"completion\":{\"field\":\"attribute6\",\"size\":5,\"fuzzy\":{\"fuzziness\":\"AUTO\"}}}}}\n{\"index\":\"grundschule-read\"}\n{\"_source\":\"unknown\",\"suggest\":{\"attribut5.subattribut1\":{\"text\":\"die-query\",\"completion\":{\"field\":\"attribut5.subattribut1\",\"size\":5,\"fuzzy\":{\"fuzziness\":\"AUTO\"}}}}}\n";
          */
-        final var expected =
-            "{\"index\":\"bauvorhaben-read\"}\n{\"suggest\":{\"attribute1\":{\"completion\":{\"field\":\"attribute1\",\"fuzzy\":{\"fuzziness\":\"AUTO\"},\"size\":5},\"text\":\"die-query\"},\"attribut2.subattribut1\":{\"completion\":{\"field\":\"attribut2.subattribut1\",\"fuzzy\":{\"fuzziness\":\"AUTO\"},\"size\":5},\"text\":\"die-query\"},\"attribut3\":{\"completion\":{\"field\":\"attribut3\",\"fuzzy\":{\"fuzziness\":\"AUTO\"},\"size\":5},\"text\":\"die-query\"}}}\n{\"index\":\"mittelschule-read\"}\n{\"suggest\":{\"attribute6\":{\"completion\":{\"field\":\"attribute6\",\"fuzzy\":{\"fuzziness\":\"AUTO\"},\"size\":5},\"text\":\"die-query\"}}}\n{\"index\":\"grundschule-read\"}\n{\"suggest\":{\"attribut5.subattribut1\":{\"completion\":{\"field\":\"attribut5.subattribut1\",\"fuzzy\":{\"fuzziness\":\"AUTO\"},\"size\":5},\"text\":\"die-query\"}}}\n";
+        final var expected = "{\"index\":\"bauvorhaben-read\"}\n{\"suggest\":{\"attribute1\":{\"completion\":{\"field\":\"attribute1\",\"fuzzy\":{\"fuzziness\":\"AUTO\"},\"size\":5},\"text\":\"die-query\"},\"attribut2.subattribut1\":{\"completion\":{\"field\":\"attribut2.subattribut1\",\"fuzzy\":{\"fuzziness\":\"AUTO\"},\"size\":5},\"text\":\"die-query\"},\"attribut3\":{\"completion\":{\"field\":\"attribut3\",\"fuzzy\":{\"fuzziness\":\"AUTO\"},\"size\":5},\"text\":\"die-query\"}}}\n{\"index\":\"mittelschule-read\"}\n{\"suggest\":{\"attribute6\":{\"completion\":{\"field\":\"attribute6\",\"fuzzy\":{\"fuzziness\":\"AUTO\"},\"size\":5},\"text\":\"die-query\"}}}\n{\"index\":\"grundschule-read\"}\n{\"suggest\":{\"attribut5.subattribut1\":{\"completion\":{\"field\":\"attribut5.subattribut1\",\"fuzzy\":{\"fuzziness\":\"AUTO\"},\"size\":5},\"text\":\"die-query\"}}}\n";
         assertThat(result, is(expected));
     }
 

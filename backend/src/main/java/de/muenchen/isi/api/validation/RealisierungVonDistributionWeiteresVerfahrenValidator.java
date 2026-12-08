@@ -9,24 +9,20 @@ import org.springframework.stereotype.Component;
 @Component
 @NoArgsConstructor
 public class RealisierungVonDistributionWeiteresVerfahrenValidator
-    extends DistributionValidator
-    implements
-        ConstraintValidator<
-            RealisierungVonDistributionWeiteresVerfahrenValid,
-            AbfragevarianteWeiteresVerfahrenAngelegtDto
-        >
-{
+        extends DistributionValidator
+        implements
+        ConstraintValidator<RealisierungVonDistributionWeiteresVerfahrenValid, AbfragevarianteWeiteresVerfahrenAngelegtDto> {
 
     /**
      * @param value object to validate
      * @param context context in which the constraint is evaluate
-     * @return true falls das Realisierungsjahr der Abfragevariante vor oder gleich der Realisierungsjahre der Baugebiete oder einer Baurate.
+     * @return true falls das Realisierungsjahr der Abfragevariante vor oder gleich der
+     *         Realisierungsjahre der Baugebiete oder einer Baurate.
      */
     @Override
     public boolean isValid(
-        final AbfragevarianteWeiteresVerfahrenAngelegtDto value,
-        final ConstraintValidatorContext context
-    ) {
+            final AbfragevarianteWeiteresVerfahrenAngelegtDto value,
+            final ConstraintValidatorContext context) {
         return this.isRealisierungVonDistributionValid(value.getBauabschnitte(), value.getRealisierungVon());
     }
 }

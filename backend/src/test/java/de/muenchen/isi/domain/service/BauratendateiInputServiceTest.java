@@ -44,8 +44,7 @@ class BauratendateiInputServiceTest {
     @BeforeEach
     public void beforeEach() {
         this.bauratendateiInputService = Mockito.spy(
-            new BauratendateiInputService(new BauratendateiDomainMapperImpl())
-        );
+                new BauratendateiInputService(new BauratendateiDomainMapperImpl()));
         Mockito.reset(bauratendateiInputService);
     }
 
@@ -57,30 +56,27 @@ class BauratendateiInputServiceTest {
         abfrage.setArtAbfrage(ArtAbfrage.BAULEITPLANVERFAHREN);
         abfrage.setVerortung(new VerortungMultiPolygonModel());
         final var variantenAbfrageerstellung = List.of(
-            new AbfragevarianteBauleitplanverfahrenModel(),
-            new AbfragevarianteBauleitplanverfahrenModel(),
-            new AbfragevarianteBauleitplanverfahrenModel(),
-            new AbfragevarianteBauleitplanverfahrenModel()
-        );
+                new AbfragevarianteBauleitplanverfahrenModel(),
+                new AbfragevarianteBauleitplanverfahrenModel(),
+                new AbfragevarianteBauleitplanverfahrenModel(),
+                new AbfragevarianteBauleitplanverfahrenModel());
         final var variantenSachbearbeitung = List.of(
-            new AbfragevarianteBauleitplanverfahrenModel(),
-            new AbfragevarianteBauleitplanverfahrenModel(),
-            new AbfragevarianteBauleitplanverfahrenModel()
-        );
+                new AbfragevarianteBauleitplanverfahrenModel(),
+                new AbfragevarianteBauleitplanverfahrenModel(),
+                new AbfragevarianteBauleitplanverfahrenModel());
         abfrage.setAbfragevariantenBauleitplanverfahren(variantenAbfrageerstellung);
         abfrage.setAbfragevariantenSachbearbeitungBauleitplanverfahren(variantenSachbearbeitung);
 
         Mockito.doReturn(null)
-            .when(bauratendateiInputService)
-            .setOrRemoveOrIgnoreBaurateninputToAbfragevariante(Mockito.any(), Mockito.any(), Mockito.any());
+                .when(bauratendateiInputService)
+                .setOrRemoveOrIgnoreBaurateninputToAbfragevariante(Mockito.any(), Mockito.any(), Mockito.any());
 
         bauratendateiInputService.setBauratendateiInputForEachAbfragevariante(abfrage, bedarfe);
 
         Mockito.verify(bauratendateiInputService, Mockito.times(7)).setOrRemoveOrIgnoreBaurateninputToAbfragevariante(
-            Mockito.any(),
-            Mockito.any(),
-            Mockito.any()
-        );
+                Mockito.any(),
+                Mockito.any(),
+                Mockito.any());
     }
 
     @Test
@@ -91,30 +87,27 @@ class BauratendateiInputServiceTest {
         abfrage.setArtAbfrage(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
         abfrage.setVerortung(new VerortungMultiPolygonModel());
         final var variantenAbfrageerstellung = List.of(
-            new AbfragevarianteBaugenehmigungsverfahrenModel(),
-            new AbfragevarianteBaugenehmigungsverfahrenModel(),
-            new AbfragevarianteBaugenehmigungsverfahrenModel(),
-            new AbfragevarianteBaugenehmigungsverfahrenModel()
-        );
+                new AbfragevarianteBaugenehmigungsverfahrenModel(),
+                new AbfragevarianteBaugenehmigungsverfahrenModel(),
+                new AbfragevarianteBaugenehmigungsverfahrenModel(),
+                new AbfragevarianteBaugenehmigungsverfahrenModel());
         final var variantenSachbearbeitung = List.of(
-            new AbfragevarianteBaugenehmigungsverfahrenModel(),
-            new AbfragevarianteBaugenehmigungsverfahrenModel(),
-            new AbfragevarianteBaugenehmigungsverfahrenModel()
-        );
+                new AbfragevarianteBaugenehmigungsverfahrenModel(),
+                new AbfragevarianteBaugenehmigungsverfahrenModel(),
+                new AbfragevarianteBaugenehmigungsverfahrenModel());
         abfrage.setAbfragevariantenBaugenehmigungsverfahren(variantenAbfrageerstellung);
         abfrage.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(variantenSachbearbeitung);
 
         Mockito.doReturn(null)
-            .when(bauratendateiInputService)
-            .setOrRemoveOrIgnoreBaurateninputToAbfragevariante(Mockito.any(), Mockito.any(), Mockito.any());
+                .when(bauratendateiInputService)
+                .setOrRemoveOrIgnoreBaurateninputToAbfragevariante(Mockito.any(), Mockito.any(), Mockito.any());
 
         bauratendateiInputService.setBauratendateiInputForEachAbfragevariante(abfrage, bedarfe);
 
         Mockito.verify(bauratendateiInputService, Mockito.times(7)).setOrRemoveOrIgnoreBaurateninputToAbfragevariante(
-            Mockito.any(),
-            Mockito.any(),
-            Mockito.any()
-        );
+                Mockito.any(),
+                Mockito.any(),
+                Mockito.any());
     }
 
     @Test
@@ -125,30 +118,27 @@ class BauratendateiInputServiceTest {
         abfrage.setArtAbfrage(ArtAbfrage.WEITERES_VERFAHREN);
         abfrage.setVerortung(new VerortungMultiPolygonModel());
         final var variantenAbfrageerstellung = List.of(
-            new AbfragevarianteWeiteresVerfahrenModel(),
-            new AbfragevarianteWeiteresVerfahrenModel(),
-            new AbfragevarianteWeiteresVerfahrenModel(),
-            new AbfragevarianteWeiteresVerfahrenModel()
-        );
+                new AbfragevarianteWeiteresVerfahrenModel(),
+                new AbfragevarianteWeiteresVerfahrenModel(),
+                new AbfragevarianteWeiteresVerfahrenModel(),
+                new AbfragevarianteWeiteresVerfahrenModel());
         final var variantenSachbearbeitung = List.of(
-            new AbfragevarianteWeiteresVerfahrenModel(),
-            new AbfragevarianteWeiteresVerfahrenModel(),
-            new AbfragevarianteWeiteresVerfahrenModel()
-        );
+                new AbfragevarianteWeiteresVerfahrenModel(),
+                new AbfragevarianteWeiteresVerfahrenModel(),
+                new AbfragevarianteWeiteresVerfahrenModel());
         abfrage.setAbfragevariantenWeiteresVerfahren(variantenAbfrageerstellung);
         abfrage.setAbfragevariantenSachbearbeitungWeiteresVerfahren(variantenSachbearbeitung);
 
         Mockito.doReturn(null)
-            .when(bauratendateiInputService)
-            .setOrRemoveOrIgnoreBaurateninputToAbfragevariante(Mockito.any(), Mockito.any(), Mockito.any());
+                .when(bauratendateiInputService)
+                .setOrRemoveOrIgnoreBaurateninputToAbfragevariante(Mockito.any(), Mockito.any(), Mockito.any());
 
         bauratendateiInputService.setBauratendateiInputForEachAbfragevariante(abfrage, bedarfe);
 
         Mockito.verify(bauratendateiInputService, Mockito.times(7)).setOrRemoveOrIgnoreBaurateninputToAbfragevariante(
-            Mockito.any(),
-            Mockito.any(),
-            Mockito.any()
-        );
+                Mockito.any(),
+                Mockito.any(),
+                Mockito.any());
     }
 
     @Test
@@ -231,10 +221,9 @@ class BauratendateiInputServiceTest {
         verortung.setViertel(viertel);
 
         var result = bauratendateiInputService.setOrRemoveOrIgnoreBaurateninputToAbfragevariante(
-            abfragevariante,
-            verortung,
-            bedarfe
-        );
+                abfragevariante,
+                verortung,
+                bedarfe);
 
         var bauratendateiInputModel = new BauratendateiInputModel();
         bauratendateiInputModel.setMittelschulsprengel(List.of("4", "2", "1"));
@@ -275,10 +264,9 @@ class BauratendateiInputServiceTest {
         abfragevariante.setHasBauratendateiInput(false);
 
         var result = bauratendateiInputService.setOrRemoveOrIgnoreBaurateninputToAbfragevariante(
-            abfragevariante,
-            null,
-            null
-        );
+                abfragevariante,
+                null,
+                null);
         var expected = new AbfragevarianteBauleitplanverfahrenModel();
         expected.setBauratendateiInputBasis(null);
         expected.setBauratendateiInput(List.of());
@@ -288,10 +276,9 @@ class BauratendateiInputServiceTest {
 
         abfragevariante.setHasBauratendateiInput(null);
         result = bauratendateiInputService.setOrRemoveOrIgnoreBaurateninputToAbfragevariante(
-            abfragevariante,
-            null,
-            null
-        );
+                abfragevariante,
+                null,
+                null);
         expected = new AbfragevarianteBauleitplanverfahrenModel();
         expected.setBauratendateiInputBasis(null);
         expected.setBauratendateiInput(List.of());
@@ -408,10 +395,9 @@ class BauratendateiInputServiceTest {
         verortung.setViertel(viertel);
 
         var result = bauratendateiInputService.setOrRemoveOrIgnoreBaurateninputToAbfragevariante(
-            abfragevariante,
-            verortung,
-            bedarfe
-        );
+                abfragevariante,
+                verortung,
+                bedarfe);
 
         bauratendateiInputModel = new BauratendateiInputModel();
         bauratendateiInputModel.setMittelschulsprengel(List.of("1", "2", "4"));
@@ -455,10 +441,9 @@ class BauratendateiInputServiceTest {
 
         var uuid = UUID.randomUUID();
         result = bauratendateiInputService.createBauratendateiInput(
-            new VerortungMultiPolygonModel(),
-            new HashMap<>(),
-            uuid
-        );
+                new VerortungMultiPolygonModel(),
+                new HashMap<>(),
+                uuid);
         assertThat(result, is(expected));
 
         var bedarfeForAbfragevariante = new BedarfeForAbfragevarianteModel();
@@ -752,26 +737,21 @@ class BauratendateiInputServiceTest {
         bedarfeForAbfragevariante = new BedarfeForAbfragevarianteModel();
         var langfristigerBedarf = new LangfristigerBedarfModel();
         langfristigerBedarf.setWohneinheiten(
-            List.of(
-                new WohneinheitenProFoerderartProJahrModel(),
-                new WohneinheitenProFoerderartProJahrModel(),
-                new WohneinheitenProFoerderartProJahrModel()
-            )
-        );
+                List.of(
+                        new WohneinheitenProFoerderartProJahrModel(),
+                        new WohneinheitenProFoerderartProJahrModel(),
+                        new WohneinheitenProFoerderartProJahrModel()));
         bedarfeForAbfragevariante.setLangfristigerPlanungsursaechlicherBedarf(langfristigerBedarf);
         bedarfe.clear();
         bedarfe.put(uuid, bedarfeForAbfragevariante);
         result = bauratendateiInputService.getWohneinheiten(bedarfe, uuid);
         assertThat(
-            result,
-            is(
-                List.of(
-                    new WohneinheitenProFoerderartProJahrModel(),
-                    new WohneinheitenProFoerderartProJahrModel(),
-                    new WohneinheitenProFoerderartProJahrModel()
-                )
-            )
-        );
+                result,
+                is(
+                        List.of(
+                                new WohneinheitenProFoerderartProJahrModel(),
+                                new WohneinheitenProFoerderartProJahrModel(),
+                                new WohneinheitenProFoerderartProJahrModel())));
     }
 
     @Test

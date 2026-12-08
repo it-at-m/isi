@@ -73,8 +73,8 @@ public class NfcHelper {
      */
     public static String[] nfcConverter(final String[] original) {
         return Arrays.stream(original)
-            .map(NfcHelper::nfcConverter)
-            .toArray(String[]::new);
+                .map(NfcHelper::nfcConverter)
+                .toArray(String[]::new);
     }
 
     /**
@@ -87,9 +87,7 @@ public class NfcHelper {
      */
     public static Map<String, String[]> nfcConverter(final Map<String, String[]> original) {
         final HashMap<String, String[]> nfcConverted = new HashMap<>(original.size());
-        original.forEach((nfdKey, nfdValueArray) ->
-            nfcConverted.put(nfcConverter(nfdKey), nfcConverter(nfdValueArray))
-        );
+        original.forEach((nfdKey, nfdValueArray) -> nfcConverted.put(nfcConverter(nfdKey), nfcConverter(nfdValueArray)));
         return nfcConverted;
     }
 
@@ -103,9 +101,8 @@ public class NfcHelper {
      */
     public static Cookie nfcConverter(Cookie original) {
         final Cookie nfcCookie = new Cookie(
-            NfcHelper.nfcConverter(original.getName()),
-            NfcHelper.nfcConverter(original.getValue())
-        );
+                NfcHelper.nfcConverter(original.getName()),
+                NfcHelper.nfcConverter(original.getValue()));
         if (original.getDomain() != null) {
             nfcCookie.setDomain(NfcHelper.nfcConverter(original.getDomain()));
         }
@@ -126,28 +123,29 @@ public class NfcHelper {
             return null;
         }
         return Arrays.stream(original)
-            .map(NfcHelper::nfcConverter)
-            .toArray(Cookie[]::new);
+                .map(NfcHelper::nfcConverter)
+                .toArray(Cookie[]::new);
     }
 
     /**
-     * Konvertieren der Header eines {@link HttpServletRequest} von Strings in die kanonische Unicode-Normalform (NFC).
+     * Konvertieren der Header eines {@link HttpServletRequest} von Strings in die kanonische
+     * Unicode-Normalform (NFC).
      *
-     * @param originalRequest Der {@link HttpServletRequest} zur Extraktion und Konvertierung der Header.
+     * @param originalRequest Der {@link HttpServletRequest} zur Extraktion und Konvertierung der
+     *            Header.
      * @return Map mit normalisierten Inhalt.
      * @see #nfcConverter(String)
      * @see Normalizer#normalize(CharSequence, Normalizer.Form)
      */
     public static Map<String, List<String>> nfcConverterForHeadersFromOriginalRequest(
-        final HttpServletRequest originalRequest
-    ) {
+            final HttpServletRequest originalRequest) {
         final Map<String, List<String>> converted = new CaseInsensitiveMap<>();
         Collections.list(originalRequest.getHeaderNames()).forEach(nfdHeaderName -> {
             final String nfcHeaderName = NfcHelper.nfcConverter(nfdHeaderName);
             final List<String> nfcHeaderEntries = Collections.list(originalRequest.getHeaders(nfdHeaderName))
-                .stream()
-                .map(NfcHelper::nfcConverter)
-                .collect(Collectors.toList());
+                    .stream()
+                    .map(NfcHelper::nfcConverter)
+                    .collect(Collectors.toList());
             converted.put(nfcHeaderName, nfcHeaderEntries);
         });
         return converted;

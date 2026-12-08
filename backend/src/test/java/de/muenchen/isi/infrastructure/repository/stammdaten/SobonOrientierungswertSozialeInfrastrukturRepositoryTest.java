@@ -41,93 +41,85 @@ public class SobonOrientierungswertSozialeInfrastrukturRepositoryTest {
     @Test
     void findSobonOrientierungswertSozialeInfrastruktur() {
         SobonOrientierungswertSozialeInfrastruktur orientierungswert1 = createOrientierungswert(
-            "Test1",
-            LocalDate.parse("2021-01-01"),
-            "2021",
-            InfrastruktureinrichtungTyp.GRUNDSCHULE,
-            Altersklasse.NULL_ZWEI,
-            new BigDecimal("1000.123400000000000"),
-            new BigDecimal("1500.234500000000000"),
-            new BigDecimal("2000.345600000000000"),
-            new BigDecimal("2500.456700000000000"),
-            new BigDecimal("3000.567800000000000"),
-            new BigDecimal("3500.678900000000000"),
-            new BigDecimal("4000.789000000000000"),
-            new BigDecimal("4500.890100000000000"),
-            new BigDecimal("5000.901200000000000"),
-            new BigDecimal("5500.012300000000000"),
-            new BigDecimal("6000.896500000000000")
-        );
+                "Test1",
+                LocalDate.parse("2021-01-01"),
+                "2021",
+                InfrastruktureinrichtungTyp.GRUNDSCHULE,
+                Altersklasse.NULL_ZWEI,
+                new BigDecimal("1000.123400000000000"),
+                new BigDecimal("1500.234500000000000"),
+                new BigDecimal("2000.345600000000000"),
+                new BigDecimal("2500.456700000000000"),
+                new BigDecimal("3000.567800000000000"),
+                new BigDecimal("3500.678900000000000"),
+                new BigDecimal("4000.789000000000000"),
+                new BigDecimal("4500.890100000000000"),
+                new BigDecimal("5000.901200000000000"),
+                new BigDecimal("5500.012300000000000"),
+                new BigDecimal("6000.896500000000000"));
 
         SobonOrientierungswertSozialeInfrastruktur orientierungswert2 = createOrientierungswert(
-            "Test2",
-            LocalDate.parse("2020-05-05"),
-            "2020",
-            InfrastruktureinrichtungTyp.KINDERGARTEN,
-            Altersklasse.DREI_SECHSEINHALB,
-            new BigDecimal("1000.123400000000000"),
-            new BigDecimal("2000.234500000000000"),
-            new BigDecimal("2500.345600000000000"),
-            new BigDecimal("3000.456700000000000"),
-            new BigDecimal("3500.567800000000000"),
-            new BigDecimal("4000.678900000000000"),
-            new BigDecimal("4500.789000000000000"),
-            new BigDecimal("5000.890100000000000"),
-            new BigDecimal("5500.901200000000000"),
-            new BigDecimal("6000.012300000000000"),
-            new BigDecimal("6500.123400000000000")
-        );
+                "Test2",
+                LocalDate.parse("2020-05-05"),
+                "2020",
+                InfrastruktureinrichtungTyp.KINDERGARTEN,
+                Altersklasse.DREI_SECHSEINHALB,
+                new BigDecimal("1000.123400000000000"),
+                new BigDecimal("2000.234500000000000"),
+                new BigDecimal("2500.345600000000000"),
+                new BigDecimal("3000.456700000000000"),
+                new BigDecimal("3500.567800000000000"),
+                new BigDecimal("4000.678900000000000"),
+                new BigDecimal("4500.789000000000000"),
+                new BigDecimal("5000.890100000000000"),
+                new BigDecimal("5500.901200000000000"),
+                new BigDecimal("6000.012300000000000"),
+                new BigDecimal("6500.123400000000000"));
 
         SobonOrientierungswertSozialeInfrastruktur orientierungswert3 = createOrientierungswert(
-            "Test3",
-            LocalDate.parse("2019-12-01"),
-            "2019",
-            InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
-            Altersklasse.SECHSEINHALB_NEUNEINHALB,
-            new BigDecimal("1000.123400000000000"),
-            new BigDecimal("3000.345600000000000"),
-            new BigDecimal("3500.456700000000000"),
-            new BigDecimal("4000.567800000000000"),
-            new BigDecimal("4500.678900000000000"),
-            new BigDecimal("5000.789000000000000"),
-            new BigDecimal("5500.890100000000000"),
-            new BigDecimal("6000.901200000000000"),
-            new BigDecimal("6500.012300000000000"),
-            new BigDecimal("7000.123400000000000"),
-            new BigDecimal("8000.513400000000000")
-        );
+                "Test3",
+                LocalDate.parse("2019-12-01"),
+                "2019",
+                InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
+                Altersklasse.SECHSEINHALB_NEUNEINHALB,
+                new BigDecimal("1000.123400000000000"),
+                new BigDecimal("3000.345600000000000"),
+                new BigDecimal("3500.456700000000000"),
+                new BigDecimal("4000.567800000000000"),
+                new BigDecimal("4500.678900000000000"),
+                new BigDecimal("5000.789000000000000"),
+                new BigDecimal("5500.890100000000000"),
+                new BigDecimal("6000.901200000000000"),
+                new BigDecimal("6500.012300000000000"),
+                new BigDecimal("7000.123400000000000"),
+                new BigDecimal("8000.513400000000000"));
 
         this.sobonOrientierungswertSozialeInfrastrukturRepository.saveAll(
-            List.of(orientierungswert1, orientierungswert2, orientierungswert3)
-        );
+                List.of(orientierungswert1, orientierungswert2, orientierungswert3));
 
-        Optional<SobonOrientierungswertSozialeInfrastruktur> result1 =
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                orientierungswert1.getEinrichtungstyp(),
-                orientierungswert1.getFoerderartBezeichnung(),
-                "2021"
-            );
+        Optional<SobonOrientierungswertSozialeInfrastruktur> result1 = this.sobonOrientierungswertSozialeInfrastrukturRepository
+                .findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        orientierungswert1.getEinrichtungstyp(),
+                        orientierungswert1.getFoerderartBezeichnung(),
+                        "2021");
 
-        Optional<SobonOrientierungswertSozialeInfrastruktur> result2 =
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                orientierungswert2.getEinrichtungstyp(),
-                orientierungswert2.getFoerderartBezeichnung(),
-                "2020"
-            );
+        Optional<SobonOrientierungswertSozialeInfrastruktur> result2 = this.sobonOrientierungswertSozialeInfrastrukturRepository
+                .findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        orientierungswert2.getEinrichtungstyp(),
+                        orientierungswert2.getFoerderartBezeichnung(),
+                        "2020");
 
-        Optional<SobonOrientierungswertSozialeInfrastruktur> result3 =
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                orientierungswert3.getEinrichtungstyp(),
-                orientierungswert3.getFoerderartBezeichnung(),
-                "2019"
-            );
+        Optional<SobonOrientierungswertSozialeInfrastruktur> result3 = this.sobonOrientierungswertSozialeInfrastrukturRepository
+                .findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        orientierungswert3.getEinrichtungstyp(),
+                        orientierungswert3.getFoerderartBezeichnung(),
+                        "2019");
 
-        Optional<SobonOrientierungswertSozialeInfrastruktur> result4 =
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
-                orientierungswert3.getFoerderartBezeichnung(),
-                "2019"
-            );
+        Optional<SobonOrientierungswertSozialeInfrastruktur> result4 = this.sobonOrientierungswertSozialeInfrastrukturRepository
+                .findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
+                        orientierungswert3.getFoerderartBezeichnung(),
+                        "2019");
 
         assertThat(result1.isPresent(), is(true));
         assertThat(result1.get(), is(orientierungswert1));
@@ -145,93 +137,85 @@ public class SobonOrientierungswertSozialeInfrastrukturRepositoryTest {
     @Test
     void NoSuchElementExceptionSobonOrientierungswertSozialeInfrastruktur() {
         SobonOrientierungswertSozialeInfrastruktur orientierungswert1 = createOrientierungswert(
-            "Test1",
-            LocalDate.parse("2021-01-01"),
-            "2021",
-            InfrastruktureinrichtungTyp.GRUNDSCHULE,
-            Altersklasse.NULL_ZWEI,
-            new BigDecimal("1000.123400000000000"),
-            new BigDecimal("1500.234500000000000"),
-            new BigDecimal("2000.345600000000000"),
-            new BigDecimal("2500.456700000000000"),
-            new BigDecimal("3000.567800000000000"),
-            new BigDecimal("3500.678900000000000"),
-            new BigDecimal("4000.789000000000000"),
-            new BigDecimal("4500.890100000000000"),
-            new BigDecimal("5000.901200000000000"),
-            new BigDecimal("5500.012300000000000"),
-            new BigDecimal("6500.123400000000000")
-        );
+                "Test1",
+                LocalDate.parse("2021-01-01"),
+                "2021",
+                InfrastruktureinrichtungTyp.GRUNDSCHULE,
+                Altersklasse.NULL_ZWEI,
+                new BigDecimal("1000.123400000000000"),
+                new BigDecimal("1500.234500000000000"),
+                new BigDecimal("2000.345600000000000"),
+                new BigDecimal("2500.456700000000000"),
+                new BigDecimal("3000.567800000000000"),
+                new BigDecimal("3500.678900000000000"),
+                new BigDecimal("4000.789000000000000"),
+                new BigDecimal("4500.890100000000000"),
+                new BigDecimal("5000.901200000000000"),
+                new BigDecimal("5500.012300000000000"),
+                new BigDecimal("6500.123400000000000"));
 
         SobonOrientierungswertSozialeInfrastruktur orientierungswert2 = createOrientierungswert(
-            "Test2",
-            LocalDate.parse("2020-05-05"),
-            "2020",
-            InfrastruktureinrichtungTyp.KINDERGARTEN,
-            Altersklasse.DREI_SECHSEINHALB,
-            new BigDecimal("1000.123400000000000"),
-            new BigDecimal("2000.234500000000000"),
-            new BigDecimal("2500.345600000000000"),
-            new BigDecimal("3000.456700000000000"),
-            new BigDecimal("3500.567800000000000"),
-            new BigDecimal("4000.678900000000000"),
-            new BigDecimal("4500.789000000000000"),
-            new BigDecimal("5000.890100000000000"),
-            new BigDecimal("5500.901200000000000"),
-            new BigDecimal("6000.012300000000000"),
-            new BigDecimal("7000.791300000000000")
-        );
+                "Test2",
+                LocalDate.parse("2020-05-05"),
+                "2020",
+                InfrastruktureinrichtungTyp.KINDERGARTEN,
+                Altersklasse.DREI_SECHSEINHALB,
+                new BigDecimal("1000.123400000000000"),
+                new BigDecimal("2000.234500000000000"),
+                new BigDecimal("2500.345600000000000"),
+                new BigDecimal("3000.456700000000000"),
+                new BigDecimal("3500.567800000000000"),
+                new BigDecimal("4000.678900000000000"),
+                new BigDecimal("4500.789000000000000"),
+                new BigDecimal("5000.890100000000000"),
+                new BigDecimal("5500.901200000000000"),
+                new BigDecimal("6000.012300000000000"),
+                new BigDecimal("7000.791300000000000"));
 
         SobonOrientierungswertSozialeInfrastruktur orientierungswert3 = createOrientierungswert(
-            "Test3",
-            LocalDate.parse("2019-12-01"),
-            "2019",
-            InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
-            Altersklasse.SECHSEINHALB_NEUNEINHALB,
-            new BigDecimal("1000.123400000000000"),
-            new BigDecimal("3000.345600000000000"),
-            new BigDecimal("3500.456700000000000"),
-            new BigDecimal("4000.567800000000000"),
-            new BigDecimal("4500.678900000000000"),
-            new BigDecimal("5000.789000000000000"),
-            new BigDecimal("5500.890100000000000"),
-            new BigDecimal("6000.901200000000000"),
-            new BigDecimal("6500.012300000000000"),
-            new BigDecimal("7000.123400000000000"),
-            new BigDecimal("8200.432300000000000")
-        );
+                "Test3",
+                LocalDate.parse("2019-12-01"),
+                "2019",
+                InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
+                Altersklasse.SECHSEINHALB_NEUNEINHALB,
+                new BigDecimal("1000.123400000000000"),
+                new BigDecimal("3000.345600000000000"),
+                new BigDecimal("3500.456700000000000"),
+                new BigDecimal("4000.567800000000000"),
+                new BigDecimal("4500.678900000000000"),
+                new BigDecimal("5000.789000000000000"),
+                new BigDecimal("5500.890100000000000"),
+                new BigDecimal("6000.901200000000000"),
+                new BigDecimal("6500.012300000000000"),
+                new BigDecimal("7000.123400000000000"),
+                new BigDecimal("8200.432300000000000"));
 
         this.sobonOrientierungswertSozialeInfrastrukturRepository.saveAll(
-            List.of(orientierungswert1, orientierungswert2, orientierungswert3)
-        );
+                List.of(orientierungswert1, orientierungswert2, orientierungswert3));
 
-        Optional<SobonOrientierungswertSozialeInfrastruktur> result1 =
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                orientierungswert1.getEinrichtungstyp(),
-                orientierungswert1.getFoerderartBezeichnung(),
-                "2019"
-            );
+        Optional<SobonOrientierungswertSozialeInfrastruktur> result1 = this.sobonOrientierungswertSozialeInfrastrukturRepository
+                .findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        orientierungswert1.getEinrichtungstyp(),
+                        orientierungswert1.getFoerderartBezeichnung(),
+                        "2019");
 
-        Optional<SobonOrientierungswertSozialeInfrastruktur> result2 =
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.UNSPECIFIED,
-                orientierungswert1.getFoerderartBezeichnung(),
-                orientierungswert1.getJahrBezeichnung()
-            );
+        Optional<SobonOrientierungswertSozialeInfrastruktur> result2 = this.sobonOrientierungswertSozialeInfrastrukturRepository
+                .findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.UNSPECIFIED,
+                        orientierungswert1.getFoerderartBezeichnung(),
+                        orientierungswert1.getJahrBezeichnung());
 
-        Optional<SobonOrientierungswertSozialeInfrastruktur> result4 =
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                orientierungswert1.getEinrichtungstyp(),
-                "NonexistentFoerderart",
-                orientierungswert1.getJahrBezeichnung()
-            );
+        Optional<SobonOrientierungswertSozialeInfrastruktur> result4 = this.sobonOrientierungswertSozialeInfrastrukturRepository
+                .findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        orientierungswert1.getEinrichtungstyp(),
+                        "NonexistentFoerderart",
+                        orientierungswert1.getJahrBezeichnung());
 
-        Optional<SobonOrientierungswertSozialeInfrastruktur> result6 =
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
-                orientierungswert3.getFoerderartBezeichnung(),
-                "2020"
-            );
+        Optional<SobonOrientierungswertSozialeInfrastruktur> result6 = this.sobonOrientierungswertSozialeInfrastrukturRepository
+                .findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
+                        orientierungswert3.getFoerderartBezeichnung(),
+                        "2020");
 
         Assertions.assertThrows(NoSuchElementException.class, () -> result1.get());
         Assertions.assertThrows(NoSuchElementException.class, () -> result2.get());
@@ -239,23 +223,22 @@ public class SobonOrientierungswertSozialeInfrastrukturRepositoryTest {
     }
 
     private SobonOrientierungswertSozialeInfrastruktur createOrientierungswert(
-        String foerderartBezeichnung,
-        LocalDate gueltigAb,
-        String jahrBezeichnung,
-        InfrastruktureinrichtungTyp einrichtungstyp,
-        Altersklasse altersklasse,
-        BigDecimal einwohnerJahr1nachErsterstellung,
-        BigDecimal einwohnerJahr2nachErsterstellung,
-        BigDecimal einwohnerJahr3nachErsterstellung,
-        BigDecimal einwohnerJahr4nachErsterstellung,
-        BigDecimal einwohnerJahr5nachErsterstellung,
-        BigDecimal einwohnerJahr6nachErsterstellung,
-        BigDecimal einwohnerJahr7nachErsterstellung,
-        BigDecimal einwohnerJahr8nachErsterstellung,
-        BigDecimal einwohnerJahr9nachErsterstellung,
-        BigDecimal einwohnerJahr10nachErsterstellung,
-        BigDecimal stammwertArbeitsgruppe
-    ) {
+            String foerderartBezeichnung,
+            LocalDate gueltigAb,
+            String jahrBezeichnung,
+            InfrastruktureinrichtungTyp einrichtungstyp,
+            Altersklasse altersklasse,
+            BigDecimal einwohnerJahr1nachErsterstellung,
+            BigDecimal einwohnerJahr2nachErsterstellung,
+            BigDecimal einwohnerJahr3nachErsterstellung,
+            BigDecimal einwohnerJahr4nachErsterstellung,
+            BigDecimal einwohnerJahr5nachErsterstellung,
+            BigDecimal einwohnerJahr6nachErsterstellung,
+            BigDecimal einwohnerJahr7nachErsterstellung,
+            BigDecimal einwohnerJahr8nachErsterstellung,
+            BigDecimal einwohnerJahr9nachErsterstellung,
+            BigDecimal einwohnerJahr10nachErsterstellung,
+            BigDecimal stammwertArbeitsgruppe) {
         SobonOrientierungswertSozialeInfrastruktur orientierungswert = new SobonOrientierungswertSozialeInfrastruktur();
         orientierungswert.setGueltigAb(gueltigAb);
         orientierungswert.setJahrBezeichnung(jahrBezeichnung);

@@ -14,41 +14,29 @@ import lombok.Data;
 @Data
 public class SearchQueryDto {
 
-    @NotNull
-    private String searchQuery;
+    @NotNull private String searchQuery;
 
-    @NotNull
-    private Boolean selectBauleitplanverfahren;
+    @NotNull private Boolean selectBauleitplanverfahren;
 
-    @NotNull
-    private Boolean selectBaugenehmigungsverfahren;
+    @NotNull private Boolean selectBaugenehmigungsverfahren;
 
-    @NotNull
-    private Boolean selectWeiteresVerfahren;
+    @NotNull private Boolean selectWeiteresVerfahren;
 
-    @NotNull
-    private Boolean selectBauvorhaben;
+    @NotNull private Boolean selectBauvorhaben;
 
-    @NotNull
-    private Boolean selectGrundschule;
+    @NotNull private Boolean selectGrundschule;
 
-    @NotNull
-    private Boolean selectGsNachmittagBetreuung;
+    @NotNull private Boolean selectGsNachmittagBetreuung;
 
-    @NotNull
-    private Boolean selectHausFuerKinder;
+    @NotNull private Boolean selectHausFuerKinder;
 
-    @NotNull
-    private Boolean selectKindergarten;
+    @NotNull private Boolean selectKindergarten;
 
-    @NotNull
-    private Boolean selectKinderkrippe;
+    @NotNull private Boolean selectKinderkrippe;
 
-    @NotNull
-    private Boolean selectMittelschule;
+    @NotNull private Boolean selectMittelschule;
 
-    @NotNull
-    private Boolean selectNachbarschaftstreff;
+    @NotNull private Boolean selectNachbarschaftstreff;
 
     private List<String> filterStadtbezirkNummer;
 
@@ -65,7 +53,8 @@ public class SearchQueryDto {
     private Boolean filterNurEigeneAbfragen;
 
     /**
-     * Einschränkung auf die Vorgänge, die der Nutzer laut Bearbeitungshistorie erstellt oder bearbeitet hat.
+     * Einschränkung auf die Vorgänge, die der Nutzer laut Bearbeitungshistorie erstellt oder bearbeitet
+     * hat.
      */
     private Boolean filterNurEigeneVorgaenge;
 
@@ -87,9 +76,7 @@ public class SearchQueryDto {
 
     private List<AnlassPlanung> filterAnlassPlanung;
 
-    @Positive
-    private Integer page;
+    @Positive private Integer page;
 
-    @Positive
-    private Integer pageSize;
+    @Positive private Integer pageSize;
 }

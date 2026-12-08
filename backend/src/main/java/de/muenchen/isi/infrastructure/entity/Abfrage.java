@@ -92,13 +92,13 @@ public abstract class Abfrage extends BaseEntity {
      */
     @Transient
     @GenericField(
-        name = "resultType",
-        projectable = Projectable.YES,
-        valueBridge = @ValueBridgeRef(type = ResultTypeValueBridge.class)
+            name = "resultType",
+            projectable = Projectable.YES,
+            valueBridge = @ValueBridgeRef(type = ResultTypeValueBridge.class)
     )
     @IndexingDependency(
-        reindexOnUpdate = ReindexOnUpdate.NO,
-        extraction = @ContainerExtraction(extract = ContainerExtract.NO)
+            reindexOnUpdate = ReindexOnUpdate.NO,
+            extraction = @ContainerExtraction(extract = ContainerExtract.NO)
     )
     public ResultType getResultType() {
         return ResultType.ABFRAGE;
@@ -107,8 +107,8 @@ public abstract class Abfrage extends BaseEntity {
     @KeywordField(name = "name_sort", sortable = Sortable.YES, normalizer = "lowercase")
     @FullTextField(analyzer = "isi_text_analyzer")
     @NonStandardField(
-        name = "name" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
+            name = "name" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
     )
     @Column(nullable = false, length = 70)
     private String name;
@@ -116,8 +116,8 @@ public abstract class Abfrage extends BaseEntity {
     @GenericField(name = "statusAbfrage_filter")
     @FullTextField(valueBridge = @ValueBridgeRef(type = StatusAbfrageValueBridge.class))
     @NonStandardField(
-        name = "statusAbfrage" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = StatusAbfrageSuggestionBinder.class)
+            name = "statusAbfrage" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = StatusAbfrageSuggestionBinder.class)
     )
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -160,20 +160,20 @@ public abstract class Abfrage extends BaseEntity {
      */
     @Transient
     @KeywordField(
-        name = "artAbfrage",
-        projectable = Projectable.YES,
-        searchable = Searchable.NO,
-        valueBridge = @ValueBridgeRef(type = ArtAbfrageValueBridge.class)
+            name = "artAbfrage",
+            projectable = Projectable.YES,
+            searchable = Searchable.NO,
+            valueBridge = @ValueBridgeRef(type = ArtAbfrageValueBridge.class)
     )
     @IndexingDependency(
-        reindexOnUpdate = ReindexOnUpdate.NO,
-        extraction = @ContainerExtraction(extract = ContainerExtract.NO)
+            reindexOnUpdate = ReindexOnUpdate.NO,
+            extraction = @ContainerExtraction(extract = ContainerExtract.NO)
     )
     public ArtAbfrage getArtAbfrage() {
         final var discriminatorValue = this.getClass().getAnnotation(DiscriminatorValue.class);
         return ObjectUtils.isEmpty(discriminatorValue)
-            ? null
-            : EnumUtils.getEnum(ArtAbfrage.class, discriminatorValue.value());
+                ? null
+                : EnumUtils.getEnum(ArtAbfrage.class, discriminatorValue.value());
     }
 
     @Column(length = 8000)
@@ -181,13 +181,14 @@ public abstract class Abfrage extends BaseEntity {
 
     @ElementCollection
     @CollectionTable(
-        indexes = { @Index(name = "abfrage_bearbeitungshistorie_abfrage_id_index", columnList = "abfrage_id") }
+            indexes = { @Index(name = "abfrage_bearbeitungshistorie_abfrage_id_index", columnList = "abfrage_id") }
     )
     @OrderBy("zeitpunkt asc")
     private List<Bearbeitungshistorie> bearbeitungshistorie = new ArrayList<>();
 
     /**
-     * Virtuelles Feld für Hibernate Search mit den Emailadressen aller Personen aus der Bearbeitungshistorie.
+     * Virtuelles Feld für Hibernate Search mit den Emailadressen aller Personen aus der
+     * Bearbeitungshistorie.
      *
      * @return die Emailadressen in Kleinbuchstaben.
      */

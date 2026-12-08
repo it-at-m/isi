@@ -46,26 +46,25 @@ public class BaurateController {
     @Transactional(readOnly = true)
     @Operation(summary = "Ermittelt die Bauraten auf Basis der Stammdaten für idealtypische Bauraten")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK"),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT FOUND -> Es konnten keine Bauraten ermittelt werden, da keine idealtypischen Bauraten für die gegebenen Parameter existieren.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK"),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT FOUND -> Es konnten keine Bauraten ermittelt werden, da keine idealtypischen Bauraten für die gegebenen Parameter existieren.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DETERMINE_BAURATEN.name())")
     public ResponseEntity<List<BaurateDto>> determineBauraten(
-        @RequestParam @NotNull @Min(0) @Max(BaurateService.MAX_REALISIERUNGSBEGINN) final Integer realisierungsbeginn,
-        @RequestParam(required = false) @Min(0) final Long wohneinheiten,
-        @RequestParam(required = false) @Min(0) final BigDecimal geschossflaecheWohnen
-    ) throws EntityNotFoundException {
+            @RequestParam @NotNull @Min(0) @Max(BaurateService.MAX_REALISIERUNGSBEGINN) final Integer realisierungsbeginn,
+            @RequestParam(required = false) @Min(0) final Long wohneinheiten,
+            @RequestParam(required = false) @Min(0) final BigDecimal geschossflaecheWohnen) throws EntityNotFoundException {
         final List<BaurateDto> baurateDtoList = this.baurateService
-            .determineBauraten(realisierungsbeginn, wohneinheiten, geschossflaecheWohnen)
-            .stream()
-            .map(this.baurateApiMapper::model2Dto)
-            .collect(Collectors.toList());
+                .determineBauraten(realisierungsbeginn, wohneinheiten, geschossflaecheWohnen)
+                .stream()
+                .map(this.baurateApiMapper::model2Dto)
+                .collect(Collectors.toList());
         return ResponseEntity.ok(baurateDtoList);
     }
 }

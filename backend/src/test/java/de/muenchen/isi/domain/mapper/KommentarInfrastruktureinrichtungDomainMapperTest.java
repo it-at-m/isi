@@ -28,15 +28,14 @@ class KommentarInfrastruktureinrichtungDomainMapperTest {
     @Mock
     private InfrastruktureinrichtungRepository infrastruktureinrichtungRepository;
 
-    private final KommentarInfrastruktureinrichtungDomainMapper kommentarInfrastruktureinrichtungDomainMapper =
-        new KommentarInfrastruktureinrichtungDomainMapperImpl();
+    private final KommentarInfrastruktureinrichtungDomainMapper kommentarInfrastruktureinrichtungDomainMapper = new KommentarInfrastruktureinrichtungDomainMapperImpl();
 
     @BeforeEach
     public void beforeEach() throws NoSuchFieldException, IllegalAccessException {
         Field field = kommentarInfrastruktureinrichtungDomainMapper
-            .getClass()
-            .getSuperclass()
-            .getDeclaredField("infrastruktureinrichtungRepository");
+                .getClass()
+                .getSuperclass()
+                .getDeclaredField("infrastruktureinrichtungRepository");
         field.setAccessible(true);
         field.set(kommentarInfrastruktureinrichtungDomainMapper, infrastruktureinrichtungRepository);
         Mockito.reset(this.infrastruktureinrichtungRepository);
@@ -64,8 +63,7 @@ class KommentarInfrastruktureinrichtungDomainMapperTest {
 
         Mockito.when(this.infrastruktureinrichtungRepository.existsById(uuidInfrastruktureinrichtung)).thenReturn(true);
         Mockito.when(this.infrastruktureinrichtungRepository.getReferenceById(uuidInfrastruktureinrichtung)).thenReturn(
-            infrastruktureinrichtung
-        );
+                infrastruktureinrichtung);
 
         kommentarInfrastruktureinrichtungDomainMapper.afterMappingModel2Entity(kommentarModel, kommentar);
 
@@ -73,28 +71,22 @@ class KommentarInfrastruktureinrichtungDomainMapperTest {
         assertThat(kommentar.getInfrastruktureinrichtung(), is(infrastruktureinrichtung));
 
         Mockito.verify(this.infrastruktureinrichtungRepository, Mockito.times(1)).existsById(
-            uuidInfrastruktureinrichtung
-        );
+                uuidInfrastruktureinrichtung);
         Mockito.verify(this.infrastruktureinrichtungRepository, Mockito.times(1)).getReferenceById(
-            uuidInfrastruktureinrichtung
-        );
+                uuidInfrastruktureinrichtung);
         Mockito.verify(this.infrastruktureinrichtungRepository, Mockito.times(0)).findById(
-            uuidInfrastruktureinrichtung
-        );
+                uuidInfrastruktureinrichtung);
         Mockito.reset(this.infrastruktureinrichtungRepository);
 
         Mockito.when(this.infrastruktureinrichtungRepository.existsById(uuidInfrastruktureinrichtung)).thenReturn(
-            false
-        );
+                false);
 
         final var finalKommentar = new Kommentar();
         final var finalKommentarModel = kommentarModel;
-        final var exception = assertThrows(EntityNotFoundException.class, () ->
-            kommentarInfrastruktureinrichtungDomainMapper.afterMappingModel2Entity(finalKommentarModel, finalKommentar)
-        );
+        final var exception = assertThrows(EntityNotFoundException.class,
+                () -> kommentarInfrastruktureinrichtungDomainMapper.afterMappingModel2Entity(finalKommentarModel, finalKommentar));
         assertThat(exception.getMessage(), is("Infrastruktureinrichtung für den Kommentar nicht gefunden"));
         Mockito.verify(this.infrastruktureinrichtungRepository, Mockito.times(0)).getReferenceById(
-            uuidInfrastruktureinrichtung
-        );
+                uuidInfrastruktureinrichtung);
     }
 }

@@ -57,181 +57,179 @@ public class PointFeatureService {
     private final ArcgisRestClient arcgisRestClient;
 
     /**
-     * Ermittelt die Stadtbezirke welche sich mit der im Parameter gegebenen Punktkoordinate überschneiden.
+     * Ermittelt die Stadtbezirke welche sich mit der im Parameter gegebenen Punktkoordinate
+     * überschneiden.
      *
      * @param pointGeometry
      * @return die gefundenen Stadtbezirke
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<StadtbezirkModel>> getStadtbezirke(
-        final PointGeometryModel pointGeometry
-    ) throws FeatureRequestFailedException {
+            final PointGeometryModel pointGeometry) throws FeatureRequestFailedException {
         final var point = geometryOperationService.createPoint(pointGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.STADTBEZIRKE,
-            point,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Stadtbezirk>>>>() {}
-        );
+                FeatureServerLayer.STADTBEZIRKE,
+                point,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Stadtbezirk>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::stadtbezirkEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::stadtbezirkEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<StadtbezirkModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
     }
 
     /**
-     * Ermittelt die Gemarkungen welche sich mit der im Parameter gegebenen Punktkoordinate überschneiden.
+     * Ermittelt die Gemarkungen welche sich mit der im Parameter gegebenen Punktkoordinate
+     * überschneiden.
      *
      * @param pointGeometry
      * @return die gefundenen Gemarkungen
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<GemarkungModel>> getGemarkungen(final PointGeometryModel pointGeometry)
-        throws FeatureRequestFailedException {
+            throws FeatureRequestFailedException {
         final var point = geometryOperationService.createPoint(pointGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.GEMARKUNG,
-            point,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Gemarkung>>>>() {}
-        );
+                FeatureServerLayer.GEMARKUNG,
+                point,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Gemarkung>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::gemarkungEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::gemarkungEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<GemarkungModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
     }
 
     /**
-     * Ermittelt die Flurstücke welche sich mit der im Parameter gegebenen Punktkoordinate überschneiden.
+     * Ermittelt die Flurstücke welche sich mit der im Parameter gegebenen Punktkoordinate
+     * überschneiden.
      *
      * @param pointGeometry
      * @return die gefundenen Flurstücke
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<FlurstueckModel>> getFlurstuecke(final PointGeometryModel pointGeometry)
-        throws FeatureRequestFailedException {
+            throws FeatureRequestFailedException {
         final var point = geometryOperationService.createPoint(pointGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.FLURSTUECKE,
-            point,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {}
-        );
+                FeatureServerLayer.FLURSTUECKE,
+                point,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::flurstueckEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::flurstueckEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<FlurstueckModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
     }
 
     /**
-     * Ermittelt die Bezirksteile welche sich mit der im Parameter gegebenen Punktkoordinate überschneiden.
+     * Ermittelt die Bezirksteile welche sich mit der im Parameter gegebenen Punktkoordinate
+     * überschneiden.
      *
      * @param pointGeometry
      * @return die gefundenen Bezirksteile
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<BezirksteilModel>> getBezirksteile(
-        final PointGeometryModel pointGeometry
-    ) throws FeatureRequestFailedException {
+            final PointGeometryModel pointGeometry) throws FeatureRequestFailedException {
         final var point = geometryOperationService.createPoint(pointGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.BEZIRKSTEILE,
-            point,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Bezirksteil>>>>() {}
-        );
+                FeatureServerLayer.BEZIRKSTEILE,
+                point,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Bezirksteil>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::bezirksteilEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::bezirksteilEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<BezirksteilModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
     }
 
     /**
-     * Ermittelt die Grundschulsprengel welche sich mit der im Parameter gegebenen Punktkoordinate überschneiden.
+     * Ermittelt die Grundschulsprengel welche sich mit der im Parameter gegebenen Punktkoordinate
+     * überschneiden.
      *
      * @param pointGeometry
      * @return die gefundenen Grundschulsprengel
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<GrundschulsprengelModel>> getGrundschulsprengel(
-        final PointGeometryModel pointGeometry
-    ) throws FeatureRequestFailedException {
+            final PointGeometryModel pointGeometry) throws FeatureRequestFailedException {
         final var point = geometryOperationService.createPoint(pointGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.SCHULSPRENGEL,
-            point,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Grundschulsprengel>>>>() {}
-        );
+                FeatureServerLayer.SCHULSPRENGEL,
+                point,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Grundschulsprengel>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::grundschulsprengelEntity2Model)
-            .filter(
-                grundschulsprengel ->
-                    grundschulsprengel.getProperties().getEbene() == SchoolType.GRUNDSCHULSPRENGEL.getLevel()
-            )
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::grundschulsprengelEntity2Model)
+                .filter(
+                        grundschulsprengel -> grundschulsprengel.getProperties().getEbene() == SchoolType.GRUNDSCHULSPRENGEL.getLevel())
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<GrundschulsprengelModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
     }
 
     /**
-     * Ermittelt die Mittelschulsprengel welche sich mit der im Parameter gegebenen Punktkoordinate überschneiden.
+     * Ermittelt die Mittelschulsprengel welche sich mit der im Parameter gegebenen Punktkoordinate
+     * überschneiden.
      *
      * @param pointGeometry
      * @return die gefundenen Mittelschulsprengel
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<MittelschulsprengelModel>> getMittelschulsprengel(
-        final PointGeometryModel pointGeometry
-    ) throws FeatureRequestFailedException {
+            final PointGeometryModel pointGeometry) throws FeatureRequestFailedException {
         final var point = geometryOperationService.createPoint(pointGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.SCHULSPRENGEL,
-            point,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Mittelschulsprengel>>>>() {}
-        );
+                FeatureServerLayer.SCHULSPRENGEL,
+                point,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Mittelschulsprengel>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::mittelschulsprengelEntity2Model)
-            .filter(
-                mittelschulsprengel ->
-                    mittelschulsprengel.getProperties().getEbene() == SchoolType.MITTELSCHULSPRENGEL.getLevel()
-            )
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::mittelschulsprengelEntity2Model)
+                .filter(
+                        mittelschulsprengel -> mittelschulsprengel.getProperties().getEbene() == SchoolType.MITTELSCHULSPRENGEL.getLevel())
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<MittelschulsprengelModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
     }
 
     /**
-     * Ermittelt die Kitaplanungsbereiche welche sich mit der im Parameter gegebenen Punktkoordinate überschneiden.
+     * Ermittelt die Kitaplanungsbereiche welche sich mit der im Parameter gegebenen Punktkoordinate
+     * überschneiden.
      *
      * @param pointGeometry
      * @return die gefundenen Kitaplanungsbereiche
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<KitaplanungsbereichModel>> getKitaplanungsbereiche(
-        final PointGeometryModel pointGeometry
-    ) throws FeatureRequestFailedException {
+            final PointGeometryModel pointGeometry) throws FeatureRequestFailedException {
         final var point = geometryOperationService.createPoint(pointGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.KITAPLANUNGSBEREICHE,
-            point,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Kitaplanungsbereich>>>>() {}
-        );
+                FeatureServerLayer.KITAPLANUNGSBEREICHE,
+                point,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Kitaplanungsbereich>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::kitaplanungsbereichEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::kitaplanungsbereichEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<KitaplanungsbereichModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
@@ -245,17 +243,17 @@ public class PointFeatureService {
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<ViertelModel>> getViertel(final PointGeometryModel pointGeometry)
-        throws FeatureRequestFailedException {
+            throws FeatureRequestFailedException {
         final var point = geometryOperationService.createPoint(pointGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.VIERTEL,
-            point,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Viertel>>>>() {}
-        );
+                FeatureServerLayer.VIERTEL,
+                point,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Viertel>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::viertelEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::viertelEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<ViertelModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
@@ -269,42 +267,42 @@ public class PointFeatureService {
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<BaublockModel>> getBaubloecke(final PointGeometryModel pointGeometry)
-        throws FeatureRequestFailedException {
+            throws FeatureRequestFailedException {
         final var point = geometryOperationService.createPoint(pointGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.BAUBLOECKE,
-            point,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Baublock>>>>() {}
-        );
+                FeatureServerLayer.BAUBLOECKE,
+                point,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Baublock>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::baublockEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::baublockEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<BaublockModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
     }
 
     /**
-     * Ermittelt die Bebauungsplan-Umgriffe welche sich mit der im Parameter gegebenen Punktkoordinate überschneiden.
+     * Ermittelt die Bebauungsplan-Umgriffe welche sich mit der im Parameter gegebenen Punktkoordinate
+     * überschneiden.
      *
      * @param pointGeometry
      * @return die gefundenen Bebauungsplan-Umgriffe
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<BebauungsplanUmgriffModel>> getBebauungsplaene(
-        final PointGeometryModel pointGeometry
-    ) throws FeatureRequestFailedException {
+            final PointGeometryModel pointGeometry) throws FeatureRequestFailedException {
         final var point = geometryOperationService.createPoint(pointGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.BEBAUUNGSPLAN_UMGRIFF,
-            point,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<BebauungsplanUmgriff>>>>() {}
-        );
+                FeatureServerLayer.BEBAUUNGSPLAN_UMGRIFF,
+                point,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<BebauungsplanUmgriff>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::bebauungsplanUmgriffEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::bebauungsplanUmgriffEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<BebauungsplanUmgriffModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
@@ -313,27 +311,27 @@ public class PointFeatureService {
     /**
      * Zum Ausführen des Request an den Geoserver.
      *
-     * @param layer                  der Layer im FeatureServer in dem sich das Feature befindet
-     * @param point                  mit dem sich die Feature überschneiden sollen
-     * @param typeRef                definiert die Datenstruktur welche vom Geoserver erwartet und von dieser Methode zurückgegeben wird
+     * @param layer der Layer im FeatureServer in dem sich das Feature befindet
+     * @param point mit dem sich die Feature überschneiden sollen
+     * @param typeRef definiert die Datenstruktur welche vom Geoserver erwartet und von dieser Methode
+     *            zurückgegeben wird
      * @param <TYPE_WITH_ATTRIBUTES> als konkrete Ausprägung der erwarteten Feature-Datenstruktur.
      * @return die gefundenen Feature.
      * @throws FeatureRequestFailedException
      */
     protected <TYPE_WITH_ATTRIBUTES> Set<Feature<TYPE_WITH_ATTRIBUTES>> extractFeature(
-        final FeatureServerLayer layer,
-        final Point point,
-        final ParameterizedTypeReference<LayerResponse<Layer<Feature<TYPE_WITH_ATTRIBUTES>>>> typeRef
-    ) throws FeatureRequestFailedException {
+            final FeatureServerLayer layer,
+            final Point point,
+            final ParameterizedTypeReference<LayerResponse<Layer<Feature<TYPE_WITH_ATTRIBUTES>>>> typeRef) throws FeatureRequestFailedException {
         Set<Feature<TYPE_WITH_ATTRIBUTES>> feature = new HashSet<>();
         try {
             final var response = arcgisRestClient.getFeatureData(layer, SpatialRelation.INTERSECTS, point, typeRef);
             final var featureResponse = response
-                .getLayers()
-                .stream()
-                .map(Layer::getFeatures)
-                .flatMap(Collection::stream)
-                .collect(Collectors.toSet());
+                    .getLayers()
+                    .stream()
+                    .map(Layer::getFeatures)
+                    .flatMap(Collection::stream)
+                    .collect(Collectors.toSet());
             feature.addAll(featureResponse);
         } catch (ArcgisNonRequestException | ClientRequestException | ClientNonRequestException exception) {
             final var message = "Die Ermittlung der Feature für eine Punktkoordinate ist fehlgeschlagen.";

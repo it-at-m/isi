@@ -11,9 +11,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class VerortungMultiPolygonDto extends VerortungDto {
 
-    @Valid
-    @NotNull
-    private MultiPolygonGeometryDto multiPolygon;
+    @Valid @NotNull private MultiPolygonGeometryDto multiPolygon;
 
     private PointGeometryDto centroid;
 

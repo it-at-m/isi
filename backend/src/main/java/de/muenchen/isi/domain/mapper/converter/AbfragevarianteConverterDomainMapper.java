@@ -9,12 +9,18 @@ import de.muenchen.isi.domain.model.AbfragevarianteBaugenehmigungsverfahrenModel
 import de.muenchen.isi.domain.model.AbfragevarianteBauleitplanverfahrenModel;
 import de.muenchen.isi.domain.model.AbfragevarianteWeiteresVerfahrenModel;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.ArtAbfrage;
-import org.mapstruct.*;
+import org.mapstruct.AfterMapping;
+import org.mapstruct.InheritConfiguration;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(config = AbfrageConverterMapperConfig.class, uses = { BauabschnittDomainMapper.class })
 public interface AbfragevarianteConverterDomainMapper {
     /**
-     * Die Methode führt die Konvertierung einer {@link AbfragevarianteWeiteresVerfahrenModel} Abfrage in eine {@link AbfragevarianteBauleitplanverfahrenModel} Abfragevariante durch
+     * Die Methode führt die Konvertierung einer {@link AbfragevarianteWeiteresVerfahrenModel} Abfrage
+     * in eine {@link AbfragevarianteBauleitplanverfahrenModel} Abfragevariante durch
+     *
      * @param abfragevarianteWeiteresVerfahrenModel {link AbfragevarianteWeiteresVerfahrenModel}
      * @return {link AbfragevarianteBauleitplanverfahrenModel}
      */
@@ -42,25 +48,26 @@ public interface AbfragevarianteConverterDomainMapper {
     @Mapping(target = "ausgeloesterBedarfMitversorgungInBestEinrichtungenNachAusbauSchule", ignore = true)
     @InheritConfiguration(name = "ignoreCommonFields") // MapStruct generiert keinen Code für die AbfrageDto Attribute in diesem Mapper
     AbfragevarianteBauleitplanverfahrenModel convertAbfragevarianteWeiteresVerfahrenModel2AbfragevarianteBauleitplanverfahrenModel(
-        final AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel
-    );
+            final AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel);
 
     /**
-     * Die Methode führt weiterführende Mapping Aktionen nach dem Standard-Mapping von convertAbfragevarianteWeiteresVerfahrenModel2AbfragevarianteBauleitplanverfahrenModel durch
+     * Die Methode führt weiterführende Mapping Aktionen nach dem Standard-Mapping von
+     * convertAbfragevarianteWeiteresVerfahrenModel2AbfragevarianteBauleitplanverfahrenModel durch
      *
      * @param abfragevarianteWeiteresVerfahrenModel {@link AbfragevarianteWeiteresVerfahrenModel}.
      * @param abfragevarianteBauleitplanverfahrenModel {@link AbfragevarianteBauleitplanverfahrenModel}.
      */
     @AfterMapping
     default void afterMapping(
-        final AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel,
-        @MappingTarget final AbfragevarianteBauleitplanverfahrenModel abfragevarianteBauleitplanverfahrenModel
-    ) {
+            final AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel,
+            @MappingTarget final AbfragevarianteBauleitplanverfahrenModel abfragevarianteBauleitplanverfahrenModel) {
         abfragevarianteBauleitplanverfahrenModel.setArtAbfragevariante(ArtAbfrage.BAULEITPLANVERFAHREN);
     }
 
     /**
-     * Die Methode führt die Konvertierung einer {@link AbfragevarianteWeiteresVerfahrenModel} Abfrage in eine {@link AbfragevarianteBaugenehmigungsverfahrenModel} Abfragevariante durch
+     * Die Methode führt die Konvertierung einer {@link AbfragevarianteWeiteresVerfahrenModel} Abfrage
+     * in eine {@link AbfragevarianteBaugenehmigungsverfahrenModel} Abfragevariante durch
+     *
      * @param abfragevarianteWeiteresVerfahrenModel {link AbfragevarianteWeiteresVerfahrenModel}
      * @return {link AbfragevarianteBaugenehmigungsverfahrenModel}
      */
@@ -88,25 +95,27 @@ public interface AbfragevarianteConverterDomainMapper {
     @Mapping(target = "ausgeloesterBedarfMitversorgungInBestEinrichtungenNachAusbauSchule", ignore = true)
     @InheritConfiguration(name = "ignoreCommonFields") // MapStruct generiert keinen Code für die AbfrageDto Attribute in diesem Mapper
     AbfragevarianteBaugenehmigungsverfahrenModel convertAbfragevarianteWeiteresVerfahrenModel2AbfragevarianteBaugenehmigungsverfahrenModel(
-        final AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel
-    );
+            final AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel);
 
     /**
-     * Die Methode führt weiterführende Mapping Aktionen nach dem Standard-Mapping von convertAbfragevarianteWeiteresVerfahrenModel2AbfragevarianteBaugenehmigungsverfahrenModel durch
+     * Die Methode führt weiterführende Mapping Aktionen nach dem Standard-Mapping von
+     * convertAbfragevarianteWeiteresVerfahrenModel2AbfragevarianteBaugenehmigungsverfahrenModel durch
      *
      * @param abfragevarianteWeiteresVerfahrenModel {@link AbfragevarianteWeiteresVerfahrenModel}.
-     * @param abfragevarianteBaugenehmigungsverfahrenModel {@link AbfragevarianteBaugenehmigungsverfahrenModel}.
+     * @param abfragevarianteBaugenehmigungsverfahrenModel
+     *            {@link AbfragevarianteBaugenehmigungsverfahrenModel}.
      */
     @AfterMapping
     default void afterMapping(
-        final AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel,
-        @MappingTarget final AbfragevarianteBaugenehmigungsverfahrenModel abfragevarianteBaugenehmigungsverfahrenModel
-    ) {
+            final AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel,
+            @MappingTarget final AbfragevarianteBaugenehmigungsverfahrenModel abfragevarianteBaugenehmigungsverfahrenModel) {
         abfragevarianteBaugenehmigungsverfahrenModel.setArtAbfragevariante(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
     }
 
     /**
-     * Die Methode führt die Konvertierung einer {@link AbfragevarianteBauleitplanverfahrenModel} Abfrage in eine {@link AbfragevarianteBaugenehmigungsverfahrenModel} Abfragevariante durch
+     * Die Methode führt die Konvertierung einer {@link AbfragevarianteBauleitplanverfahrenModel}
+     * Abfrage in eine {@link AbfragevarianteBaugenehmigungsverfahrenModel} Abfragevariante durch
+     *
      * @param abfragevarianteBauleitplanverfahrenModel {link AbfragevarianteBauleitplanverfahrenModel}
      * @return {link AbfragevarianteBaugenehmigungsverfahrenModel}
      */
@@ -138,20 +147,21 @@ public interface AbfragevarianteConverterDomainMapper {
     @Mapping(target = "ausgeloesterBedarfMitversorgungInBestEinrichtungenNachAusbauSchule", ignore = true)
     @InheritConfiguration(name = "ignoreCommonFields") // MapStruct generiert keinen Code für die AbfrageDto Attribute in diesem Mapper
     AbfragevarianteBaugenehmigungsverfahrenModel convertAbfragevarianteBauleitplanverfahrenModel2AbfragevarianteBaugenehmigungsverfahrenModel(
-        final AbfragevarianteBauleitplanverfahrenModel abfragevarianteBauleitplanverfahrenModel
-    );
+            final AbfragevarianteBauleitplanverfahrenModel abfragevarianteBauleitplanverfahrenModel);
 
     /**
-     * Die Methode führt weiterführende Mapping Aktionen nach dem Standard-Mapping von convertAbfragevarianteBauleitplanverfahrenModel2AbfragevarianteBaugenehmigungsverfahrenModel durch
+     * Die Methode führt weiterführende Mapping Aktionen nach dem Standard-Mapping von
+     * convertAbfragevarianteBauleitplanverfahrenModel2AbfragevarianteBaugenehmigungsverfahrenModel
+     * durch
      *
      * @param abfragevarianteBauleitplanverfahrenModel {@link AbfragevarianteBauleitplanverfahrenModel}.
-     * @param abfragevarianteBaugenehmigungsverfahrenModel {@link AbfragevarianteBaugenehmigungsverfahrenModel}.
+     * @param abfragevarianteBaugenehmigungsverfahrenModel
+     *            {@link AbfragevarianteBaugenehmigungsverfahrenModel}.
      */
     @AfterMapping
     default void afterMapping(
-        final AbfragevarianteBauleitplanverfahrenModel abfragevarianteBauleitplanverfahrenModel,
-        @MappingTarget final AbfragevarianteBaugenehmigungsverfahrenModel abfragevarianteBaugenehmigungsverfahrenModel
-    ) {
+            final AbfragevarianteBauleitplanverfahrenModel abfragevarianteBauleitplanverfahrenModel,
+            @MappingTarget final AbfragevarianteBaugenehmigungsverfahrenModel abfragevarianteBaugenehmigungsverfahrenModel) {
         abfragevarianteBaugenehmigungsverfahrenModel.setArtAbfragevariante(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
     }
 }

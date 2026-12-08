@@ -32,56 +32,46 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(ClientRequestException.class)
     public ResponseEntity<Object> handleClientRequestException(final ClientRequestException ex) {
         final var httpStatus = HttpStatus.INTERNAL_SERVER_ERROR;
-        final var errorResponseDto =
-            this.createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionName(
+        final var errorResponseDto = this.createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionName(
                 ex,
                 httpStatus.value(),
-                List.of(ex.getMessage())
-            );
+                List.of(ex.getMessage()));
         return ResponseEntity.status(httpStatus).body(errorResponseDto);
     }
 
     @ExceptionHandler(ClientNonRequestException.class)
     public ResponseEntity<Object> handleClientNonRequestException(final ClientNonRequestException ex) {
         final var httpStatus = HttpStatus.INTERNAL_SERVER_ERROR;
-        final var errorResponseDto =
-            this.createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionName(
+        final var errorResponseDto = this.createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionName(
                 ex,
                 httpStatus.value(),
-                List.of(ex.getMessage())
-            );
+                List.of(ex.getMessage()));
         return ResponseEntity.status(httpStatus).body(errorResponseDto);
     }
 
     @ExceptionHandler(EtlInterfaceResponseException.class)
     public ResponseEntity<Object> handleEtlInterfaceResponseException(final EtlInterfaceResponseException ex) {
         final var httpStatus = HttpStatus.INTERNAL_SERVER_ERROR;
-        final var errorResponseDto =
-            this.createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionName(
+        final var errorResponseDto = this.createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionName(
                 ex,
                 httpStatus.value(),
-                List.of(ex.getMessage())
-            );
+                List.of(ex.getMessage()));
         return ResponseEntity.status(httpStatus).body(errorResponseDto);
     }
 
     protected InformationResponseDto createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionName(
-        final Exception ex,
-        final int httpStatus,
-        final List<String> messages
-    ) {
-        final var errorResponseDto =
-            this.createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionName(ex);
+            final Exception ex,
+            final int httpStatus,
+            final List<String> messages) {
+        final var errorResponseDto = this.createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionName(ex);
         errorResponseDto.setHttpStatus(
-            httpStatus == HttpStatus.INTERNAL_SERVER_ERROR.value() ? CUSTOM_INTERNAL_SERVER_ERROR : httpStatus
-        );
+                httpStatus == HttpStatus.INTERNAL_SERVER_ERROR.value() ? CUSTOM_INTERNAL_SERVER_ERROR : httpStatus);
         errorResponseDto.setMessages(messages);
         return errorResponseDto;
     }
 
     protected InformationResponseDto createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionName(
-        final Exception ex
-    ) {
+            final Exception ex) {
         final var span = this.tracer.currentSpan();
         final var errorResponseDto = new InformationResponseDto();
         errorResponseDto.setType(InformationResponseType.ERROR);

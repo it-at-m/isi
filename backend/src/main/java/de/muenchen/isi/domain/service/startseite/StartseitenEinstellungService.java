@@ -13,10 +13,12 @@ import org.hibernate.search.engine.search.sort.dsl.SortOrder;
 import org.springframework.stereotype.Service;
 
 /**
- * Verwaltet die persönlichen Voreinstellungen eines Nutzers für die Startseite, d.h. für den Bereich
+ * Verwaltet die persönlichen Voreinstellungen eines Nutzers für die Startseite, d.h. für den
+ * Bereich
  * "Meine Vorgänge" und den beim Laden der Anwendung vorbelegten Standard-Filter der Übersicht.
  * <p>
- * Die Einstellungen sind ein Attribut des {@link de.muenchen.isi.infrastructure.entity.benutzer.Benutzer}
+ * Die Einstellungen sind ein Attribut des
+ * {@link de.muenchen.isi.infrastructure.entity.benutzer.Benutzer}
  * und werden dort als JSON gehalten.
  */
 @Service
@@ -30,8 +32,7 @@ public class StartseitenEinstellungService {
 
     static final SortOrder DEFAULT_SORT_ORDER = SortOrder.DESC;
 
-    static final String FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT =
-        "Sie müssen authentifiziert sein, um die Startseiteneinstellungen zu verwenden";
+    static final String FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT = "Sie müssen authentifiziert sein, um die Startseiteneinstellungen zu verwenden";
 
     private final BenutzerDomainMapper benutzerDomainMapper;
 
@@ -40,16 +41,17 @@ public class StartseitenEinstellungService {
     /**
      * Gibt die Startseiteneinstellungen des authentifizierten Nutzers zurück.
      * <p>
-     * Existiert noch kein Datensatz, so werden die Standardeinstellungen zurückgegeben, ohne sie zu persistieren.
+     * Existiert noch kein Datensatz, so werden die Standardeinstellungen zurückgegeben, ohne sie zu
+     * persistieren.
      *
      * @return die Startseiteneinstellungen des authentifizierten Nutzers.
      * @throws UserRoleNotAllowedException falls der Nutzer nicht authentifiziert ist.
      */
     public StartseitenEinstellungModel getStartseitenEinstellung() throws UserRoleNotAllowedException {
         return benutzerService
-            .findBenutzer(FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT)
-            .map(benutzer -> benutzerDomainMapper.entity2Model(benutzer.getStartseitenEinstellung()))
-            .orElseGet(StartseitenEinstellungService::createDefaultModel);
+                .findBenutzer(FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT)
+                .map(benutzer -> benutzerDomainMapper.entity2Model(benutzer.getStartseitenEinstellung()))
+                .orElseGet(StartseitenEinstellungService::createDefaultModel);
     }
 
     /**
@@ -63,7 +65,7 @@ public class StartseitenEinstellungService {
      * @throws OptimisticLockingException falls bereits eine neuere Version der Entität gespeichert ist.
      */
     public StartseitenEinstellungModel save(final StartseitenEinstellungModel startseitenEinstellungModel)
-        throws UserRoleNotAllowedException, OptimisticLockingException {
+            throws UserRoleNotAllowedException, OptimisticLockingException {
         final var benutzer = benutzerService.getOrCreateBenutzer(FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT);
         benutzer.setStartseitenEinstellung(benutzerDomainMapper.model2Entity(startseitenEinstellungModel));
         final var gespeichert = benutzerService.save(benutzer);

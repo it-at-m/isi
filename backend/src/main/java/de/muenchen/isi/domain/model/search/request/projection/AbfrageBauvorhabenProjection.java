@@ -8,6 +8,7 @@ import de.muenchen.isi.infrastructure.entity.enums.lookup.Verfahrensstand;
  */
 public interface AbfrageBauvorhabenProjection {
     VerortungMultiPolygon verortung();
+
     Verfahrensstand verfahrensstand();
 
     default Verfahrensstand getVerfahrensstand() {

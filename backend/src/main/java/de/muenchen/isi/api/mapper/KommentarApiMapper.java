@@ -17,5 +17,5 @@ public interface KommentarApiMapper {
     KommentarInfrastruktureinrichtungDto model2Dto(final KommentarInfrastruktureinrichtungModel model);
 
     KommentarInfrastruktureinrichtungModel dto2Model(final KommentarInfrastruktureinrichtungDto dto)
-        throws EntityNotFoundException;
+            throws EntityNotFoundException;
 }

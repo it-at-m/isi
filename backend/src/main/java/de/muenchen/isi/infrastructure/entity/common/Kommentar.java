@@ -30,10 +30,10 @@ import lombok.ToString;
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 @Table(
-    indexes = {
-        @Index(name = "kommentar_bauvorhaben_id_index", columnList = "bauvorhaben_id"),
-        @Index(name = "kommentar_infrastruktureinrichtung_id_index", columnList = "infrastruktureinrichtung_id"),
-    }
+        indexes = {
+                @Index(name = "kommentar_bauvorhaben_id_index", columnList = "bauvorhaben_id"),
+                @Index(name = "kommentar_infrastruktureinrichtung_id_index", columnList = "infrastruktureinrichtung_id"),
+        }
 )
 public class Kommentar extends BaseEntity {
 
@@ -56,13 +56,15 @@ public class Kommentar extends BaseEntity {
     private List<Dokument> dokumente;
 
     @Embedded
-    @AttributeOverrides({
-        @AttributeOverride(name = "name", column = @Column(name = "bearbeitende_person_name")),
-        @AttributeOverride(name = "email", column = @Column(name = "bearbeitende_person_email")),
-        @AttributeOverride(
-            name = "organisationseinheit",
-            column = @Column(name = "bearbeitende_person_organisationseinheit")
-        ),
-    })
+    @AttributeOverrides(
+        {
+                @AttributeOverride(name = "name", column = @Column(name = "bearbeitende_person_name")),
+                @AttributeOverride(name = "email", column = @Column(name = "bearbeitende_person_email")),
+                @AttributeOverride(
+                        name = "organisationseinheit",
+                        column = @Column(name = "bearbeitende_person_organisationseinheit")
+                ),
+        }
+    )
     private BearbeitendePerson bearbeitendePerson;
 }

@@ -27,33 +27,35 @@ public class PlanungsursaechlicheWohneinheitenService {
 
     /**
      * Errechnet planungsursächliche Wohneinheiten pro Förderart und Jahr.
-     * Dafür werden entweder bevorzugt die Anzahl der Wohneinheiten oder die Geschossflächen von Bauraten herangezogen.
-     * Hat eine Baurate nur die Geschossfläche, wird sie entsprechend der städtebaulichen Orientierungswerte in Wohneinheiten umgerechnet.
-     * Die Fördermixe aller Bauraten werden vor der Berechnung umgelegt, siehe {@link FoerdermixUmlageService}.
+     * Dafür werden entweder bevorzugt die Anzahl der Wohneinheiten oder die Geschossflächen von
+     * Bauraten herangezogen.
+     * Hat eine Baurate nur die Geschossfläche, wird sie entsprechend der städtebaulichen
+     * Orientierungswerte in Wohneinheiten umgerechnet.
+     * Die Fördermixe aller Bauraten werden vor der Berechnung umgelegt, siehe
+     * {@link FoerdermixUmlageService}.
      *
-     * @param bauabschnitte Eine List von {@link BauabschnittModel}, aus denen die {@link BaurateModel} extrahiert werden.
+     * @param bauabschnitte Eine List von {@link BauabschnittModel}, aus denen die {@link BaurateModel}
+     *            extrahiert werden.
      * @param sobonJahr Das SoBoN-Jahr, welches die städtebaulichen Orientierungswerte diktiert.
      * @param gueltigAb Das Gültigkeitsdatum der Stammdaten, welche die Umlegung diktieren.
-     * @return Eine List von {@link WohneinheitenProFoerderartProJahrModel}, welche alle Wohneinheiten pro Förderart und Jahr darstellt.
+     * @return Eine List von {@link WohneinheitenProFoerderartProJahrModel}, welche alle Wohneinheiten
+     *         pro Förderart und Jahr darstellt.
      */
     public List<WohneinheitenProFoerderartProJahrModel> calculatePlanungsursaechlicheWohneinheiten(
-        final List<BauabschnittModel> bauabschnitte,
-        final SobonOrientierungswertJahr sobonJahr,
-        final LocalDate gueltigAb
-    ) {
+            final List<BauabschnittModel> bauabschnitte,
+            final SobonOrientierungswertJahr sobonJahr,
+            final LocalDate gueltigAb) {
         final var wohneinheitenProFoerderartProJahrList = new ArrayList<WohneinheitenProFoerderartProJahrModel>();
 
         // Aggregation aller Bauraten und Umlegen von Förderarten.
 
         final var bauraten = bauabschnitte
-            .stream()
-            .flatMap(bauabschnitt ->
-                bauabschnitt
-                    .getBaugebiete()
-                    .stream()
-                    .flatMap(baugebiet -> baugebiet.getBauraten().stream())
-            )
-            .collect(Collectors.toList());
+                .stream()
+                .flatMap(bauabschnitt -> bauabschnitt
+                        .getBaugebiete()
+                        .stream()
+                        .flatMap(baugebiet -> baugebiet.getBauraten().stream()))
+                .collect(Collectors.toList());
 
         // Berechnen der Wohneinheiten pro Förderart und Jahr.
 
@@ -62,11 +64,10 @@ public class PlanungsursaechlicheWohneinheitenService {
             for (final var foerderart : foerdermixUmgelegt.getFoerderarten()) {
                 final var wohneinheiten = calculateWohneinheiten(baurate, foerderart, sobonJahr);
                 mergeWohneinheitenProFoerderartProJahr(
-                    wohneinheitenProFoerderartProJahrList,
-                    foerderart.getBezeichnung(),
-                    baurate.getJahr().toString(),
-                    wohneinheiten
-                );
+                        wohneinheitenProFoerderartProJahrList,
+                        foerderart.getBezeichnung(),
+                        baurate.getJahr().toString(),
+                        wohneinheiten);
             }
         }
         return wohneinheitenProFoerderartProJahrList;
@@ -74,37 +75,37 @@ public class PlanungsursaechlicheWohneinheitenService {
 
     /**
      * Berechnet die Wohneinheiten für eine Baurate mit Angabe einer Förderart und eines SoBoN-Jahres.
-     * Falls die Baurate Wohneinheiten hat, werden diese mit dem prozentualen Anteil der Förderart multipliziert.
-     * Falls die Baurate nur Geschossfläche hat, wird diese zuerst anhand der Stammdaten des SoBoN-Jahres in Wohneinheiten umgerechnet und dann multipliziert.
+     * Falls die Baurate Wohneinheiten hat, werden diese mit dem prozentualen Anteil der Förderart
+     * multipliziert.
+     * Falls die Baurate nur Geschossfläche hat, wird diese zuerst anhand der Stammdaten des
+     * SoBoN-Jahres in Wohneinheiten umgerechnet und dann multipliziert.
      * Falls die Baurate weder Wohneinheiten noch Geschossfläche hat, wird 0 zurückgegeben.
      * Sollte nur mit Förderarten verwendet werden, die nicht umgelegt werden müssen.
      *
      * @param baurate Das {@link BaurateModel}, für welches die Wohneinheiten berechnet werden sollen.
      * @param foerderart Das {@link FoerderartModel}, das für die Berechnung angewandt werden soll.
-     * @param sobonJahr Das {@link SobonOrientierungswertJahr}, das für die Berechnung angewandt werden soll.
+     * @param sobonJahr Das {@link SobonOrientierungswertJahr}, das für die Berechnung angewandt werden
+     *            soll.
      * @return Eine Anzahl von Wohneinheiten als BigDecimal.
      */
     protected BigDecimal calculateWohneinheiten(
-        final BaurateModel baurate,
-        final FoerderartModel foerderart,
-        final SobonOrientierungswertJahr sobonJahr
-    ) {
+            final BaurateModel baurate,
+            final FoerderartModel foerderart,
+            final SobonOrientierungswertJahr sobonJahr) {
         if (baurate.getWeGeplant() != null) {
             return BigDecimal.valueOf(baurate.getWeGeplant()).multiply(
-                foerderart.getAnteilProzent().scaleByPowerOfTen(-2)
-            );
+                    foerderart.getAnteilProzent().scaleByPowerOfTen(-2));
         } else if (baurate.getGfWohnenGeplant() != null) {
-            final var orientierungswert =
-                staedtebaulicheOrientierungswertRepository.findFirstByFoerderartBezeichnungAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                    foerderart.getBezeichnung(),
-                    sobonJahr.getGueltigAb()
-                );
+            final var orientierungswert = staedtebaulicheOrientierungswertRepository
+                    .findFirstByFoerderartBezeichnungAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                            foerderart.getBezeichnung(),
+                            sobonJahr.getGueltigAb());
             if (orientierungswert.isPresent()) {
                 final var average = orientierungswert.get().getDurchschnittlicheGrundflaeche();
                 return baurate
-                    .getGfWohnenGeplant()
-                    .multiply(foerderart.getAnteilProzent().scaleByPowerOfTen(-2))
-                    .divide(average, CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                        .getGfWohnenGeplant()
+                        .multiply(foerderart.getAnteilProzent().scaleByPowerOfTen(-2))
+                        .divide(average, CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
             }
         }
 
@@ -112,30 +113,25 @@ public class PlanungsursaechlicheWohneinheitenService {
     }
 
     protected void mergeWohneinheitenProFoerderartProJahr(
-        final List<WohneinheitenProFoerderartProJahrModel> wohneinheitenProFoerderartProJahrList,
-        final String foerderart,
-        final String jahr,
-        final BigDecimal wohneinheiten
-    ) {
+            final List<WohneinheitenProFoerderartProJahrModel> wohneinheitenProFoerderartProJahrList,
+            final String foerderart,
+            final String jahr,
+            final BigDecimal wohneinheiten) {
         final var wohneinheitenProFoerderartProJahrOptional = wohneinheitenProFoerderartProJahrList
-            .stream()
-            .filter(
-                wohneinheitenProFoerderartProJahr ->
-                    wohneinheitenProFoerderartProJahr.getFoerderart().equals(foerderart) &&
-                    wohneinheitenProFoerderartProJahr.getJahr().equals(jahr)
-            )
-            .findAny();
+                .stream()
+                .filter(
+                        wohneinheitenProFoerderartProJahr -> wohneinheitenProFoerderartProJahr.getFoerderart().equals(foerderart) &&
+                                wohneinheitenProFoerderartProJahr.getJahr().equals(jahr))
+                .findAny();
 
         if (wohneinheitenProFoerderartProJahrOptional.isEmpty()) {
             wohneinheitenProFoerderartProJahrList.add(
-                new WohneinheitenProFoerderartProJahrModel(foerderart, jahr, wohneinheiten)
-            );
+                    new WohneinheitenProFoerderartProJahrModel(foerderart, jahr, wohneinheiten));
         } else {
             wohneinheitenProFoerderartProJahrOptional
-                .get()
-                .setWohneinheiten(
-                    wohneinheitenProFoerderartProJahrOptional.get().getWohneinheiten().add(wohneinheiten)
-                );
+                    .get()
+                    .setWohneinheiten(
+                            wohneinheitenProFoerderartProJahrOptional.get().getWohneinheiten().add(wohneinheiten));
         }
     }
 }

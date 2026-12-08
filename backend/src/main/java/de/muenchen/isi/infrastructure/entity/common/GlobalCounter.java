@@ -18,12 +18,13 @@ import lombok.ToString;
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 @Table(
-    indexes = { @Index(name = "counter_type_index", columnList = "counterType") },
-    uniqueConstraints = { @UniqueConstraint(columnNames = { "counterType" }) }
+        indexes = { @Index(name = "counter_type_index", columnList = "counterType") },
+        uniqueConstraints = { @UniqueConstraint(columnNames = { "counterType" }) }
 )
 public class GlobalCounter extends BaseEntity {
 
-    public GlobalCounter() {}
+    public GlobalCounter() {
+    }
 
     public GlobalCounter(CounterType counterType, long counter) {
         this.counterType = counterType;

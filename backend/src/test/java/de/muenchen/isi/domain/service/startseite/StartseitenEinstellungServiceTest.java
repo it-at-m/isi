@@ -123,9 +123,8 @@ class StartseitenEinstellungServiceTest {
         final var captor = ArgumentCaptor.forClass(Benutzer.class);
         verify(benutzerService).save(captor.capture());
         assertThat(
-            captor.getValue().getStartseitenEinstellung().getSchnellfilter(),
-            is(SchnellfilterVorgaenge.ENTWUERFE)
-        );
+                captor.getValue().getStartseitenEinstellung().getSchnellfilter(),
+                is(SchnellfilterVorgaenge.ENTWUERFE));
         assertThat(result, is(model));
     }
 
@@ -151,9 +150,8 @@ class StartseitenEinstellungServiceTest {
         final var gespeichert = captor.getValue();
         assertThat(gespeichert.getPersonalID(), is(USER_SUB));
         assertThat(
-            gespeichert.getStartseitenEinstellung().getSchnellfilter(),
-            is(SchnellfilterVorgaenge.ZUR_BEARBEITUNG)
-        );
+                gespeichert.getStartseitenEinstellung().getSchnellfilter(),
+                is(SchnellfilterVorgaenge.ZUR_BEARBEITUNG));
         assertThat(gespeichert.getStartseitenEinstellung().getSortBy(), is(SortAttribute.FRIST_BEARBEITUNG));
         assertThat(gespeichert.getStartseitenEinstellung().getSortOrder(), is(SortOrder.ASC));
         assertThat(result, is(model));
@@ -173,12 +171,8 @@ class StartseitenEinstellungServiceTest {
         when(benutzerService.findBenutzer(any())).thenThrow(new UserRoleNotAllowedException("nicht erlaubt"));
         when(benutzerService.getOrCreateBenutzer(any())).thenThrow(new UserRoleNotAllowedException("nicht erlaubt"));
 
-        assertThrows(UserRoleNotAllowedException.class, () ->
-            startseitenEinstellungService.getStartseitenEinstellung()
-        );
-        assertThrows(UserRoleNotAllowedException.class, () ->
-            startseitenEinstellungService.save(createModel(SchnellfilterVorgaenge.ALLE))
-        );
+        assertThrows(UserRoleNotAllowedException.class, () -> startseitenEinstellungService.getStartseitenEinstellung());
+        assertThrows(UserRoleNotAllowedException.class, () -> startseitenEinstellungService.save(createModel(SchnellfilterVorgaenge.ALLE)));
         verify(benutzerService, never()).save(any());
     }
 

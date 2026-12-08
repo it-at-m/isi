@@ -22,7 +22,5 @@ public class FlurstueckDto {
 
     private BigDecimal gemarkungNummer;
 
-    @Valid
-    @NotNull
-    private MultiPolygonGeometryDto multiPolygon;
+    @Valid @NotNull private MultiPolygonGeometryDto multiPolygon;
 }

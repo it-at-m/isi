@@ -10,8 +10,7 @@ import org.springframework.stereotype.Component;
 @Component
 @NoArgsConstructor
 public class WesentlicheRechtsgrundlageWeiteresVerfahrenValidator
-    implements ConstraintValidator<WesentlicheRechtsgrundlageWeiteresVerfahrenValid, WesentlicheRechtsgrundlage>
-{
+        implements ConstraintValidator<WesentlicheRechtsgrundlageWeiteresVerfahrenValid, WesentlicheRechtsgrundlage> {
 
     @Override
     public boolean isValid(final WesentlicheRechtsgrundlage value, final ConstraintValidatorContext context) {

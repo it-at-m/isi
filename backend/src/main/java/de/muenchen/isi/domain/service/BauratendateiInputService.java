@@ -40,64 +40,60 @@ public class BauratendateiInputService {
     private final BauratendateiDomainMapper bauratendateiDomainMapper;
 
     /**
-     * Setzt für jede Abfragevariante einer Abfrage die Inputinformationen zur Erstellung der Bauratendatei.
+     * Setzt für jede Abfragevariante einer Abfrage die Inputinformationen zur Erstellung der
+     * Bauratendatei.
      *
      * @param abfrage Die Abfrage, deren Abfragevarianten befüllt werden sollen.
-     * @param bedarfe Die Bedarfe der Abfrage, erstellt durch {@link CalculationService#calculateBedarfeForEachAbfragevarianteOfAbfrage(AbfrageModel)}.
+     * @param bedarfe Die Bedarfe der Abfrage, erstellt durch
+     *            {@link CalculationService#calculateBedarfeForEachAbfragevarianteOfAbfrage(AbfrageModel)}.
      */
     public void setBauratendateiInputForEachAbfragevariante(
-        final AbfrageModel abfrage,
-        final Map<UUID, BedarfeForAbfragevarianteModel> bedarfe
-    ) {
+            final AbfrageModel abfrage,
+            final Map<UUID, BedarfeForAbfragevarianteModel> bedarfe) {
         if (ArtAbfrage.BAULEITPLANVERFAHREN.equals(abfrage.getArtAbfrage())) {
             final var bauleitplanverfahren = (BauleitplanverfahrenModel) abfrage;
             final var abfragevarianten = ListUtils.union(
-                ListUtils.emptyIfNull(bauleitplanverfahren.getAbfragevariantenBauleitplanverfahren()),
-                ListUtils.emptyIfNull(bauleitplanverfahren.getAbfragevariantenSachbearbeitungBauleitplanverfahren())
-            );
+                    ListUtils.emptyIfNull(bauleitplanverfahren.getAbfragevariantenBauleitplanverfahren()),
+                    ListUtils.emptyIfNull(bauleitplanverfahren.getAbfragevariantenSachbearbeitungBauleitplanverfahren()));
             for (final var abfragevariante : abfragevarianten) {
                 this.setOrRemoveOrIgnoreBaurateninputToAbfragevariante(
-                    abfragevariante,
-                    bauleitplanverfahren.getVerortung(),
-                    bedarfe
-                );
+                        abfragevariante,
+                        bauleitplanverfahren.getVerortung(),
+                        bedarfe);
             }
         } else if (ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN.equals(abfrage.getArtAbfrage())) {
             final var baugenehmigungsverfahren = (BaugenehmigungsverfahrenModel) abfrage;
             final var abfragevarianten = ListUtils.union(
-                ListUtils.emptyIfNull(baugenehmigungsverfahren.getAbfragevariantenBaugenehmigungsverfahren()),
-                ListUtils.emptyIfNull(
-                    baugenehmigungsverfahren.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
-                )
-            );
+                    ListUtils.emptyIfNull(baugenehmigungsverfahren.getAbfragevariantenBaugenehmigungsverfahren()),
+                    ListUtils.emptyIfNull(
+                            baugenehmigungsverfahren.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()));
             for (final var abfragevariante : abfragevarianten) {
                 this.setOrRemoveOrIgnoreBaurateninputToAbfragevariante(
-                    abfragevariante,
-                    baugenehmigungsverfahren.getVerortung(),
-                    bedarfe
-                );
+                        abfragevariante,
+                        baugenehmigungsverfahren.getVerortung(),
+                        bedarfe);
             }
         } else if (ArtAbfrage.WEITERES_VERFAHREN.equals(abfrage.getArtAbfrage())) {
             final var weiteresVerfahren = (WeiteresVerfahrenModel) abfrage;
             final var abfragevarianten = ListUtils.union(
-                ListUtils.emptyIfNull(weiteresVerfahren.getAbfragevariantenWeiteresVerfahren()),
-                ListUtils.emptyIfNull(weiteresVerfahren.getAbfragevariantenSachbearbeitungWeiteresVerfahren())
-            );
+                    ListUtils.emptyIfNull(weiteresVerfahren.getAbfragevariantenWeiteresVerfahren()),
+                    ListUtils.emptyIfNull(weiteresVerfahren.getAbfragevariantenSachbearbeitungWeiteresVerfahren()));
             for (final var abfragevariante : abfragevarianten) {
                 this.setOrRemoveOrIgnoreBaurateninputToAbfragevariante(
-                    abfragevariante,
-                    weiteresVerfahren.getVerortung(),
-                    bedarfe
-                );
+                        abfragevariante,
+                        weiteresVerfahren.getVerortung(),
+                        bedarfe);
             }
         }
     }
 
     /**
-     * Falls {@link WithBauratendateiInputModel#getHasBauratendateiInput()} nicht gewählt, dann werden die Baurateninputs
+     * Falls {@link WithBauratendateiInputModel#getHasBauratendateiInput()} nicht gewählt, dann werden
+     * die Baurateninputs
      * aus der Abfragevariante entfernt.
      *
-     * Falls {@link WithBauratendateiInputModel#getHasBauratendateiInput()} gewählt und bisher keine Bauranteinputs vorhanden sind,
+     * Falls {@link WithBauratendateiInputModel#getHasBauratendateiInput()} gewählt und bisher keine
+     * Bauranteinputs vorhanden sind,
      * werden die Baurateninputs ermittelt und gesetzt.
      *
      * In allen anderen fällen wird keine Änderung an den Baurateninputs vorgenommen.
@@ -108,26 +104,23 @@ public class BauratendateiInputService {
      * @return die Abfragevarianten mit den Informationen zu den Baurateninputs.
      */
     protected WithBauratendateiInputModel setOrRemoveOrIgnoreBaurateninputToAbfragevariante(
-        final WithBauratendateiInputModel abfragevariante,
-        final VerortungModel verortung,
-        final Map<UUID, BedarfeForAbfragevarianteModel> bedarfe
-    ) {
+            final WithBauratendateiInputModel abfragevariante,
+            final VerortungModel verortung,
+            final Map<UUID, BedarfeForAbfragevarianteModel> bedarfe) {
         if (BooleanUtils.isNotTrue(abfragevariante.getHasBauratendateiInput())) {
             // Zurücksetzen der Inputs für die Bauratendatei falls Checkbox nicht gewählt.
             abfragevariante.setBauratendateiInputBasis(null);
             abfragevariante.setBauratendateiInput(List.of());
-        } else if (
-            BooleanUtils.isTrue(abfragevariante.getHasBauratendateiInput()) &&
-            ObjectUtils.isEmpty(abfragevariante.getBauratendateiInputBasis()) &&
-            CollectionUtils.isEmpty(abfragevariante.getBauratendateiInput())
-        ) {
-            // Ermitteln der Inputs für die Bauratendatei auf Basis der Berechnung der langfristigen Bedarfe.
-            final var newBauratendateiInput = createBauratendateiInput(verortung, bedarfe, abfragevariante.getId());
-            abfragevariante.setBauratendateiInputBasis(newBauratendateiInput);
-            final var bauratendateiInput = new ArrayList<BauratendateiInputModel>();
-            bauratendateiInput.add(bauratendateiDomainMapper.cloneDeep(newBauratendateiInput));
-            abfragevariante.setBauratendateiInput(bauratendateiInput);
-        }
+        } else if (BooleanUtils.isTrue(abfragevariante.getHasBauratendateiInput()) &&
+                ObjectUtils.isEmpty(abfragevariante.getBauratendateiInputBasis()) &&
+                CollectionUtils.isEmpty(abfragevariante.getBauratendateiInput())) {
+                    // Ermitteln der Inputs für die Bauratendatei auf Basis der Berechnung der langfristigen Bedarfe.
+                    final var newBauratendateiInput = createBauratendateiInput(verortung, bedarfe, abfragevariante.getId());
+                    abfragevariante.setBauratendateiInputBasis(newBauratendateiInput);
+                    final var bauratendateiInput = new ArrayList<BauratendateiInputModel>();
+                    bauratendateiInput.add(bauratendateiDomainMapper.cloneDeep(newBauratendateiInput));
+                    abfragevariante.setBauratendateiInput(bauratendateiInput);
+                }
 
         return abfragevariante;
     }
@@ -136,15 +129,15 @@ public class BauratendateiInputService {
      * Erstellt basierend auf bestimmten Daten ein {@link BauratendateiInputModel}.
      *
      * @param verortung Die Verortung der Abfrage.
-     * @param bedarfe Die Bedarfe der Abfrage, erstellt durch {@link CalculationService#calculateBedarfeForEachAbfragevarianteOfAbfrage(AbfrageModel)}.
+     * @param bedarfe Die Bedarfe der Abfrage, erstellt durch
+     *            {@link CalculationService#calculateBedarfeForEachAbfragevarianteOfAbfrage(AbfrageModel)}.
      * @param abfragevarianteId Die Id der Abfragevariante, auf die sich der BauratendateiInput bezieht.
      * @return Einen neuen BauratendateiInput.
      */
     protected BauratendateiInputModel createBauratendateiInput(
-        final VerortungModel verortung,
-        final Map<UUID, BedarfeForAbfragevarianteModel> bedarfe,
-        final UUID abfragevarianteId
-    ) {
+            final VerortungModel verortung,
+            final Map<UUID, BedarfeForAbfragevarianteModel> bedarfe,
+            final UUID abfragevarianteId) {
         final var grundschulsprengel = getGrundschulsprengel(verortung);
         final var mittelschulsprengel = getMittelschulsprengel(verortung);
         final var viertel = getViertel(verortung);
@@ -166,13 +159,13 @@ public class BauratendateiInputService {
      */
     protected List<String> getGrundschulsprengel(final VerortungModel verortung) {
         return ObjectUtils.isNotEmpty(verortung)
-            ? CollectionUtils.emptyIfNull(verortung.getGrundschulsprengel())
-                  .stream()
-                  .map(GrundschulsprengelModel::getNummer)
-                  .filter(ObjectUtils::isNotEmpty)
-                  .map(Object::toString)
-                  .toList()
-            : List.of();
+                ? CollectionUtils.emptyIfNull(verortung.getGrundschulsprengel())
+                        .stream()
+                        .map(GrundschulsprengelModel::getNummer)
+                        .filter(ObjectUtils::isNotEmpty)
+                        .map(Object::toString)
+                        .toList()
+                : List.of();
     }
 
     /**
@@ -183,13 +176,13 @@ public class BauratendateiInputService {
      */
     protected List<String> getMittelschulsprengel(final VerortungModel verortung) {
         return ObjectUtils.isNotEmpty(verortung)
-            ? CollectionUtils.emptyIfNull(verortung.getMittelschulsprengel())
-                  .stream()
-                  .map(MittelschulsprengelModel::getNummer)
-                  .filter(ObjectUtils::isNotEmpty)
-                  .map(Object::toString)
-                  .toList()
-            : List.of();
+                ? CollectionUtils.emptyIfNull(verortung.getMittelschulsprengel())
+                        .stream()
+                        .map(MittelschulsprengelModel::getNummer)
+                        .filter(ObjectUtils::isNotEmpty)
+                        .map(Object::toString)
+                        .toList()
+                : List.of();
     }
 
     /**
@@ -200,12 +193,12 @@ public class BauratendateiInputService {
      */
     protected List<String> getViertel(final VerortungModel verortung) {
         return ObjectUtils.isNotEmpty(verortung)
-            ? CollectionUtils.emptyIfNull(verortung.getViertel())
-                  .stream()
-                  .map(ViertelModel::getNummer)
-                  .filter(ObjectUtils::isNotEmpty)
-                  .toList()
-            : List.of();
+                ? CollectionUtils.emptyIfNull(verortung.getViertel())
+                        .stream()
+                        .map(ViertelModel::getNummer)
+                        .filter(ObjectUtils::isNotEmpty)
+                        .toList()
+                : List.of();
     }
 
     /**
@@ -215,25 +208,25 @@ public class BauratendateiInputService {
      *
      * @param bedarfe zur Extraktion der Wohneinheiten.
      * @param abfragevarianteId zur Extraktion der Wohneinheiten.
-     * @return die Wohneinheiten der Abfragevariante gerundet auf zwei Nachkommastellen identifiziert durch die ID ansonsten eine leere Liste.
+     * @return die Wohneinheiten der Abfragevariante gerundet auf zwei Nachkommastellen identifiziert
+     *         durch die ID ansonsten eine leere Liste.
      */
     protected List<WohneinheitenProFoerderartProJahrModel> getWohneinheitenRoundedToScaleTwo(
-        final Map<UUID, BedarfeForAbfragevarianteModel> bedarfe,
-        final UUID abfragevarianteId
-    ) {
+            final Map<UUID, BedarfeForAbfragevarianteModel> bedarfe,
+            final UUID abfragevarianteId) {
         return this.getWohneinheiten(bedarfe, abfragevarianteId)
-            .stream()
-            .map(bauratendateiDomainMapper::cloneDeep)
-            .peek(wohneinheitenProFoerderartProJahr -> {
-                var forderart = wohneinheitenProFoerderartProJahr.getFoerderart();
-                forderart = StringUtils.replace(forderart, "Anteil", "Anzahl");
-                wohneinheitenProFoerderartProJahr.setFoerderart(forderart);
-                final var rounded = wohneinheitenProFoerderartProJahr
-                    .getWohneinheiten()
-                    .setScale(2, RoundingMode.HALF_UP);
-                wohneinheitenProFoerderartProJahr.setWohneinheiten(rounded);
-            })
-            .collect(Collectors.toList());
+                .stream()
+                .map(bauratendateiDomainMapper::cloneDeep)
+                .peek(wohneinheitenProFoerderartProJahr -> {
+                    var forderart = wohneinheitenProFoerderartProJahr.getFoerderart();
+                    forderart = StringUtils.replace(forderart, "Anteil", "Anzahl");
+                    wohneinheitenProFoerderartProJahr.setFoerderart(forderart);
+                    final var rounded = wohneinheitenProFoerderartProJahr
+                            .getWohneinheiten()
+                            .setScale(2, RoundingMode.HALF_UP);
+                    wohneinheitenProFoerderartProJahr.setWohneinheiten(rounded);
+                })
+                .collect(Collectors.toList());
     }
 
     /**
@@ -241,49 +234,45 @@ public class BauratendateiInputService {
      *
      * @param bedarfe zur Extraktion der Wohneinheiten.
      * @param abfragevarianteId zur Extraktion der Wohneinheiten.
-     * @return die Wohneinheiten der Abfragevariante identifiziert durch die ID ansonsten eine leere Liste.
+     * @return die Wohneinheiten der Abfragevariante identifiziert durch die ID ansonsten eine leere
+     *         Liste.
      */
     protected List<WohneinheitenProFoerderartProJahrModel> getWohneinheiten(
-        final Map<UUID, BedarfeForAbfragevarianteModel> bedarfe,
-        final UUID abfragevarianteId
-    ) {
+            final Map<UUID, BedarfeForAbfragevarianteModel> bedarfe,
+            final UUID abfragevarianteId) {
         return bedarfe != null &&
-            bedarfe.get(abfragevarianteId) != null &&
-            bedarfe.get(abfragevarianteId).getLangfristigerPlanungsursaechlicherBedarf() != null
-            ? ListUtils.emptyIfNull(
-                  bedarfe.get(abfragevarianteId).getLangfristigerPlanungsursaechlicherBedarf().getWohneinheiten()
-              )
-            : List.of();
+                bedarfe.get(abfragevarianteId) != null &&
+                bedarfe.get(abfragevarianteId).getLangfristigerPlanungsursaechlicherBedarf() != null
+                        ? ListUtils.emptyIfNull(
+                                bedarfe.get(abfragevarianteId).getLangfristigerPlanungsursaechlicherBedarf().getWohneinheiten())
+                        : List.of();
     }
 
     /**
-     * Summiert die Wohneinheiten je Jahr und Förderart für die gegebenen {@link BauratendateiInputModel}.
+     * Summiert die Wohneinheiten je Jahr und Förderart für die gegebenen
+     * {@link BauratendateiInputModel}.
      *
      * @param inputs zum summieren je Jahr und Förderart.
-     * @return eine Map mit Key konkateniert aus dem Jahr und der Förderart und dem Value als Summe der Wohneinheiten.
+     * @return eine Map mit Key konkateniert aus dem Jahr und der Förderart und dem Value als Summe der
+     *         Wohneinheiten.
      */
     protected Map<String, BigDecimal> sumWohneinheitenOfBauratendateiInput(
-        final Stream<BauratendateiInputModel> inputs
-    ) {
+            final Stream<BauratendateiInputModel> inputs) {
         return inputs
-            .flatMap(bauratendateiInput -> bauratendateiInput.getWohneinheiten().stream())
-            .peek(wohneinheitenProFoerderartProJahr -> {
-                final var wohneinheiten = ObjectUtils.defaultIfNull(
-                    wohneinheitenProFoerderartProJahr.getWohneinheiten(),
-                    BigDecimal.ZERO
-                );
-                wohneinheitenProFoerderartProJahr.setWohneinheiten(wohneinheiten);
-            })
-            .collect(
-                Collectors.groupingBy(
-                    this::concatJahrAndFoerderart,
-                    Collectors.reducing(
-                        BigDecimal.ZERO,
-                        WohneinheitenProFoerderartProJahrModel::getWohneinheiten,
-                        BigDecimal::add
-                    )
-                )
-            );
+                .flatMap(bauratendateiInput -> bauratendateiInput.getWohneinheiten().stream())
+                .peek(wohneinheitenProFoerderartProJahr -> {
+                    final var wohneinheiten = ObjectUtils.defaultIfNull(
+                            wohneinheitenProFoerderartProJahr.getWohneinheiten(),
+                            BigDecimal.ZERO);
+                    wohneinheitenProFoerderartProJahr.setWohneinheiten(wohneinheiten);
+                })
+                .collect(
+                        Collectors.groupingBy(
+                                this::concatJahrAndFoerderart,
+                                Collectors.reducing(
+                                        BigDecimal.ZERO,
+                                        WohneinheitenProFoerderartProJahrModel::getWohneinheiten,
+                                        BigDecimal::add)));
     }
 
     /**
@@ -292,7 +281,8 @@ public class BauratendateiInputService {
      *
      * @param basis zum Vergleich mit Paramter "inputs".
      * @param inputs zum Vergleich mit Paramter "basis".
-     * @return true falls die Summen der Wohneinheiten je Förderart und Jahr übereinstimmen, andernfalls false.
+     * @return true falls die Summen der Wohneinheiten je Förderart und Jahr übereinstimmen, andernfalls
+     *         false.
      */
     public boolean equals(final BauratendateiInputModel basis, final List<BauratendateiInputModel> inputs) {
         final var sumBasis = sumWohneinheitenOfBauratendateiInput(basis == null ? Stream.empty() : Stream.of(basis));
@@ -306,7 +296,8 @@ public class BauratendateiInputService {
      *
      * @param sumBasis zum Vergleich mit Paramter "sumInputs".
      * @param sumInputs zum Vergleich mit Paramter "sumBasis".
-     * @return true falls die Summen der Wohneinheiten je Förderart und Jahr übereinstimmen, andernfalls false.
+     * @return true falls die Summen der Wohneinheiten je Förderart und Jahr übereinstimmen, andernfalls
+     *         false.
      */
     protected boolean equals(final Map<String, BigDecimal> sumBasis, final Map<String, BigDecimal> sumInputs) {
         if (sumBasis.size() != sumInputs.size()) {
@@ -326,12 +317,10 @@ public class BauratendateiInputService {
     }
 
     protected String concatJahrAndFoerderart(
-        final WohneinheitenProFoerderartProJahrModel wohneinheitenProFoerderartProJahr
-    ) {
+            final WohneinheitenProFoerderartProJahrModel wohneinheitenProFoerderartProJahr) {
         return String.join(
-            "",
-            wohneinheitenProFoerderartProJahr.getJahr(),
-            wohneinheitenProFoerderartProJahr.getFoerderart()
-        );
+                "",
+                wohneinheitenProFoerderartProJahr.getJahr(),
+                wohneinheitenProFoerderartProJahr.getFoerderart());
     }
 }

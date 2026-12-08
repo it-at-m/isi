@@ -13,32 +13,32 @@ import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(
-    indexes = {
-        @Index(
-            name = "bedarfsmeldung_fachreferate_abfrgvar_bauleitplnvrfhrn_id_index",
-            columnList = "abfrgvar_bauleitplnvrfhrn_fachreferate_id"
-        ),
-        @Index(
-            name = "bedarfsmeldung_fachreferate_abfrgvar_baugnhmgsverfhrn_id_index",
-            columnList = "abfrgvar_baugnhmgsverfhrn_fachreferate_id"
-        ),
-        @Index(
-            name = "bedarfsmeldung_fachreferate_abfrgvar_weitrs_vrfhrn_id_index",
-            columnList = "abfrgvar_weitrs_vrfhrn_fachreferate_id"
-        ),
-        @Index(
-            name = "bedarfsmeldung_abfrgerstlr_abfrgvar_bauleitplnvrfhrn_id_index",
-            columnList = "abfrgvar_bauleitplnvrfhrn_abfrgerstlr_id"
-        ),
-        @Index(
-            name = "bedarfsmeldung_abfrgerstlr_abfrgvar_baugnhmgsverfhrn_id_index",
-            columnList = "abfrgvar_baugnhmgsverfhrn_abfrgerstlrr_id"
-        ),
-        @Index(
-            name = "bedarfsmeldung_abfrgerstlr_abfrgvar_weitrs_vrfhrn_id_index",
-            columnList = "abfrgvar_weitrs_vrfhrn_abfrgerstlr_id"
-        ),
-    }
+        indexes = {
+                @Index(
+                        name = "bedarfsmeldung_fachreferate_abfrgvar_bauleitplnvrfhrn_id_index",
+                        columnList = "abfrgvar_bauleitplnvrfhrn_fachreferate_id"
+                ),
+                @Index(
+                        name = "bedarfsmeldung_fachreferate_abfrgvar_baugnhmgsverfhrn_id_index",
+                        columnList = "abfrgvar_baugnhmgsverfhrn_fachreferate_id"
+                ),
+                @Index(
+                        name = "bedarfsmeldung_fachreferate_abfrgvar_weitrs_vrfhrn_id_index",
+                        columnList = "abfrgvar_weitrs_vrfhrn_fachreferate_id"
+                ),
+                @Index(
+                        name = "bedarfsmeldung_abfrgerstlr_abfrgvar_bauleitplnvrfhrn_id_index",
+                        columnList = "abfrgvar_bauleitplnvrfhrn_abfrgerstlr_id"
+                ),
+                @Index(
+                        name = "bedarfsmeldung_abfrgerstlr_abfrgvar_baugnhmgsverfhrn_id_index",
+                        columnList = "abfrgvar_baugnhmgsverfhrn_abfrgerstlrr_id"
+                ),
+                @Index(
+                        name = "bedarfsmeldung_abfrgerstlr_abfrgvar_weitrs_vrfhrn_id_index",
+                        columnList = "abfrgvar_weitrs_vrfhrn_abfrgerstlr_id"
+                ),
+        }
 )
 @Data
 @ToString(callSuper = true)

@@ -10,8 +10,7 @@ import org.springframework.stereotype.Component;
 @Component
 @NoArgsConstructor
 public class VerfahrensstandBauleitplanverfahrenValidator
-    implements ConstraintValidator<VerfahrensstandBauleitplanverfahrenValid, Verfahrensstand>
-{
+        implements ConstraintValidator<VerfahrensstandBauleitplanverfahrenValid, Verfahrensstand> {
 
     @Override
     public boolean isValid(final Verfahrensstand value, final ConstraintValidatorContext context) {

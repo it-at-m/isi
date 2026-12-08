@@ -24,9 +24,9 @@ public class NoSecurityConfiguration {
     @Bean
     public SecurityFilterChain securityFilterChain(final HttpSecurity http) throws Exception {
         return http
-            .headers(headers -> headers.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable))
-            .authorizeHttpRequests(request -> request.requestMatchers("/**").permitAll())
-            .csrf(AbstractHttpConfigurer::disable)
-            .build();
+                .headers(headers -> headers.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable))
+                .authorizeHttpRequests(request -> request.requestMatchers("/**").permitAll())
+                .csrf(AbstractHttpConfigurer::disable)
+                .build();
     }
 }

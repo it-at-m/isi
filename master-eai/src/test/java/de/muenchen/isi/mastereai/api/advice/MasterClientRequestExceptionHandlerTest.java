@@ -54,8 +54,7 @@ class MasterClientRequestExceptionHandlerTest {
         final MasterClientRequestException masterClientRequestException = new MasterClientRequestException("test");
 
         final ResponseEntity<Object> response = this.restExceptionHandler.handleMasterClientRequestException(
-            masterClientRequestException
-        );
+                masterClientRequestException);
 
         assertThat(response.getStatusCode(), is(HttpStatus.INTERNAL_SERVER_ERROR));
 

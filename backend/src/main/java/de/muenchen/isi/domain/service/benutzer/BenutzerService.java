@@ -60,7 +60,7 @@ public class BenutzerService {
      * @param benutzer der zu speichernde Datensatz.
      * @return den gespeicherten Datensatz.
      * @throws OptimisticLockingException falls bereits eine neuere Version gespeichert ist oder
-     *         parallel bereits ein Datensatz für diesen Nutzer angelegt wurde.
+     *             parallel bereits ein Datensatz für diesen Nutzer angelegt wurde.
      */
     public Benutzer save(final Benutzer benutzer) throws OptimisticLockingException {
         try {

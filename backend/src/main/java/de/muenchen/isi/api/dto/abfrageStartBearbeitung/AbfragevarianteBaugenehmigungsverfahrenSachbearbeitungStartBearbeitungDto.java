@@ -23,8 +23,7 @@ import lombok.Data;
 @Data
 @BauratendateiInputValid
 public class AbfragevarianteBaugenehmigungsverfahrenSachbearbeitungStartBearbeitungDto
-    implements WithBauratendateiInputDto
-{
+        implements WithBauratendateiInputDto {
 
     private UUID id;
 
@@ -34,14 +33,11 @@ public class AbfragevarianteBaugenehmigungsverfahrenSachbearbeitungStartBearbeit
     private ArtAbfrage artAbfragevariante;
 
     @NotUnspecified
-    @NotNull
-    private SobonOrientierungswertJahr sobonOrientierungswertJahrPlanungsursaechlich;
+    @NotNull private SobonOrientierungswertJahr sobonOrientierungswertJahrPlanungsursaechlich;
 
-    @NotNull
-    private LocalDate stammdatenGueltigAb;
+    @NotNull private LocalDate stammdatenGueltigAb;
 
-    @Size(max = 2000, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String anmerkung;
+    @Size(max = 2000, message = "Es sind maximal {max} Zeichen erlaubt") private String anmerkung;
 
     private Boolean hasBauratendateiInput;
 

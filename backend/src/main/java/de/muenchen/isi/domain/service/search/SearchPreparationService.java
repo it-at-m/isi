@@ -36,10 +36,9 @@ public class SearchPreparationService {
      * Die Entitaeten, deren Index das Attribut {@code fristBearbeitung} enthaelt.
      */
     private static final Set<Class<? extends BaseEntity>> ENTITIES_WITH_FRIST_BEARBEITUNG = Set.of(
-        Bauleitplanverfahren.class,
-        Baugenehmigungsverfahren.class,
-        WeiteresVerfahren.class
-    );
+            Bauleitplanverfahren.class,
+            Baugenehmigungsverfahren.class,
+            WeiteresVerfahren.class);
 
     /**
      * Diese Methode ermittelt auf Basis der im Parameter gegebenen Entitätsklasse
@@ -49,18 +48,16 @@ public class SearchPreparationService {
      * @return die suchbaren Attribute der im Parameter gegebenen Entitätsklasse.
      */
     public Set<String> getNamesOfSearchableAttributesForSearchwordSuggestion(
-        final Class<? extends BaseEntity> searchableEntity
-    ) {
+            final Class<? extends BaseEntity> searchableEntity) {
         return Arrays.stream(getNamesOfSearchableAttributes(List.of(searchableEntity)))
-            .map(
-                searchableAttribute ->
-                    searchableAttribute + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION
-            )
-            .collect(Collectors.toSet());
+                .map(
+                        searchableAttribute -> searchableAttribute + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION)
+                .collect(Collectors.toSet());
     }
 
     /**
-     * Diese Methode ermittelt auf Basis der im Parameter gegebenen Entitätsklassen die dazugehörigen suchbaren Attribute.
+     * Diese Methode ermittelt auf Basis der im Parameter gegebenen Entitätsklassen die dazugehörigen
+     * suchbaren Attribute.
      *
      * @param searchableEntities zur Ermittlung der suchbaren Attribute.
      * @return die suchbaren Attribute.
@@ -79,20 +76,16 @@ public class SearchPreparationService {
         if (CollectionUtils.containsAny(searchableEntities, Set.of(Bauvorhaben.class))) {
             searchableAttributes.addAll(getNamesOfSearchableAttributesForBauvorhaben());
         }
-        if (
-            CollectionUtils.containsAny(
+        if (CollectionUtils.containsAny(
                 searchableEntities,
                 Set.of(
-                    Grundschule.class,
-                    GsNachmittagBetreuung.class,
-                    HausFuerKinder.class,
-                    Kindergarten.class,
-                    Kinderkrippe.class,
-                    Mittelschule.class,
-                    Nachbarschaftstreff.class
-                )
-            )
-        ) {
+                        Grundschule.class,
+                        GsNachmittagBetreuung.class,
+                        HausFuerKinder.class,
+                        Kindergarten.class,
+                        Kinderkrippe.class,
+                        Mittelschule.class,
+                        Nachbarschaftstreff.class))) {
             searchableAttributes.addAll(getNamesOfSearchableAttributesForInfrastruktureinrichtung());
         }
         return searchableAttributes.toArray(String[]::new);
@@ -170,14 +163,16 @@ public class SearchPreparationService {
     }
 
     /**
-     * Die Methode ermittelt die zu durchsuchenden Entitäten auf Basis des im Methodenparameter gegebenen Objekts.
+     * Die Methode ermittelt die zu durchsuchenden Entitäten auf Basis des im Methodenparameter
+     * gegebenen Objekts.
      *
      * @param searchQueryInformation zum ermitteln der zu durchsuchenden Entitäten.
      * @return die zu durchsuchenden Entitäten.
-     * @throws EntityNotFoundException falls im Objekt des Methodenparameters keine zu durchsuchende Entität markiert ist.
+     * @throws EntityNotFoundException falls im Objekt des Methodenparameters keine zu durchsuchende
+     *             Entität markiert ist.
      */
     public List<Class<? extends BaseEntity>> getSearchableEntities(final SearchQueryModel searchQueryInformation)
-        throws EntityNotFoundException {
+            throws EntityNotFoundException {
         final List<Class<? extends BaseEntity>> searchableEntities = new ArrayList<>();
         if (BooleanUtils.isTrue(searchQueryInformation.getSelectBauleitplanverfahren())) {
             searchableEntities.add(Bauleitplanverfahren.class);
@@ -213,8 +208,7 @@ public class SearchPreparationService {
             searchableEntities.add(Nachbarschaftstreff.class);
         }
         if (searchableEntities.isEmpty()) {
-            final var message =
-                "Es wurde keine Entität für die Suche markiert. Bitte wählen Sie in den Such- und Filtereinstellungen mindestens einen Objekttyp aus und klicken Sie auf „Übernehmen“.";
+            final var message = "Es wurde keine Entität für die Suche markiert. Bitte wählen Sie in den Such- und Filtereinstellungen mindestens einen Objekttyp aus und klicken Sie auf „Übernehmen“.";
             final var exception = new EntityNotFoundException(message);
             log.error(message, exception);
             throw exception;
@@ -223,20 +217,21 @@ public class SearchPreparationService {
     }
 
     /**
-     * Diese Methode prueft, ob fuer die im Parameter gegebenen Entitaetsklassen nach der Bearbeitungsfrist
+     * Diese Methode prueft, ob fuer die im Parameter gegebenen Entitaetsklassen nach der
+     * Bearbeitungsfrist
      * sortiert werden kann.
      * <p>
-     * Das Indexfeld {@code fristBearbeitung} existiert ausschliesslich in den Indizes der Abfragen. Bei einer Suche
-     * ueber mehrere Indizes genuegt es, wenn eine Abfrage im Suchscope ist. Entitaeten ohne Bearbeitungsfrist werden
+     * Das Indexfeld {@code fristBearbeitung} existiert ausschliesslich in den Indizes der Abfragen. Bei
+     * einer Suche
+     * ueber mehrere Indizes genuegt es, wenn eine Abfrage im Suchscope ist. Entitaeten ohne
+     * Bearbeitungsfrist werden
      * dann wie Abfragen ohne Frist ans Ende sortiert.
      *
      * @param searchableEntities die zu durchsuchenden Entitaetsklassen.
      * @return {@code true} sofern mindestens eine Abfrage durchsucht wird, andernfalls {@code false}.
      */
     public boolean isSortableByFristBearbeitung(final List<Class<? extends BaseEntity>> searchableEntities) {
-        return (
-            CollectionUtils.isNotEmpty(searchableEntities) &&
-            searchableEntities.stream().anyMatch(ENTITIES_WITH_FRIST_BEARBEITUNG::contains)
-        );
+        return (CollectionUtils.isNotEmpty(searchableEntities) &&
+                searchableEntities.stream().anyMatch(ENTITIES_WITH_FRIST_BEARBEITUNG::contains));
     }
 }

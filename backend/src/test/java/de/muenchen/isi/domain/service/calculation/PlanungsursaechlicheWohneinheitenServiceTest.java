@@ -51,9 +51,8 @@ public class PlanungsursaechlicheWohneinheitenServiceTest {
     public void beforeEach() {
         final var foerdermixUmlageService = new FoerdermixUmlageService(umlegungFoerderartenRepository);
         this.planungsursaechlicheWohneinheitenService = new PlanungsursaechlicheWohneinheitenService(
-            foerdermixUmlageService,
-            staedtebaulicheOrientierungswertRepository
-        );
+                foerdermixUmlageService,
+                staedtebaulicheOrientierungswertRepository);
         Mockito.reset(umlegungFoerderartenRepository, staedtebaulicheOrientierungswertRepository);
     }
 
@@ -144,20 +143,18 @@ public class PlanungsursaechlicheWohneinheitenServiceTest {
         final var jahr2String = String.valueOf(jahr2);
 
         final var expected = List.of(
-            new WohneinheitenProFoerderartProJahrModel(FF, jahr1String, new BigDecimal("100.00")),
-            new WohneinheitenProFoerderartProJahrModel(FF, jahr2String, new BigDecimal("25.0000")),
-            new WohneinheitenProFoerderartProJahrModel(EOF, jahr1String, new BigDecimal("55.555555555555556")),
-            new WohneinheitenProFoerderartProJahrModel(EOF, jahr2String, new BigDecimal("75.0000")),
-            new WohneinheitenProFoerderartProJahrModel(MM, jahr1String, new BigDecimal("150.000000000000000")),
-            new WohneinheitenProFoerderartProJahrModel(MM, jahr2String, new BigDecimal("75.000000000000000")),
-            new WohneinheitenProFoerderartProJahrModel(FH, jahr2String, new BigDecimal("140.625000000000000"))
-        );
+                new WohneinheitenProFoerderartProJahrModel(FF, jahr1String, new BigDecimal("100.00")),
+                new WohneinheitenProFoerderartProJahrModel(FF, jahr2String, new BigDecimal("25.0000")),
+                new WohneinheitenProFoerderartProJahrModel(EOF, jahr1String, new BigDecimal("55.555555555555556")),
+                new WohneinheitenProFoerderartProJahrModel(EOF, jahr2String, new BigDecimal("75.0000")),
+                new WohneinheitenProFoerderartProJahrModel(MM, jahr1String, new BigDecimal("150.000000000000000")),
+                new WohneinheitenProFoerderartProJahrModel(MM, jahr2String, new BigDecimal("75.000000000000000")),
+                new WohneinheitenProFoerderartProJahrModel(FH, jahr2String, new BigDecimal("140.625000000000000")));
 
         final var actual = planungsursaechlicheWohneinheitenService.calculatePlanungsursaechlicheWohneinheiten(
-            bauabschnitte,
-            SobonOrientierungswertJahr.JAHR_2022,
-            LocalDate.EPOCH
-        );
+                bauabschnitte,
+                SobonOrientierungswertJahr.JAHR_2022,
+                LocalDate.EPOCH);
         assertThat(actual, containsInAnyOrder(expected.toArray()));
     }
 
@@ -172,26 +169,23 @@ public class PlanungsursaechlicheWohneinheitenServiceTest {
         final var sobonJahr = SobonOrientierungswertJahr.JAHR_2022;
 
         final var result1 = planungsursaechlicheWohneinheitenService.calculateWohneinheiten(
-            baurate,
-            foerderart,
-            sobonJahr
-        );
+                baurate,
+                foerderart,
+                sobonJahr);
         assertThat(result1, is(BigDecimal.ZERO));
 
         baurate.setGfWohnenGeplant(new BigDecimal("20000"));
         final var result2 = planungsursaechlicheWohneinheitenService.calculateWohneinheiten(
-            baurate,
-            foerderart,
-            sobonJahr
-        );
+                baurate,
+                foerderart,
+                sobonJahr);
         assertThat(result2, is(new BigDecimal("100.000000000000000")));
 
         baurate.setWeGeplant(100);
         final var result3 = planungsursaechlicheWohneinheitenService.calculateWohneinheiten(
-            baurate,
-            foerderart,
-            sobonJahr
-        );
+                baurate,
+                foerderart,
+                sobonJahr);
         assertThat(result3, is(new BigDecimal("50.00")));
     }
 
@@ -214,11 +208,10 @@ public class PlanungsursaechlicheWohneinheitenServiceTest {
         wohneinheitenProFoerderartProJahrList.add(wohneinheitenProFoerderartProJahr1);
 
         planungsursaechlicheWohneinheitenService.mergeWohneinheitenProFoerderartProJahr(
-            wohneinheitenProFoerderartProJahrList,
-            foerderart2,
-            jahr1,
-            wohneinheiten2
-        );
+                wohneinheitenProFoerderartProJahrList,
+                foerderart2,
+                jahr1,
+                wohneinheiten2);
         assertThat(wohneinheitenProFoerderartProJahrList.size(), is(2));
         assertThat(wohneinheitenProFoerderartProJahrList.get(0).getFoerderart(), is(foerderart1));
         assertThat(wohneinheitenProFoerderartProJahrList.get(0).getJahr(), is(jahr1));
@@ -228,11 +221,10 @@ public class PlanungsursaechlicheWohneinheitenServiceTest {
         assertThat(wohneinheitenProFoerderartProJahrList.get(1).getWohneinheiten(), is(wohneinheiten2));
 
         planungsursaechlicheWohneinheitenService.mergeWohneinheitenProFoerderartProJahr(
-            wohneinheitenProFoerderartProJahrList,
-            foerderart1,
-            jahr2,
-            wohneinheiten3
-        );
+                wohneinheitenProFoerderartProJahrList,
+                foerderart1,
+                jahr2,
+                wohneinheiten3);
         assertThat(wohneinheitenProFoerderartProJahrList.size(), is(3));
         assertThat(wohneinheitenProFoerderartProJahrList.get(0).getFoerderart(), is(foerderart1));
         assertThat(wohneinheitenProFoerderartProJahrList.get(0).getJahr(), is(jahr1));
@@ -245,11 +237,10 @@ public class PlanungsursaechlicheWohneinheitenServiceTest {
         assertThat(wohneinheitenProFoerderartProJahrList.get(2).getWohneinheiten(), is(wohneinheiten3));
 
         planungsursaechlicheWohneinheitenService.mergeWohneinheitenProFoerderartProJahr(
-            wohneinheitenProFoerderartProJahrList,
-            foerderart2,
-            jahr1,
-            wohneinheiten4
-        );
+                wohneinheitenProFoerderartProJahrList,
+                foerderart2,
+                jahr1,
+                wohneinheiten4);
         assertThat(wohneinheitenProFoerderartProJahrList.size(), is(3));
         assertThat(wohneinheitenProFoerderartProJahrList.get(0).getFoerderart(), is(foerderart1));
         assertThat(wohneinheitenProFoerderartProJahrList.get(0).getJahr(), is(jahr1));
@@ -257,17 +248,15 @@ public class PlanungsursaechlicheWohneinheitenServiceTest {
         assertThat(wohneinheitenProFoerderartProJahrList.get(1).getFoerderart(), is(foerderart2));
         assertThat(wohneinheitenProFoerderartProJahrList.get(1).getJahr(), is(jahr1));
         assertThat(
-            wohneinheitenProFoerderartProJahrList.get(1).getWohneinheiten(),
-            is(wohneinheiten2.add(wohneinheiten4))
-        );
+                wohneinheitenProFoerderartProJahrList.get(1).getWohneinheiten(),
+                is(wohneinheiten2.add(wohneinheiten4)));
         assertThat(wohneinheitenProFoerderartProJahrList.get(2).getFoerderart(), is(foerderart1));
         assertThat(wohneinheitenProFoerderartProJahrList.get(2).getJahr(), is(jahr2));
         assertThat(wohneinheitenProFoerderartProJahrList.get(2).getWohneinheiten(), is(wohneinheiten3));
     }
 
     public static void fillStaedtebaulicheOrientierungswertRepository(
-        StaedtebaulicheOrientierungswertRepository repository
-    ) {
+            StaedtebaulicheOrientierungswertRepository repository) {
         final var orientierungswertFF2022 = new StaedtebaulicheOrientierungswert();
         orientierungswertFF2022.setFoerderartBezeichnung(FF);
         orientierungswertFF2022.setGueltigAb(SobonOrientierungswertJahr.JAHR_2022.getGueltigAb());
@@ -289,28 +278,24 @@ public class PlanungsursaechlicheWohneinheitenServiceTest {
         orientierungswertFH2022.setDurchschnittlicheGrundflaeche(BigDecimal.valueOf(160));
 
         Mockito.when(
-            repository.findFirstByFoerderartBezeichnungAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                FF,
-                SobonOrientierungswertJahr.JAHR_2022.getGueltigAb()
-            )
-        ).thenReturn(Optional.of(orientierungswertFF2022));
+                repository.findFirstByFoerderartBezeichnungAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        FF,
+                        SobonOrientierungswertJahr.JAHR_2022.getGueltigAb()))
+                .thenReturn(Optional.of(orientierungswertFF2022));
         Mockito.when(
-            repository.findFirstByFoerderartBezeichnungAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                EOF,
-                SobonOrientierungswertJahr.JAHR_2022.getGueltigAb()
-            )
-        ).thenReturn(Optional.of(orientierungswertEOF2022));
+                repository.findFirstByFoerderartBezeichnungAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        EOF,
+                        SobonOrientierungswertJahr.JAHR_2022.getGueltigAb()))
+                .thenReturn(Optional.of(orientierungswertEOF2022));
         Mockito.when(
-            repository.findFirstByFoerderartBezeichnungAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                MM,
-                SobonOrientierungswertJahr.JAHR_2022.getGueltigAb()
-            )
-        ).thenReturn(Optional.of(orientierungswertMM2022));
+                repository.findFirstByFoerderartBezeichnungAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        MM,
+                        SobonOrientierungswertJahr.JAHR_2022.getGueltigAb()))
+                .thenReturn(Optional.of(orientierungswertMM2022));
         Mockito.when(
-            repository.findFirstByFoerderartBezeichnungAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                FH,
-                SobonOrientierungswertJahr.JAHR_2022.getGueltigAb()
-            )
-        ).thenReturn(Optional.of(orientierungswertFH2022));
+                repository.findFirstByFoerderartBezeichnungAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        FH,
+                        SobonOrientierungswertJahr.JAHR_2022.getGueltigAb()))
+                .thenReturn(Optional.of(orientierungswertFH2022));
     }
 }

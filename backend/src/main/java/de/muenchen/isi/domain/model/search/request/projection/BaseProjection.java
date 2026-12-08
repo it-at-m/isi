@@ -10,9 +10,13 @@ import java.util.UUID;
  */
 public interface BaseProjection {
     UUID id();
+
     LocalDateTime createdDateTime();
+
     LocalDateTime lastModifiedDateTime();
+
     Adresse adresse();
+
     ResultType resultType();
 
     default UUID getId() {

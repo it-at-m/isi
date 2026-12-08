@@ -70,18 +70,17 @@ public class PolygonFeatureService {
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<StadtbezirkModel>> getStadtbezirke(
-        final MultiPolygonGeometryModel multiPolygonGeometry
-    ) throws FeatureRequestFailedException, GeometryOperationFailedException {
+            final MultiPolygonGeometryModel multiPolygonGeometry) throws FeatureRequestFailedException, GeometryOperationFailedException {
         final var polygone = geometryOperationService.getPolygonsFromMultiPolygonGeometryModel(multiPolygonGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.STADTBEZIRKE,
-            polygone,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Stadtbezirk>>>>() {}
-        );
+                FeatureServerLayer.STADTBEZIRKE,
+                polygone,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Stadtbezirk>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::stadtbezirkEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::stadtbezirkEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<StadtbezirkModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
@@ -95,18 +94,17 @@ public class PolygonFeatureService {
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<GemarkungModel>> getGemarkungen(
-        final MultiPolygonGeometryModel multiPolygonGeometry
-    ) throws FeatureRequestFailedException, GeometryOperationFailedException {
+            final MultiPolygonGeometryModel multiPolygonGeometry) throws FeatureRequestFailedException, GeometryOperationFailedException {
         final var polygone = geometryOperationService.getPolygonsFromMultiPolygonGeometryModel(multiPolygonGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.GEMARKUNG,
-            polygone,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Gemarkung>>>>() {}
-        );
+                FeatureServerLayer.GEMARKUNG,
+                polygone,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Gemarkung>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::gemarkungEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::gemarkungEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<GemarkungModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
@@ -120,18 +118,17 @@ public class PolygonFeatureService {
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<FlurstueckModel>> getFlurstuecke(
-        final MultiPolygonGeometryModel multiPolygonGeometry
-    ) throws FeatureRequestFailedException, GeometryOperationFailedException {
+            final MultiPolygonGeometryModel multiPolygonGeometry) throws FeatureRequestFailedException, GeometryOperationFailedException {
         final var polygone = geometryOperationService.getPolygonsFromMultiPolygonGeometryModel(multiPolygonGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.FLURSTUECKE,
-            polygone,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {}
-        );
+                FeatureServerLayer.FLURSTUECKE,
+                polygone,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::flurstueckEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::flurstueckEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<FlurstueckModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
@@ -144,7 +141,8 @@ public class PolygonFeatureService {
      * <p>
      * Im Gegensatz zu {@link #getFlurstuecke(MultiPolygonGeometryModel)}, welche alle mit dem
      * Umgriff überschneidenden Flurstücke liefert, wird hier zusätzlich clientseitig anhand des
-     * Zentroids gefiltert, um Flurstücke auszuschließen, die den Umgriff nur ungewollt am Rand schneiden.
+     * Zentroids gefiltert, um Flurstücke auszuschließen, die den Umgriff nur ungewollt am Rand
+     * schneiden.
      *
      * @param multiPolygonGeometry der Umgriff, innerhalb dessen die Flurstücke ermittelt werden sollen
      * @return die gefundenen Flurstücke, deren Zentroid im Umgriff liegt und die keine Straßen sind
@@ -152,20 +150,19 @@ public class PolygonFeatureService {
      * @throws GeometryOperationFailedException
      */
     public FeatureCollectionModel<FeatureModel<FlurstueckModel>> getFlurstueckeInnerhalbUmgriff(
-        final MultiPolygonGeometryModel multiPolygonGeometry
-    ) throws FeatureRequestFailedException, GeometryOperationFailedException {
+            final MultiPolygonGeometryModel multiPolygonGeometry) throws FeatureRequestFailedException, GeometryOperationFailedException {
         final var polygone = geometryOperationService.getPolygonsFromMultiPolygonGeometryModel(multiPolygonGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.FLURSTUECKE,
-            polygone,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {}
-        );
+                FeatureServerLayer.FLURSTUECKE,
+                polygone,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .filter(this::isNotStrasse)
-            .filter(einzelfeature -> this.isCentroidWithinPolygone(einzelfeature, polygone))
-            .map(responseDomainMapper::flurstueckEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .filter(this::isNotStrasse)
+                .filter(einzelfeature -> this.isCentroidWithinPolygone(einzelfeature, polygone))
+                .map(responseDomainMapper::flurstueckEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<FlurstueckModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
@@ -183,8 +180,7 @@ public class PolygonFeatureService {
                 return false;
             }
             final var multiPolygon = geometryOperationService.createMultiPolygon(
-                (MultiPolygonGeometryModel) geometryModel
-            );
+                    (MultiPolygonGeometryModel) geometryModel);
             final var centroid = multiPolygon.getCentroid();
             return polygone.stream().anyMatch(polygon -> polygon.covers(centroid));
         } catch (final GeometryOperationFailedException exception) {
@@ -194,25 +190,25 @@ public class PolygonFeatureService {
     }
 
     /**
-     * Ermittelt die Schulstandorte welche sich mit dem im Parameter gegebenen Multipolygon überschneiden.
+     * Ermittelt die Schulstandorte welche sich mit dem im Parameter gegebenen Multipolygon
+     * überschneiden.
      *
      * @param multiPolygonGeometry
      * @return die gefundenen Schulstandorte
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<SchulstandortModel>> getSchulstandorte(
-        final MultiPolygonGeometryModel multiPolygonGeometry
-    ) throws FeatureRequestFailedException, GeometryOperationFailedException {
+            final MultiPolygonGeometryModel multiPolygonGeometry) throws FeatureRequestFailedException, GeometryOperationFailedException {
         final var polygone = geometryOperationService.getPolygonsFromMultiPolygonGeometryModel(multiPolygonGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.SCHULSTANDORT,
-            polygone,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Schulstandort>>>>() {}
-        );
+                FeatureServerLayer.SCHULSTANDORT,
+                polygone,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Schulstandort>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::schulstandortEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::schulstandortEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<SchulstandortModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
@@ -226,101 +222,96 @@ public class PolygonFeatureService {
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<BezirksteilModel>> getBezirksteile(
-        final MultiPolygonGeometryModel multiPolygonGeometry
-    ) throws FeatureRequestFailedException, GeometryOperationFailedException {
+            final MultiPolygonGeometryModel multiPolygonGeometry) throws FeatureRequestFailedException, GeometryOperationFailedException {
         final var polygone = geometryOperationService.getPolygonsFromMultiPolygonGeometryModel(multiPolygonGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.BEZIRKSTEILE,
-            polygone,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Bezirksteil>>>>() {}
-        );
+                FeatureServerLayer.BEZIRKSTEILE,
+                polygone,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Bezirksteil>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::bezirksteilEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::bezirksteilEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<BezirksteilModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
     }
 
     /**
-     * Ermittelt die Grundschulsprengel welche sich mit dem im Parameter gegebenen Multipolygon überschneiden.
+     * Ermittelt die Grundschulsprengel welche sich mit dem im Parameter gegebenen Multipolygon
+     * überschneiden.
      *
      * @param multiPolygonGeometry
      * @return die gefundenen Grundschulsprengel
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<GrundschulsprengelModel>> getGrundschulsprengel(
-        final MultiPolygonGeometryModel multiPolygonGeometry
-    ) throws FeatureRequestFailedException, GeometryOperationFailedException {
+            final MultiPolygonGeometryModel multiPolygonGeometry) throws FeatureRequestFailedException, GeometryOperationFailedException {
         final var polygone = geometryOperationService.getPolygonsFromMultiPolygonGeometryModel(multiPolygonGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.SCHULSPRENGEL,
-            polygone,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Grundschulsprengel>>>>() {}
-        );
+                FeatureServerLayer.SCHULSPRENGEL,
+                polygone,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Grundschulsprengel>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::grundschulsprengelEntity2Model)
-            .filter(
-                grundschulsprengel ->
-                    grundschulsprengel.getProperties().getEbene() == SchoolType.GRUNDSCHULSPRENGEL.getLevel()
-            )
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::grundschulsprengelEntity2Model)
+                .filter(
+                        grundschulsprengel -> grundschulsprengel.getProperties().getEbene() == SchoolType.GRUNDSCHULSPRENGEL.getLevel())
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<GrundschulsprengelModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
     }
 
     /**
-     * Ermittelt die Mittelschulsprengel welche sich mit dem im Parameter gegebenen Multipolygon überschneiden.
+     * Ermittelt die Mittelschulsprengel welche sich mit dem im Parameter gegebenen Multipolygon
+     * überschneiden.
      *
      * @param multiPolygonGeometry
      * @return die gefundenen Mittelschulsprengel
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<MittelschulsprengelModel>> getMittelschulsprengel(
-        final MultiPolygonGeometryModel multiPolygonGeometry
-    ) throws FeatureRequestFailedException, GeometryOperationFailedException {
+            final MultiPolygonGeometryModel multiPolygonGeometry) throws FeatureRequestFailedException, GeometryOperationFailedException {
         final var polygone = geometryOperationService.getPolygonsFromMultiPolygonGeometryModel(multiPolygonGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.SCHULSPRENGEL,
-            polygone,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Mittelschulsprengel>>>>() {}
-        );
+                FeatureServerLayer.SCHULSPRENGEL,
+                polygone,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Mittelschulsprengel>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::mittelschulsprengelEntity2Model)
-            .filter(
-                mittelschulsprengel ->
-                    mittelschulsprengel.getProperties().getEbene() == SchoolType.MITTELSCHULSPRENGEL.getLevel()
-            )
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::mittelschulsprengelEntity2Model)
+                .filter(
+                        mittelschulsprengel -> mittelschulsprengel.getProperties().getEbene() == SchoolType.MITTELSCHULSPRENGEL.getLevel())
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<MittelschulsprengelModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
     }
 
     /**
-     * Ermittelt die Kitaplanungsbereiche welche sich mit dem im Parameter gegebenen Multipolygon überschneiden.
+     * Ermittelt die Kitaplanungsbereiche welche sich mit dem im Parameter gegebenen Multipolygon
+     * überschneiden.
      *
      * @param multiPolygonGeometry
      * @return die gefundenen Kitaplanungsbereiche
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<KitaplanungsbereichModel>> getKitaplanungsbereiche(
-        final MultiPolygonGeometryModel multiPolygonGeometry
-    ) throws FeatureRequestFailedException, GeometryOperationFailedException {
+            final MultiPolygonGeometryModel multiPolygonGeometry) throws FeatureRequestFailedException, GeometryOperationFailedException {
         final var polygone = geometryOperationService.getPolygonsFromMultiPolygonGeometryModel(multiPolygonGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.KITAPLANUNGSBEREICHE,
-            polygone,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Kitaplanungsbereich>>>>() {}
-        );
+                FeatureServerLayer.KITAPLANUNGSBEREICHE,
+                polygone,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Kitaplanungsbereich>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::kitaplanungsbereichEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::kitaplanungsbereichEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<KitaplanungsbereichModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
@@ -334,18 +325,17 @@ public class PolygonFeatureService {
      * @throws FeatureRequestFailedException
      */
     public FeatureCollectionModel<FeatureModel<ViertelModel>> getViertel(
-        final MultiPolygonGeometryModel multiPolygonGeometry
-    ) throws FeatureRequestFailedException, GeometryOperationFailedException {
+            final MultiPolygonGeometryModel multiPolygonGeometry) throws FeatureRequestFailedException, GeometryOperationFailedException {
         final var polygone = geometryOperationService.getPolygonsFromMultiPolygonGeometryModel(multiPolygonGeometry);
         final var feature = this.extractFeature(
-            FeatureServerLayer.VIERTEL,
-            polygone,
-            new ParameterizedTypeReference<LayerResponse<Layer<Feature<Viertel>>>>() {}
-        );
+                FeatureServerLayer.VIERTEL,
+                polygone,
+                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Viertel>>>>() {
+                });
         final var featureModels = feature
-            .stream()
-            .map(responseDomainMapper::viertelEntity2Model)
-            .collect(Collectors.toList());
+                .stream()
+                .map(responseDomainMapper::viertelEntity2Model)
+                .collect(Collectors.toList());
         final var featureCollection = new FeatureCollectionModel<FeatureModel<ViertelModel>>();
         featureCollection.setFeatures(featureModels);
         return featureCollection;
@@ -354,33 +344,32 @@ public class PolygonFeatureService {
     /**
      * Zum Ausführen des Request an den Geoserver.
      *
-     * @param layer                  der Layer im FeatureServer in dem sich das Feature befindet
-     * @param polygone               mit dem sich die Feature überschneiden sollen
-     * @param typeRef                definiert die Datenstruktur welche vom Geoserver erwartet und von dieser Methode zurückgegeben wird
+     * @param layer der Layer im FeatureServer in dem sich das Feature befindet
+     * @param polygone mit dem sich die Feature überschneiden sollen
+     * @param typeRef definiert die Datenstruktur welche vom Geoserver erwartet und von dieser Methode
+     *            zurückgegeben wird
      * @param <TYPE_WITH_ATTRIBUTES> als konkrete Ausprägung der erwarteten Feature-Datenstruktur.
      * @return die gefundenen Feature.
      * @throws FeatureRequestFailedException
      */
     protected <TYPE_WITH_ATTRIBUTES> Set<Feature<TYPE_WITH_ATTRIBUTES>> extractFeature(
-        final FeatureServerLayer layer,
-        final List<Polygon> polygone,
-        final ParameterizedTypeReference<LayerResponse<Layer<Feature<TYPE_WITH_ATTRIBUTES>>>> typeRef
-    ) throws FeatureRequestFailedException {
+            final FeatureServerLayer layer,
+            final List<Polygon> polygone,
+            final ParameterizedTypeReference<LayerResponse<Layer<Feature<TYPE_WITH_ATTRIBUTES>>>> typeRef) throws FeatureRequestFailedException {
         Set<Feature<TYPE_WITH_ATTRIBUTES>> feature = new HashSet<>();
         try {
             for (final var polygon : polygone) {
                 final var response = arcgisRestClient.getFeatureData(
-                    layer,
-                    SpatialRelation.INTERSECTS,
-                    polygon,
-                    typeRef
-                );
+                        layer,
+                        SpatialRelation.INTERSECTS,
+                        polygon,
+                        typeRef);
                 final var featureResponse = response
-                    .getLayers()
-                    .stream()
-                    .map(Layer::getFeatures)
-                    .flatMap(Collection::stream)
-                    .collect(Collectors.toSet());
+                        .getLayers()
+                        .stream()
+                        .map(Layer::getFeatures)
+                        .flatMap(Collection::stream)
+                        .collect(Collectors.toSet());
                 feature.addAll(featureResponse);
             }
         } catch (ArcgisNonRequestException | ClientRequestException | ClientNonRequestException exception) {

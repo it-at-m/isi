@@ -97,23 +97,25 @@ public class BauvorhabenService {
      * Diese Methode speichert ein {@link BauvorhabenModel}.
      *
      * @param bauvorhaben zum Speichern
-     * @param abfrageId   ID der Abfrage bei einer Datenübernahme
+     * @param abfrageId ID der Abfrage bei einer Datenübernahme
      * @return das gespeicherte {@link BauvorhabenModel}
-     * @throws OptimisticLockingException  falls in der Anwendung bereits eine neuere Version der Entität gespeichert ist
-     * @throws EntityNotFoundException     falls bei der Datenübernahme die ausgewählte Abfrage nicht mehr vorhanden ist
-     * @throws EntityIsReferencedException falls bei der Datenübernahme die ausgewählte Abfrage bereits ein Bauvorhaben referenziert
+     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität
+     *             gespeichert ist
+     * @throws EntityNotFoundException falls bei der Datenübernahme die ausgewählte Abfrage nicht mehr
+     *             vorhanden ist
+     * @throws EntityIsReferencedException falls bei der Datenübernahme die ausgewählte Abfrage bereits
+     *             ein Bauvorhaben referenziert
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
-     * @throws ReportingException         falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
+     * @throws ReportingException falls bei der Übermittlung an die Reportingschnittstelle ein Fehler
+     *             auftritt.
      */
     public BauvorhabenModel saveBauvorhaben(final BauvorhabenModel bauvorhaben, final UUID abfrageId)
-        throws OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+            throws OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
         var bauvorhabenEntity = this.bauvorhabenDomainMapper.model2Entity(bauvorhaben);
         bauvorhabenEntity.setBearbeitungshistorie(
-            this.bearbeitungshistorieService.fortschreiben(
-                bauvorhaben.getId(),
-                this.bauvorhabenRepository::findBearbeitungshistorieById
-            )
-        );
+                this.bearbeitungshistorieService.fortschreiben(
+                        bauvorhaben.getId(),
+                        this.bauvorhabenRepository::findBearbeitungshistorieById));
         try {
             if (StringUtils.isEmpty(bauvorhaben.getBauvorhabenNummer())) {
                 bauvorhabenEntity.setBauvorhabenNummer(this.buildBauvorhabennummer(bauvorhabenEntity.getVerortung()));
@@ -123,9 +125,8 @@ public class BauvorhabenService {
             if (bauvorhaben.getId() == null && abfrageId != null) {
                 final var abfrageModel = this.abfrageService.getById(abfrageId);
                 this.throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(
-                    abfrageModel,
-                    bauvorhabenEntity.getNameVorhaben()
-                );
+                        abfrageModel,
+                        bauvorhabenEntity.getNameVorhaben());
                 abfrageModel.setBauvorhaben(bauvorhabenEntity.getId());
                 abfrageService.save(abfrageModel);
             }
@@ -147,20 +148,24 @@ public class BauvorhabenService {
      *
      * @param bauvorhaben zum Updaten
      * @return das geupdatete {@link BauvorhabenModel}
-     * @throws EntityNotFoundException           falls das Bauvorhaben identifiziert durch die {@link BauvorhabenModel#getId()} nicht gefunden wird
-     * @throws OptimisticLockingException        falls in der Anwendung bereits eine neuere Version der Entität gespeichert ist
-     * @throws FileHandlingFailedException       falls es beim Dateihandling zu einem Fehler gekommen ist.
-     * @throws EntityIsReferencedException       falls bei Neuanlage eines Bauvorhabens bei Datenübernahme einer Abfrage diese bereits ein Bauvorhaben referenziert
-     * @throws UserRoleNotAllowedException       falls der User keine Berechtigung für die Abfrage hat.
-     * @throws ReportingException                falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
+     * @throws EntityNotFoundException falls das Bauvorhaben identifiziert durch die
+     *             {@link BauvorhabenModel#getId()} nicht gefunden wird
+     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität
+     *             gespeichert ist
+     * @throws FileHandlingFailedException falls es beim Dateihandling zu einem Fehler gekommen ist.
+     * @throws EntityIsReferencedException falls bei Neuanlage eines Bauvorhabens bei Datenübernahme
+     *             einer Abfrage diese bereits ein Bauvorhaben referenziert
+     * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
+     * @throws ReportingException falls bei der Übermittlung an die Reportingschnittstelle ein Fehler
+     *             auftritt.
      */
     public BauvorhabenModel updateBauvorhaben(final BauvorhabenModel bauvorhaben)
-        throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+            throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException, EntityIsReferencedException, UserRoleNotAllowedException,
+            ReportingException {
         final var originalBauvorhabenDb = this.getBauvorhabenById(bauvorhaben.getId());
         dokumentService.deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
-            bauvorhaben.getDokumente(),
-            originalBauvorhabenDb.getDokumente()
-        );
+                bauvorhaben.getDokumente(),
+                originalBauvorhabenDb.getDokumente());
         return this.saveBauvorhaben(bauvorhaben, null);
     }
 
@@ -168,12 +173,15 @@ public class BauvorhabenService {
      * Diese Methode löscht ein {@link BauvorhabenModel}.
      *
      * @param id zum Identifizieren des {@link BauvorhabenModel}.
-     * @throws EntityNotFoundException     falls das Bauvorhaben identifiziert durch die {@link BauvorhabenModel#getId()} nicht gefunden wird.
-     * @throws EntityIsReferencedException falls das {@link BauvorhabenModel} in einer Abfrage referenziert wird.
-     * @throws ReportingException          falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
+     * @throws EntityNotFoundException falls das Bauvorhaben identifiziert durch die
+     *             {@link BauvorhabenModel#getId()} nicht gefunden wird.
+     * @throws EntityIsReferencedException falls das {@link BauvorhabenModel} in einer Abfrage
+     *             referenziert wird.
+     * @throws ReportingException falls bei der Übermittlung an die Reportingschnittstelle ein Fehler
+     *             auftritt.
      */
     public void deleteBauvorhaben(final UUID id)
-        throws EntityNotFoundException, EntityIsReferencedException, ReportingException {
+            throws EntityNotFoundException, EntityIsReferencedException, ReportingException {
         final var bauvorhaben = this.getBauvorhabenById(id);
         this.throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(bauvorhaben);
         this.throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben(bauvorhaben);
@@ -184,28 +192,31 @@ public class BauvorhabenService {
 
     /**
      * Diese Methode setzt in einem {@link BauvorhabenModel} eine neue relevante Abfragevariante.
-     * Ist diese Abfragevariante bereits relevant, wird die relevante Abfragevariante des Bauvorhabens auf null gesetzt.
+     * Ist diese Abfragevariante bereits relevant, wird die relevante Abfragevariante des Bauvorhabens
+     * auf null gesetzt.
      * Ist eine andere Abfragevariante bereits relevant, wird eine Exception geworfen.
      * Die Abfrage muss sich im Status {@link StatusAbfrage#START_BEARBEITUNG} befinden.
      *
      * @param abfragevarianteId als ID der neuen relevanten Abfragevariante
      * @return das aktualisierte {@link BauvorhabenModel}
-     * @throws EntityNotFoundException           falls die Abfrage oder Abfragevariante nicht gefunden wurde
-     * @throws UniqueViolationException          falls schon eine andere Abfragevariante relevant ist
-     * @throws OptimisticLockingException        falls in der Anwendung bereits eine neuere Version der Entität gespeichert ist
-     * @throws AbfrageStatusNotAllowedException  falls die Abfrage den falschen Status hat
+     * @throws EntityNotFoundException falls die Abfrage oder Abfragevariante nicht gefunden wurde
+     * @throws UniqueViolationException falls schon eine andere Abfragevariante relevant ist
+     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität
+     *             gespeichert ist
+     * @throws AbfrageStatusNotAllowedException falls die Abfrage den falschen Status hat
      * @throws BauvorhabenNotReferencedException falls die Abfrage zu keinem Bauvorhaben gehört
-     * @throws UserRoleNotAllowedException       falls der User keine Berechtigung für die Abfrage hat.
-     * @throws ReportingException                falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
+     * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
+     * @throws ReportingException falls bei der Übermittlung an die Reportingschnittstelle ein Fehler
+     *             auftritt.
      */
     public BauvorhabenModel changeRelevanteAbfragevariante(final UUID abfragevarianteId)
-        throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, BauvorhabenNotReferencedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+            throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException,
+            BauvorhabenNotReferencedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
         final AbfrageModel abfrage = abfrageService.getByAbfragevarianteId(abfragevarianteId);
 
         final var bauvorhabenId = abfrage.getBauvorhaben();
         if (bauvorhabenId == null) {
-            String message =
-                "Die Abfrage ist keinem Bauvorhaben zugeordnet. Somit kann keine Abfragevariante als relevant markiert werden.";
+            String message = "Die Abfrage ist keinem Bauvorhaben zugeordnet. Somit kann keine Abfragevariante als relevant markiert werden.";
             log.error(message);
             throw new BauvorhabenNotReferencedException(message);
         }
@@ -215,23 +226,21 @@ public class BauvorhabenService {
         if (relevanteAbfragevarianteId != null) {
             if (!relevanteAbfragevarianteId.equals(abfragevarianteId)) {
                 abfrageService.throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-                    abfrage,
-                    StatusAbfrage.START_BEARBEITUNG
-                );
+                        abfrage,
+                        StatusAbfrage.START_BEARBEITUNG);
                 final var relevanteAbfragevariante = abfragevarianteRepository
-                    .findById(relevanteAbfragevarianteId)
-                    .orElseThrow(() -> {
-                        final var message = "Abfragevariante nicht gefunden.";
-                        log.error(message);
-                        return new EntityNotFoundException(message);
-                    });
+                        .findById(relevanteAbfragevarianteId)
+                        .orElseThrow(() -> {
+                            final var message = "Abfragevariante nicht gefunden.";
+                            log.error(message);
+                            return new EntityNotFoundException(message);
+                        });
                 final var aktuellRelevanteAbfrage = abfrageService.getByAbfragevarianteId(relevanteAbfragevarianteId);
-                var errorMessage =
-                    "Die Abfragevariante " +
-                    relevanteAbfragevariante.getName() +
-                    " in Abfrage " +
-                    aktuellRelevanteAbfrage.getName() +
-                    " ist bereits als relevant markiert.";
+                var errorMessage = "Die Abfragevariante " +
+                        relevanteAbfragevariante.getName() +
+                        " in Abfrage " +
+                        aktuellRelevanteAbfrage.getName() +
+                        " ist bereits als relevant markiert.";
                 log.error(errorMessage);
                 throw new UniqueViolationException(errorMessage);
             } else {
@@ -239,9 +248,8 @@ public class BauvorhabenService {
             }
         } else {
             abfrageService.throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-                abfrage,
-                StatusAbfrage.START_BEARBEITUNG
-            );
+                    abfrage,
+                    StatusAbfrage.START_BEARBEITUNG);
             bauvorhaben.setRelevanteAbfragevariante(abfragevarianteId);
         }
 
@@ -249,32 +257,32 @@ public class BauvorhabenService {
     }
 
     /**
-     * Die Methode gibt alle {@link InfrastruktureinrichtungSearchResultModel} als Liste zurück sortiert nach InfrastrukturTyp und innerhalb
+     * Die Methode gibt alle {@link InfrastruktureinrichtungSearchResultModel} als Liste zurück sortiert
+     * nach InfrastrukturTyp und innerhalb
      * des InfrastrukturTyps alphabetisch aufsteigend welche einem Bauvorhaben zugeordnet sind.
      *
      * @param bauvorhabenId zum Identifizieren des {@link BauvorhabenModel}
-     * @return Liste von {@link InfrastruktureinrichtungSearchResultModel} welche einem Bauvorhaben zugeordent sind
+     * @return Liste von {@link InfrastruktureinrichtungSearchResultModel} welche einem Bauvorhaben
+     *         zugeordent sind
      */
     public List<InfrastruktureinrichtungSearchResultModel> getReferencedInfrastruktureinrichtungen(
-        final UUID bauvorhabenId
-    ) {
+            final UUID bauvorhabenId) {
         try (
-            final Stream<Infrastruktureinrichtung> infrastruktureinrichtungen =
-                this.infrastruktureinrichtungRepository.findAllByBauvorhabenId(bauvorhabenId)
-        ) {
+                final Stream<Infrastruktureinrichtung> infrastruktureinrichtungen = this.infrastruktureinrichtungRepository
+                        .findAllByBauvorhabenId(bauvorhabenId)) {
             return infrastruktureinrichtungen
-                .map(this.searchDomainMapper::entity2SearchResultModel)
-                .sorted(
-                    Comparator.comparing(
-                        InfrastruktureinrichtungSearchResultModel::getInfrastruktureinrichtungTyp
-                    ).thenComparing(InfrastruktureinrichtungSearchResultModel::getNameEinrichtung)
-                )
-                .collect(Collectors.toList());
+                    .map(this.searchDomainMapper::entity2SearchResultModel)
+                    .sorted(
+                            Comparator.comparing(
+                                    InfrastruktureinrichtungSearchResultModel::getInfrastruktureinrichtungTyp)
+                                    .thenComparing(InfrastruktureinrichtungSearchResultModel::getNameEinrichtung))
+                    .collect(Collectors.toList());
         }
     }
 
     /**
-     * Die Methode gibt alle {@link AbfrageSearchResultModel} als Liste zurück sortiert nach Erstellungsdatum aufsteigend
+     * Die Methode gibt alle {@link AbfrageSearchResultModel} als Liste zurück sortiert nach
+     * Erstellungsdatum aufsteigend
      * welche einem Bauvorhaben zugeordnet sind.
      *
      * @param bauvorhabenId zum Identifizieren des {@link BauvorhabenModel}
@@ -282,108 +290,101 @@ public class BauvorhabenService {
      */
     public List<AbfrageSearchResultModel> getReferencedAbfrage(final UUID bauvorhabenId) {
         try (
-            final Stream<Abfrage> abfragen = this.abfrageRepository.findAllByBauvorhabenIdOrderByCreatedDateTimeDesc(
-                bauvorhabenId
-            )
-        ) {
+                final Stream<Abfrage> abfragen = this.abfrageRepository.findAllByBauvorhabenIdOrderByCreatedDateTimeDesc(
+                        bauvorhabenId)) {
             return abfragen
-                .map(this.searchDomainMapper::entity2SearchResultModel)
-                .map(AbfrageSearchResultModel.class::cast)
-                .collect(Collectors.toList());
+                    .map(this.searchDomainMapper::entity2SearchResultModel)
+                    .map(AbfrageSearchResultModel.class::cast)
+                    .collect(Collectors.toList());
         }
     }
 
     /**
-     * Wird das im Parameter gegebene {@link BauvorhabenModel} durch ein {@link AbfrageModel} referenziert,
+     * Wird das im Parameter gegebene {@link BauvorhabenModel} durch ein {@link AbfrageModel}
+     * referenziert,
      * wird eine {@link EntityIsReferencedException} geworfen.
      *
      * @param bauvorhaben zum Prüfen.
-     * @throws EntityIsReferencedException falls das {@link BauvorhabenModel} durch ein {@link AbfrageModel} referenziert wird.
+     * @throws EntityIsReferencedException falls das {@link BauvorhabenModel} durch ein
+     *             {@link AbfrageModel} referenziert wird.
      */
     protected void throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(
-        final BauvorhabenModel bauvorhaben
-    ) throws EntityIsReferencedException {
+            final BauvorhabenModel bauvorhaben) throws EntityIsReferencedException {
         final List<String> nameAbfragen = this.abfrageRepository.findNamesByBauvorhabenId(bauvorhaben.getId());
         if (!nameAbfragen.isEmpty()) {
             final var commaSeparatedNames = String.join(", ", nameAbfragen);
-            final var message =
-                "Das Bauvorhaben " +
-                bauvorhaben.getNameVorhaben() +
-                " wird durch die Abfragen " +
-                commaSeparatedNames +
-                " referenziert.";
+            final var message = "Das Bauvorhaben " +
+                    bauvorhaben.getNameVorhaben() +
+                    " wird durch die Abfragen " +
+                    commaSeparatedNames +
+                    " referenziert.";
             log.error(message);
             throw new EntityIsReferencedException(message);
         }
     }
 
     /**
-     * Wird das im Parameter gegebene {@link BauvorhabenModel} durch ein {@link InfrastruktureinrichtungModel} referenziert,
+     * Wird das im Parameter gegebene {@link BauvorhabenModel} durch ein
+     * {@link InfrastruktureinrichtungModel} referenziert,
      * wird eine {@link EntityIsReferencedException} geworfen.
      *
      * @param bauvorhaben zum Prüfen.
-     * @throws EntityIsReferencedException falls das {@link BauvorhabenModel} durch ein {@link InfrastruktureinrichtungModel} referenziert wird.
+     * @throws EntityIsReferencedException falls das {@link BauvorhabenModel} durch ein
+     *             {@link InfrastruktureinrichtungModel} referenziert wird.
      */
     protected void throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben(
-        final BauvorhabenModel bauvorhaben
-    ) throws EntityIsReferencedException {
-        final List<String> namenInfrastruktureinrichtung =
-            this.infrastruktureinrichtungRepository.findNamesEinrichtungByBauvorhabenId(bauvorhaben.getId());
+            final BauvorhabenModel bauvorhaben) throws EntityIsReferencedException {
+        final List<String> namenInfrastruktureinrichtung = this.infrastruktureinrichtungRepository.findNamesEinrichtungByBauvorhabenId(bauvorhaben.getId());
         if (CollectionUtils.isNotEmpty(namenInfrastruktureinrichtung)) {
             final var commaSeparatedNames = String.join(", ", namenInfrastruktureinrichtung);
-            final var message =
-                "Das Bauvorhaben " +
-                bauvorhaben.getNameVorhaben() +
-                " wird durch die Infrastruktureinrichtungen " +
-                commaSeparatedNames +
-                " referenziert.";
+            final var message = "Das Bauvorhaben " +
+                    bauvorhaben.getNameVorhaben() +
+                    " wird durch die Infrastruktureinrichtungen " +
+                    commaSeparatedNames +
+                    " referenziert.";
             log.error(message);
             throw new EntityIsReferencedException(message);
         }
     }
 
     protected void throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(
-        final AbfrageModel abfrage,
-        final String nameBauvorhaben
-    ) throws EntityIsReferencedException {
+            final AbfrageModel abfrage,
+            final String nameBauvorhaben) throws EntityIsReferencedException {
         final var bauvorhaben = abfrage.getBauvorhaben();
         if (ObjectUtils.isNotEmpty(bauvorhaben)) {
-            final var message =
-                "Die Abfrage " + abfrage.getName() + " referenziert das Bauvorhaben " + nameBauvorhaben + ".";
+            final var message = "Die Abfrage " + abfrage.getName() + " referenziert das Bauvorhaben " + nameBauvorhaben + ".";
             log.error(message);
             throw new EntityIsReferencedException(message);
         }
     }
 
     /**
-     * Leitet aus der Verortung die Bauvorhabennummer ab. Aufbau: {kleinste Stadtbezirksnummer}_{fortlaufende Bauvorhabennummer}
+     * Leitet aus der Verortung die Bauvorhabennummer ab. Aufbau: {kleinste
+     * Stadtbezirksnummer}_{fortlaufende Bauvorhabennummer}
      *
      * @param verortung Verortung des Bauvorhabens
      * @return ermittelte Bauvorhabennummer
-     * @throws OptimisticLockingException im Falle eines konkurrierenden Zugriffs auf die globale fortlaufende Bauvorhabennummer
+     * @throws OptimisticLockingException im Falle eines konkurrierenden Zugriffs auf die globale
+     *             fortlaufende Bauvorhabennummer
      */
     private String buildBauvorhabennummer(Verortung verortung) throws OptimisticLockingException {
         if (verortung != null) {
             final Optional<String> minStadtbezirkNummer = CollectionUtils.emptyIfNull(verortung.getStadtbezirke())
-                .stream()
-                .map(Stadtbezirk::getNummer)
-                .filter(Objects::nonNull)
-                .min(String::compareTo);
+                    .stream()
+                    .map(Stadtbezirk::getNummer)
+                    .filter(Objects::nonNull)
+                    .min(String::compareTo);
             if (minStadtbezirkNummer.isPresent()) {
                 final Optional<GlobalCounter> saved = this.globalCounterRepository.findByCounterType(
-                    CounterType.NUMMER_BAUVORHABEN
-                );
-                var bauvorhabennummerEntity = saved.orElseGet(() ->
-                    new GlobalCounter(CounterType.NUMMER_BAUVORHABEN, 0)
-                );
+                        CounterType.NUMMER_BAUVORHABEN);
+                var bauvorhabennummerEntity = saved.orElseGet(() -> new GlobalCounter(CounterType.NUMMER_BAUVORHABEN, 0));
                 bauvorhabennummerEntity.setCounter(bauvorhabennummerEntity.getCounter() + 1);
                 try {
                     bauvorhabennummerEntity = this.globalCounterRepository.saveAndFlush(bauvorhabennummerEntity);
                     return String.format(
-                        "%s_%s",
-                        minStadtbezirkNummer.get(),
-                        StringUtils.leftPad(String.valueOf(bauvorhabennummerEntity.getCounter()), 4, "0")
-                    );
+                            "%s_%s",
+                            minStadtbezirkNummer.get(),
+                            StringUtils.leftPad(String.valueOf(bauvorhabennummerEntity.getCounter()), 4, "0"));
                 } catch (final ObjectOptimisticLockingFailureException exception) {
                     final var message = "Die Daten wurden in der Zwischenzeit geändert. Bitte laden Sie die Seite neu!";
                     throw new OptimisticLockingException(message, exception);

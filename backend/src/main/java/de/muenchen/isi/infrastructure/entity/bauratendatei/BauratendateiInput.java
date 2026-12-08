@@ -21,11 +21,11 @@ import org.hibernate.type.SqlTypes;
 @EqualsAndHashCode(callSuper = true)
 @Entity
 @Table(
-    indexes = {
-        @Index(name = "bauratendatei_input_abfrgvar_baugnhmgsverfhrn_id", columnList = "abfrgvar_baugnhmgsverfhrn_id"),
-        @Index(name = "bauratendatei_input_abfrgvar_bauleitplnvrfhrn_id", columnList = "abfrgvar_bauleitplnvrfhrn_id"),
-        @Index(name = "bauratendatei_input_abfrgvar_weitrs_vrfhrn_id", columnList = "abfrgvar_weitrs_vrfhrn_id"),
-    }
+        indexes = {
+                @Index(name = "bauratendatei_input_abfrgvar_baugnhmgsverfhrn_id", columnList = "abfrgvar_baugnhmgsverfhrn_id"),
+                @Index(name = "bauratendatei_input_abfrgvar_bauleitplnvrfhrn_id", columnList = "abfrgvar_bauleitplnvrfhrn_id"),
+                @Index(name = "bauratendatei_input_abfrgvar_weitrs_vrfhrn_id", columnList = "abfrgvar_weitrs_vrfhrn_id"),
+        }
 )
 public class BauratendateiInput extends BaseEntity {
 
@@ -43,7 +43,7 @@ public class BauratendateiInput extends BaseEntity {
 
     @ElementCollection
     @CollectionTable(
-        indexes = { @Index(name = "bauratendatei_input_wohneinheiten_id_index", columnList = "bauratendatei_input_id") }
+            indexes = { @Index(name = "bauratendatei_input_wohneinheiten_id_index", columnList = "bauratendatei_input_id") }
     )
     @OrderBy("jahr asc, foerderart asc")
     private List<WohneinheitenProFoerderartProJahr> wohneinheiten;

@@ -26,8 +26,7 @@ import org.hibernate.type.SqlTypes;
 @EqualsAndHashCode(callSuper = true)
 public class Benutzer extends BaseEntity {
 
-    @NotEmpty
-    @Column(unique = true)
+    @NotEmpty @Column(unique = true)
     private String personalID;
 
     /**

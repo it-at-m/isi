@@ -25,16 +25,16 @@ public class Adresse implements Serializable {
 
     @FullTextField
     @NonStandardField(
-        name = "strasse" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
+            name = "strasse" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
     )
     @Column
     private String strasse;
 
     @FullTextField
     @NonStandardField(
-        name = "hausnummer" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
+            name = "hausnummer" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
     )
     @Column
     private String hausnummer;

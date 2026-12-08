@@ -26,19 +26,15 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @BauratendateiInputValid
 public class AbfragevarianteBaugenehmigungsverfahrenStartBearbeitungDto
-    extends AbfragevarianteBaugenehmigungsverfahrenAngelegtDto
-    implements WithBauratendateiInputDto
-{
+        extends AbfragevarianteBaugenehmigungsverfahrenAngelegtDto
+        implements WithBauratendateiInputDto {
 
     @NotUnspecified
-    @NotNull
-    private SobonOrientierungswertJahr sobonOrientierungswertJahrPlanungsursaechlich;
+    @NotNull private SobonOrientierungswertJahr sobonOrientierungswertJahrPlanungsursaechlich;
 
-    @NotNull
-    private LocalDate stammdatenGueltigAb;
+    @NotNull private LocalDate stammdatenGueltigAb;
 
-    @Size(max = 2000, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String anmerkung;
+    @Size(max = 2000, message = "Es sind maximal {max} Zeichen erlaubt") private String anmerkung;
 
     private Boolean hasBauratendateiInput;
 

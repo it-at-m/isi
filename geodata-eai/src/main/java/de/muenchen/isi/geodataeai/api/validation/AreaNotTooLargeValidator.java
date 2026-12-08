@@ -22,9 +22,8 @@ public class AreaNotTooLargeValidator implements ConstraintValidator<AreaNotTooL
     private BigDecimal maxAreaSquareKilometre;
 
     public AreaNotTooLargeValidator(
-        final GeometryOperationService geometryOperationService,
-        final RequestApiMapper requestApiMapper
-    ) {
+            final GeometryOperationService geometryOperationService,
+            final RequestApiMapper requestApiMapper) {
         this.geometryOperationService = geometryOperationService;
         this.requestApiMapper = requestApiMapper;
     }
@@ -35,10 +34,11 @@ public class AreaNotTooLargeValidator implements ConstraintValidator<AreaNotTooL
     }
 
     /**
-     * Prüft ob das durch die Vertices in {@link MultiPolygonGeometryDto} definierte Multipolygon kleiner oder gleich
+     * Prüft ob das durch die Vertices in {@link MultiPolygonGeometryDto} definierte Multipolygon
+     * kleiner oder gleich
      * der maximal erlaubten Fläche ist.
      *
-     * @param value   als Vertices welche das Polygon definieren.
+     * @param value als Vertices welche das Polygon definieren.
      * @param context in welchem die Validierung stattfindet.
      * @return true, falls die erlaubte Fläche nicht überschritten wird. Andernfall false.
      */
@@ -47,11 +47,9 @@ public class AreaNotTooLargeValidator implements ConstraintValidator<AreaNotTooL
         try {
             final var multiPolygonGeometryModel = this.requestApiMapper.dto2Model(value);
             final var calulatedAreaInSquareMeter = this.geometryOperationService.calculateMultiPolygonArea(
-                multiPolygonGeometryModel
-            );
+                    multiPolygonGeometryModel);
             final var calulatedAreaInSquareKilometre = BigDecimal.valueOf(
-                calulatedAreaInSquareMeter.doubleValue()
-            ).divide(SQUARE_METER_PER_SQUARE_KILOMETRE, 6, RoundingMode.HALF_UP);
+                    calulatedAreaInSquareMeter.doubleValue()).divide(SQUARE_METER_PER_SQUARE_KILOMETRE, 6, RoundingMode.HALF_UP);
             return calulatedAreaInSquareKilometre.compareTo(this.maxAreaSquareKilometre) < 1;
         } catch (final GeometryOperationFailedException exception) {
             return false;

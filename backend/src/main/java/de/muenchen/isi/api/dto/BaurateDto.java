@@ -19,17 +19,13 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class BaurateDto extends BaseEntityDto {
 
-    @NotNull
-    @Min(1900)
-    @Max(2100)
-    private Integer jahr; // JJJJ
+    @NotNull @Min(1900) @Max(2100) private Integer jahr; // JJJJ
 
     private Integer weGeplant;
 
     private BigDecimal gfWohnenGeplant;
 
-    @NotNull
-    @FoerdermixNotEmptyValid
+    @NotNull @FoerdermixNotEmptyValid
     @HasFoerdermixRequiredSum
     private FoerdermixDto foerdermix;
 }

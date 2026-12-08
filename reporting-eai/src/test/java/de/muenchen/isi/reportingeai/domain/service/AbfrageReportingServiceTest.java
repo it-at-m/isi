@@ -46,15 +46,13 @@ class AbfrageReportingServiceTest {
         abfrage.setFristBearbeitung(LocalDate.of(2022, 1, 1));
 
         Mockito.when(
-            abfrageReportingRepository.findByAbfrageIdAndArtAbfrage(abfrage.getId(), ArtAbfrage.BAULEITPLANVERFAHREN)
-        ).thenReturn(Optional.empty());
+                abfrageReportingRepository.findByAbfrageIdAndArtAbfrage(abfrage.getId(), ArtAbfrage.BAULEITPLANVERFAHREN)).thenReturn(Optional.empty());
 
         abfrageReportingService.save(abfrage);
 
         Mockito.verify(abfrageReportingRepository, Mockito.times(1)).findByAbfrageIdAndArtAbfrage(
-            abfrage.getId(),
-            ArtAbfrage.BAULEITPLANVERFAHREN
-        );
+                abfrage.getId(),
+                ArtAbfrage.BAULEITPLANVERFAHREN);
         Mockito.verify(abfrageReportingRepository, Mockito.times(0)).delete(Mockito.any());
 
         final var entity = new Abfrage();
@@ -82,15 +80,13 @@ class AbfrageReportingServiceTest {
         entity.setAbfragevarianten(new ArrayList<>());
         entity.setBearbeitungshistorie(new ArrayList<>());
         Mockito.when(
-            abfrageReportingRepository.findByAbfrageIdAndArtAbfrage(abfrage.getId(), ArtAbfrage.BAULEITPLANVERFAHREN)
-        ).thenReturn(Optional.of(entity));
+                abfrageReportingRepository.findByAbfrageIdAndArtAbfrage(abfrage.getId(), ArtAbfrage.BAULEITPLANVERFAHREN)).thenReturn(Optional.of(entity));
 
         abfrageReportingService.save(abfrage);
 
         Mockito.verify(abfrageReportingRepository, Mockito.times(1)).findByAbfrageIdAndArtAbfrage(
-            abfrage.getId(),
-            ArtAbfrage.BAULEITPLANVERFAHREN
-        );
+                abfrage.getId(),
+                ArtAbfrage.BAULEITPLANVERFAHREN);
         Mockito.verify(abfrageReportingRepository, Mockito.times(0)).delete(entity);
 
         var expected = new Abfrage();
@@ -109,18 +105,16 @@ class AbfrageReportingServiceTest {
         entity.setId(UUID.randomUUID());
         entity.setAbfrageId(UUID.randomUUID());
         Mockito.when(
-            abfrageReportingRepository.findByAbfrageIdAndArtAbfrage(
-                entity.getAbfrageId(),
-                ArtAbfrage.BAULEITPLANVERFAHREN
-            )
-        ).thenReturn(Optional.empty());
+                abfrageReportingRepository.findByAbfrageIdAndArtAbfrage(
+                        entity.getAbfrageId(),
+                        ArtAbfrage.BAULEITPLANVERFAHREN))
+                .thenReturn(Optional.empty());
 
         abfrageReportingService.deleteById(entity.getAbfrageId(), ArtAbfrage.BAULEITPLANVERFAHREN);
 
         Mockito.verify(abfrageReportingRepository, Mockito.times(1)).findByAbfrageIdAndArtAbfrage(
-            entity.getAbfrageId(),
-            ArtAbfrage.BAULEITPLANVERFAHREN
-        );
+                entity.getAbfrageId(),
+                ArtAbfrage.BAULEITPLANVERFAHREN);
         Mockito.verify(abfrageReportingRepository, Mockito.times(0)).delete(Mockito.any());
     }
 
@@ -133,18 +127,16 @@ class AbfrageReportingServiceTest {
         entity.setName("Name der Abfrage Saved");
         entity.setAbfragevarianten(List.of());
         Mockito.when(
-            abfrageReportingRepository.findByAbfrageIdAndArtAbfrage(
-                entity.getAbfrageId(),
-                ArtAbfrage.BAULEITPLANVERFAHREN
-            )
-        ).thenReturn(Optional.of(entity));
+                abfrageReportingRepository.findByAbfrageIdAndArtAbfrage(
+                        entity.getAbfrageId(),
+                        ArtAbfrage.BAULEITPLANVERFAHREN))
+                .thenReturn(Optional.of(entity));
 
         abfrageReportingService.deleteById(entity.getAbfrageId(), ArtAbfrage.BAULEITPLANVERFAHREN);
 
         Mockito.verify(abfrageReportingRepository, Mockito.times(1)).findByAbfrageIdAndArtAbfrage(
-            entity.getAbfrageId(),
-            ArtAbfrage.BAULEITPLANVERFAHREN
-        );
+                entity.getAbfrageId(),
+                ArtAbfrage.BAULEITPLANVERFAHREN);
         Mockito.verify(abfrageReportingRepository, Mockito.times(1)).delete(entity);
     }
 }

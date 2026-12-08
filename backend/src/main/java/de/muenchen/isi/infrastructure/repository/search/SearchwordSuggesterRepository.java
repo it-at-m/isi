@@ -44,61 +44,58 @@ public class SearchwordSuggesterRepository {
      * Die Ermittlung der Suchwortvorschlage wird mittels eines completion-suggesters durchgeführt:
      * https://www.elastic.co/guide/en/elasticsearch/reference/current/search-suggesters.html#completion-suggester
      *
-     * @param attributesForSearchableEntities die Attribute je zu durchsuchender Entität für welche Suchwortvorschlage ermittelt werden sollen.
-     * @param singleWordQuery als Suchquery. Es dürfen sich keine Leerzeichen zwischen den einzelnen Buchstaben befinden.
+     * @param attributesForSearchableEntities die Attribute je zu durchsuchender Entität für welche
+     *            Suchwortvorschlage ermittelt werden sollen.
+     * @param singleWordQuery als Suchquery. Es dürfen sich keine Leerzeichen zwischen den einzelnen
+     *            Buchstaben befinden.
      * @return die Suchwortvorschläge.
      */
     public Stream<String> doSearchForSearchwordSuggestion(
-        final Map<Class<? extends BaseEntity>, Set<String>> attributesForSearchableEntities,
-        final String singleWordQuery
-    ) {
+            final Map<Class<? extends BaseEntity>, Set<String>> attributesForSearchableEntities,
+            final String singleWordQuery) {
         // Verwendung des Elasticsearch-RestClients für direkten Indexzugriff.
         // https://docs.jboss.org/hibernate/stable/search/reference/en-US/html_single/#elasticsearch-client-access
         final var elasticsearchBackend = Search.mapping(entityManager.getEntityManagerFactory())
-            .backend()
-            .unwrap(ElasticsearchBackend.class);
+                .backend()
+                .unwrap(ElasticsearchBackend.class);
         final var restClient = elasticsearchBackend.client(RestClient.class);
 
         return this.doSearchForSearchwordSuggestion(attributesForSearchableEntities, singleWordQuery, restClient)
-            .getResponses()
-            .stream()
-            .flatMap(completeSuggestionResponse ->
-                completeSuggestionResponse
-                    .getSuggest()
-                    .values()
-                    .stream()
-                    .flatMap(attributeSuggestionsResponse ->
-                        attributeSuggestionsResponse
-                            .stream()
-                            .flatMap(attributeSuggestionResponse -> attributeSuggestionResponse.getOptions().stream())
-                    )
-                    .map(OptionResponse::getText)
-            )
-            .distinct();
+                .getResponses()
+                .stream()
+                .flatMap(completeSuggestionResponse -> completeSuggestionResponse
+                        .getSuggest()
+                        .values()
+                        .stream()
+                        .flatMap(attributeSuggestionsResponse -> attributeSuggestionsResponse
+                                .stream()
+                                .flatMap(attributeSuggestionResponse -> attributeSuggestionResponse.getOptions().stream()))
+                        .map(OptionResponse::getText))
+                .distinct();
     }
 
     /**
      * Die Suchwortvorschläge werden über einen Elasticsearch-Completion-Suggester ermittelt.
      *
-     * @param attributesForSearchableEntities die Attribute je zu durchsuchender Entität für welche Suchwortvorschlage ermittelt werden sollen.
-     * @param singleWordQuery als Suchquery. Es dürfen sich keine Leerzeichen zwischen den einzelnen Buchstaben befinden.
+     * @param attributesForSearchableEntities die Attribute je zu durchsuchender Entität für welche
+     *            Suchwortvorschlage ermittelt werden sollen.
+     * @param singleWordQuery als Suchquery. Es dürfen sich keine Leerzeichen zwischen den einzelnen
+     *            Buchstaben befinden.
      * @param restClient für den direkten Zugriff auf Elasticsearch.
      * @return die Suchwortvorschläge.
      */
     protected MultisearchResponse doSearchForSearchwordSuggestion(
-        final Map<Class<? extends BaseEntity>, Set<String>> attributesForSearchableEntities,
-        final String singleWordQuery,
-        final RestClient restClient
-    ) {
+            final Map<Class<? extends BaseEntity>, Set<String>> attributesForSearchableEntities,
+            final String singleWordQuery,
+            final RestClient restClient) {
         try {
             // Erstellen eines Multisearch-Request-Body um gleichzeitig über mehrere Indizes suchen zu können.
             // https://www.elastic.co/guide/en/elasticsearch/reference/current/search-multi-search.html
             // Je entitätsbezogenen Suchindex wird die Suche basierend auf dem completion-suggester in die Multisearch-Suche aufgenommen.
             // https://www.elastic.co/guide/en/elasticsearch/reference/current/search-suggesters.html#completion-suggester
             final var multisearchRequest = this.createMultisearchResponseRequestBody(
-                attributesForSearchableEntities,
-                singleWordQuery
-            );
+                    attributesForSearchableEntities,
+                    singleWordQuery);
             final var request = new Request("POST", "_msearch");
             request.setJsonEntity(multisearchRequest.toMultiSearchRequestBody());
             try (final var inputstream = restClient.performRequest(request).getEntity().getContent()) {
@@ -111,24 +108,25 @@ public class SearchwordSuggesterRepository {
     }
 
     /**
-     * Erstellt den Multisearch-Request-Body bestehend je zu durchsuchenden Entität aus dem completion-suggester-Requestbody.
+     * Erstellt den Multisearch-Request-Body bestehend je zu durchsuchenden Entität aus dem
+     * completion-suggester-Requestbody.
      *
      * https://www.elastic.co/guide/en/elasticsearch/reference/current/search-multi-search.html
      *
-     * @param attributesForSearchableEntities die Attribute je zu durchsuchender Entität für welche Suchwortvorschlage ermittelt werden sollen.
-     * @param singleWordQuery als Suchquery. Es dürfen sich keine Leerzeichen zwischen den einzelnen Buchstaben befinden.
+     * @param attributesForSearchableEntities die Attribute je zu durchsuchender Entität für welche
+     *            Suchwortvorschlage ermittelt werden sollen.
+     * @param singleWordQuery als Suchquery. Es dürfen sich keine Leerzeichen zwischen den einzelnen
+     *            Buchstaben befinden.
      * @return den Multisearch-Request-Body.
      */
     protected MultisearchRequest createMultisearchResponseRequestBody(
-        final Map<Class<? extends BaseEntity>, Set<String>> attributesForSearchableEntities,
-        final String singleWordQuery
-    ) {
+            final Map<Class<? extends BaseEntity>, Set<String>> attributesForSearchableEntities,
+            final String singleWordQuery) {
         final var multisearchIndexAndCompleteSuggestionPair = new HashMap<IndexRequest, CompleteSuggestionRequest>();
         for (final var attributesForSearchableEntity : attributesForSearchableEntities.entrySet()) {
             multisearchIndexAndCompleteSuggestionPair.put(
-                this.createIndexRequest(attributesForSearchableEntity.getKey()),
-                this.createCompletionSuggestionRequest(attributesForSearchableEntity.getValue(), singleWordQuery)
-            );
+                    this.createIndexRequest(attributesForSearchableEntity.getKey()),
+                    this.createCompletionSuggestionRequest(attributesForSearchableEntity.getValue(), singleWordQuery));
         }
         final var body = new MultisearchRequest();
         body.setMultisearchIndexAndCompleteSuggestionPair(multisearchIndexAndCompleteSuggestionPair);
@@ -136,9 +134,11 @@ public class SearchwordSuggesterRepository {
     }
 
     /**
-     * Erstellt für den Multisearch-Request-Body den indexbezogenen Requestbodybestandteil einer im parameter gegebenen Entität.
+     * Erstellt für den Multisearch-Request-Body den indexbezogenen Requestbodybestandteil einer im
+     * parameter gegebenen Entität.
      *
-     * @param searchableEntity für den indexbezogenen Requestbodybestandteil des Multisearch-Request-Body.
+     * @param searchableEntity für den indexbezogenen Requestbodybestandteil des
+     *            Multisearch-Request-Body.
      * @return den indexbezogenen Requestbodybestandteil.
      */
     protected IndexRequest createIndexRequest(final Class<? extends BaseEntity> searchableEntity) {
@@ -148,38 +148,36 @@ public class SearchwordSuggesterRepository {
     }
 
     /**
-     * Erstellt den Request-Body für einen Completion-Suggestion-Request welcher als entitätsbezogener Bestandteil
+     * Erstellt den Request-Body für einen Completion-Suggestion-Request welcher als entitätsbezogener
+     * Bestandteil
      * im Multisearch-Request-Body eingebunden wird.
      *
      * https://www.elastic.co/guide/en/elasticsearch/reference/current/search-suggesters.html#completion-suggester
      *
      * @param searchableAttributes die zu durchsuchenden Attribute.
-     * @param singleWordQuery als Suchquery. Es dürfen sich keine Leerzeichen zwischen den einzelnen Buchstaben befinden.
+     * @param singleWordQuery als Suchquery. Es dürfen sich keine Leerzeichen zwischen den einzelnen
+     *            Buchstaben befinden.
      * @return den Body für einen Completion-Suggestion-Request.
      */
     protected CompleteSuggestionRequest createCompletionSuggestionRequest(
-        final Set<String> searchableAttributes,
-        final String singleWordQuery
-    ) {
+            final Set<String> searchableAttributes,
+            final String singleWordQuery) {
         final var completeSuggestionRequest = new CompleteSuggestionRequest();
         completeSuggestionRequest.set_source("unknown");
         final var suggests = searchableAttributes
-            .stream()
-            .map(searchableAttribute -> createSuggestionRequest(searchableAttribute, singleWordQuery))
-            .collect(
-                Collectors.toMap(
-                    suggestionRequest -> suggestionRequest.getCompletion().getField(),
-                    suggestionRequest -> suggestionRequest
-                )
-            );
+                .stream()
+                .map(searchableAttribute -> createSuggestionRequest(searchableAttribute, singleWordQuery))
+                .collect(
+                        Collectors.toMap(
+                                suggestionRequest -> suggestionRequest.getCompletion().getField(),
+                                suggestionRequest -> suggestionRequest));
         completeSuggestionRequest.setSuggest(suggests);
         return completeSuggestionRequest;
     }
 
     protected SuggestionRequest createSuggestionRequest(
-        final String searchableAttribute,
-        final String singleWordQuery
-    ) {
+            final String searchableAttribute,
+            final String singleWordQuery) {
         final var fuzzy = new FuzzyRequest();
         // https://www.elastic.co/guide/en/elasticsearch/reference/7.17/search-suggesters.html#fuzzy
         fuzzy.setFuzziness("AUTO");

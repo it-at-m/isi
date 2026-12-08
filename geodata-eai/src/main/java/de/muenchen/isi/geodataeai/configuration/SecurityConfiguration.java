@@ -14,7 +14,6 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
-import org.springframework.security.web.util.matcher.RegexRequestMatcher;
 
 /**
  * The central class for configuration of all security aspects.
@@ -32,33 +31,30 @@ public class SecurityConfiguration {
     @Bean
     public SecurityFilterChain securityFilterChain(final HttpSecurity http) throws Exception {
         return http
-            .authorizeHttpRequests(request ->
-                request
-                    .requestMatchers(
-                        // allow access to /v3/api-docs
-                        AntPathRequestMatcher.antMatcher("/v3/api-docs"),
-                        // allow access to /swagger-resources
-                        AntPathRequestMatcher.antMatcher("/swagger-resources"),
-                        // allow access to /swagger-ui
-                        AntPathRequestMatcher.antMatcher("/swagger-ui"),
-                        // allow access to /swagger-ui.html
-                        AntPathRequestMatcher.antMatcher("/swagger-ui.html"),
-                        // allow access to /actuator/info
-                        AntPathRequestMatcher.antMatcher("/actuator/info"),
-                        // allow access to /actuator/health for OpenShift Health Check
-                        AntPathRequestMatcher.antMatcher("/actuator/health"),
-                        // allow access to /actuator/health/liveness for OpenShift Liveness Check
-                        AntPathRequestMatcher.antMatcher("/actuator/health/liveness"),
-                        // allow access to /actuator/health/readiness for OpenShift Readiness Check
-                        AntPathRequestMatcher.antMatcher("/actuator/health/readiness"),
-                        // allow access to /actuator/metrics for Prometheus monitoring in OpenShift
-                        AntPathRequestMatcher.antMatcher("/actuator/metrics")
-                    )
-                    .permitAll()
-                    .requestMatchers(AntPathRequestMatcher.antMatcher("/**"))
-                    .authenticated()
-            )
-            .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))
-            .build();
+                .authorizeHttpRequests(request -> request
+                        .requestMatchers(
+                                // allow access to /v3/api-docs
+                                AntPathRequestMatcher.antMatcher("/v3/api-docs"),
+                                // allow access to /swagger-resources
+                                AntPathRequestMatcher.antMatcher("/swagger-resources"),
+                                // allow access to /swagger-ui
+                                AntPathRequestMatcher.antMatcher("/swagger-ui"),
+                                // allow access to /swagger-ui.html
+                                AntPathRequestMatcher.antMatcher("/swagger-ui.html"),
+                                // allow access to /actuator/info
+                                AntPathRequestMatcher.antMatcher("/actuator/info"),
+                                // allow access to /actuator/health for OpenShift Health Check
+                                AntPathRequestMatcher.antMatcher("/actuator/health"),
+                                // allow access to /actuator/health/liveness for OpenShift Liveness Check
+                                AntPathRequestMatcher.antMatcher("/actuator/health/liveness"),
+                                // allow access to /actuator/health/readiness for OpenShift Readiness Check
+                                AntPathRequestMatcher.antMatcher("/actuator/health/readiness"),
+                                // allow access to /actuator/metrics for Prometheus monitoring in OpenShift
+                                AntPathRequestMatcher.antMatcher("/actuator/metrics"))
+                        .permitAll()
+                        .requestMatchers(AntPathRequestMatcher.antMatcher("/**"))
+                        .authenticated())
+                .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))
+                .build();
     }
 }

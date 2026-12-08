@@ -64,9 +64,8 @@ class StadtbezirkNummerValueBridgeTest {
         assertThat(stringToIntegerValueBridge.isCompatibleWith(stringToIntegerValueBridge), is(true));
         assertThat(stringToIntegerValueBridge.isCompatibleWith(new StadtbezirkNummerValueBridge()), is(true));
         assertThat(
-            stringToIntegerValueBridge.isCompatibleWith(new DefaultEnumBridge<>(StatusAbfrage.class)),
-            is(false)
-        );
+                stringToIntegerValueBridge.isCompatibleWith(new DefaultEnumBridge<>(StatusAbfrage.class)),
+                is(false));
         assertThat(stringToIntegerValueBridge.isCompatibleWith(null), is(false));
     }
 }

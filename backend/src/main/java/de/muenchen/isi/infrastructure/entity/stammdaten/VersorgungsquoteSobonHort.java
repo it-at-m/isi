@@ -20,7 +20,7 @@ public class VersorgungsquoteSobonHort extends BaseEntity {
     private String beschreibung;
 
     @Column(
-        columnDefinition = "numeric(4,3) not null check (versorgungsquote_sobon >= 0 AND versorgungsquote_sobon <= 1)"
+            columnDefinition = "numeric(4,3) not null check (versorgungsquote_sobon >= 0 AND versorgungsquote_sobon <= 1)"
     )
     private BigDecimal versorgungsquoteSobon;
 }

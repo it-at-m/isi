@@ -15,8 +15,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 @Slf4j
 @Mapper(
-    config = MapstructConfiguration.class,
-    uses = { DokumentDomainMapper.class, VerortungDomainMapper.class, AdresseDomainMapper.class }
+        config = MapstructConfiguration.class,
+        uses = { DokumentDomainMapper.class, VerortungDomainMapper.class, AdresseDomainMapper.class }
 )
 public abstract class BauvorhabenDomainMapper {
 
@@ -32,7 +32,7 @@ public abstract class BauvorhabenDomainMapper {
 
     @AfterMapping
     public void afterMappingModel2Entity(final BauvorhabenModel model, @MappingTarget final Bauvorhaben entity)
-        throws EntityNotFoundException {
+            throws EntityNotFoundException {
         if (ObjectUtils.isNotEmpty(model.getRelevanteAbfragevariante())) {
             // Es wird nur eine Referenz gesetzt, um nicht den gesamten Objektgraphen der referenzierten Entität zu laden.
             if (!abfragevarianteRepository.existsById(model.getRelevanteAbfragevariante())) {
@@ -41,8 +41,7 @@ public abstract class BauvorhabenDomainMapper {
                 throw new EntityNotFoundException(message);
             }
             entity.setRelevanteAbfragevariante(
-                abfragevarianteRepository.getReferenceById(model.getRelevanteAbfragevariante())
-            );
+                    abfragevarianteRepository.getReferenceById(model.getRelevanteAbfragevariante()));
         }
     }
 }

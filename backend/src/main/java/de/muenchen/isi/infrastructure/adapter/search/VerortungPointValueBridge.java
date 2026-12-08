@@ -19,9 +19,9 @@ import tools.jackson.databind.json.JsonMapper;
  *
  * Diese Bridge:
  * - wandelt eine {@link VerortungPoint} beim Indizieren in einen JSON-String um
- *   ({@code toIndexedValue}),
+ * ({@code toIndexedValue}),
  * - liest den JSON-String bei Projektionen wieder zurück in eine {@link VerortungPoint}
- *   ({@code fromIndexedValue}).
+ * ({@code fromIndexedValue}).
  *
  * Damit können {@link VerortungPoint}-Felder auch in Hibernate Search Projections
  * (z. B. @ProjectionConstructor-Records) korrekt befüllt werden.
@@ -33,17 +33,15 @@ public class VerortungPointValueBridge implements ValueBridge<VerortungPoint, St
 
     @Override
     public String toIndexedValue(
-        VerortungPoint verortungPoint,
-        ValueBridgeToIndexedValueContext valueBridgeToIndexedValueContext
-    ) {
+            VerortungPoint verortungPoint,
+            ValueBridgeToIndexedValueContext valueBridgeToIndexedValueContext) {
         return toJson(verortungPoint);
     }
 
     @Override
     public VerortungPoint fromIndexedValue(
-        final String indexedValue,
-        final ValueBridgeFromIndexedValueContext context
-    ) {
+            final String indexedValue,
+            final ValueBridgeFromIndexedValueContext context) {
         return fromJson(indexedValue);
     }
 

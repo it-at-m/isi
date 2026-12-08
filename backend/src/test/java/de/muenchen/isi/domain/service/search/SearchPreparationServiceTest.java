@@ -34,8 +34,7 @@ class SearchPreparationServiceTest {
     @Test
     void getNamesOfSearchableAttributesForSearchwordSuggestion() {
         var result = searchPreparationService.getNamesOfSearchableAttributesForSearchwordSuggestion(
-            Bauleitplanverfahren.class
-        );
+                Bauleitplanverfahren.class);
         var expected = new HashSet<String>();
         expected.add("adresse.strasse_searchword_suggestion");
         expected.add("adresse.hausnummer_searchword_suggestion");
@@ -51,8 +50,7 @@ class SearchPreparationServiceTest {
         assertThat(result, is(expected));
 
         result = searchPreparationService.getNamesOfSearchableAttributesForSearchwordSuggestion(
-            Baugenehmigungsverfahren.class
-        );
+                Baugenehmigungsverfahren.class);
         expected = new HashSet<>();
         expected.add("adresse.strasse_searchword_suggestion");
         expected.add("adresse.hausnummer_searchword_suggestion");
@@ -68,8 +66,7 @@ class SearchPreparationServiceTest {
         assertThat(result, is(expected));
 
         result = searchPreparationService.getNamesOfSearchableAttributesForSearchwordSuggestion(
-            WeiteresVerfahren.class
-        );
+                WeiteresVerfahren.class);
         expected = new HashSet<>();
         expected.add("adresse.strasse_searchword_suggestion");
         expected.add("adresse.hausnummer_searchword_suggestion");
@@ -106,8 +103,7 @@ class SearchPreparationServiceTest {
         assertThat(result, is(expected));
 
         result = searchPreparationService.getNamesOfSearchableAttributesForSearchwordSuggestion(
-            GsNachmittagBetreuung.class
-        );
+                GsNachmittagBetreuung.class);
         expected = new HashSet<>();
         expected.add("adresse.strasse_searchword_suggestion");
         expected.add("adresse.hausnummer_searchword_suggestion");
@@ -257,19 +253,17 @@ class SearchPreparationServiceTest {
         assertThat(result, is(expected.toArray(String[]::new)));
 
         result = searchPreparationService.getNamesOfSearchableAttributes(
-            List.of(
-                Bauleitplanverfahren.class,
-                Baugenehmigungsverfahren.class,
-                WeiteresVerfahren.class,
-                Bauvorhaben.class,
-                Grundschule.class,
-                GsNachmittagBetreuung.class,
-                HausFuerKinder.class,
-                Kindergarten.class,
-                Kinderkrippe.class,
-                Mittelschule.class
-            )
-        );
+                List.of(
+                        Bauleitplanverfahren.class,
+                        Baugenehmigungsverfahren.class,
+                        WeiteresVerfahren.class,
+                        Bauvorhaben.class,
+                        Grundschule.class,
+                        GsNachmittagBetreuung.class,
+                        HausFuerKinder.class,
+                        Kindergarten.class,
+                        Kinderkrippe.class,
+                        Mittelschule.class));
         expected = new HashSet<>();
         expected.add("adresse.strasse");
         expected.add("adresse.hausnummer");
@@ -318,23 +312,20 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectNachbarschaftstreff(true);
         var result = searchPreparationService.getSearchableEntities(searchQueryModel);
         assertThat(
-            result,
-            is(
-                List.of(
-                    Bauleitplanverfahren.class,
-                    Baugenehmigungsverfahren.class,
-                    WeiteresVerfahren.class,
-                    Bauvorhaben.class,
-                    Grundschule.class,
-                    GsNachmittagBetreuung.class,
-                    HausFuerKinder.class,
-                    Kindergarten.class,
-                    Kinderkrippe.class,
-                    Mittelschule.class,
-                    Nachbarschaftstreff.class
-                )
-            )
-        );
+                result,
+                is(
+                        List.of(
+                                Bauleitplanverfahren.class,
+                                Baugenehmigungsverfahren.class,
+                                WeiteresVerfahren.class,
+                                Bauvorhaben.class,
+                                Grundschule.class,
+                                GsNachmittagBetreuung.class,
+                                HausFuerKinder.class,
+                                Kindergarten.class,
+                                Kinderkrippe.class,
+                                Mittelschule.class,
+                                Nachbarschaftstreff.class)));
 
         searchQueryModel.setSelectBauleitplanverfahren(true);
         searchQueryModel.setSelectBaugenehmigungsverfahren(false);
@@ -501,37 +492,29 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectKinderkrippe(false);
         searchQueryModel.setSelectMittelschule(false);
         searchQueryModel.setSelectNachbarschaftstreff(false);
-        Assertions.assertThrows(EntityNotFoundException.class, () ->
-            this.searchPreparationService.getSearchableEntities(searchQueryModel)
-        );
+        Assertions.assertThrows(EntityNotFoundException.class, () -> this.searchPreparationService.getSearchableEntities(searchQueryModel));
     }
 
     @Test
     void isSortableByFristBearbeitungNurAbfragen() {
         assertThat(
-            searchPreparationService.isSortableByFristBearbeitung(List.of(Bauleitplanverfahren.class)),
-            is(true)
-        );
+                searchPreparationService.isSortableByFristBearbeitung(List.of(Bauleitplanverfahren.class)),
+                is(true));
         assertThat(
-            searchPreparationService.isSortableByFristBearbeitung(
-                List.of(Bauleitplanverfahren.class, Baugenehmigungsverfahren.class, WeiteresVerfahren.class)
-            ),
-            is(true)
-        );
+                searchPreparationService.isSortableByFristBearbeitung(
+                        List.of(Bauleitplanverfahren.class, Baugenehmigungsverfahren.class, WeiteresVerfahren.class)),
+                is(true));
     }
 
     @Test
     void isSortableByFristBearbeitungMitNichtAbfragen() {
         assertThat(
-            searchPreparationService.isSortableByFristBearbeitung(
-                List.of(Bauleitplanverfahren.class, Bauvorhaben.class)
-            ),
-            is(true)
-        );
+                searchPreparationService.isSortableByFristBearbeitung(
+                        List.of(Bauleitplanverfahren.class, Bauvorhaben.class)),
+                is(true));
         assertThat(
-            searchPreparationService.isSortableByFristBearbeitung(List.of(Bauvorhaben.class, Grundschule.class)),
-            is(false)
-        );
+                searchPreparationService.isSortableByFristBearbeitung(List.of(Bauvorhaben.class, Grundschule.class)),
+                is(false));
         assertThat(searchPreparationService.isSortableByFristBearbeitung(List.of(Grundschule.class)), is(false));
         assertThat(searchPreparationService.isSortableByFristBearbeitung(List.of()), is(false));
     }

@@ -10,9 +10,9 @@ import org.mapstruct.MappingTarget;
 import org.mapstruct.ReportingPolicy;
 
 @MapperConfig(
-    injectionStrategy = InjectionStrategy.CONSTRUCTOR,
-    unmappedTargetPolicy = ReportingPolicy.ERROR,
-    componentModel = MappingConstants.ComponentModel.SPRING
+        injectionStrategy = InjectionStrategy.CONSTRUCTOR,
+        unmappedTargetPolicy = ReportingPolicy.ERROR,
+        componentModel = MappingConstants.ComponentModel.SPRING
 )
 public interface AbfrageConverterMapperConfig {
     @Mapping(target = "id", ignore = true)

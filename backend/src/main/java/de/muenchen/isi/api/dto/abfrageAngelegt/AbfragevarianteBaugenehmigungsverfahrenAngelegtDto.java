@@ -38,26 +38,17 @@ public class AbfragevarianteBaugenehmigungsverfahrenAngelegtDto implements Abfra
     @NotUnspecified
     private ArtAbfrage artAbfragevariante;
 
-    @NotNull
-    private Integer abfragevariantenNr;
+    @NotNull private Integer abfragevariantenNr;
 
-    @NotBlank
-    @Size(max = 30, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String name;
+    @NotBlank @Size(max = 30, message = "Es sind maximal {max} Zeichen erlaubt") private String name;
 
-    @NotEmpty
-    private List<@WesentlicheRechtsgrundlageBaugenehmigungsverfahrenValid @NotNull WesentlicheRechtsgrundlage> wesentlicheRechtsgrundlage;
+    @NotEmpty private List<@WesentlicheRechtsgrundlageBaugenehmigungsverfahrenValid @NotNull WesentlicheRechtsgrundlage> wesentlicheRechtsgrundlage;
 
-    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String wesentlicheRechtsgrundlageFreieEingabe;
+    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt") private String wesentlicheRechtsgrundlageFreieEingabe;
 
-    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String wesentlicheRechtsgrundlageAngabenZurBefreiung;
+    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt") private String wesentlicheRechtsgrundlageAngabenZurBefreiung;
 
-    @NotNull
-    @Min(1900)
-    @Max(2100)
-    private Integer realisierungVon;
+    @NotNull @Min(1900) @Max(2100) private Integer realisierungVon;
 
     // Geschossfläche Wohnen
 
@@ -69,8 +60,7 @@ public class AbfragevarianteBaugenehmigungsverfahrenAngelegtDto implements Abfra
 
     private BigDecimal gfWohnenBestandswohnbaurecht;
 
-    @NotNull
-    private Boolean gfWohnenSonderwohnformen;
+    @NotNull private Boolean gfWohnenSonderwohnformen;
 
     private BigDecimal gfWohnenStudentischesWohnen;
 
@@ -78,8 +68,7 @@ public class AbfragevarianteBaugenehmigungsverfahrenAngelegtDto implements Abfra
 
     private BigDecimal gfWohnenWeiteresNichtInfrastrukturrelevantesWohnen;
 
-    @Size(max = 200, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String gfAnmerkung;
+    @Size(max = 200, message = "Es sind maximal {max} Zeichen erlaubt") private String gfAnmerkung;
 
     // Anzahl Wohneinheiten
 
@@ -89,8 +78,7 @@ public class AbfragevarianteBaugenehmigungsverfahrenAngelegtDto implements Abfra
 
     private Integer weBaurechtlichFestgesetzt;
 
-    @NotNull
-    private Boolean weSonderwohnformen;
+    @NotNull private Boolean weSonderwohnformen;
 
     private Integer weStudentischesWohnen;
 
@@ -98,10 +86,8 @@ public class AbfragevarianteBaugenehmigungsverfahrenAngelegtDto implements Abfra
 
     private Integer weWeiteresNichtInfrastrukturrelevantesWohnen;
 
-    @Size(max = 200, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String weAnmerkung;
+    @Size(max = 200, message = "Es sind maximal {max} Zeichen erlaubt") private String weAnmerkung;
 
-    @NotEmpty
-    @TechnicalAttributesValid
+    @NotEmpty @TechnicalAttributesValid
     private List<@Valid @NotNull BauabschnittDto> bauabschnitte;
 }

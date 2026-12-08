@@ -39,23 +39,20 @@ class SendKommentarBauvorhabenNotificationServiceTest {
     @BeforeEach
     void beforeEach() {
         service = new SendKommentarBauvorhabenNotificationService(
-            RECEIVER,
-            BASE_URL,
-            mailSenderRepository,
-            abfrageRepository
-        );
+                RECEIVER,
+                BASE_URL,
+                mailSenderRepository,
+                abfrageRepository);
         serviceOhneUrl = new SendKommentarBauvorhabenNotificationService(
-            RECEIVER,
-            "",
-            mailSenderRepository,
-            abfrageRepository
-        );
+                RECEIVER,
+                "",
+                mailSenderRepository,
+                abfrageRepository);
         serviceOhneReceiver = new SendKommentarBauvorhabenNotificationService(
-            "",
-            BASE_URL,
-            mailSenderRepository,
-            abfrageRepository
-        );
+                "",
+                BASE_URL,
+                mailSenderRepository,
+                abfrageRepository);
         Mockito.reset(mailSenderRepository, abfrageRepository);
     }
 
@@ -65,29 +62,26 @@ class SendKommentarBauvorhabenNotificationServiceTest {
         Mockito.when(abfrageRepository.findIdsAndNamesByBauvorhabenId(bauvorhabenId)).thenReturn(List.of());
 
         service.sendKommentarBauvorhabenNotification(
-            bauvorhabenId,
-            "Mein Bauvorhaben",
-            "Ein Kommentar",
-            LocalDate.of(2026, 6, 1),
-            true
-        );
+                bauvorhabenId,
+                "Mein Bauvorhaben",
+                "Ein Kommentar",
+                LocalDate.of(2026, 6, 1),
+                true);
 
         final var expectedSubject = "ISI - Neuer Kommentar zum Bauvorhaben: Mein Bauvorhaben";
-        final var expectedText =
-            "Im Bauvorhaben wurde ein Kommentar gespeichert." +
-            "\n\nBauvorhaben: Mein Bauvorhaben" +
-            "\nLink zum Bauvorhaben: " +
-            BASE_URL +
-            "/#/bauvorhaben/" +
-            bauvorhabenId +
-            "\n\nDatum des Kommentars: 01.06.2026" +
-            "\nText des Kommentars:\nEin Kommentar";
+        final var expectedText = "Im Bauvorhaben wurde ein Kommentar gespeichert." +
+                "\n\nBauvorhaben: Mein Bauvorhaben" +
+                "\nLink zum Bauvorhaben: " +
+                BASE_URL +
+                "/#/bauvorhaben/" +
+                bauvorhabenId +
+                "\n\nDatum des Kommentars: 01.06.2026" +
+                "\nText des Kommentars:\nEin Kommentar";
 
         Mockito.verify(mailSenderRepository, Mockito.times(1)).sendMail(
-            List.of(RECEIVER),
-            expectedSubject,
-            expectedText
-        );
+                List.of(RECEIVER),
+                expectedSubject,
+                expectedText);
     }
 
     @Test
@@ -96,29 +90,26 @@ class SendKommentarBauvorhabenNotificationServiceTest {
         Mockito.when(abfrageRepository.findIdsAndNamesByBauvorhabenId(bauvorhabenId)).thenReturn(List.of());
 
         service.sendKommentarBauvorhabenNotification(
-            bauvorhabenId,
-            "Mein Bauvorhaben",
-            "Ein Kommentar",
-            LocalDate.of(2026, 6, 1),
-            false
-        );
+                bauvorhabenId,
+                "Mein Bauvorhaben",
+                "Ein Kommentar",
+                LocalDate.of(2026, 6, 1),
+                false);
 
         final var expectedSubject = "ISI - Aktualisierter Kommentar zum Bauvorhaben: Mein Bauvorhaben";
-        final var expectedText =
-            "Im Bauvorhaben wurde ein Kommentar aktualisiert." +
-            "\n\nBauvorhaben: Mein Bauvorhaben" +
-            "\nLink zum Bauvorhaben: " +
-            BASE_URL +
-            "/#/bauvorhaben/" +
-            bauvorhabenId +
-            "\n\nDatum des Kommentars: 01.06.2026" +
-            "\nText des Kommentars:\nEin Kommentar";
+        final var expectedText = "Im Bauvorhaben wurde ein Kommentar aktualisiert." +
+                "\n\nBauvorhaben: Mein Bauvorhaben" +
+                "\nLink zum Bauvorhaben: " +
+                BASE_URL +
+                "/#/bauvorhaben/" +
+                bauvorhabenId +
+                "\n\nDatum des Kommentars: 01.06.2026" +
+                "\nText des Kommentars:\nEin Kommentar";
 
         Mockito.verify(mailSenderRepository, Mockito.times(1)).sendMail(
-            List.of(RECEIVER),
-            expectedSubject,
-            expectedText
-        );
+                List.of(RECEIVER),
+                expectedSubject,
+                expectedText);
     }
 
     @Test
@@ -126,18 +117,16 @@ class SendKommentarBauvorhabenNotificationServiceTest {
         final var bauvorhabenId = UUID.randomUUID();
 
         serviceOhneReceiver.sendKommentarBauvorhabenNotification(
-            bauvorhabenId,
-            "Mein Bauvorhaben",
-            "Ein Kommentar",
-            LocalDate.of(2026, 6, 1),
-            true
-        );
+                bauvorhabenId,
+                "Mein Bauvorhaben",
+                "Ein Kommentar",
+                LocalDate.of(2026, 6, 1),
+                true);
 
         Mockito.verify(mailSenderRepository, Mockito.never()).sendMail(
-            Mockito.anyList(),
-            Mockito.anyString(),
-            Mockito.anyString()
-        );
+                Mockito.anyList(),
+                Mockito.anyString(),
+                Mockito.anyString());
     }
 
     @Test
@@ -155,41 +144,37 @@ class SendKommentarBauvorhabenNotificationServiceTest {
         abfrage2.setName("Abfrage Beta");
 
         Mockito.when(abfrageRepository.findIdsAndNamesByBauvorhabenId(bauvorhabenId)).thenReturn(
-            List.of(idAndName(abfrage1), idAndName(abfrage2))
-        );
+                List.of(idAndName(abfrage1), idAndName(abfrage2)));
 
         service.sendKommentarBauvorhabenNotification(
-            bauvorhabenId,
-            "Mein Bauvorhaben",
-            "Ein Kommentar",
-            LocalDate.of(2026, 6, 1),
-            true
-        );
+                bauvorhabenId,
+                "Mein Bauvorhaben",
+                "Ein Kommentar",
+                LocalDate.of(2026, 6, 1),
+                true);
 
-        final var expectedText =
-            "Im Bauvorhaben wurde ein Kommentar gespeichert." +
-            "\n\nBauvorhaben: Mein Bauvorhaben" +
-            "\nLink zum Bauvorhaben: " +
-            BASE_URL +
-            "/#/bauvorhaben/" +
-            bauvorhabenId +
-            "\n\nVerknüpfte Abfragen:" +
-            "\nAbfrage Alpha: " +
-            BASE_URL +
-            "/#/abfrage/" +
-            abfrageId1 +
-            "\nAbfrage Beta: " +
-            BASE_URL +
-            "/#/abfrage/" +
-            abfrageId2 +
-            "\n\nDatum des Kommentars: 01.06.2026" +
-            "\nText des Kommentars:\nEin Kommentar";
+        final var expectedText = "Im Bauvorhaben wurde ein Kommentar gespeichert." +
+                "\n\nBauvorhaben: Mein Bauvorhaben" +
+                "\nLink zum Bauvorhaben: " +
+                BASE_URL +
+                "/#/bauvorhaben/" +
+                bauvorhabenId +
+                "\n\nVerknüpfte Abfragen:" +
+                "\nAbfrage Alpha: " +
+                BASE_URL +
+                "/#/abfrage/" +
+                abfrageId1 +
+                "\nAbfrage Beta: " +
+                BASE_URL +
+                "/#/abfrage/" +
+                abfrageId2 +
+                "\n\nDatum des Kommentars: 01.06.2026" +
+                "\nText des Kommentars:\nEin Kommentar";
 
         Mockito.verify(mailSenderRepository, Mockito.times(1)).sendMail(
-            List.of(RECEIVER),
-            "ISI - Neuer Kommentar zum Bauvorhaben: Mein Bauvorhaben",
-            expectedText
-        );
+                List.of(RECEIVER),
+                "ISI - Neuer Kommentar zum Bauvorhaben: Mein Bauvorhaben",
+                expectedText);
     }
 
     @Test
@@ -198,21 +183,20 @@ class SendKommentarBauvorhabenNotificationServiceTest {
         Mockito.when(abfrageRepository.findIdsAndNamesByBauvorhabenId(bauvorhabenId)).thenReturn(List.of());
 
         final var result = serviceOhneUrl.buildEmailText(
-            bauvorhabenId,
-            "Mein Bauvorhaben",
-            "Ein Kommentar",
-            "01.06.2026",
-            true
-        );
+                bauvorhabenId,
+                "Mein Bauvorhaben",
+                "Ein Kommentar",
+                "01.06.2026",
+                true);
 
         final var expected = """
-        Im Bauvorhaben wurde ein Kommentar gespeichert.
+                Im Bauvorhaben wurde ein Kommentar gespeichert.
 
-        Bauvorhaben: Mein Bauvorhaben
+                Bauvorhaben: Mein Bauvorhaben
 
-        Datum des Kommentars: 01.06.2026
-        Text des Kommentars:
-        Ein Kommentar""";
+                Datum des Kommentars: 01.06.2026
+                Text des Kommentars:
+                Ein Kommentar""";
 
         assertThat(result, is(expected));
     }
@@ -224,15 +208,14 @@ class SendKommentarBauvorhabenNotificationServiceTest {
 
         final var result = service.buildEmailText(bauvorhabenId, null, null, null, true);
 
-        final var expected =
-            "Im Bauvorhaben wurde ein Kommentar gespeichert." +
-            "\n\nBauvorhaben: " +
-            "\nLink zum Bauvorhaben: " +
-            BASE_URL +
-            "/#/bauvorhaben/" +
-            bauvorhabenId +
-            "\n\nDatum des Kommentars: " +
-            "\nText des Kommentars:\n";
+        final var expected = "Im Bauvorhaben wurde ein Kommentar gespeichert." +
+                "\n\nBauvorhaben: " +
+                "\nLink zum Bauvorhaben: " +
+                BASE_URL +
+                "/#/bauvorhaben/" +
+                bauvorhabenId +
+                "\n\nDatum des Kommentars: " +
+                "\nText des Kommentars:\n";
 
         assertThat(result, is(expected));
     }
@@ -243,22 +226,20 @@ class SendKommentarBauvorhabenNotificationServiceTest {
         Mockito.when(abfrageRepository.findIdsAndNamesByBauvorhabenId(bauvorhabenId)).thenReturn(List.of());
 
         final var result = service.buildEmailText(
-            bauvorhabenId,
-            "Mein Bauvorhaben",
-            "Geänderter Kommentar",
-            "01.06.2026",
-            false
-        );
+                bauvorhabenId,
+                "Mein Bauvorhaben",
+                "Geänderter Kommentar",
+                "01.06.2026",
+                false);
 
-        final var expected =
-            "Im Bauvorhaben wurde ein Kommentar aktualisiert." +
-            "\n\nBauvorhaben: Mein Bauvorhaben" +
-            "\nLink zum Bauvorhaben: " +
-            BASE_URL +
-            "/#/bauvorhaben/" +
-            bauvorhabenId +
-            "\n\nDatum des Kommentars: 01.06.2026" +
-            "\nText des Kommentars:\nGeänderter Kommentar";
+        final var expected = "Im Bauvorhaben wurde ein Kommentar aktualisiert." +
+                "\n\nBauvorhaben: Mein Bauvorhaben" +
+                "\nLink zum Bauvorhaben: " +
+                BASE_URL +
+                "/#/bauvorhaben/" +
+                bauvorhabenId +
+                "\n\nDatum des Kommentars: 01.06.2026" +
+                "\nText des Kommentars:\nGeänderter Kommentar";
 
         assertThat(result, is(expected));
     }
@@ -288,8 +269,7 @@ class SendKommentarBauvorhabenNotificationServiceTest {
         abfrage.setName("Abfrage Alpha");
 
         Mockito.when(abfrageRepository.findIdsAndNamesByBauvorhabenId(bauvorhabenId)).thenReturn(
-            List.of(idAndName(abfrage))
-        );
+                List.of(idAndName(abfrage)));
 
         final var result = service.buildAbfragenText(bauvorhabenId);
 
@@ -306,8 +286,7 @@ class SendKommentarBauvorhabenNotificationServiceTest {
         abfrage.setName("Abfrage Alpha");
 
         Mockito.when(abfrageRepository.findIdsAndNamesByBauvorhabenId(bauvorhabenId)).thenReturn(
-            List.of(idAndName(abfrage))
-        );
+                List.of(idAndName(abfrage)));
 
         final var result = serviceOhneUrl.buildAbfragenText(bauvorhabenId);
 
@@ -329,25 +308,22 @@ class SendKommentarBauvorhabenNotificationServiceTest {
         abfrage2.setName("Abfrage Beta");
 
         Mockito.when(abfrageRepository.findIdsAndNamesByBauvorhabenId(bauvorhabenId)).thenReturn(
-            List.of(idAndName(abfrage1), idAndName(abfrage2))
-        );
+                List.of(idAndName(abfrage1), idAndName(abfrage2)));
 
         final var result = service.buildAbfragenText(bauvorhabenId);
 
         assertThat(
-            result,
-            is(
-                "\n\nVerknüpfte Abfragen:" +
-                    "\nAbfrage Alpha: " +
-                    BASE_URL +
-                    "/#/abfrage/" +
-                    abfrageId1 +
-                    "\nAbfrage Beta: " +
-                    BASE_URL +
-                    "/#/abfrage/" +
-                    abfrageId2
-            )
-        );
+                result,
+                is(
+                        "\n\nVerknüpfte Abfragen:" +
+                                "\nAbfrage Alpha: " +
+                                BASE_URL +
+                                "/#/abfrage/" +
+                                abfrageId1 +
+                                "\nAbfrage Beta: " +
+                                BASE_URL +
+                                "/#/abfrage/" +
+                                abfrageId2));
     }
 
     private static AbfrageRepository.AbfrageIdAndName idAndName(final Abfrage abfrage) {

@@ -30,33 +30,30 @@ public class SecurityConfiguration {
     @Bean
     public SecurityFilterChain securityFilterChain(final HttpSecurity http) throws Exception {
         return http
-            .authorizeHttpRequests(request ->
-                request
-                    .requestMatchers(
-                        // allow access to /v3/api-docs
-                        "/v3/api-docs",
-                        // allow access to /swagger-resources
-                        "/swagger-resources",
-                        // allow access to /swagger-ui
-                        "/swagger-ui",
-                        // allow access to /swagger-ui.html
-                        "/swagger-ui.html",
-                        // allow access to /actuator/info
-                        "/actuator/info",
-                        // allow access to /actuator/health for OpenShift Health Check
-                        "/actuator/health",
-                        // allow access to /actuator/health/liveness for OpenShift Liveness Check
-                        "/actuator/health/liveness",
-                        // allow access to /actuator/health/readiness for OpenShift Readiness Check
-                        "/actuator/health/readiness",
-                        // allow access to /actuator/metrics for Prometheus monitoring in OpenShift
-                        "/actuator/metrics"
-                    )
-                    .permitAll()
-                    .anyRequest()
-                    .authenticated()
-            )
-            .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))
-            .build();
+                .authorizeHttpRequests(request -> request
+                        .requestMatchers(
+                                // allow access to /v3/api-docs
+                                "/v3/api-docs",
+                                // allow access to /swagger-resources
+                                "/swagger-resources",
+                                // allow access to /swagger-ui
+                                "/swagger-ui",
+                                // allow access to /swagger-ui.html
+                                "/swagger-ui.html",
+                                // allow access to /actuator/info
+                                "/actuator/info",
+                                // allow access to /actuator/health for OpenShift Health Check
+                                "/actuator/health",
+                                // allow access to /actuator/health/liveness for OpenShift Liveness Check
+                                "/actuator/health/liveness",
+                                // allow access to /actuator/health/readiness for OpenShift Readiness Check
+                                "/actuator/health/readiness",
+                                // allow access to /actuator/metrics for Prometheus monitoring in OpenShift
+                                "/actuator/metrics")
+                        .permitAll()
+                        .anyRequest()
+                        .authenticated())
+                .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))
+                .build();
     }
 }

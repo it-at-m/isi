@@ -6,9 +6,7 @@ import lombok.Data;
 @Data
 public class InfrastrukturDto {
 
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String infrastrukturplanung;
+    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String infrastrukturplanung;
 
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String beschlussvorlage;
+    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String beschlussvorlage;
 }

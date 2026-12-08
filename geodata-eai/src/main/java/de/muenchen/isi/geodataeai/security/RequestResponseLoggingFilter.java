@@ -87,18 +87,17 @@ public class RequestResponseLoggingFilter implements Filter {
      */
     @Override
     public void doFilter(final ServletRequest request, final ServletResponse response, final FilterChain chain)
-        throws IOException, ServletException {
+            throws IOException, ServletException {
         chain.doFilter(request, response);
         final HttpServletRequest httpRequest = (HttpServletRequest) request;
         final HttpServletResponse httpResponse = (HttpServletResponse) response;
         if (this.checkForLogging(httpRequest)) {
             log.info(
-                "User {} executed {} on URI {} with http status {}",
-                getUsername(),
-                httpRequest.getMethod(),
-                httpRequest.getRequestURI().replaceAll("\\R", ""),
-                httpResponse.getStatus()
-            );
+                    "User {} executed {} on URI {} with http status {}",
+                    getUsername(),
+                    httpRequest.getMethod(),
+                    httpRequest.getRequestURI().replaceAll("\\R", ""),
+                    httpResponse.getStatus());
         }
     }
 
@@ -117,10 +116,8 @@ public class RequestResponseLoggingFilter implements Filter {
      * @return True if logging should be done otherwise false.
      */
     private boolean checkForLogging(final HttpServletRequest httpServletRequest) {
-        return (
-            this.requestLoggingMode.equals(REQUEST_LOGGING_MODE_ALL) ||
-            (this.requestLoggingMode.equals(REQUEST_LOGGING_MODE_CHANGING) &&
-                CHANGING_METHODS.contains(httpServletRequest.getMethod()))
-        );
+        return (this.requestLoggingMode.equals(REQUEST_LOGGING_MODE_ALL) ||
+                (this.requestLoggingMode.equals(REQUEST_LOGGING_MODE_CHANGING) &&
+                        CHANGING_METHODS.contains(httpServletRequest.getMethod())));
     }
 }

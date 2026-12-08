@@ -24,7 +24,7 @@ public class MetabaseReportingController {
 
     @GetMapping("stammdaten/metabase-reporting")
     @Operation(
-        description = "Gibt für die Anwendung notwendigen Informationen über Metabase Reporting zurück (z.B. URL und aufrufbare Reports)"
+            description = "Gibt für die Anwendung notwendigen Informationen über Metabase Reporting zurück (z.B. URL und aufrufbare Reports)"
     )
     @ApiResponses(value = { @ApiResponse(responseCode = "200", description = "OK") })
     @PreAuthorize(

@@ -7,9 +7,7 @@ import lombok.Data;
 @Data
 public class RelationConnectionDto {
 
-    @NotNull
-    private UUID owningSideId;
+    @NotNull private UUID owningSideId;
 
-    @NotNull
-    private UUID inverseSideId;
+    @NotNull private UUID inverseSideId;
 }

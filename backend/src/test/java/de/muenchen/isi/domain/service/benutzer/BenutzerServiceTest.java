@@ -74,8 +74,7 @@ class BenutzerServiceTest {
     @Test
     void saveUebersetztVersionskonflikt() {
         when(benutzerRepository.saveAndFlush(any())).thenThrow(
-            new ObjectOptimisticLockingFailureException(Benutzer.class, "id")
-        );
+                new ObjectOptimisticLockingFailureException(Benutzer.class, "id"));
 
         assertThrows(OptimisticLockingException.class, () -> benutzerService.save(new Benutzer()));
     }
@@ -84,8 +83,7 @@ class BenutzerServiceTest {
     void saveUebersetztParallelesErstanlegen() {
         // Zwei parallele Requests legen erstmals an; der zweite verletzt die Eindeutigkeit von personalid.
         when(benutzerRepository.saveAndFlush(any())).thenThrow(
-            new DataIntegrityViolationException("benutzer_personalid_key")
-        );
+                new DataIntegrityViolationException("benutzer_personalid_key"));
 
         assertThrows(OptimisticLockingException.class, () -> benutzerService.save(new Benutzer()));
     }

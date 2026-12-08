@@ -52,33 +52,26 @@ class IsValidMultiPolygonValidatorTest {
         assertThat(this.isValidMultiPolygonValidator.isValid(multiPolygonGeometryDto, null), is(false));
 
         multipolygon = List.of(
-            List.of(List.of(List.of(BigDecimal.ONE, BigDecimal.TEN), List.of(BigDecimal.ONE, BigDecimal.TEN)))
-        );
+                List.of(List.of(List.of(BigDecimal.ONE, BigDecimal.TEN), List.of(BigDecimal.ONE, BigDecimal.TEN))));
         multiPolygonGeometryDto.setCoordinates(multipolygon);
         assertThat(this.isValidMultiPolygonValidator.isValid(multiPolygonGeometryDto, null), is(false));
 
         multipolygon = List.of(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.ONE, BigDecimal.TEN),
-                    List.of(BigDecimal.ONE, BigDecimal.TEN),
-                    List.of(BigDecimal.ONE, BigDecimal.TEN)
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.ONE, BigDecimal.TEN),
+                                List.of(BigDecimal.ONE, BigDecimal.TEN),
+                                List.of(BigDecimal.ONE, BigDecimal.TEN))));
         multiPolygonGeometryDto.setCoordinates(multipolygon);
         assertThat(this.isValidMultiPolygonValidator.isValid(multiPolygonGeometryDto, null), is(false));
 
         multipolygon = List.of(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.ONE, BigDecimal.TEN),
-                    List.of(BigDecimal.ONE, BigDecimal.TEN),
-                    List.of(BigDecimal.ONE, BigDecimal.TEN),
-                    List.of(BigDecimal.ONE, BigDecimal.TEN)
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.ONE, BigDecimal.TEN),
+                                List.of(BigDecimal.ONE, BigDecimal.TEN),
+                                List.of(BigDecimal.ONE, BigDecimal.TEN),
+                                List.of(BigDecimal.ONE, BigDecimal.TEN))));
         multiPolygonGeometryDto.setCoordinates(multipolygon);
         assertThat(this.isValidMultiPolygonValidator.isValid(multiPolygonGeometryDto, null), is(true));
     }

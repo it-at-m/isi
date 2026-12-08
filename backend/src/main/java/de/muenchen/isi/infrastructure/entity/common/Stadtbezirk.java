@@ -20,8 +20,8 @@ public class Stadtbezirk {
 
     @FullTextField
     @NonStandardField(
-        name = "name" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
+            name = "name" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
     )
     private String name;
 

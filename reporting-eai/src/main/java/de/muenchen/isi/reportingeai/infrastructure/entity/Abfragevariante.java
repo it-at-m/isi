@@ -26,19 +26,19 @@ import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(
-    indexes = {
-        @Index(name = "index_abfrage", columnList = "abfrage_fk"),
-        @Index(
-            name = "index_abfragevariante_id_art_abfragevariante",
-            columnList = "abfragevarianteId, artAbfragevariante"
-        ),
-    },
-    uniqueConstraints = {
-        @UniqueConstraint(
-            name = "constraint_abfrage_fk_abfragevariante_id_art_abfragevariante",
-            columnNames = { "abfrage_fk", "abfragevarianteId", "artAbfragevariante" }
-        ),
-    }
+        indexes = {
+                @Index(name = "index_abfrage", columnList = "abfrage_fk"),
+                @Index(
+                        name = "index_abfragevariante_id_art_abfragevariante",
+                        columnList = "abfragevarianteId, artAbfragevariante"
+                ),
+        },
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "constraint_abfrage_fk_abfragevariante_id_art_abfragevariante",
+                        columnNames = { "abfrage_fk", "abfragevarianteId", "artAbfragevariante" }
+                ),
+        }
 )
 @Data
 @ToString(callSuper = true)

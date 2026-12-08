@@ -61,16 +61,13 @@ public class KoordinatenServiceTest {
     @Test
     void createMultiPolygon() throws GeometryOperationFailedException {
         final var polygon = List.of(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.valueOf(11.5404768497824), BigDecimal.valueOf(48.11000528512523)),
-                    List.of(BigDecimal.valueOf(11.54322343181365), BigDecimal.valueOf(48.110148558353664)),
-                    List.of(BigDecimal.valueOf(11.543523839223319), BigDecimal.valueOf(48.10668123409517)),
-                    List.of(BigDecimal.valueOf(11.54090600322478), BigDecimal.valueOf(48.10648063793053)),
-                    List.of(BigDecimal.valueOf(11.5404768497824), BigDecimal.valueOf(48.11000528512523))
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.valueOf(11.5404768497824), BigDecimal.valueOf(48.11000528512523)),
+                                List.of(BigDecimal.valueOf(11.54322343181365), BigDecimal.valueOf(48.110148558353664)),
+                                List.of(BigDecimal.valueOf(11.543523839223319), BigDecimal.valueOf(48.10668123409517)),
+                                List.of(BigDecimal.valueOf(11.54090600322478), BigDecimal.valueOf(48.10648063793053)),
+                                List.of(BigDecimal.valueOf(11.5404768497824), BigDecimal.valueOf(48.11000528512523)))));
         final MultiPolygonGeometry multiPolygon = new MultiPolygonGeometry();
         multiPolygon.setType("MultiPolygon");
         multiPolygon.setCoordinates(polygon);
@@ -78,15 +75,15 @@ public class KoordinatenServiceTest {
         final var result = this.koordinatenService.createMultiPolygon(multiPolygon);
 
         final var coordiantes = polygon
-            .get(0)
-            .get(0)
-            .stream()
-            .map(this::createCoordinate)
-            .collect(Collectors.toList())
-            .toArray(new Coordinate[polygon.size()]);
+                .get(0)
+                .get(0)
+                .stream()
+                .map(this::createCoordinate)
+                .collect(Collectors.toList())
+                .toArray(new Coordinate[polygon.size()]);
         final var coordinateSequence = JTSFactoryFinder.getGeometryFactory()
-            .getCoordinateSequenceFactory()
-            .create(coordiantes);
+                .getCoordinateSequenceFactory()
+                .create(coordiantes);
         final var linearRing = new LinearRing(coordinateSequence, JTSFactoryFinder.getGeometryFactory());
         final var expectedPolygon = new Polygon(linearRing, null, JTSFactoryFinder.getGeometryFactory());
         final var expected = new MultiPolygon(new Polygon[] { expectedPolygon }, JTSFactoryFinder.getGeometryFactory());
@@ -98,16 +95,13 @@ public class KoordinatenServiceTest {
     void testGetMultiPolygonCentroid() throws GeometryOperationFailedException {
         // Beispiel-MultiPolygon für den Test
         final var polygon = List.of(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.valueOf(11.5404768497824), BigDecimal.valueOf(48.11000528512523)),
-                    List.of(BigDecimal.valueOf(11.54322343181365), BigDecimal.valueOf(48.110148558353664)),
-                    List.of(BigDecimal.valueOf(11.543523839223319), BigDecimal.valueOf(48.10668123409517)),
-                    List.of(BigDecimal.valueOf(11.54090600322478), BigDecimal.valueOf(48.10648063793053)),
-                    List.of(BigDecimal.valueOf(11.5404768497824), BigDecimal.valueOf(48.11000528512523))
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.valueOf(11.5404768497824), BigDecimal.valueOf(48.11000528512523)),
+                                List.of(BigDecimal.valueOf(11.54322343181365), BigDecimal.valueOf(48.110148558353664)),
+                                List.of(BigDecimal.valueOf(11.543523839223319), BigDecimal.valueOf(48.10668123409517)),
+                                List.of(BigDecimal.valueOf(11.54090600322478), BigDecimal.valueOf(48.10648063793053)),
+                                List.of(BigDecimal.valueOf(11.5404768497824), BigDecimal.valueOf(48.11000528512523)))));
         final MultiPolygonGeometry multiPolygon = new MultiPolygonGeometry();
         multiPolygon.setType("MultiPolygon");
         multiPolygon.setCoordinates(polygon);

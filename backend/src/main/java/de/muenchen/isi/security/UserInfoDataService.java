@@ -61,7 +61,8 @@ public class UserInfoDataService {
     private final Cache cache;
 
     /**
-     * Obergrenze der zwischengespeicherten Tokens, damit der Cache bei vielen unterschiedlichen Tokens nicht unbegrenzt wächst.
+     * Obergrenze der zwischengespeicherten Tokens, damit der Cache bei vielen unterschiedlichen Tokens
+     * nicht unbegrenzt wächst.
      */
     private static final long MAXIMUM_CACHE_SIZE = 1_000;
 
@@ -75,13 +76,12 @@ public class UserInfoDataService {
         this.userInfoUri = userInfoUri;
         this.restTemplate = restTemplate;
         this.cache = new CaffeineCache(
-            CachingConfiguration.NAME_AUTHENTICATION_CACHE,
-            Caffeine.newBuilder()
-                .expireAfterWrite(CachingConfiguration.AUTHENTICATION_CACHE_EXPIRATION_TIME_SECONDS, TimeUnit.SECONDS)
-                .ticker(Ticker.systemTicker())
-                .maximumSize(MAXIMUM_CACHE_SIZE)
-                .build()
-        );
+                CachingConfiguration.NAME_AUTHENTICATION_CACHE,
+                Caffeine.newBuilder()
+                        .expireAfterWrite(CachingConfiguration.AUTHENTICATION_CACHE_EXPIRATION_TIME_SECONDS, TimeUnit.SECONDS)
+                        .ticker(Ticker.systemTicker())
+                        .maximumSize(MAXIMUM_CACHE_SIZE)
+                        .build());
     }
 
     /**
@@ -95,11 +95,9 @@ public class UserInfoDataService {
     public UserInfoData loadUserInfoData(final Jwt jwt) {
         // Rückgeben der UserInfoData aus Cache falls vorhanden.
         final var valueWrapper = this.cache.get(jwt.getTokenValue());
-        if (
-            ObjectUtils.isNotEmpty(valueWrapper) &&
-            ObjectUtils.isNotEmpty(valueWrapper.get()) &&
-            UserInfoData.class.equals(valueWrapper.get().getClass())
-        ) {
+        if (ObjectUtils.isNotEmpty(valueWrapper) &&
+                ObjectUtils.isNotEmpty(valueWrapper.get()) &&
+                UserInfoData.class.equals(valueWrapper.get().getClass())) {
             final var userInfoData = (UserInfoData) valueWrapper.get();
             log.debug("Resolved UserInfoData (from cache): {}", userInfoData);
             return userInfoData;
@@ -121,12 +119,10 @@ public class UserInfoDataService {
             this.cache.put(jwt.getTokenValue(), userInfoData);
         } catch (Exception exception) {
             log.error(
-                String.format(
-                    "Could not fetch user details from %s - user is granted NO authorities",
-                    this.userInfoUri
-                ),
-                exception
-            );
+                    String.format(
+                            "Could not fetch user details from %s - user is granted NO authorities",
+                            this.userInfoUri),
+                    exception);
         }
 
         return userInfoData;
@@ -136,11 +132,11 @@ public class UserInfoDataService {
      * Extrahiert {@link GrantedAuthority}s aus dem "authorities" Claim.
      *
      * @param userInfoEndpointData erhalten vom /userinfo Endpoint.
-     * @return die {@link GrantedAuthority}s gem. Claim "authorities" des /userinfo Endpoints sowie weitere personalisierte Claims.
+     * @return die {@link GrantedAuthority}s gem. Claim "authorities" des /userinfo Endpoints sowie
+     *         weitere personalisierte Claims.
      */
     protected List<SimpleGrantedAuthority> getAuthoritiesFromUserInfoEndpointData(
-        final Map<String, Object> userInfoEndpointData
-    ) {
+            final Map<String, Object> userInfoEndpointData) {
         final var authorities = new ArrayList<SimpleGrantedAuthority>();
         if (userInfoEndpointData.containsKey(CLAIM_AUTHORITIES)) {
             authorities.addAll(this.asAuthorities(userInfoEndpointData.get(CLAIM_AUTHORITIES)));
@@ -199,8 +195,8 @@ public class UserInfoDataService {
 
         @SuppressWarnings("unchecked")
         final Map<String, Object> userInfoEndpointData = restTemplate
-            .exchange(this.userInfoUri, HttpMethod.GET, entity, Map.class)
-            .getBody();
+                .exchange(this.userInfoUri, HttpMethod.GET, entity, Map.class)
+                .getBody();
         log.debug("Response from user-info Endpoint: {}", String.valueOf(userInfoEndpointData).replaceAll("\\R", ""));
 
         return userInfoEndpointData;

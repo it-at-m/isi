@@ -18,44 +18,31 @@ import org.hibernate.search.engine.search.sort.dsl.SortOrder;
 @AllArgsConstructor
 public class FilterSettingsDto {
 
-    @NotNull
-    private SortAttribute sortBy;
+    @NotNull private SortAttribute sortBy;
 
-    @NotNull
-    private SortOrder sortOrder;
+    @NotNull private SortOrder sortOrder;
 
-    @NotNull
-    private Boolean selectBauleitplanverfahren;
+    @NotNull private Boolean selectBauleitplanverfahren;
 
-    @NotNull
-    private Boolean selectBaugenehmigungsverfahren;
+    @NotNull private Boolean selectBaugenehmigungsverfahren;
 
-    @NotNull
-    private Boolean selectWeiteresVerfahren;
+    @NotNull private Boolean selectWeiteresVerfahren;
 
-    @NotNull
-    private Boolean selectBauvorhaben;
+    @NotNull private Boolean selectBauvorhaben;
 
-    @NotNull
-    private Boolean selectGrundschule;
+    @NotNull private Boolean selectGrundschule;
 
-    @NotNull
-    private Boolean selectGsNachmittagBetreuung;
+    @NotNull private Boolean selectGsNachmittagBetreuung;
 
-    @NotNull
-    private Boolean selectHausFuerKinder;
+    @NotNull private Boolean selectHausFuerKinder;
 
-    @NotNull
-    private Boolean selectKindergarten;
+    @NotNull private Boolean selectKindergarten;
 
-    @NotNull
-    private Boolean selectKinderkrippe;
+    @NotNull private Boolean selectKinderkrippe;
 
-    @NotNull
-    private Boolean selectMittelschule;
+    @NotNull private Boolean selectMittelschule;
 
-    @NotNull
-    private Boolean selectNachbarschaftstreff;
+    @NotNull private Boolean selectNachbarschaftstreff;
 
     private List<String> stadtbezirkNummer;
 
@@ -73,8 +60,7 @@ public class FilterSettingsDto {
 
     private List<StatusAbfrage> statusAbfrage;
 
-    @NotNull
-    private UncertainBoolean sobonRelevant;
+    @NotNull private UncertainBoolean sobonRelevant;
 
     private Integer weGesamtVon;
 

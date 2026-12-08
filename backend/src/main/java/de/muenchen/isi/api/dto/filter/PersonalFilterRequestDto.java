@@ -13,10 +13,7 @@ public class PersonalFilterRequestDto {
 
     private UUID id;
 
-    @NotNull
-    @Valid
-    private FilterSettingsDto filterSettings;
+    @NotNull @Valid private FilterSettingsDto filterSettings;
 
-    @NotEmpty
-    private String filterName;
+    @NotEmpty private String filterName;
 }

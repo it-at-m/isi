@@ -28,8 +28,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/geometry/operation")
 @Tag(
-    name = "Controller für geometriespezifische Operationen im Standard EPSG:4326 (WGS84)",
-    description = "API für geometriespezifische Operationen."
+        name = "Controller für geometriespezifische Operationen im Standard EPSG:4326 (WGS84)",
+        description = "API für geometriespezifische Operationen."
 )
 @Validated
 public class GeometryOperationController {
@@ -43,18 +43,17 @@ public class GeometryOperationController {
     @PostMapping("union")
     @Operation(summary = "Ermittelt die Vereinigung der Polygone für Multipolygon (im Standard EPSG:4326 (WGS84)).")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "Multipolygon erfolgreich vereinigt."),
-            @ApiResponse(
-                responseCode = "500",
-                description = "Bei der Erstellung oder Durchführung der Logik ist ein Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "Multipolygon erfolgreich vereinigt."),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Bei der Erstellung oder Durchführung der Logik ist ein Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<MultiPolygonGeometryDto> unify(
-        @RequestBody @NotNull @Valid final MultiPolygonGeometryDto multiPolygon
-    ) throws GeometryOperationFailedException {
+            @RequestBody @NotNull @Valid final MultiPolygonGeometryDto multiPolygon) throws GeometryOperationFailedException {
         var multiPolygonModel = requestApiMapper.dto2Model(multiPolygon);
         multiPolygonModel = geometryOperationService.unify(multiPolygonModel);
         final var multiPolygonDto = responseApiMapper.model2Dto(multiPolygonModel);

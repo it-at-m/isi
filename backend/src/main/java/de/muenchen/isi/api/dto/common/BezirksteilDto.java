@@ -9,7 +9,5 @@ public class BezirksteilDto {
 
     private String nummer;
 
-    @Valid
-    @NotNull
-    private MultiPolygonGeometryDto multiPolygon;
+    @Valid @NotNull private MultiPolygonGeometryDto multiPolygon;
 }

@@ -39,33 +39,32 @@ public class MimeTypeController {
 
     @PostMapping("mime-type")
     @Operation(
-        summary = "Stellt die Mime-Type-Information für die im Parameter referenzierte und im S3-Storage befindliche Datei zur Verfügung.",
-        description = "Handelt es sich um einen ungültigen Mime-Type wird die referenzierte Datei vom S3-Storage gelöscht."
+            summary = "Stellt die Mime-Type-Information für die im Parameter referenzierte und im S3-Storage befindliche Datei zur Verfügung.",
+            description = "Handelt es sich um einen ungültigen Mime-Type wird die referenzierte Datei vom S3-Storage gelöscht."
     )
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK"),
-            @ApiResponse(
-                responseCode = "406",
-                description = "NOT ACCEPTABLE -> Die referenzierte und im S3-Storage befindliche Datei besitzt keinen zulässigen Mime-Type.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "555",
-                description = "CUSTOM INTERNAL SERVER ERROR -> Bei der Ermittlung des Mime-Types ist ein Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK"),
+                    @ApiResponse(
+                            responseCode = "406",
+                            description = "NOT ACCEPTABLE -> Die referenzierte und im S3-Storage befindliche Datei besitzt keinen zulässigen Mime-Type.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "555",
+                            description = "CUSTOM INTERNAL SERVER ERROR -> Bei der Ermittlung des Mime-Types ist ein Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_PRESIGNED_URL_SAVE_FILE.name())"
     )
     public ResponseEntity<MimeTypeInformationDto> extractMediaTypeInformationForAllowedMediaType(
-        @RequestBody @NotNull @Valid final FilepathDto filepathDto
-    ) throws FileHandlingFailedException, MimeTypeExtractionFailedException, MimeTypeNotAllowedException {
+            @RequestBody @NotNull @Valid final FilepathDto filepathDto)
+            throws FileHandlingFailedException, MimeTypeExtractionFailedException, MimeTypeNotAllowedException {
         final MimeTypeInformationModel model = this.mimeTypeService.extractMediaTypeInformationForAllowedMediaType(
-            this.filehandlingApiMapper.dto2Model(filepathDto)
-        );
+                this.filehandlingApiMapper.dto2Model(filepathDto));
         final MimeTypeInformationDto dto = this.filehandlingApiMapper.model2Dto(model);
         return ResponseEntity.ok(dto);
     }

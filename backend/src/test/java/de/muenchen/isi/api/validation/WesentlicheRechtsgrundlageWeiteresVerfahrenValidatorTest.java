@@ -14,59 +14,45 @@ import org.mockito.quality.Strictness;
 @MockitoSettings(strictness = Strictness.LENIENT)
 class WesentlicheRechtsgrundlageWeiteresVerfahrenValidatorTest {
 
-    private final WesentlicheRechtsgrundlageWeiteresVerfahrenValidator wesentlicheRechtsgrundlageValidator =
-        new WesentlicheRechtsgrundlageWeiteresVerfahrenValidator();
+    private final WesentlicheRechtsgrundlageWeiteresVerfahrenValidator wesentlicheRechtsgrundlageValidator = new WesentlicheRechtsgrundlageWeiteresVerfahrenValidator();
 
     @Test
     void isValid() {
         assertThat(this.wesentlicheRechtsgrundlageValidator.isValid(null, null), is(true));
         assertThat(
-            this.wesentlicheRechtsgrundlageValidator.isValid(WesentlicheRechtsgrundlage.EINFACHER_BEBAUUNGSPLAN, null),
-            is(true)
-        );
+                this.wesentlicheRechtsgrundlageValidator.isValid(WesentlicheRechtsgrundlage.EINFACHER_BEBAUUNGSPLAN, null),
+                is(true));
         assertThat(
-            this.wesentlicheRechtsgrundlageValidator.isValid(
-                WesentlicheRechtsgrundlage.QUALIFIZIERTER_BEBAUUNGSPLAN,
-                null
-            ),
-            is(true)
-        );
+                this.wesentlicheRechtsgrundlageValidator.isValid(
+                        WesentlicheRechtsgrundlage.QUALIFIZIERTER_BEBAUUNGSPLAN,
+                        null),
+                is(true));
         assertThat(
-            this.wesentlicheRechtsgrundlageValidator.isValid(
-                WesentlicheRechtsgrundlage.VORHABENSBEZOGENER_BEBAUUNGSPLAN,
-                null
-            ),
-            is(true)
-        );
+                this.wesentlicheRechtsgrundlageValidator.isValid(
+                        WesentlicheRechtsgrundlage.VORHABENSBEZOGENER_BEBAUUNGSPLAN,
+                        null),
+                is(true));
         assertThat(
-            this.wesentlicheRechtsgrundlageValidator.isValid(
-                WesentlicheRechtsgrundlage.BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG,
-                null
-            ),
-            is(true)
-        );
+                this.wesentlicheRechtsgrundlageValidator.isValid(
+                        WesentlicheRechtsgrundlage.BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG,
+                        null),
+                is(true));
         assertThat(
-            this.wesentlicheRechtsgrundlageValidator.isValid(WesentlicheRechtsgrundlage.INNENBEREICH, null),
-            is(true)
-        );
+                this.wesentlicheRechtsgrundlageValidator.isValid(WesentlicheRechtsgrundlage.INNENBEREICH, null),
+                is(true));
         assertThat(
-            this.wesentlicheRechtsgrundlageValidator.isValid(WesentlicheRechtsgrundlage.AUSSENBEREICH, null),
-            is(true)
-        );
+                this.wesentlicheRechtsgrundlageValidator.isValid(WesentlicheRechtsgrundlage.AUSSENBEREICH, null),
+                is(true));
         assertThat(
-            this.wesentlicheRechtsgrundlageValidator.isValid(WesentlicheRechtsgrundlage.BEFREIUNG, null),
-            is(true)
-        );
+                this.wesentlicheRechtsgrundlageValidator.isValid(WesentlicheRechtsgrundlage.BEFREIUNG, null),
+                is(true));
         assertThat(
-            this.wesentlicheRechtsgrundlageValidator.isValid(WesentlicheRechtsgrundlage.FREIE_EINGABE, null),
-            is(true)
-        );
+                this.wesentlicheRechtsgrundlageValidator.isValid(WesentlicheRechtsgrundlage.FREIE_EINGABE, null),
+                is(true));
         assertThat(
-            this.wesentlicheRechtsgrundlageValidator.isValid(
-                WesentlicheRechtsgrundlage.BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG_PARAGRAPH_9_IVM_34,
-                null
-            ),
-            is(false)
-        );
+                this.wesentlicheRechtsgrundlageValidator.isValid(
+                        WesentlicheRechtsgrundlage.BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG_PARAGRAPH_9_IVM_34,
+                        null),
+                is(false));
     }
 }

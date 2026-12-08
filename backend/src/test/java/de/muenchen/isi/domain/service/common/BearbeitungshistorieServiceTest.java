@@ -50,9 +50,8 @@ class BearbeitungshistorieServiceTest {
         try (final MockedStatic<LocalDateTime> mockLocalDateTime = Mockito.mockStatic(LocalDateTime.class)) {
             mockLocalDateTime.when(LocalDateTime::now).thenReturn(zeitpunkt);
             result = bearbeitungshistorieService.appendBearbeitungshistorieToAbfrage(
-                abfrageToSave,
-                BearbeitungsArt.ERSTELLT
-            );
+                    abfrageToSave,
+                    BearbeitungsArt.ERSTELLT);
         }
 
         final var expected = new BauleitplanverfahrenModel();
@@ -80,9 +79,8 @@ class BearbeitungshistorieServiceTest {
         try (final MockedStatic<LocalDateTime> mockLocalDateTime = Mockito.mockStatic(LocalDateTime.class)) {
             mockLocalDateTime.when(LocalDateTime::now).thenReturn(zeitpunkt);
             result = bearbeitungshistorieService.createBearbeitungshistorieForStatus(
-                StatusAbfrage.EINPLANUNG_BEDARFE,
-                BearbeitungsArt.STATUSAENDERUNG
-            );
+                    StatusAbfrage.EINPLANUNG_BEDARFE,
+                    BearbeitungsArt.STATUSAENDERUNG);
         }
 
         final var bearbeitungshistorieExpected = new BearbeitungshistorieModel();
@@ -149,9 +147,7 @@ class BearbeitungshistorieServiceTest {
         final var aktualisiert = eintrag(BearbeitungsArt.AKTUALISIERT, "ROB@example.com");
         aktualisiert.setZeitpunkt(LocalDateTime.of(2024, 3, 14, 14, 1));
 
-        final var result = bearbeitungshistorieService.fortschreiben(UUID.randomUUID(), id ->
-            List.of(erstellt, aktualisiert)
-        );
+        final var result = bearbeitungshistorieService.fortschreiben(UUID.randomUUID(), id -> List.of(erstellt, aktualisiert));
 
         assertThat(result, hasSize(2));
         assertThat(result.get(0), is(erstellt));
@@ -218,9 +214,8 @@ class BearbeitungshistorieServiceTest {
         bearbeitungshistorieService.appendBearbeitungshistorieToAbfrage(abfrage, BearbeitungsArt.AKTUALISIERT);
 
         assertThat(
-            abfrage.getBearbeitungshistorie().stream().map(BearbeitungshistorieModel::getArt).toList(),
-            is(List.of(BearbeitungsArt.AKTUALISIERT, BearbeitungsArt.STATUSAENDERUNG, BearbeitungsArt.AKTUALISIERT))
-        );
+                abfrage.getBearbeitungshistorie().stream().map(BearbeitungshistorieModel::getArt).toList(),
+                is(List.of(BearbeitungsArt.AKTUALISIERT, BearbeitungsArt.STATUSAENDERUNG, BearbeitungsArt.AKTUALISIERT)));
     }
 
     private static Bearbeitungshistorie eintrag(final BearbeitungsArt art, final String email) {

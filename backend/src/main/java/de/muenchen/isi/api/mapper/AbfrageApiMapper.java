@@ -72,51 +72,51 @@ public interface AbfrageApiMapper {
 
     @SubclassMapping(source = BauleitplanverfahrenAngelegtDto.class, target = BauleitplanverfahrenAngelegtModel.class)
     @SubclassMapping(
-        source = BaugenehmigungsverfahrenAngelegtDto.class,
-        target = BaugenehmigungsverfahrenAngelegtModel.class
+            source = BaugenehmigungsverfahrenAngelegtDto.class,
+            target = BaugenehmigungsverfahrenAngelegtModel.class
     )
     @SubclassMapping(source = WeiteresVerfahrenAngelegtDto.class, target = WeiteresVerfahrenAngelegtModel.class)
     AbfrageAngelegtModel dto2Model(final AbfrageAngelegtDto dto);
 
     @SubclassMapping(
-        source = BauleitplanverfahrenStartBearbeitungDto.class,
-        target = BauleitplanverfahrenStartBearbeitungModel.class
+            source = BauleitplanverfahrenStartBearbeitungDto.class,
+            target = BauleitplanverfahrenStartBearbeitungModel.class
     )
     @SubclassMapping(
-        source = BaugenehmigungsverfahrenStartBearbeitungDto.class,
-        target = BaugenehmigungsverfahrenStartBearbeitungModel.class
+            source = BaugenehmigungsverfahrenStartBearbeitungDto.class,
+            target = BaugenehmigungsverfahrenStartBearbeitungModel.class
     )
     @SubclassMapping(
-        source = WeiteresVerfahrenStartBearbeitungDto.class,
-        target = WeiteresVerfahrenStartBearbeitungModel.class
+            source = WeiteresVerfahrenStartBearbeitungDto.class,
+            target = WeiteresVerfahrenStartBearbeitungModel.class
     )
     AbfrageStartBearbeitungModel dto2Model(final AbfrageStartBearbeitungDto dto);
 
     @SubclassMapping(
-        source = BauleitplanverfahrenEinpflegenBedarfsmeldungDto.class,
-        target = BauleitplanverfahrenEinpflegenBedarfsmeldungModel.class
+            source = BauleitplanverfahrenEinpflegenBedarfsmeldungDto.class,
+            target = BauleitplanverfahrenEinpflegenBedarfsmeldungModel.class
     )
     @SubclassMapping(
-        source = BaugenehmigungsverfahrenEinpflegenBedarfsmeldungDto.class,
-        target = BaugenehmigungsverfahrenEinpflegenBedarfsmeldungModel.class
+            source = BaugenehmigungsverfahrenEinpflegenBedarfsmeldungDto.class,
+            target = BaugenehmigungsverfahrenEinpflegenBedarfsmeldungModel.class
     )
     @SubclassMapping(
-        source = WeiteresVerfahrenEinpflegenBedarfsmeldungDto.class,
-        target = WeiteresVerfahrenEinpflegenBedarfsmeldungModel.class
+            source = WeiteresVerfahrenEinpflegenBedarfsmeldungDto.class,
+            target = WeiteresVerfahrenEinpflegenBedarfsmeldungModel.class
     )
     AbfrageEinpflegenBedarfsmeldungModel dto2Model(final AbfrageEinpflegenBedarfsmeldungDto dto);
 
     @SubclassMapping(
-        source = BauleitplanverfahrenEinplanungBedarfeDto.class,
-        target = BauleitplanverfahrenEinplanungBedarfeModel.class
+            source = BauleitplanverfahrenEinplanungBedarfeDto.class,
+            target = BauleitplanverfahrenEinplanungBedarfeModel.class
     )
     @SubclassMapping(
-        source = BaugenehmigungsverfahrenEinplanungBedarfeDto.class,
-        target = BaugenehmigungsverfahrenEinplanungBedarfeModel.class
+            source = BaugenehmigungsverfahrenEinplanungBedarfeDto.class,
+            target = BaugenehmigungsverfahrenEinplanungBedarfeModel.class
     )
     @SubclassMapping(
-        source = WeiteresVerfahrenEinplanungBedarfeDto.class,
-        target = WeiteresVerfahrenEinplanungBedarfeModel.class
+            source = WeiteresVerfahrenEinplanungBedarfeDto.class,
+            target = WeiteresVerfahrenEinplanungBedarfeModel.class
     )
     AbfrageEinplanungBedarfeModel dto2Model(final AbfrageEinplanungBedarfeDto dto);
 }

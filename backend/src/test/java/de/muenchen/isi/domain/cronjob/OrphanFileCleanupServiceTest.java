@@ -50,11 +50,10 @@ class OrphanFileCleanupServiceTest {
     @Test
     void cleanUp() throws S3Exception {
         var files = List.of(
-            new FileMetadata("folder1/file1.txt", 123L, "etag1", Instant.now()),
-            new FileMetadata("folder2/file2.txt", 456L, "etag2", Instant.now()),
-            new FileMetadata("folder3/file3.txt", 789L, "etag3", Instant.now()),
-            new FileMetadata("folder4/file4.txt", 1011L, "etag4", Instant.now())
-        );
+                new FileMetadata("folder1/file1.txt", 123L, "etag1", Instant.now()),
+                new FileMetadata("folder2/file2.txt", 456L, "etag2", Instant.now()),
+                new FileMetadata("folder3/file3.txt", 789L, "etag3", Instant.now()),
+                new FileMetadata("folder4/file4.txt", 1011L, "etag4", Instant.now()));
         var listResult = new ListResult(files, List.of("folder1/", "folder2/", "folder3/", "folder4/"), false);
         Mockito.when(this.s3OutPort.getFilesWithPrefix(BUCKET, "", true)).thenReturn(listResult);
 
@@ -108,11 +107,10 @@ class OrphanFileCleanupServiceTest {
     @Test
     void determineFilePathsInS3WhichAreNotReferencedByBackendDokuments() throws S3Exception {
         var files = List.of(
-            new FileMetadata("folder1/file1.txt", 123L, "etag1", Instant.now()),
-            new FileMetadata("folder2/file2.txt", 456L, "etag2", Instant.now()),
-            new FileMetadata("folder3/file3.txt", 789L, "etag3", Instant.now()),
-            new FileMetadata("folder4/file4.txt", 1011L, "etag4", Instant.now())
-        );
+                new FileMetadata("folder1/file1.txt", 123L, "etag1", Instant.now()),
+                new FileMetadata("folder2/file2.txt", 456L, "etag2", Instant.now()),
+                new FileMetadata("folder3/file3.txt", 789L, "etag3", Instant.now()),
+                new FileMetadata("folder4/file4.txt", 1011L, "etag4", Instant.now()));
         var listResult = new ListResult(files, List.of("folder1/", "folder2/", "folder3/", "folder4/"), false);
         Mockito.when(this.s3OutPort.getFilesWithPrefix(BUCKET, "", true)).thenReturn(listResult);
 
@@ -156,9 +154,8 @@ class OrphanFileCleanupServiceTest {
         final Set<String> expected = Set.of("folder4/file4.txt");
 
         assertThat(
-            this.orphanFileCleanupService.determineFilePathsInS3WhichAreNotReferencedByBackendDokuments(),
-            is(expected)
-        );
+                this.orphanFileCleanupService.determineFilePathsInS3WhichAreNotReferencedByBackendDokuments(),
+                is(expected));
 
         Mockito.verify(this.s3OutPort, Mockito.times(1)).getFilesWithPrefix(BUCKET, "", true);
         Mockito.verify(this.dokumentService, Mockito.times(1)).getDokumente(0, 100);
@@ -169,9 +166,8 @@ class OrphanFileCleanupServiceTest {
     void determineFilePathsInS3WhichAreNotReferencedByBackendDokumentsException() throws S3Exception {
         Mockito.when(this.s3OutPort.getFilesWithPrefix(BUCKET, "", true)).thenThrow(new S3Exception("error"));
 
-        Assertions.assertThrows(CronJobFailedException.class, () ->
-            this.orphanFileCleanupService.determineFilePathsInS3WhichAreNotReferencedByBackendDokuments()
-        );
+        Assertions.assertThrows(CronJobFailedException.class,
+                () -> this.orphanFileCleanupService.determineFilePathsInS3WhichAreNotReferencedByBackendDokuments());
         Mockito.verify(this.s3OutPort, Mockito.times(1)).getFilesWithPrefix(BUCKET, "", true);
         Mockito.verify(this.dokumentService, Mockito.times(0)).getDokumente(0, 100);
 
@@ -227,12 +223,10 @@ class OrphanFileCleanupServiceTest {
         final var pathToFile = "folder/file.txt";
 
         Mockito.doThrow(new RuntimeException("error_message"))
-            .when(this.s3OutPort)
-            .deleteFile(new FileReference(BUCKET, pathToFile));
+                .when(this.s3OutPort)
+                .deleteFile(new FileReference(BUCKET, pathToFile));
 
-        Assertions.assertThrows(CronJobFailedException.class, () ->
-            this.orphanFileCleanupService.deleteFile(pathToFile)
-        );
+        Assertions.assertThrows(CronJobFailedException.class, () -> this.orphanFileCleanupService.deleteFile(pathToFile));
 
         Mockito.verify(this.s3OutPort, Mockito.times(1)).deleteFile(new FileReference(BUCKET, pathToFile));
     }

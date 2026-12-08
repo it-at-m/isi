@@ -23,28 +23,32 @@ import org.hibernate.search.mapper.pojo.mapping.definition.annotation.Projection
 
 @ProjectionConstructor
 public record AllObjectsRecord(
-    @IdProjection UUID id,
-    // BaseEntity-Attribute
-    ResultType resultType,
-    LocalDateTime createdDateTime,
-    LocalDateTime lastModifiedDateTime,
-    @FieldProjection(path = "adresseJson") Adresse adresse,
-    @FieldProjection(path = "verortungJson") VerortungMultiPolygon verortung,
-    Verfahrensstand verfahrensstand,
-    // Bauvorhaben-spezifisch
-    String nameVorhaben,
-    BigDecimal grundstuecksgroesse,
-    // Abfrage-spezifisch
-    ArtAbfrage artAbfrage,
-    String name,
-    StatusAbfrage statusAbfrage,
-    UUID bauvorhabenId,
-    LocalDate fristBearbeitung,
-    // Infrastruktureinrichtung-spezifisch
-    InfrastruktureinrichtungTyp infrastruktureinrichtungTyp,
-    String nameEinrichtung,
-    StatusInfrastruktureinrichtung status,
-    AnlassPlanung anlassPlanung,
-    String bauvorhabenName,
-    @FieldProjection(path = "verortungPointJson") VerortungPoint verortungPoint
-) implements AbfrageProjection, BauvorhabenProjection, InfrastruktureinrichtungProjection {}
+        @IdProjection UUID id,
+        // BaseEntity-Attribute
+        ResultType resultType,
+        LocalDateTime createdDateTime,
+        LocalDateTime lastModifiedDateTime,
+        @FieldProjection(path = "adresseJson") Adresse adresse,
+        @FieldProjection(path = "verortungJson") VerortungMultiPolygon verortung,
+        Verfahrensstand verfahrensstand,
+        // Bauvorhaben-spezifisch
+        String nameVorhaben,
+        BigDecimal grundstuecksgroesse,
+        // Abfrage-spezifisch
+        ArtAbfrage artAbfrage,
+        String name,
+        StatusAbfrage statusAbfrage,
+        UUID bauvorhabenId,
+        LocalDate fristBearbeitung,
+        // Infrastruktureinrichtung-spezifisch
+        InfrastruktureinrichtungTyp infrastruktureinrichtungTyp,
+        String nameEinrichtung,
+        StatusInfrastruktureinrichtung status,
+        AnlassPlanung anlassPlanung,
+        String bauvorhabenName,
+        @FieldProjection(path = "verortungPointJson") VerortungPoint verortungPoint)
+        implements
+            AbfrageProjection,
+            BauvorhabenProjection,
+            InfrastruktureinrichtungProjection {
+}

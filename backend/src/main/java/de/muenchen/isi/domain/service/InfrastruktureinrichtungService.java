@@ -44,7 +44,8 @@ public class InfrastruktureinrichtungService {
      *
      * @param id zum Identifizieren des {@link InfrastruktureinrichtungModel}.
      * @return {@link InfrastruktureinrichtungModel}.
-     * @throws EntityNotFoundException falls die Infrastruktureinrichtung identifiziert durch die {@link InfrastruktureinrichtungModel#getId()} nicht gefunden wird.
+     * @throws EntityNotFoundException falls die Infrastruktureinrichtung identifiziert durch die
+     *             {@link InfrastruktureinrichtungModel#getId()} nicht gefunden wird.
      */
     public InfrastruktureinrichtungModel getInfrastruktureinrichtungById(final UUID id) throws EntityNotFoundException {
         final var optEntity = this.infrastruktureinrichtungRepository.findById(id);
@@ -61,21 +62,19 @@ public class InfrastruktureinrichtungService {
      *
      * @param infrastruktureinrichtung zum Speichern
      * @return das gespeicherte {@link InfrastruktureinrichtungModel}
-     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität gespeichert ist
-     * @throws ReportingException         falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
+     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität
+     *             gespeichert ist
+     * @throws ReportingException falls bei der Übermittlung an die Reportingschnittstelle ein Fehler
+     *             auftritt.
      */
     public InfrastruktureinrichtungModel saveInfrastruktureinrichtung(
-        final InfrastruktureinrichtungModel infrastruktureinrichtung
-    ) throws OptimisticLockingException, EntityNotFoundException, ReportingException {
+            final InfrastruktureinrichtungModel infrastruktureinrichtung) throws OptimisticLockingException, EntityNotFoundException, ReportingException {
         Infrastruktureinrichtung entity = this.infrastruktureinrichtungDomainMapper.model2Entity(
-            infrastruktureinrichtung
-        );
+                infrastruktureinrichtung);
         entity.setBearbeitungshistorie(
-            this.bearbeitungshistorieService.fortschreiben(
-                infrastruktureinrichtung.getId(),
-                this.infrastruktureinrichtungRepository::findBearbeitungshistorieById
-            )
-        );
+                this.bearbeitungshistorieService.fortschreiben(
+                        infrastruktureinrichtung.getId(),
+                        this.infrastruktureinrichtungRepository::findBearbeitungshistorieById));
         try {
             entity = this.infrastruktureinrichtungRepository.saveAndFlush(entity);
             etlInterfaceService.etlInterfaceTriggerInfrastruktureinrichtungJob(entity.getId());
@@ -94,13 +93,15 @@ public class InfrastruktureinrichtungService {
      *
      * @param infrastruktureinrichtung zum Updaten
      * @return das geupdatete {@link InfrastruktureinrichtungModel}
-     * @throws EntityNotFoundException    falls die Infrastruktureinrichtung identifiziert durch die {@link InfrastruktureinrichtungModel#getId()} nicht gefunden wird
-     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität gespeichert ist
-     * @throws ReportingException         falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
+     * @throws EntityNotFoundException falls die Infrastruktureinrichtung identifiziert durch die
+     *             {@link InfrastruktureinrichtungModel#getId()} nicht gefunden wird
+     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität
+     *             gespeichert ist
+     * @throws ReportingException falls bei der Übermittlung an die Reportingschnittstelle ein Fehler
+     *             auftritt.
      */
     public InfrastruktureinrichtungModel updateInfrastruktureinrichtung(
-        final InfrastruktureinrichtungModel infrastruktureinrichtung
-    ) throws EntityNotFoundException, OptimisticLockingException, ReportingException {
+            final InfrastruktureinrichtungModel infrastruktureinrichtung) throws EntityNotFoundException, OptimisticLockingException, ReportingException {
         this.getInfrastruktureinrichtungById(infrastruktureinrichtung.getId());
         return this.saveInfrastruktureinrichtung(infrastruktureinrichtung);
     }
@@ -109,40 +110,41 @@ public class InfrastruktureinrichtungService {
      * Diese Methode löscht ein {@link InfrastruktureinrichtungModel}.
      *
      * @param id zum Identifizieren des {@link InfrastruktureinrichtungModel}.
-     * @throws EntityNotFoundException     falls die Grundschule identifiziert durch die {@link InfrastruktureinrichtungModel#getId()} nicht gefunden wird.
-     * @throws EntityIsReferencedException falls ein {@link BauvorhabenModel} in der Infrastruktureinrichtung referenziert wird.
+     * @throws EntityNotFoundException falls die Grundschule identifiziert durch die
+     *             {@link InfrastruktureinrichtungModel#getId()} nicht gefunden wird.
+     * @throws EntityIsReferencedException falls ein {@link BauvorhabenModel} in der
+     *             Infrastruktureinrichtung referenziert wird.
      */
     public void deleteInfrastruktureinrichtungById(final UUID id)
-        throws EntityNotFoundException, EntityIsReferencedException {
+            throws EntityNotFoundException, EntityIsReferencedException {
         final var infrastruktureinrichtung = this.getInfrastruktureinrichtungById(id);
         this.throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben(
-            infrastruktureinrichtung
-        );
+                infrastruktureinrichtung);
         this.kommentarRepository.deleteAllByInfrastruktureinrichtungId(id);
         this.infrastruktureinrichtungRepository.deleteById(id);
     }
 
     /**
-     * Enthält das im Parameter gegebene {@link InfrastruktureinrichtungModel} ein {@link BauvorhabenModel},
+     * Enthält das im Parameter gegebene {@link InfrastruktureinrichtungModel} ein
+     * {@link BauvorhabenModel},
      * wird eine {@link EntityIsReferencedException} geworfen.
      *
      * @param infrastruktureinrichtung zum Prüfen.
-     * @throws EntityIsReferencedException falls das {@link InfrastruktureinrichtungModel} ein {@link BauvorhabenModel} referenziert.
+     * @throws EntityIsReferencedException falls das {@link InfrastruktureinrichtungModel} ein
+     *             {@link BauvorhabenModel} referenziert.
      */
     protected void throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben(
-        final InfrastruktureinrichtungModel infrastruktureinrichtung
-    ) throws EntityIsReferencedException {
+            final InfrastruktureinrichtungModel infrastruktureinrichtung) throws EntityIsReferencedException {
         Optional<Bauvorhaben> bauvorhaben = Optional.empty();
         if (ObjectUtils.isNotEmpty(infrastruktureinrichtung.getBauvorhaben())) {
             bauvorhaben = bauvorhabenRepository.findById(infrastruktureinrichtung.getBauvorhaben());
         }
         if (bauvorhaben.isPresent()) {
-            final var message =
-                "Die Infrastruktureinrichtung " +
-                infrastruktureinrichtung.getNameEinrichtung() +
-                " referenziert das Bauvorhaben " +
-                bauvorhaben.get().getNameVorhaben() +
-                ".";
+            final var message = "Die Infrastruktureinrichtung " +
+                    infrastruktureinrichtung.getNameEinrichtung() +
+                    " referenziert das Bauvorhaben " +
+                    bauvorhaben.get().getNameVorhaben() +
+                    ".";
             log.error(message);
             throw new EntityIsReferencedException(message);
         }

@@ -11,7 +11,5 @@ public class KitaplanungsbereichDto {
 
     private String kitaPlbT;
 
-    @Valid
-    @NotNull
-    private MultiPolygonGeometryDto multiPolygon;
+    @Valid @NotNull private MultiPolygonGeometryDto multiPolygon;
 }

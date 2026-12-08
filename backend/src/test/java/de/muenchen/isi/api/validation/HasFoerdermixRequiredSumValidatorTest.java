@@ -13,8 +13,7 @@ import org.junit.jupiter.api.Test;
 
 class HasFoerdermixRequiredSumValidatorTest {
 
-    private final HasFoerdermixRequiredSumValidator hasFoerdermixRequiredSumValidator =
-        new HasFoerdermixRequiredSumValidator();
+    private final HasFoerdermixRequiredSumValidator hasFoerdermixRequiredSumValidator = new HasFoerdermixRequiredSumValidator();
 
     @Test
     void isValid() {

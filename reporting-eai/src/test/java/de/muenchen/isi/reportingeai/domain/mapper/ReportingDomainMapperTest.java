@@ -41,22 +41,21 @@ import org.mockito.quality.Strictness;
 class ReportingDomainMapperTest {
 
     private static final Settings SETTINGS = Settings.create()
-        .set(Keys.COLLECTION_MIN_SIZE, 1)
-        .set(Keys.COLLECTION_MAX_SIZE, 1)
-        .lock();
+            .set(Keys.COLLECTION_MIN_SIZE, 1)
+            .set(Keys.COLLECTION_MAX_SIZE, 1)
+            .lock();
 
     private ReportingDomainMapper reportingDomainMapper = new ReportingDomainMapperImpl();
 
     @Test
     void model2EntityBauleitplanverfahren() {
         final var modelAbfrage = Instancio.of(BauleitplanverfahrenModel.class)
-            .withSettings(SETTINGS)
-            .set(Select.field(BauleitplanverfahrenModel::getArtAbfrage), ArtAbfrage.BAULEITPLANVERFAHREN)
-            .set(
-                Select.field(AbfragevarianteBauleitplanverfahrenModel::getArtAbfragevariante),
-                ArtAbfrage.BAULEITPLANVERFAHREN
-            )
-            .create();
+                .withSettings(SETTINGS)
+                .set(Select.field(BauleitplanverfahrenModel::getArtAbfrage), ArtAbfrage.BAULEITPLANVERFAHREN)
+                .set(
+                        Select.field(AbfragevarianteBauleitplanverfahrenModel::getArtAbfragevariante),
+                        ArtAbfrage.BAULEITPLANVERFAHREN)
+                .create();
 
         final var resultAbfrage = reportingDomainMapper.model2Entity(modelAbfrage);
 
@@ -74,11 +73,11 @@ class ReportingDomainMapperTest {
         assertThat(resultAbfrage.getVerfahrensstand(), is(modelAbfrage.getVerfahrensstand()));
         assertThat(resultAbfrage.getVerfahrensstandFreieEingabe(), is(modelAbfrage.getVerfahrensstandFreieEingabe()));
         Assertions.assertThat(resultAbfrage.getAdresse())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfrage.getAdresse());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfrage.getAdresse());
         Assertions.assertThat(resultAbfrage.getVerortung())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfrage.getVerortung());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfrage.getVerortung());
         assertThat(resultAbfrage.getFristBearbeitung(), is(modelAbfrage.getFristBearbeitung()));
         assertThat(resultAbfrage.getFristBearbeitung(), is(modelAbfrage.getFristBearbeitung()));
         assertThat(resultAbfrage.getMitzeichnungBeschlussentwurf(), is(modelAbfrage.getMitzeichnungBeschlussentwurf()));
@@ -95,61 +94,50 @@ class ReportingDomainMapperTest {
         assertThat(resultAbfragevariante.getRealisierungVon(), is(modelAbfragevariante.getRealisierungVon()));
         assertThat(resultAbfragevariante.getGfWohnenGesamt(), is(modelAbfragevariante.getGfWohnenGesamt()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSobonUrsaechlich(),
-            is(modelAbfragevariante.getGfWohnenSobonUrsaechlich())
-        );
+                resultAbfragevariante.getGfWohnenSobonUrsaechlich(),
+                is(modelAbfragevariante.getGfWohnenSobonUrsaechlich()));
         assertThat(resultAbfragevariante.getGfWohnenBaurechtlichGenehmigt(), is(nullValue()));
         assertThat(resultAbfragevariante.getGfWohnenBaurechtlichFestgesetzt(), is(nullValue()));
         assertThat(
-            resultAbfragevariante.getGfWohnenBestandswohnbaurecht(),
-            is(modelAbfragevariante.getGfWohnenBestandswohnbaurecht())
-        );
+                resultAbfragevariante.getGfWohnenBestandswohnbaurecht(),
+                is(modelAbfragevariante.getGfWohnenBestandswohnbaurecht()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSonderwohnformen(),
-            is(modelAbfragevariante.getGfWohnenSonderwohnformen())
-        );
+                resultAbfragevariante.getGfWohnenSonderwohnformen(),
+                is(modelAbfragevariante.getGfWohnenSonderwohnformen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenStudentischesWohnen(),
-            is(modelAbfragevariante.getGfWohnenStudentischesWohnen())
-        );
+                resultAbfragevariante.getGfWohnenStudentischesWohnen(),
+                is(modelAbfragevariante.getGfWohnenStudentischesWohnen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSeniorinnenWohnen(),
-            is(modelAbfragevariante.getGfWohnenSeniorinnenWohnen())
-        );
+                resultAbfragevariante.getGfWohnenSeniorinnenWohnen(),
+                is(modelAbfragevariante.getGfWohnenSeniorinnenWohnen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen(),
-            is(modelAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen())
-        );
+                resultAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen(),
+                is(modelAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen()));
         assertThat(resultAbfragevariante.getWeGesamt(), is(modelAbfragevariante.getWeGesamt()));
         assertThat(resultAbfragevariante.getWeBaurechtlichGenehmigt(), is(nullValue()));
         assertThat(resultAbfragevariante.getWeBaurechtlichFestgesetzt(), is(nullValue()));
         assertThat(resultAbfragevariante.getWeSonderwohnformen(), is(modelAbfragevariante.getWeSonderwohnformen()));
         assertThat(
-            resultAbfragevariante.getWeStudentischesWohnen(),
-            is(modelAbfragevariante.getWeStudentischesWohnen())
-        );
+                resultAbfragevariante.getWeStudentischesWohnen(),
+                is(modelAbfragevariante.getWeStudentischesWohnen()));
         assertThat(resultAbfragevariante.getWeSeniorinnenWohnen(), is(modelAbfragevariante.getWeSeniorinnenWohnen()));
         assertThat(
-            resultAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen(),
-            is(modelAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen())
-        );
+                resultAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen(),
+                is(modelAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen()));
         assertThat(
-            resultAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich(),
-            is(modelAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich())
-        );
+                resultAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich(),
+                is(modelAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich()));
         Assertions.assertThat(resultAbfragevariante.getSobonBerechnung())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfragevariante.getSobonBerechnung());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfragevariante.getSobonBerechnung());
         assertThat(resultAbfragevariante.getStammdatenGueltigAb(), is(modelAbfragevariante.getStammdatenGueltigAb()));
         assertThat(resultAbfragevariante.getAnmerkung(), is(modelAbfragevariante.getAnmerkung()));
         assertThat(
-            resultAbfragevariante.getHasBauratendateiInput(),
-            is(modelAbfragevariante.getHasBauratendateiInput())
-        );
+                resultAbfragevariante.getHasBauratendateiInput(),
+                is(modelAbfragevariante.getHasBauratendateiInput()));
         assertThat(
-            resultAbfragevariante.getAnmerkungBauratendateiInput(),
-            is(modelAbfragevariante.getAnmerkungBauratendateiInput())
-        );
+                resultAbfragevariante.getAnmerkungBauratendateiInput(),
+                is(modelAbfragevariante.getAnmerkungBauratendateiInput()));
         var resultBaurateninput = resultAbfragevariante.getBauratendateiInput().get(0);
         var modelBaurateninput = modelAbfragevariante.getBauratendateiInput().get(0);
         assertThat(resultBaurateninput.getGrundschulsprengel(), is(modelBaurateninput.getGrundschulsprengel()));
@@ -162,8 +150,8 @@ class ReportingDomainMapperTest {
         assertThat(resultWohneinheiten.getJahr(), is(modelWohneinheiten.getJahr()));
         assertThat(resultWohneinheiten.getWohneinheiten(), is(modelWohneinheiten.getWohneinheiten()));
         Assertions.assertThat(resultAbfragevariante.getBauabschnitte())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfragevariante.getBauabschnitte());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfragevariante.getBauabschnitte());
 
         resultAbfragevariante = resultAbfrage.getAbfragevarianten().get(1);
         modelAbfragevariante = modelAbfrage.getAbfragevariantenSachbearbeitungBauleitplanverfahren().get(0);
@@ -177,61 +165,50 @@ class ReportingDomainMapperTest {
         assertThat(resultAbfragevariante.getRealisierungVon(), is(modelAbfragevariante.getRealisierungVon()));
         assertThat(resultAbfragevariante.getGfWohnenGesamt(), is(modelAbfragevariante.getGfWohnenGesamt()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSobonUrsaechlich(),
-            is(modelAbfragevariante.getGfWohnenSobonUrsaechlich())
-        );
+                resultAbfragevariante.getGfWohnenSobonUrsaechlich(),
+                is(modelAbfragevariante.getGfWohnenSobonUrsaechlich()));
         assertThat(resultAbfragevariante.getGfWohnenBaurechtlichGenehmigt(), is(nullValue()));
         assertThat(resultAbfragevariante.getGfWohnenBaurechtlichFestgesetzt(), is(nullValue()));
         assertThat(
-            resultAbfragevariante.getGfWohnenBestandswohnbaurecht(),
-            is(modelAbfragevariante.getGfWohnenBestandswohnbaurecht())
-        );
+                resultAbfragevariante.getGfWohnenBestandswohnbaurecht(),
+                is(modelAbfragevariante.getGfWohnenBestandswohnbaurecht()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSonderwohnformen(),
-            is(modelAbfragevariante.getGfWohnenSonderwohnformen())
-        );
+                resultAbfragevariante.getGfWohnenSonderwohnformen(),
+                is(modelAbfragevariante.getGfWohnenSonderwohnformen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenStudentischesWohnen(),
-            is(modelAbfragevariante.getGfWohnenStudentischesWohnen())
-        );
+                resultAbfragevariante.getGfWohnenStudentischesWohnen(),
+                is(modelAbfragevariante.getGfWohnenStudentischesWohnen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSeniorinnenWohnen(),
-            is(modelAbfragevariante.getGfWohnenSeniorinnenWohnen())
-        );
+                resultAbfragevariante.getGfWohnenSeniorinnenWohnen(),
+                is(modelAbfragevariante.getGfWohnenSeniorinnenWohnen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen(),
-            is(modelAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen())
-        );
+                resultAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen(),
+                is(modelAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen()));
         assertThat(resultAbfragevariante.getWeGesamt(), is(modelAbfragevariante.getWeGesamt()));
         assertThat(resultAbfragevariante.getWeBaurechtlichGenehmigt(), is(nullValue()));
         assertThat(resultAbfragevariante.getWeBaurechtlichFestgesetzt(), is(nullValue()));
         assertThat(resultAbfragevariante.getWeSonderwohnformen(), is(modelAbfragevariante.getWeSonderwohnformen()));
         assertThat(
-            resultAbfragevariante.getWeStudentischesWohnen(),
-            is(modelAbfragevariante.getWeStudentischesWohnen())
-        );
+                resultAbfragevariante.getWeStudentischesWohnen(),
+                is(modelAbfragevariante.getWeStudentischesWohnen()));
         assertThat(resultAbfragevariante.getWeSeniorinnenWohnen(), is(modelAbfragevariante.getWeSeniorinnenWohnen()));
         assertThat(
-            resultAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen(),
-            is(modelAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen())
-        );
+                resultAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen(),
+                is(modelAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen()));
         assertThat(
-            resultAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich(),
-            is(modelAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich())
-        );
+                resultAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich(),
+                is(modelAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich()));
         Assertions.assertThat(resultAbfragevariante.getSobonBerechnung())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfragevariante.getSobonBerechnung());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfragevariante.getSobonBerechnung());
         assertThat(resultAbfragevariante.getStammdatenGueltigAb(), is(modelAbfragevariante.getStammdatenGueltigAb()));
         assertThat(resultAbfragevariante.getAnmerkung(), is(modelAbfragevariante.getAnmerkung()));
         assertThat(
-            resultAbfragevariante.getHasBauratendateiInput(),
-            is(modelAbfragevariante.getHasBauratendateiInput())
-        );
+                resultAbfragevariante.getHasBauratendateiInput(),
+                is(modelAbfragevariante.getHasBauratendateiInput()));
         assertThat(
-            resultAbfragevariante.getAnmerkungBauratendateiInput(),
-            is(modelAbfragevariante.getAnmerkungBauratendateiInput())
-        );
+                resultAbfragevariante.getAnmerkungBauratendateiInput(),
+                is(modelAbfragevariante.getAnmerkungBauratendateiInput()));
         resultBaurateninput = resultAbfragevariante.getBauratendateiInput().get(0);
         modelBaurateninput = modelAbfragevariante.getBauratendateiInput().get(0);
         assertThat(resultBaurateninput.getGrundschulsprengel(), is(modelBaurateninput.getGrundschulsprengel()));
@@ -244,20 +221,19 @@ class ReportingDomainMapperTest {
         assertThat(resultWohneinheiten.getJahr(), is(modelWohneinheiten.getJahr()));
         assertThat(resultWohneinheiten.getWohneinheiten(), is(modelWohneinheiten.getWohneinheiten()));
         Assertions.assertThat(resultAbfragevariante.getBauabschnitte())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfragevariante.getBauabschnitte());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfragevariante.getBauabschnitte());
     }
 
     @Test
     void model2EntityBaugenehmigungsverfahren() {
         final var modelAbfrage = Instancio.of(BaugenehmigungsverfahrenModel.class)
-            .withSettings(SETTINGS)
-            .set(Select.field(BauleitplanverfahrenModel::getArtAbfrage), ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN)
-            .set(
-                Select.field(AbfragevarianteBauleitplanverfahrenModel::getArtAbfragevariante),
-                ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN
-            )
-            .create();
+                .withSettings(SETTINGS)
+                .set(Select.field(BauleitplanverfahrenModel::getArtAbfrage), ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN)
+                .set(
+                        Select.field(AbfragevarianteBauleitplanverfahrenModel::getArtAbfragevariante),
+                        ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN)
+                .create();
 
         final var resultAbfrage = reportingDomainMapper.model2Entity(modelAbfrage);
 
@@ -275,11 +251,11 @@ class ReportingDomainMapperTest {
         assertThat(resultAbfrage.getVerfahrensstand(), is(modelAbfrage.getVerfahrensstand()));
         assertThat(resultAbfrage.getVerfahrensstandFreieEingabe(), is(modelAbfrage.getVerfahrensstandFreieEingabe()));
         Assertions.assertThat(resultAbfrage.getAdresse())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfrage.getAdresse());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfrage.getAdresse());
         Assertions.assertThat(resultAbfrage.getVerortung())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfrage.getVerortung());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfrage.getVerortung());
         assertThat(resultAbfrage.getFristBearbeitung(), is(modelAbfrage.getFristBearbeitung()));
         assertThat(resultAbfrage.getFristBearbeitung(), is(modelAbfrage.getFristBearbeitung()));
         assertThat(resultAbfrage.getMitzeichnungBeschlussentwurf(), is(nullValue()));
@@ -293,74 +269,59 @@ class ReportingDomainMapperTest {
         assertThat(resultAbfragevariante.getName(), is(modelAbfragevariante.getName()));
         assertThat(resultAbfragevariante.getSatzungsbeschluss(), is(nullValue()));
         assertThat(
-            resultAbfragevariante.getWesentlicheRechtsgrundlage(),
-            is(modelAbfragevariante.getWesentlicheRechtsgrundlage())
-        );
+                resultAbfragevariante.getWesentlicheRechtsgrundlage(),
+                is(modelAbfragevariante.getWesentlicheRechtsgrundlage()));
         assertThat(resultAbfragevariante.getRealisierungVon(), is(modelAbfragevariante.getRealisierungVon()));
         assertThat(resultAbfragevariante.getGfWohnenGesamt(), is(modelAbfragevariante.getGfWohnenGesamt()));
         assertThat(resultAbfragevariante.getGfWohnenSobonUrsaechlich(), is(nullValue()));
         assertThat(
-            resultAbfragevariante.getGfWohnenBaurechtlichGenehmigt(),
-            is(modelAbfragevariante.getGfWohnenBaurechtlichGenehmigt())
-        );
+                resultAbfragevariante.getGfWohnenBaurechtlichGenehmigt(),
+                is(modelAbfragevariante.getGfWohnenBaurechtlichGenehmigt()));
         assertThat(
-            resultAbfragevariante.getGfWohnenBaurechtlichFestgesetzt(),
-            is(modelAbfragevariante.getGfWohnenBaurechtlichFestgesetzt())
-        );
+                resultAbfragevariante.getGfWohnenBaurechtlichFestgesetzt(),
+                is(modelAbfragevariante.getGfWohnenBaurechtlichFestgesetzt()));
         assertThat(
-            resultAbfragevariante.getGfWohnenBestandswohnbaurecht(),
-            is(modelAbfragevariante.getGfWohnenBestandswohnbaurecht())
-        );
+                resultAbfragevariante.getGfWohnenBestandswohnbaurecht(),
+                is(modelAbfragevariante.getGfWohnenBestandswohnbaurecht()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSonderwohnformen(),
-            is(modelAbfragevariante.getGfWohnenSonderwohnformen())
-        );
+                resultAbfragevariante.getGfWohnenSonderwohnformen(),
+                is(modelAbfragevariante.getGfWohnenSonderwohnformen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenStudentischesWohnen(),
-            is(modelAbfragevariante.getGfWohnenStudentischesWohnen())
-        );
+                resultAbfragevariante.getGfWohnenStudentischesWohnen(),
+                is(modelAbfragevariante.getGfWohnenStudentischesWohnen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSeniorinnenWohnen(),
-            is(modelAbfragevariante.getGfWohnenSeniorinnenWohnen())
-        );
+                resultAbfragevariante.getGfWohnenSeniorinnenWohnen(),
+                is(modelAbfragevariante.getGfWohnenSeniorinnenWohnen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen(),
-            is(modelAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen())
-        );
+                resultAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen(),
+                is(modelAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen()));
         assertThat(resultAbfragevariante.getWeGesamt(), is(modelAbfragevariante.getWeGesamt()));
         assertThat(
-            resultAbfragevariante.getWeBaurechtlichGenehmigt(),
-            is(modelAbfragevariante.getWeBaurechtlichGenehmigt())
-        );
+                resultAbfragevariante.getWeBaurechtlichGenehmigt(),
+                is(modelAbfragevariante.getWeBaurechtlichGenehmigt()));
         assertThat(
-            resultAbfragevariante.getWeBaurechtlichFestgesetzt(),
-            is(modelAbfragevariante.getWeBaurechtlichFestgesetzt())
-        );
+                resultAbfragevariante.getWeBaurechtlichFestgesetzt(),
+                is(modelAbfragevariante.getWeBaurechtlichFestgesetzt()));
         assertThat(resultAbfragevariante.getWeSonderwohnformen(), is(modelAbfragevariante.getWeSonderwohnformen()));
         assertThat(
-            resultAbfragevariante.getWeStudentischesWohnen(),
-            is(modelAbfragevariante.getWeStudentischesWohnen())
-        );
+                resultAbfragevariante.getWeStudentischesWohnen(),
+                is(modelAbfragevariante.getWeStudentischesWohnen()));
         assertThat(resultAbfragevariante.getWeSeniorinnenWohnen(), is(modelAbfragevariante.getWeSeniorinnenWohnen()));
         assertThat(
-            resultAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen(),
-            is(modelAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen())
-        );
+                resultAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen(),
+                is(modelAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen()));
         assertThat(
-            resultAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich(),
-            is(modelAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich())
-        );
+                resultAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich(),
+                is(modelAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich()));
         assertThat(resultAbfragevariante.getSobonBerechnung(), is(nullValue()));
         assertThat(resultAbfragevariante.getStammdatenGueltigAb(), is(modelAbfragevariante.getStammdatenGueltigAb()));
         assertThat(resultAbfragevariante.getAnmerkung(), is(modelAbfragevariante.getAnmerkung()));
         assertThat(
-            resultAbfragevariante.getHasBauratendateiInput(),
-            is(modelAbfragevariante.getHasBauratendateiInput())
-        );
+                resultAbfragevariante.getHasBauratendateiInput(),
+                is(modelAbfragevariante.getHasBauratendateiInput()));
         assertThat(
-            resultAbfragevariante.getAnmerkungBauratendateiInput(),
-            is(modelAbfragevariante.getAnmerkungBauratendateiInput())
-        );
+                resultAbfragevariante.getAnmerkungBauratendateiInput(),
+                is(modelAbfragevariante.getAnmerkungBauratendateiInput()));
         var resultBaurateninput = resultAbfragevariante.getBauratendateiInput().get(0);
         var modelBaurateninput = modelAbfragevariante.getBauratendateiInput().get(0);
         assertThat(resultBaurateninput.getGrundschulsprengel(), is(modelBaurateninput.getGrundschulsprengel()));
@@ -373,8 +334,8 @@ class ReportingDomainMapperTest {
         assertThat(resultWohneinheiten.getJahr(), is(modelWohneinheiten.getJahr()));
         assertThat(resultWohneinheiten.getWohneinheiten(), is(modelWohneinheiten.getWohneinheiten()));
         Assertions.assertThat(resultAbfragevariante.getBauabschnitte())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfragevariante.getBauabschnitte());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfragevariante.getBauabschnitte());
 
         resultAbfragevariante = resultAbfrage.getAbfragevarianten().get(1);
         modelAbfragevariante = modelAbfrage.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0);
@@ -385,74 +346,59 @@ class ReportingDomainMapperTest {
         assertThat(resultAbfragevariante.getName(), is(modelAbfragevariante.getName()));
         assertThat(resultAbfragevariante.getSatzungsbeschluss(), is(nullValue()));
         assertThat(
-            resultAbfragevariante.getWesentlicheRechtsgrundlage(),
-            is(modelAbfragevariante.getWesentlicheRechtsgrundlage())
-        );
+                resultAbfragevariante.getWesentlicheRechtsgrundlage(),
+                is(modelAbfragevariante.getWesentlicheRechtsgrundlage()));
         assertThat(resultAbfragevariante.getRealisierungVon(), is(modelAbfragevariante.getRealisierungVon()));
         assertThat(resultAbfragevariante.getGfWohnenGesamt(), is(modelAbfragevariante.getGfWohnenGesamt()));
         assertThat(resultAbfragevariante.getGfWohnenSobonUrsaechlich(), is(nullValue()));
         assertThat(
-            resultAbfragevariante.getGfWohnenBaurechtlichGenehmigt(),
-            is(modelAbfragevariante.getGfWohnenBaurechtlichGenehmigt())
-        );
+                resultAbfragevariante.getGfWohnenBaurechtlichGenehmigt(),
+                is(modelAbfragevariante.getGfWohnenBaurechtlichGenehmigt()));
         assertThat(
-            resultAbfragevariante.getGfWohnenBaurechtlichFestgesetzt(),
-            is(modelAbfragevariante.getGfWohnenBaurechtlichFestgesetzt())
-        );
+                resultAbfragevariante.getGfWohnenBaurechtlichFestgesetzt(),
+                is(modelAbfragevariante.getGfWohnenBaurechtlichFestgesetzt()));
         assertThat(
-            resultAbfragevariante.getGfWohnenBestandswohnbaurecht(),
-            is(modelAbfragevariante.getGfWohnenBestandswohnbaurecht())
-        );
+                resultAbfragevariante.getGfWohnenBestandswohnbaurecht(),
+                is(modelAbfragevariante.getGfWohnenBestandswohnbaurecht()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSonderwohnformen(),
-            is(modelAbfragevariante.getGfWohnenSonderwohnformen())
-        );
+                resultAbfragevariante.getGfWohnenSonderwohnformen(),
+                is(modelAbfragevariante.getGfWohnenSonderwohnformen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenStudentischesWohnen(),
-            is(modelAbfragevariante.getGfWohnenStudentischesWohnen())
-        );
+                resultAbfragevariante.getGfWohnenStudentischesWohnen(),
+                is(modelAbfragevariante.getGfWohnenStudentischesWohnen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSeniorinnenWohnen(),
-            is(modelAbfragevariante.getGfWohnenSeniorinnenWohnen())
-        );
+                resultAbfragevariante.getGfWohnenSeniorinnenWohnen(),
+                is(modelAbfragevariante.getGfWohnenSeniorinnenWohnen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen(),
-            is(modelAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen())
-        );
+                resultAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen(),
+                is(modelAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen()));
         assertThat(resultAbfragevariante.getWeGesamt(), is(modelAbfragevariante.getWeGesamt()));
         assertThat(
-            resultAbfragevariante.getWeBaurechtlichGenehmigt(),
-            is(modelAbfragevariante.getWeBaurechtlichGenehmigt())
-        );
+                resultAbfragevariante.getWeBaurechtlichGenehmigt(),
+                is(modelAbfragevariante.getWeBaurechtlichGenehmigt()));
         assertThat(
-            resultAbfragevariante.getWeBaurechtlichFestgesetzt(),
-            is(modelAbfragevariante.getWeBaurechtlichFestgesetzt())
-        );
+                resultAbfragevariante.getWeBaurechtlichFestgesetzt(),
+                is(modelAbfragevariante.getWeBaurechtlichFestgesetzt()));
         assertThat(resultAbfragevariante.getWeSonderwohnformen(), is(modelAbfragevariante.getWeSonderwohnformen()));
         assertThat(
-            resultAbfragevariante.getWeStudentischesWohnen(),
-            is(modelAbfragevariante.getWeStudentischesWohnen())
-        );
+                resultAbfragevariante.getWeStudentischesWohnen(),
+                is(modelAbfragevariante.getWeStudentischesWohnen()));
         assertThat(resultAbfragevariante.getWeSeniorinnenWohnen(), is(modelAbfragevariante.getWeSeniorinnenWohnen()));
         assertThat(
-            resultAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen(),
-            is(modelAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen())
-        );
+                resultAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen(),
+                is(modelAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen()));
         assertThat(
-            resultAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich(),
-            is(modelAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich())
-        );
+                resultAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich(),
+                is(modelAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich()));
         assertThat(resultAbfragevariante.getSobonBerechnung(), is(nullValue()));
         assertThat(resultAbfragevariante.getStammdatenGueltigAb(), is(modelAbfragevariante.getStammdatenGueltigAb()));
         assertThat(resultAbfragevariante.getAnmerkung(), is(modelAbfragevariante.getAnmerkung()));
         assertThat(
-            resultAbfragevariante.getHasBauratendateiInput(),
-            is(modelAbfragevariante.getHasBauratendateiInput())
-        );
+                resultAbfragevariante.getHasBauratendateiInput(),
+                is(modelAbfragevariante.getHasBauratendateiInput()));
         assertThat(
-            resultAbfragevariante.getAnmerkungBauratendateiInput(),
-            is(modelAbfragevariante.getAnmerkungBauratendateiInput())
-        );
+                resultAbfragevariante.getAnmerkungBauratendateiInput(),
+                is(modelAbfragevariante.getAnmerkungBauratendateiInput()));
         resultBaurateninput = resultAbfragevariante.getBauratendateiInput().get(0);
         modelBaurateninput = modelAbfragevariante.getBauratendateiInput().get(0);
         assertThat(resultBaurateninput.getGrundschulsprengel(), is(modelBaurateninput.getGrundschulsprengel()));
@@ -465,20 +411,19 @@ class ReportingDomainMapperTest {
         assertThat(resultWohneinheiten.getJahr(), is(modelWohneinheiten.getJahr()));
         assertThat(resultWohneinheiten.getWohneinheiten(), is(modelWohneinheiten.getWohneinheiten()));
         Assertions.assertThat(resultAbfragevariante.getBauabschnitte())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfragevariante.getBauabschnitte());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfragevariante.getBauabschnitte());
     }
 
     @Test
     void model2EntityWeiteresVerfahren() {
         final var modelAbfrage = Instancio.of(WeiteresVerfahrenModel.class)
-            .withSettings(SETTINGS)
-            .set(Select.field(BauleitplanverfahrenModel::getArtAbfrage), ArtAbfrage.WEITERES_VERFAHREN)
-            .set(
-                Select.field(AbfragevarianteBauleitplanverfahrenModel::getArtAbfragevariante),
-                ArtAbfrage.WEITERES_VERFAHREN
-            )
-            .create();
+                .withSettings(SETTINGS)
+                .set(Select.field(BauleitplanverfahrenModel::getArtAbfrage), ArtAbfrage.WEITERES_VERFAHREN)
+                .set(
+                        Select.field(AbfragevarianteBauleitplanverfahrenModel::getArtAbfragevariante),
+                        ArtAbfrage.WEITERES_VERFAHREN)
+                .create();
 
         final var resultAbfrage = reportingDomainMapper.model2Entity(modelAbfrage);
 
@@ -496,11 +441,11 @@ class ReportingDomainMapperTest {
         assertThat(resultAbfrage.getVerfahrensstand(), is(modelAbfrage.getVerfahrensstand()));
         assertThat(resultAbfrage.getVerfahrensstandFreieEingabe(), is(modelAbfrage.getVerfahrensstandFreieEingabe()));
         Assertions.assertThat(resultAbfrage.getAdresse())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfrage.getAdresse());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfrage.getAdresse());
         Assertions.assertThat(resultAbfrage.getVerortung())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfrage.getVerortung());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfrage.getVerortung());
         assertThat(resultAbfrage.getFristBearbeitung(), is(modelAbfrage.getFristBearbeitung()));
         assertThat(resultAbfrage.getFristBearbeitung(), is(modelAbfrage.getFristBearbeitung()));
         assertThat(resultAbfrage.getMitzeichnungBeschlussentwurf(), is(modelAbfrage.getMitzeichnungBeschlussentwurf()));
@@ -514,79 +459,63 @@ class ReportingDomainMapperTest {
         assertThat(resultAbfragevariante.getName(), is(modelAbfragevariante.getName()));
         assertThat(resultAbfragevariante.getSatzungsbeschluss(), is(modelAbfragevariante.getSatzungsbeschluss()));
         assertThat(
-            resultAbfragevariante.getWesentlicheRechtsgrundlage(),
-            is(modelAbfragevariante.getWesentlicheRechtsgrundlage())
-        );
+                resultAbfragevariante.getWesentlicheRechtsgrundlage(),
+                is(modelAbfragevariante.getWesentlicheRechtsgrundlage()));
         assertThat(resultAbfragevariante.getRealisierungVon(), is(modelAbfragevariante.getRealisierungVon()));
         assertThat(resultAbfragevariante.getGfWohnenGesamt(), is(modelAbfragevariante.getGfWohnenGesamt()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSobonUrsaechlich(),
-            is(modelAbfragevariante.getGfWohnenSobonUrsaechlich())
-        );
+                resultAbfragevariante.getGfWohnenSobonUrsaechlich(),
+                is(modelAbfragevariante.getGfWohnenSobonUrsaechlich()));
         assertThat(
-            resultAbfragevariante.getGfWohnenBaurechtlichGenehmigt(),
-            is(modelAbfragevariante.getGfWohnenBaurechtlichGenehmigt())
-        );
+                resultAbfragevariante.getGfWohnenBaurechtlichGenehmigt(),
+                is(modelAbfragevariante.getGfWohnenBaurechtlichGenehmigt()));
         assertThat(
-            resultAbfragevariante.getGfWohnenBaurechtlichFestgesetzt(),
-            is(modelAbfragevariante.getGfWohnenBaurechtlichFestgesetzt())
-        );
+                resultAbfragevariante.getGfWohnenBaurechtlichFestgesetzt(),
+                is(modelAbfragevariante.getGfWohnenBaurechtlichFestgesetzt()));
         assertThat(
-            resultAbfragevariante.getGfWohnenBestandswohnbaurecht(),
-            is(modelAbfragevariante.getGfWohnenBestandswohnbaurecht())
-        );
+                resultAbfragevariante.getGfWohnenBestandswohnbaurecht(),
+                is(modelAbfragevariante.getGfWohnenBestandswohnbaurecht()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSonderwohnformen(),
-            is(modelAbfragevariante.getGfWohnenSonderwohnformen())
-        );
+                resultAbfragevariante.getGfWohnenSonderwohnformen(),
+                is(modelAbfragevariante.getGfWohnenSonderwohnformen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenStudentischesWohnen(),
-            is(modelAbfragevariante.getGfWohnenStudentischesWohnen())
-        );
+                resultAbfragevariante.getGfWohnenStudentischesWohnen(),
+                is(modelAbfragevariante.getGfWohnenStudentischesWohnen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSeniorinnenWohnen(),
-            is(modelAbfragevariante.getGfWohnenSeniorinnenWohnen())
-        );
+                resultAbfragevariante.getGfWohnenSeniorinnenWohnen(),
+                is(modelAbfragevariante.getGfWohnenSeniorinnenWohnen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen(),
-            is(modelAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen())
-        );
+                resultAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen(),
+                is(modelAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen()));
         assertThat(resultAbfragevariante.getWeGesamt(), is(modelAbfragevariante.getWeGesamt()));
         assertThat(
-            resultAbfragevariante.getWeBaurechtlichGenehmigt(),
-            is(modelAbfragevariante.getWeBaurechtlichGenehmigt())
-        );
+                resultAbfragevariante.getWeBaurechtlichGenehmigt(),
+                is(modelAbfragevariante.getWeBaurechtlichGenehmigt()));
         assertThat(
-            resultAbfragevariante.getWeBaurechtlichFestgesetzt(),
-            is(modelAbfragevariante.getWeBaurechtlichFestgesetzt())
-        );
+                resultAbfragevariante.getWeBaurechtlichFestgesetzt(),
+                is(modelAbfragevariante.getWeBaurechtlichFestgesetzt()));
         assertThat(resultAbfragevariante.getWeSonderwohnformen(), is(modelAbfragevariante.getWeSonderwohnformen()));
         assertThat(
-            resultAbfragevariante.getWeStudentischesWohnen(),
-            is(modelAbfragevariante.getWeStudentischesWohnen())
-        );
+                resultAbfragevariante.getWeStudentischesWohnen(),
+                is(modelAbfragevariante.getWeStudentischesWohnen()));
         assertThat(resultAbfragevariante.getWeSeniorinnenWohnen(), is(modelAbfragevariante.getWeSeniorinnenWohnen()));
         assertThat(
-            resultAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen(),
-            is(modelAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen())
-        );
+                resultAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen(),
+                is(modelAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen()));
         assertThat(
-            resultAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich(),
-            is(modelAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich())
-        );
+                resultAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich(),
+                is(modelAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich()));
         Assertions.assertThat(resultAbfragevariante.getSobonBerechnung())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfragevariante.getSobonBerechnung());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfragevariante.getSobonBerechnung());
         assertThat(resultAbfragevariante.getStammdatenGueltigAb(), is(modelAbfragevariante.getStammdatenGueltigAb()));
         assertThat(resultAbfragevariante.getAnmerkung(), is(modelAbfragevariante.getAnmerkung()));
         assertThat(
-            resultAbfragevariante.getHasBauratendateiInput(),
-            is(modelAbfragevariante.getHasBauratendateiInput())
-        );
+                resultAbfragevariante.getHasBauratendateiInput(),
+                is(modelAbfragevariante.getHasBauratendateiInput()));
         assertThat(
-            resultAbfragevariante.getAnmerkungBauratendateiInput(),
-            is(modelAbfragevariante.getAnmerkungBauratendateiInput())
-        );
+                resultAbfragevariante.getAnmerkungBauratendateiInput(),
+                is(modelAbfragevariante.getAnmerkungBauratendateiInput()));
         var resultBaurateninput = resultAbfragevariante.getBauratendateiInput().get(0);
         var modelBaurateninput = modelAbfragevariante.getBauratendateiInput().get(0);
         assertThat(resultBaurateninput.getGrundschulsprengel(), is(modelBaurateninput.getGrundschulsprengel()));
@@ -599,8 +528,8 @@ class ReportingDomainMapperTest {
         assertThat(resultWohneinheiten.getJahr(), is(modelWohneinheiten.getJahr()));
         assertThat(resultWohneinheiten.getWohneinheiten(), is(modelWohneinheiten.getWohneinheiten()));
         Assertions.assertThat(resultAbfragevariante.getBauabschnitte())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfragevariante.getBauabschnitte());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfragevariante.getBauabschnitte());
 
         resultAbfragevariante = resultAbfrage.getAbfragevarianten().get(1);
         modelAbfragevariante = modelAbfrage.getAbfragevariantenSachbearbeitungWeiteresVerfahren().get(0);
@@ -611,79 +540,63 @@ class ReportingDomainMapperTest {
         assertThat(resultAbfragevariante.getName(), is(modelAbfragevariante.getName()));
         assertThat(resultAbfragevariante.getSatzungsbeschluss(), is(modelAbfragevariante.getSatzungsbeschluss()));
         assertThat(
-            resultAbfragevariante.getWesentlicheRechtsgrundlage(),
-            is(modelAbfragevariante.getWesentlicheRechtsgrundlage())
-        );
+                resultAbfragevariante.getWesentlicheRechtsgrundlage(),
+                is(modelAbfragevariante.getWesentlicheRechtsgrundlage()));
         assertThat(resultAbfragevariante.getRealisierungVon(), is(modelAbfragevariante.getRealisierungVon()));
         assertThat(resultAbfragevariante.getGfWohnenGesamt(), is(modelAbfragevariante.getGfWohnenGesamt()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSobonUrsaechlich(),
-            is(modelAbfragevariante.getGfWohnenSobonUrsaechlich())
-        );
+                resultAbfragevariante.getGfWohnenSobonUrsaechlich(),
+                is(modelAbfragevariante.getGfWohnenSobonUrsaechlich()));
         assertThat(
-            resultAbfragevariante.getGfWohnenBaurechtlichGenehmigt(),
-            is(modelAbfragevariante.getGfWohnenBaurechtlichGenehmigt())
-        );
+                resultAbfragevariante.getGfWohnenBaurechtlichGenehmigt(),
+                is(modelAbfragevariante.getGfWohnenBaurechtlichGenehmigt()));
         assertThat(
-            resultAbfragevariante.getGfWohnenBaurechtlichFestgesetzt(),
-            is(modelAbfragevariante.getGfWohnenBaurechtlichFestgesetzt())
-        );
+                resultAbfragevariante.getGfWohnenBaurechtlichFestgesetzt(),
+                is(modelAbfragevariante.getGfWohnenBaurechtlichFestgesetzt()));
         assertThat(
-            resultAbfragevariante.getGfWohnenBestandswohnbaurecht(),
-            is(modelAbfragevariante.getGfWohnenBestandswohnbaurecht())
-        );
+                resultAbfragevariante.getGfWohnenBestandswohnbaurecht(),
+                is(modelAbfragevariante.getGfWohnenBestandswohnbaurecht()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSonderwohnformen(),
-            is(modelAbfragevariante.getGfWohnenSonderwohnformen())
-        );
+                resultAbfragevariante.getGfWohnenSonderwohnformen(),
+                is(modelAbfragevariante.getGfWohnenSonderwohnformen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenStudentischesWohnen(),
-            is(modelAbfragevariante.getGfWohnenStudentischesWohnen())
-        );
+                resultAbfragevariante.getGfWohnenStudentischesWohnen(),
+                is(modelAbfragevariante.getGfWohnenStudentischesWohnen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenSeniorinnenWohnen(),
-            is(modelAbfragevariante.getGfWohnenSeniorinnenWohnen())
-        );
+                resultAbfragevariante.getGfWohnenSeniorinnenWohnen(),
+                is(modelAbfragevariante.getGfWohnenSeniorinnenWohnen()));
         assertThat(
-            resultAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen(),
-            is(modelAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen())
-        );
+                resultAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen(),
+                is(modelAbfragevariante.getGfWohnenWeiteresNichtInfrastrukturrelevantesWohnen()));
         assertThat(resultAbfragevariante.getWeGesamt(), is(modelAbfragevariante.getWeGesamt()));
         assertThat(
-            resultAbfragevariante.getWeBaurechtlichGenehmigt(),
-            is(modelAbfragevariante.getWeBaurechtlichGenehmigt())
-        );
+                resultAbfragevariante.getWeBaurechtlichGenehmigt(),
+                is(modelAbfragevariante.getWeBaurechtlichGenehmigt()));
         assertThat(
-            resultAbfragevariante.getWeBaurechtlichFestgesetzt(),
-            is(modelAbfragevariante.getWeBaurechtlichFestgesetzt())
-        );
+                resultAbfragevariante.getWeBaurechtlichFestgesetzt(),
+                is(modelAbfragevariante.getWeBaurechtlichFestgesetzt()));
         assertThat(resultAbfragevariante.getWeSonderwohnformen(), is(modelAbfragevariante.getWeSonderwohnformen()));
         assertThat(
-            resultAbfragevariante.getWeStudentischesWohnen(),
-            is(modelAbfragevariante.getWeStudentischesWohnen())
-        );
+                resultAbfragevariante.getWeStudentischesWohnen(),
+                is(modelAbfragevariante.getWeStudentischesWohnen()));
         assertThat(resultAbfragevariante.getWeSeniorinnenWohnen(), is(modelAbfragevariante.getWeSeniorinnenWohnen()));
         assertThat(
-            resultAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen(),
-            is(modelAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen())
-        );
+                resultAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen(),
+                is(modelAbfragevariante.getWeWeiteresNichtInfrastrukturrelevantesWohnen()));
         assertThat(
-            resultAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich(),
-            is(modelAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich())
-        );
+                resultAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich(),
+                is(modelAbfragevariante.getSobonOrientierungswertJahrPlanungsursaechlich()));
         Assertions.assertThat(resultAbfragevariante.getSobonBerechnung())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfragevariante.getSobonBerechnung());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfragevariante.getSobonBerechnung());
         assertThat(resultAbfragevariante.getStammdatenGueltigAb(), is(modelAbfragevariante.getStammdatenGueltigAb()));
         assertThat(resultAbfragevariante.getAnmerkung(), is(modelAbfragevariante.getAnmerkung()));
         assertThat(
-            resultAbfragevariante.getHasBauratendateiInput(),
-            is(modelAbfragevariante.getHasBauratendateiInput())
-        );
+                resultAbfragevariante.getHasBauratendateiInput(),
+                is(modelAbfragevariante.getHasBauratendateiInput()));
         assertThat(
-            resultAbfragevariante.getAnmerkungBauratendateiInput(),
-            is(modelAbfragevariante.getAnmerkungBauratendateiInput())
-        );
+                resultAbfragevariante.getAnmerkungBauratendateiInput(),
+                is(modelAbfragevariante.getAnmerkungBauratendateiInput()));
         resultBaurateninput = resultAbfragevariante.getBauratendateiInput().get(0);
         modelBaurateninput = modelAbfragevariante.getBauratendateiInput().get(0);
         assertThat(resultBaurateninput.getGrundschulsprengel(), is(modelBaurateninput.getGrundschulsprengel()));
@@ -696,8 +609,8 @@ class ReportingDomainMapperTest {
         assertThat(resultWohneinheiten.getJahr(), is(modelWohneinheiten.getJahr()));
         assertThat(resultWohneinheiten.getWohneinheiten(), is(modelWohneinheiten.getWohneinheiten()));
         Assertions.assertThat(resultAbfragevariante.getBauabschnitte())
-            .usingRecursiveComparison()
-            .isEqualTo(modelAbfragevariante.getBauabschnitte());
+                .usingRecursiveComparison()
+                .isEqualTo(modelAbfragevariante.getBauabschnitte());
     }
 
     @Test

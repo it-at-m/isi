@@ -14,5 +14,6 @@ import org.mapstruct.Mapper;
 @Mapper(config = MapstructConfiguration.class)
 public interface ResponseApiMapper {
     MuenchenAdresseDto model2Dto(final MuenchenAdresseModel model);
+
     MuenchenAdressenDto model2Dto(final MuenchenAdressenModel model);
 }

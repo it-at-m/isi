@@ -11,10 +11,10 @@ public class WebClientConfiguration {
     @Bean
     public WebClient webClient(@Value("${spring.codec.max-in-memory-size}") final int maxInMemorySizeBytes) {
         return WebClient.builder()
-            .codecs(codecs -> {
-                codecs.defaultCodecs().maxInMemorySize(maxInMemorySizeBytes);
-                codecs.defaultCodecs().enableLoggingRequestDetails(false);
-            })
-            .build();
+                .codecs(codecs -> {
+                    codecs.defaultCodecs().maxInMemorySize(maxInMemorySizeBytes);
+                    codecs.defaultCodecs().enableLoggingRequestDetails(false);
+                })
+                .build();
     }
 }

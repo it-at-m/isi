@@ -77,9 +77,8 @@ class MailSenderRepositoryTest {
         mailSenderRepository.sendMail(List.of("receiver"), "subject", "text");
 
         assertThat(
-            output.getAll(),
-            containsString("Die Email konnte wegen fehlerhafter Emailcredentials nicht versendet werden.")
-        );
+                output.getAll(),
+                containsString("Die Email konnte wegen fehlerhafter Emailcredentials nicht versendet werden."));
         Mockito.verify(javaMailSender, Mockito.times(1)).send(mailMessage);
     }
 
@@ -96,9 +95,8 @@ class MailSenderRepositoryTest {
         mailSenderRepository.sendMail(List.of("receiver"), "subject", "text");
 
         assertThat(
-            output.getAll(),
-            containsString("Die Email konnte wegen fehlerhafter Email-Parameter nicht versendet werden.")
-        );
+                output.getAll(),
+                containsString("Die Email konnte wegen fehlerhafter Email-Parameter nicht versendet werden."));
         Mockito.verify(javaMailSender, Mockito.times(1)).send(mailMessage);
     }
 

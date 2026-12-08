@@ -20,15 +20,14 @@ class MetabaseReportingServiceTest {
     @BeforeEach
     public void beforeEach() {
         this.metabaseReportingService = new MetabaseReportingService(
-            "https://isi-metabase-test.muenchen.de",
-            " dashboard/36-ergebnisse-der-planungsursachlichen-bedarfsberechnung",
-            "dashboard/44-ergebnisse-der-sobon-bedarfsberechnung",
-            "dashboard/33-dashboard-wohneinheiten",
-            "collection/39-dashboards",
-            "collection/39-dashboards",
-            "collection/39-dashboards",
-            "collection/39-dashboards"
-        );
+                "https://isi-metabase-test.muenchen.de",
+                " dashboard/36-ergebnisse-der-planungsursachlichen-bedarfsberechnung",
+                "dashboard/44-ergebnisse-der-sobon-bedarfsberechnung",
+                "dashboard/33-dashboard-wohneinheiten",
+                "collection/39-dashboards",
+                "collection/39-dashboards",
+                "collection/39-dashboards",
+                "collection/39-dashboards");
     }
 
     @Test
@@ -36,8 +35,7 @@ class MetabaseReportingServiceTest {
         final var expected = new MetabaseReportingModel();
         expected.setUrl("https://isi-metabase-test.muenchen.de");
         expected.setReportErgebnissePlanungsursaechlich(
-            " dashboard/36-ergebnisse-der-planungsursachlichen-bedarfsberechnung"
-        );
+                " dashboard/36-ergebnisse-der-planungsursachlichen-bedarfsberechnung");
         expected.setReportErgebnisseSobonUrsaechlich("dashboard/44-ergebnisse-der-sobon-bedarfsberechnung");
         expected.setReportWohneinheiten("dashboard/33-dashboard-wohneinheiten");
         expected.setReportBauratendatei("collection/39-dashboards");

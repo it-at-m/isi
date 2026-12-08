@@ -10,8 +10,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class HasAllowedNumberOfDocumentsValidator
-    implements ConstraintValidator<HasAllowedNumberOfDocuments, List<DokumentDto>>
-{
+        implements ConstraintValidator<HasAllowedNumberOfDocuments, List<DokumentDto>> {
 
     private final Long maxNumberOfFiles;
 
@@ -22,9 +21,10 @@ public class HasAllowedNumberOfDocumentsValidator
     /**
      * Prüft ob die Anzahl der {@link DokumentDto}s die erlaubte Anzahl nicht überschreitet.
      *
-     * @param value   {@link List<DokumentDto>} zum Validieren.
+     * @param value {@link List<DokumentDto>} zum Validieren.
      * @param context in welchem die Validierung statt findet.
-     * @return true falls die erlaubte Anzahl an {@link DokumentDto}s nicht überschritten ist, andernfalls false.
+     * @return true falls die erlaubte Anzahl an {@link DokumentDto}s nicht überschritten ist,
+     *         andernfalls false.
      */
     @Override
     public boolean isValid(final List<DokumentDto> value, final ConstraintValidatorContext context) {

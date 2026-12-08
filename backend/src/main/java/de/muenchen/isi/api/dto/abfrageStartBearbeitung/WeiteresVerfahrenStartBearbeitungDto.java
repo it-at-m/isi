@@ -15,14 +15,9 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class WeiteresVerfahrenStartBearbeitungDto extends AbfrageStartBearbeitungDto {
 
-    @Valid
-    private VerortungMultiPolygonDto verortung;
+    @Valid private VerortungMultiPolygonDto verortung;
 
-    @NotEmpty
-    @Size(min = 1, max = 5)
-    private List<@NotNull @Valid AbfragevarianteWeiteresVerfahrenSachbearbeitungStartBearbeitungDto> abfragevariantenWeiteresVerfahren;
+    @NotEmpty @Size(min = 1, max = 5) private List<@NotNull @Valid AbfragevarianteWeiteresVerfahrenSachbearbeitungStartBearbeitungDto> abfragevariantenWeiteresVerfahren;
 
-    @NotNull
-    @Size(min = 0, max = 5)
-    private List<@NotNull @Valid AbfragevarianteWeiteresVerfahrenStartBearbeitungDto> abfragevariantenSachbearbeitungWeiteresVerfahren;
+    @NotNull @Size(min = 0, max = 5) private List<@NotNull @Valid AbfragevarianteWeiteresVerfahrenStartBearbeitungDto> abfragevariantenSachbearbeitungWeiteresVerfahren;
 }

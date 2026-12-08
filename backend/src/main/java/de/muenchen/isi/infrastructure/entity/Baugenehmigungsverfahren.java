@@ -63,16 +63,16 @@ public class Baugenehmigungsverfahren extends Abfrage {
 
     @FullTextField(analyzer = "isi_text_analyzer")
     @NonStandardField(
-        name = "bebauungsplannummer" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
+            name = "bebauungsplannummer" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
     )
     @Column
     private String bebauungsplannummer;
 
     @FullTextField(valueBridge = @ValueBridgeRef(type = VerfahrensstandValueBridge.class))
     @NonStandardField(
-        name = "verfahrensstand" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = VerfahrensstandSuggestionBinder.class)
+            name = "verfahrensstand" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = VerfahrensstandSuggestionBinder.class)
     )
     @GenericField(name = "verfahrensstand_filter")
     @Enumerated(EnumType.STRING)
@@ -103,10 +103,10 @@ public class Baugenehmigungsverfahren extends Abfrage {
      */
     @Transient
     @KeywordField(
-        name = "adresseJson",
-        projectable = Projectable.YES,
-        searchable = Searchable.NO,
-        valueBridge = @ValueBridgeRef(type = AdresseValueBridge.class)
+            name = "adresseJson",
+            projectable = Projectable.YES,
+            searchable = Searchable.NO,
+            valueBridge = @ValueBridgeRef(type = AdresseValueBridge.class)
     )
     @IndexingDependency(derivedFrom = { @ObjectPath(@PropertyValue(propertyName = "adresse")) })
     public Adresse getAdresseJson() {
@@ -135,10 +135,10 @@ public class Baugenehmigungsverfahren extends Abfrage {
      */
     @Transient
     @KeywordField(
-        name = "verortungJson",
-        projectable = Projectable.YES,
-        searchable = Searchable.NO,
-        valueBridge = @ValueBridgeRef(type = VerortungMultiPolygonValueBridge.class)
+            name = "verortungJson",
+            projectable = Projectable.YES,
+            searchable = Searchable.NO,
+            valueBridge = @ValueBridgeRef(type = VerortungMultiPolygonValueBridge.class)
     )
     @IndexingDependency(derivedFrom = { @ObjectPath(@PropertyValue(propertyName = "verortung")) })
     public VerortungMultiPolygon getVerortungJson() {

@@ -26,9 +26,8 @@ public class AbfrageReportingService {
      */
     public void save(final AbfrageModel abfrage) {
         final var abfrageOpt = abfrageReportingRepository.findByAbfrageIdAndArtAbfrage(
-            abfrage.getId(),
-            abfrage.getArtAbfrage()
-        );
+                abfrage.getId(),
+                abfrage.getArtAbfrage());
         Abfrage entity;
         if (abfrageOpt.isEmpty()) {
             entity = reportingDomainMapper.model2Entity(abfrage);
@@ -43,7 +42,7 @@ public class AbfrageReportingService {
     /**
      * Löscht die Abfrage mit den reportingrelevanten Informationen.
      *
-     * @param id         der zu löschenden Abfrage.
+     * @param id der zu löschenden Abfrage.
      * @param artAbfrage zur Identifizierung des Abfragetyps.
      */
     public void deleteById(final UUID id, final ArtAbfrage artAbfrage) {

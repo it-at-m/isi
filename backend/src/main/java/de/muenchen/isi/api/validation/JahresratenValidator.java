@@ -24,10 +24,10 @@ public class JahresratenValidator implements ConstraintValidator<JahresratenVali
     @Override
     public boolean isValid(final List<JahresrateDto> value, final ConstraintValidatorContext context) {
         final var sum = value
-            .stream()
-            .map(JahresrateDto::getRate)
-            .map(rate -> ObjectUtils.isEmpty(rate) ? BigDecimal.ZERO : rate)
-            .reduce(BigDecimal.ZERO, BigDecimal::add);
+                .stream()
+                .map(JahresrateDto::getRate)
+                .map(rate -> ObjectUtils.isEmpty(rate) ? BigDecimal.ZERO : rate)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
         return sum.compareTo(BigDecimal.ONE) == 0;
     }
 }

@@ -37,21 +37,21 @@ public class KoordinatenController {
     @PostMapping("wgs-to-utm")
     @Operation(summary = "Umrechnung Wgs84 zu UTM")
     @ApiResponses(
-        value = {
-            @ApiResponse(
-                responseCode = "200",
-                description = "OK -> Transformation der Koordinate von WGS84 zu UTM32 war erfolgreich."
-            ),
-            @ApiResponse(
-                responseCode = "555",
-                description = "CUSTOM INTERNAL SERVER ERROR -> Bei der Transformation der Koordinate ist ein Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "OK -> Transformation der Koordinate von WGS84 zu UTM32 war erfolgreich."
+                    ),
+                    @ApiResponse(
+                            responseCode = "555",
+                            description = "CUSTOM INTERNAL SERVER ERROR -> Bei der Transformation der Koordinate ist ein Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_KOORDINATEN_TRANSFORM.name())")
     public ResponseEntity<UtmDto> wgs84toUtm32(@RequestBody @Valid @NotNull final Wgs84Dto wgs84Dto)
-        throws KoordinatenException {
+            throws KoordinatenException {
         final var utmModel = this.koordinatenService.wgs84ToUtm32(koordinatenApiMapper.dto2Model(wgs84Dto));
         final var utmDto = this.koordinatenApiMapper.model2Dto(utmModel);
         return ResponseEntity.ok(utmDto);
@@ -60,21 +60,21 @@ public class KoordinatenController {
     @PostMapping("utm-to-wgs")
     @Operation(summary = "Umrechnung UTM32 zu WGS84")
     @ApiResponses(
-        value = {
-            @ApiResponse(
-                responseCode = "200",
-                description = "OK -> Transformation der Koordinate von UTM32 zu WGS84 war erfolgreich."
-            ),
-            @ApiResponse(
-                responseCode = "555",
-                description = "CUSTOM INTERNAL SERVER ERROR -> Bei der Transformation der Koordinate ist ein Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "OK -> Transformation der Koordinate von UTM32 zu WGS84 war erfolgreich."
+                    ),
+                    @ApiResponse(
+                            responseCode = "555",
+                            description = "CUSTOM INTERNAL SERVER ERROR -> Bei der Transformation der Koordinate ist ein Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_KOORDINATEN_TRANSFORM.name())")
     public ResponseEntity<Wgs84Dto> utm32ToWgs84(@RequestBody @Valid @NotNull final UtmDto utmDto)
-        throws KoordinatenException {
+            throws KoordinatenException {
         final var wgs84Model = this.koordinatenService.utm32ToWgs84(koordinatenApiMapper.dto2Model(utmDto));
         final var wgs84Dto = koordinatenApiMapper.model2Dto(wgs84Model);
         return ResponseEntity.ok(wgs84Dto);

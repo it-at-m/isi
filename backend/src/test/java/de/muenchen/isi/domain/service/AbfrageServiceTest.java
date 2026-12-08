@@ -155,14 +155,12 @@ class AbfrageServiceTest {
     public void beforeEach() throws NoSuchFieldException, IllegalAccessException {
         final var abfragevarianteDomainMapper = new AbfragevarianteDomainMapperImpl(new BauabschnittDomainMapperImpl());
         this.abfrageConverterDomainMapper = new AbfrageConverterDomainMapperImpl(
-            new AbfrageConverterCommonMapperImpl()
-        );
+                new AbfrageConverterCommonMapperImpl());
         this.abfrageDomainMapper = new AbfrageDomainMapperImpl(
-            abfragevarianteDomainMapper,
-            new DokumentDomainMapperImpl(),
-            new VerortungDomainMapperImpl(new KoordinatenDomainMapperImpl()),
-            new AdresseDomainMapperImpl(new KoordinatenDomainMapperImpl())
-        );
+                abfragevarianteDomainMapper,
+                new DokumentDomainMapperImpl(),
+                new VerortungDomainMapperImpl(new KoordinatenDomainMapperImpl()),
+                new AdresseDomainMapperImpl(new KoordinatenDomainMapperImpl()));
         Field field = abfrageDomainMapper.getClass().getSuperclass().getDeclaredField("abfragevarianteDomainMapper");
         field.setAccessible(true);
         field.set(abfrageDomainMapper, abfragevarianteDomainMapper);
@@ -171,41 +169,39 @@ class AbfrageServiceTest {
         field.set(abfrageDomainMapper, bauvorhabenRepository);
 
         field = abfrageConverterDomainMapper
-            .getClass()
-            .getSuperclass()
-            .getDeclaredField("abfragevarianteConverterDomainMapper");
+                .getClass()
+                .getSuperclass()
+                .getDeclaredField("abfragevarianteConverterDomainMapper");
         field.setAccessible(true);
         field.set(abfrageConverterDomainMapper, abfragevarianteConverterDomainMapper);
         this.abfrageService = new AbfrageService(
-            this.abfrageRepository,
-            this.abfrageDomainMapper,
-            this.abfrageConverterDomainMapper,
-            this.bauvorhabenRepository,
-            this.dokumentService,
-            this.authenticationUtils,
-            this.abfragevarianteBauleitplanverfahrenRepository,
-            this.abfragevarianteBaugenehmigungsverfahrenRepository,
-            this.abfragevarianteWeiteresVerfahrenRepository,
-            this.calculationService,
-            this.reportingdataTransferService,
-            this.bauratendateiInputService,
-            this.bearbeitungshistorieService,
-            this.etlInterfaceService
-        );
+                this.abfrageRepository,
+                this.abfrageDomainMapper,
+                this.abfrageConverterDomainMapper,
+                this.bauvorhabenRepository,
+                this.dokumentService,
+                this.authenticationUtils,
+                this.abfragevarianteBauleitplanverfahrenRepository,
+                this.abfragevarianteBaugenehmigungsverfahrenRepository,
+                this.abfragevarianteWeiteresVerfahrenRepository,
+                this.calculationService,
+                this.reportingdataTransferService,
+                this.bauratendateiInputService,
+                this.bearbeitungshistorieService,
+                this.etlInterfaceService);
         Mockito.reset(
-            this.abfrageRepository,
-            this.bauvorhabenRepository,
-            this.dokumentService,
-            this.authenticationUtils,
-            this.abfragevarianteBauleitplanverfahrenRepository,
-            this.abfragevarianteBaugenehmigungsverfahrenRepository,
-            this.abfragevarianteWeiteresVerfahrenRepository,
-            this.calculationService,
-            this.reportingdataTransferService,
-            this.bauratendateiInputService,
-            this.bearbeitungshistorieService,
-            this.etlInterfaceService
-        );
+                this.abfrageRepository,
+                this.bauvorhabenRepository,
+                this.dokumentService,
+                this.authenticationUtils,
+                this.abfragevarianteBauleitplanverfahrenRepository,
+                this.abfragevarianteBaugenehmigungsverfahrenRepository,
+                this.abfragevarianteWeiteresVerfahrenRepository,
+                this.calculationService,
+                this.reportingdataTransferService,
+                this.bauratendateiInputService,
+                this.bearbeitungshistorieService,
+                this.etlInterfaceService);
     }
 
     @Test
@@ -227,7 +223,7 @@ class AbfrageServiceTest {
 
     @Test
     void saveAbfrageWithId()
-        throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, CalculationException, ReportingException {
+            throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, CalculationException, ReportingException {
         final UUID uuid = UUID.randomUUID();
         final String sub = "1234";
         final BauleitplanverfahrenModel abfrage = new BauleitplanverfahrenModel();
@@ -261,17 +257,15 @@ class AbfrageServiceTest {
         Mockito.verify(this.abfrageRepository, Mockito.times(1)).saveAndFlush(abfrageEntity);
         Mockito.verify(this.bauvorhabenRepository, Mockito.times(0)).findById(UUID.randomUUID());
         Mockito.verify(this.calculationService, Mockito.times(1)).calculateBedarfeForEachAbfragevarianteOfAbfrage(
-            abfrage
-        );
+                abfrage);
         Mockito.verify(this.reportingdataTransferService, Mockito.times(1)).transferAbfrageAndBedarfe(
-            expected,
-            new HashMap<>()
-        );
+                expected,
+                new HashMap<>());
     }
 
     @Test
     void saveAbfrageWithoutId()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
         final UUID uuid = UUID.randomUUID();
         final String sub = "1234";
         final BauleitplanverfahrenModel abfrage = new BauleitplanverfahrenModel();
@@ -314,21 +308,19 @@ class AbfrageServiceTest {
         Mockito.verify(this.abfrageRepository, Mockito.times(1)).saveAndFlush(abfrageEntity);
         Mockito.verify(this.bauvorhabenRepository, Mockito.times(0)).findById(UUID.randomUUID());
         Mockito.verify(this.calculationService, Mockito.times(1)).calculateBedarfeForEachAbfragevarianteOfAbfrage(
-            abfrage
-        );
+                abfrage);
         Mockito.verify(this.reportingdataTransferService, Mockito.times(1)).transferAbfrageAndBedarfe(
-            expected,
-            new HashMap<>()
-        );
+                expected,
+                new HashMap<>());
         Mockito.verify(this.bearbeitungshistorieService, Mockito.times(1)).appendBearbeitungshistorieToAbfrage(
-            abfrage,
-            BearbeitungsArt.ERSTELLT
-        );
+                abfrage,
+                BearbeitungsArt.ERSTELLT);
     }
 
     @Test
     void patchAngelegtBauleitplanverfahren()
-        throws EntityNotFoundException, UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, AbfrageStatusNotAllowedException,
+            CalculationException, ReportingException, UserRoleNotAllowedException {
         final UUID abfrageId = UUID.randomUUID();
 
         final BauleitplanverfahrenAngelegtModel requestModel = new BauleitplanverfahrenAngelegtModel();
@@ -336,8 +328,7 @@ class AbfrageServiceTest {
         requestModel.setName("hallo");
         requestModel.setLinkEakte("https://eakte.muenchen.de?E12345");
 
-        final AbfragevarianteBauleitplanverfahrenAngelegtModel abfragevarianteRequestModel =
-            new AbfragevarianteBauleitplanverfahrenAngelegtModel();
+        final AbfragevarianteBauleitplanverfahrenAngelegtModel abfragevarianteRequestModel = new AbfragevarianteBauleitplanverfahrenAngelegtModel();
         abfragevarianteRequestModel.setArtAbfragevariante(ArtAbfrage.BAULEITPLANVERFAHREN);
         abfragevarianteRequestModel.setName("Abfragevariante");
         requestModel.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteRequestModel));
@@ -347,9 +338,8 @@ class AbfrageServiceTest {
         model.setStatusAbfrage(StatusAbfrage.ANGELEGT);
 
         final BauleitplanverfahrenModel abfrageModelMapped = this.abfrageDomainMapper.request2Model(
-            requestModel,
-            model
-        );
+                requestModel,
+                model);
         final Abfrage entity = this.abfrageDomainMapper.model2Entity(abfrageModelMapped);
 
         Mockito.when(this.abfrageRepository.findById(entity.getId())).thenReturn(Optional.of(entity));
@@ -362,21 +352,19 @@ class AbfrageServiceTest {
         Mockito.verify(this.abfrageRepository, Mockito.times(1)).findById(entity.getId());
         Mockito.verify(this.abfrageRepository, Mockito.times(1)).saveAndFlush(entity);
         Mockito.verify(
-            this.dokumentService,
-            Mockito.times(1)
-        ).deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
-            Mockito.isNull(),
-            Mockito.isNull()
-        );
+                this.dokumentService,
+                Mockito.times(1)).deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
+                        Mockito.isNull(),
+                        Mockito.isNull());
         Mockito.verify(this.bearbeitungshistorieService, Mockito.times(1)).appendBearbeitungshistorieToAbfrage(
-            Mockito.any(),
-            Mockito.eq(BearbeitungsArt.AKTUALISIERT)
-        );
+                Mockito.any(),
+                Mockito.eq(BearbeitungsArt.AKTUALISIERT));
     }
 
     @Test
     void patchAngelegtBaugenehmigungsverfahren()
-        throws EntityNotFoundException, UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, AbfrageStatusNotAllowedException,
+            CalculationException, ReportingException, UserRoleNotAllowedException {
         final UUID abfrageId = UUID.randomUUID();
 
         final BaugenehmigungsverfahrenAngelegtModel requestModel = new BaugenehmigungsverfahrenAngelegtModel();
@@ -384,8 +372,7 @@ class AbfrageServiceTest {
         requestModel.setName("hallo");
         requestModel.setLinkEakte("https://eakte.muenchen.de?E12345");
 
-        final AbfragevarianteBaugenehmigungsverfahrenAngelegtModel abfragevarianteRequestModel =
-            new AbfragevarianteBaugenehmigungsverfahrenAngelegtModel();
+        final AbfragevarianteBaugenehmigungsverfahrenAngelegtModel abfragevarianteRequestModel = new AbfragevarianteBaugenehmigungsverfahrenAngelegtModel();
         abfragevarianteRequestModel.setArtAbfragevariante(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
         abfragevarianteRequestModel.setName("Abfragevariante");
         requestModel.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteRequestModel));
@@ -396,9 +383,8 @@ class AbfrageServiceTest {
         model.setLinkEakte("https://eakte.muenchen.de?E12345");
 
         final BaugenehmigungsverfahrenModel abfrageModelMapped = this.abfrageDomainMapper.request2Model(
-            requestModel,
-            model
-        );
+                requestModel,
+                model);
         final Abfrage entity = this.abfrageDomainMapper.model2Entity(abfrageModelMapped);
 
         Mockito.when(this.abfrageRepository.findById(entity.getId())).thenReturn(Optional.of(entity));
@@ -411,17 +397,16 @@ class AbfrageServiceTest {
         Mockito.verify(this.abfrageRepository, Mockito.times(1)).findById(entity.getId());
         Mockito.verify(this.abfrageRepository, Mockito.times(1)).saveAndFlush(entity);
         Mockito.verify(
-            this.dokumentService,
-            Mockito.times(1)
-        ).deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
-            Mockito.isNull(),
-            Mockito.isNull()
-        );
+                this.dokumentService,
+                Mockito.times(1)).deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
+                        Mockito.isNull(),
+                        Mockito.isNull());
     }
 
     @Test
     void patchAngelegtWeiteresVerfahren()
-        throws EntityNotFoundException, UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, AbfrageStatusNotAllowedException,
+            CalculationException, ReportingException, UserRoleNotAllowedException {
         final UUID abfrageId = UUID.randomUUID();
 
         final WeiteresVerfahrenAngelegtModel requestModel = new WeiteresVerfahrenAngelegtModel();
@@ -429,8 +414,7 @@ class AbfrageServiceTest {
         requestModel.setName("hallo");
         requestModel.setLinkEakte("https://eakte.muenchen.de?E12345");
 
-        final AbfragevarianteWeiteresVerfahrenAngelegtModel abfragevarianteRequestModel =
-            new AbfragevarianteWeiteresVerfahrenAngelegtModel();
+        final AbfragevarianteWeiteresVerfahrenAngelegtModel abfragevarianteRequestModel = new AbfragevarianteWeiteresVerfahrenAngelegtModel();
         abfragevarianteRequestModel.setArtAbfragevariante(ArtAbfrage.WEITERES_VERFAHREN);
         abfragevarianteRequestModel.setName("Abfragevariante");
         requestModel.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteRequestModel));
@@ -452,24 +436,22 @@ class AbfrageServiceTest {
         Mockito.verify(this.abfrageRepository, Mockito.times(1)).findById(entity.getId());
         Mockito.verify(this.abfrageRepository, Mockito.times(1)).saveAndFlush(entity);
         Mockito.verify(
-            this.dokumentService,
-            Mockito.times(1)
-        ).deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
-            Mockito.isNull(),
-            Mockito.isNull()
-        );
+                this.dokumentService,
+                Mockito.times(1)).deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
+                        Mockito.isNull(),
+                        Mockito.isNull());
     }
 
     @Test
     void patchAngelegtArtAbfrageNotSupportedBauleitplanverfahren()
-        throws UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException,
+            CalculationException, ReportingException, UserRoleNotAllowedException {
         final UUID abfrageId = UUID.randomUUID();
 
         final BauleitplanverfahrenAngelegtModel requestModel = new BauleitplanverfahrenAngelegtModel();
         requestModel.setName("hallo");
 
-        final AbfragevarianteBauleitplanverfahrenAngelegtModel abfragevarianteRequestModel =
-            new AbfragevarianteBauleitplanverfahrenAngelegtModel();
+        final AbfragevarianteBauleitplanverfahrenAngelegtModel abfragevarianteRequestModel = new AbfragevarianteBauleitplanverfahrenAngelegtModel();
         abfragevarianteRequestModel.setName("Abfragevariante");
         requestModel.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteRequestModel));
 
@@ -478,9 +460,8 @@ class AbfrageServiceTest {
         model.setStatusAbfrage(StatusAbfrage.ANGELEGT);
 
         final BauleitplanverfahrenModel abfrageModelMapped = this.abfrageDomainMapper.request2Model(
-            requestModel,
-            model
-        );
+                requestModel,
+                model);
         final Abfrage entity = this.abfrageDomainMapper.model2Entity(abfrageModelMapped);
 
         Mockito.when(this.abfrageRepository.findById(entity.getId())).thenReturn(Optional.of(entity));
@@ -495,14 +476,14 @@ class AbfrageServiceTest {
 
     @Test
     void patchAngelegtArtAbfrageNotSupportedBaugenehmigungsverfahren()
-        throws UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException,
+            CalculationException, ReportingException, UserRoleNotAllowedException {
         final UUID abfrageId = UUID.randomUUID();
 
         final BaugenehmigungsverfahrenAngelegtModel requestModel = new BaugenehmigungsverfahrenAngelegtModel();
         requestModel.setName("hallo");
 
-        final AbfragevarianteBaugenehmigungsverfahrenAngelegtModel abfragevarianteRequestModel =
-            new AbfragevarianteBaugenehmigungsverfahrenAngelegtModel();
+        final AbfragevarianteBaugenehmigungsverfahrenAngelegtModel abfragevarianteRequestModel = new AbfragevarianteBaugenehmigungsverfahrenAngelegtModel();
         abfragevarianteRequestModel.setName("Abfragevariante");
         requestModel.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteRequestModel));
 
@@ -511,9 +492,8 @@ class AbfrageServiceTest {
         model.setStatusAbfrage(StatusAbfrage.ANGELEGT);
 
         final BaugenehmigungsverfahrenModel abfrageModelMapped = this.abfrageDomainMapper.request2Model(
-            requestModel,
-            model
-        );
+                requestModel,
+                model);
         final Abfrage entity = this.abfrageDomainMapper.model2Entity(abfrageModelMapped);
 
         Mockito.when(this.abfrageRepository.findById(entity.getId())).thenReturn(Optional.of(entity));
@@ -528,14 +508,14 @@ class AbfrageServiceTest {
 
     @Test
     void patchAngelegtArtAbfrageNotSupportedWeiteresVerfahren()
-        throws UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException,
+            CalculationException, ReportingException, UserRoleNotAllowedException {
         final UUID abfrageId = UUID.randomUUID();
 
         final var requestModel = new WeiteresVerfahrenAngelegtModel();
         requestModel.setName("hallo");
 
-        final AbfragevarianteWeiteresVerfahrenAngelegtModel abfragevarianteRequestModel =
-            new AbfragevarianteWeiteresVerfahrenAngelegtModel();
+        final AbfragevarianteWeiteresVerfahrenAngelegtModel abfragevarianteRequestModel = new AbfragevarianteWeiteresVerfahrenAngelegtModel();
         abfragevarianteRequestModel.setName("Abfragevariante");
         requestModel.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteRequestModel));
 
@@ -558,7 +538,8 @@ class AbfrageServiceTest {
 
     @Test
     void patchStartBearbeitungBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
 
         final StadtbezirkModel abfrage_sb_08 = new StadtbezirkModel();
@@ -587,8 +568,7 @@ class AbfrageServiceTest {
         abfragevarianteSachbearbeitung.setAbfragevariantenNr(1);
         abfragevarianteSachbearbeitung.setName("Abfragevariante 1");
         abfragevarianteSachbearbeitung.setSobonOrientierungswertJahrPlanungsursaechlich(
-            SobonOrientierungswertJahr.JAHR_2017
-        );
+                SobonOrientierungswertJahr.JAHR_2017);
         abfragevarianteSachbearbeitung.setAnmerkung("Test Anmerkung");
         requestModel.setAbfragevariantenSachbearbeitungBauleitplanverfahren(List.of(abfragevarianteSachbearbeitung));
 
@@ -611,8 +591,7 @@ class AbfrageServiceTest {
 
         final VerortungMultiPolygon abfrageEntityVerortung = new VerortungMultiPolygon();
         abfrageEntityVerortung.setStadtbezirke(
-            Stream.of(abfraqgeEntity_sb_20, abfrageEntity_sb_08).collect(Collectors.toSet())
-        );
+                Stream.of(abfraqgeEntity_sb_20, abfrageEntity_sb_08).collect(Collectors.toSet()));
 
         final Bauvorhaben bauvorhabenEntity = new Bauvorhaben();
         bauvorhabenEntity.setId(bauvorhabenId);
@@ -650,14 +629,11 @@ class AbfrageServiceTest {
         entitySaved.setAbfragevariantenSachbearbeitungBauleitplanverfahren(List.of(abfragevariante1Saved));
 
         Mockito.when(this.bauvorhabenRepository.findById(bauleitplanverfahrenModel.getBauvorhaben())).thenReturn(
-            Optional.of(bauvorhabenEntity)
-        );
+                Optional.of(bauvorhabenEntity));
         Mockito.when(this.bauvorhabenRepository.existsById(bauleitplanverfahrenModel.getBauvorhaben())).thenReturn(
-            true
-        );
+                true);
         Mockito.when(
-            this.bauvorhabenRepository.getReferenceById(bauleitplanverfahrenModel.getBauvorhaben())
-        ).thenReturn(bauvorhabenEntity);
+                this.bauvorhabenRepository.getReferenceById(bauleitplanverfahrenModel.getBauvorhaben())).thenReturn(bauvorhabenEntity);
         Mockito.when(this.abfrageRepository.saveAndFlush(entityToSave)).thenReturn(entitySaved);
 
         final var result = this.abfrageService.patchStartBearbeitung(requestModel, uuid);
@@ -685,7 +661,8 @@ class AbfrageServiceTest {
 
     @Test
     void patchStartBearbeitungBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
 
         final StadtbezirkModel abfrage_sb_08 = new StadtbezirkModel();
@@ -715,8 +692,7 @@ class AbfrageServiceTest {
         abfragevarianteSachbearbeitung.setName("Abfragevariante 1");
         abfragevarianteSachbearbeitung.setAnmerkung("Test Anmerkung");
         requestModel.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitung)
-        );
+                List.of(abfragevarianteSachbearbeitung));
 
         final var entityInDb = new Baugenehmigungsverfahren();
         entityInDb.setId(uuid);
@@ -737,8 +713,7 @@ class AbfrageServiceTest {
 
         final VerortungMultiPolygon abfrageEntityVerortung = new VerortungMultiPolygon();
         abfrageEntityVerortung.setStadtbezirke(
-            Stream.of(abfraqgeEntity_sb_20, abfrageEntity_sb_08).collect(Collectors.toSet())
-        );
+                Stream.of(abfraqgeEntity_sb_20, abfrageEntity_sb_08).collect(Collectors.toSet()));
 
         final Bauvorhaben bauvorhabenEntity = new Bauvorhaben();
         bauvorhabenEntity.setId(bauvorhabenId);
@@ -774,14 +749,11 @@ class AbfrageServiceTest {
         entitySaved.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(List.of(abfragevariante1Saved));
 
         Mockito.when(this.bauvorhabenRepository.findById(baugenehmigungsverfahrenModel.getBauvorhaben())).thenReturn(
-            Optional.of(bauvorhabenEntity)
-        );
+                Optional.of(bauvorhabenEntity));
         Mockito.when(this.bauvorhabenRepository.existsById(baugenehmigungsverfahrenModel.getBauvorhaben())).thenReturn(
-            true
-        );
+                true);
         Mockito.when(
-            this.bauvorhabenRepository.getReferenceById(baugenehmigungsverfahrenModel.getBauvorhaben())
-        ).thenReturn(bauvorhabenEntity);
+                this.bauvorhabenRepository.getReferenceById(baugenehmigungsverfahrenModel.getBauvorhaben())).thenReturn(bauvorhabenEntity);
         Mockito.when(this.abfrageRepository.saveAndFlush(entityToSave)).thenReturn(entitySaved);
 
         final var result = this.abfrageService.patchStartBearbeitung(requestModel, uuid);
@@ -808,7 +780,8 @@ class AbfrageServiceTest {
 
     @Test
     void patchStartBearbeitungWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
 
         final StadtbezirkModel abfrage_sb_08 = new StadtbezirkModel();
@@ -858,8 +831,7 @@ class AbfrageServiceTest {
 
         final VerortungMultiPolygon abfrageEntityVerortung = new VerortungMultiPolygon();
         abfrageEntityVerortung.setStadtbezirke(
-            Stream.of(abfraqgeEntity_sb_20, abfrageEntity_sb_08).collect(Collectors.toSet())
-        );
+                Stream.of(abfraqgeEntity_sb_20, abfrageEntity_sb_08).collect(Collectors.toSet()));
 
         final Bauvorhaben bauvorhabenEntity = new Bauvorhaben();
         bauvorhabenEntity.setId(bauvorhabenId);
@@ -895,12 +867,10 @@ class AbfrageServiceTest {
         entitySaved.setAbfragevariantenSachbearbeitungWeiteresVerfahren(List.of(abfragevariante1Saved));
 
         Mockito.when(this.bauvorhabenRepository.findById(weiteresVerfahrenModel.getBauvorhaben())).thenReturn(
-            Optional.of(bauvorhabenEntity)
-        );
+                Optional.of(bauvorhabenEntity));
         Mockito.when(this.bauvorhabenRepository.existsById(weiteresVerfahrenModel.getBauvorhaben())).thenReturn(true);
         Mockito.when(this.bauvorhabenRepository.getReferenceById(weiteresVerfahrenModel.getBauvorhaben())).thenReturn(
-            bauvorhabenEntity
-        );
+                bauvorhabenEntity);
         Mockito.when(this.abfrageRepository.saveAndFlush(entityToSave)).thenReturn(entitySaved);
 
         final var result = this.abfrageService.patchStartBearbeitung(requestModel, uuid);
@@ -927,7 +897,8 @@ class AbfrageServiceTest {
 
     @Test
     void patchStartBearbeitungAbfrageNotSupportedBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException,
+            UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
 
         final var requestModel = new BauleitplanverfahrenStartBearbeitungModel();
@@ -979,7 +950,8 @@ class AbfrageServiceTest {
 
     @Test
     void patchStartBearbeitungAbfrageNotSupportedBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException,
+            UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
 
         final var requestModel = new BaugenehmigungsverfahrenStartBearbeitungModel();
@@ -989,8 +961,7 @@ class AbfrageServiceTest {
         abfragevarianteSachbearbeitung.setAbfragevariantenNr(1);
         abfragevarianteSachbearbeitung.setName("Abfragevariante 1");
         requestModel.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitung)
-        );
+                List.of(abfragevarianteSachbearbeitung));
 
         final var entityInDb = new Baugenehmigungsverfahren();
         entityInDb.setId(uuid);
@@ -1033,7 +1004,8 @@ class AbfrageServiceTest {
 
     @Test
     void patchStartBearbeitungAbfrageNotSupportedWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException,
+            UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
 
         final var requestModel = new WeiteresVerfahrenStartBearbeitungModel();
@@ -1085,7 +1057,8 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinpflegenBedarfsmeldungBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -1107,28 +1080,24 @@ class AbfrageServiceTest {
         abfragevarianteBedarfsmeldung.setAnzahlGrundschulzuege(1);
         abfragevarianteRequestModel.setBedarfsmeldungFachreferate(List.of(abfragevarianteBedarfsmeldung));
 
-        final var abfragevarianteSachbearbeitungRequestModel =
-            new AbfragevarianteBauleitplanverfahrenEinpflegenBedarfsmeldungModel();
+        final var abfragevarianteSachbearbeitungRequestModel = new AbfragevarianteBauleitplanverfahrenEinpflegenBedarfsmeldungModel();
         abfragevarianteSachbearbeitungRequestModel.setArtAbfragevariante(ArtAbfrage.BAULEITPLANVERFAHREN);
         abfragevarianteSachbearbeitungRequestModel.setId(uuidAbfragevarianteSachbearbeitung);
         abfragevarianteSachbearbeitungRequestModel.setVersion(0L);
         final var abfragevarianteSachbearbeitungBedarfsmeldung = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldung.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungRequestModel.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldung)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldung));
 
         requestModel.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteRequestModel));
         requestModel.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitungRequestModel)
-        );
+                List.of(abfragevarianteSachbearbeitungRequestModel));
 
         final var entityInDb = new Bauleitplanverfahren();
         entityInDb.setId(uuid);
@@ -1144,8 +1113,7 @@ class AbfrageServiceTest {
 
         entityInDb.setAbfragevariantenBauleitplanverfahren(List.of(entityInDbAbfragevariante));
         entityInDb.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(entityInDbAbfragevarianteSachbearbeitung)
-        );
+                List.of(entityInDbAbfragevarianteSachbearbeitung));
 
         Mockito.when(this.abfrageRepository.findById(entityInDb.getId())).thenReturn(Optional.of(entityInDb));
 
@@ -1174,20 +1142,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungToSave = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungToSave.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave));
 
         entityToSave.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteToSaveSave));
         entityToSave.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungToSave));
 
         final var entitySaved = new Bauleitplanverfahren();
 
@@ -1214,20 +1179,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungSaved = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungSaved.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved));
 
         entitySaved.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteSaved));
         entitySaved.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungSaved));
 
         Mockito.when(this.abfrageRepository.saveAndFlush(entityToSave)).thenReturn(entitySaved);
 
@@ -1260,27 +1222,25 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungExpected = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungExpected.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungExpected)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungExpected));
 
         expected.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteExpected));
         expected.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitungExpected)
-        );
+                List.of(abfragevarianteSachbearbeitungExpected));
 
         assertThat(result, is(expected));
     }
 
     @Test
     void patchEinpflegenBedarfsmeldungBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -1289,8 +1249,7 @@ class AbfrageServiceTest {
         requestModel.setArtAbfrage(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
         requestModel.setVersion(0L);
 
-        final var abfragevarianteRequestModel =
-            new AbfragevarianteBaugenehmigungsverfahrenEinpflegenBedarfsmeldungModel();
+        final var abfragevarianteRequestModel = new AbfragevarianteBaugenehmigungsverfahrenEinpflegenBedarfsmeldungModel();
         abfragevarianteRequestModel.setArtAbfragevariante(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
         abfragevarianteRequestModel.setId(uuidAbfragevariante);
         abfragevarianteRequestModel.setVersion(0L);
@@ -1303,28 +1262,24 @@ class AbfrageServiceTest {
         abfragevarianteBedarfsmeldung.setAnzahlGrundschulzuege(1);
         abfragevarianteRequestModel.setBedarfsmeldungFachreferate(List.of(abfragevarianteBedarfsmeldung));
 
-        final var abfragevarianteSachbearbeitungRequestModel =
-            new AbfragevarianteBaugenehmigungsverfahrenEinpflegenBedarfsmeldungModel();
+        final var abfragevarianteSachbearbeitungRequestModel = new AbfragevarianteBaugenehmigungsverfahrenEinpflegenBedarfsmeldungModel();
         abfragevarianteSachbearbeitungRequestModel.setArtAbfragevariante(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
         abfragevarianteSachbearbeitungRequestModel.setId(uuidAbfragevarianteSachbearbeitung);
         abfragevarianteSachbearbeitungRequestModel.setVersion(0L);
         final var abfragevarianteSachbearbeitungBedarfsmeldung = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldung.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungRequestModel.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldung)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldung));
 
         requestModel.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteRequestModel));
         requestModel.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitungRequestModel)
-        );
+                List.of(abfragevarianteSachbearbeitungRequestModel));
 
         final var entityInDb = new Baugenehmigungsverfahren();
         entityInDb.setId(uuid);
@@ -1340,8 +1295,7 @@ class AbfrageServiceTest {
 
         entityInDb.setAbfragevariantenBaugenehmigungsverfahren(List.of(entityInDbAbfragevariante));
         entityInDb.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(entityInDbAbfragevarianteSachbearbeitung)
-        );
+                List.of(entityInDbAbfragevarianteSachbearbeitung));
 
         Mockito.when(this.abfrageRepository.findById(entityInDb.getId())).thenReturn(Optional.of(entityInDb));
 
@@ -1370,20 +1324,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungToSave = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungToSave.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave));
 
         entityToSave.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteToSaveSave));
         entityToSave.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungToSave));
 
         final var entitySaved = new Baugenehmigungsverfahren();
 
@@ -1410,20 +1361,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungSaved = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungSaved.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved));
 
         entitySaved.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteSaved));
         entitySaved.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungSaved));
 
         Mockito.when(this.abfrageRepository.saveAndFlush(entityToSave)).thenReturn(entitySaved);
 
@@ -1456,27 +1404,25 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungExpected = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungExpected.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungExpected)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungExpected));
 
         expected.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteExpected));
         expected.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitungExpected)
-        );
+                List.of(abfragevarianteSachbearbeitungExpected));
 
         assertThat(result, is(expected));
     }
 
     @Test
     void patchEinpflegenBedarfsmeldungWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -1498,28 +1444,24 @@ class AbfrageServiceTest {
         abfragevarianteBedarfsmeldung.setAnzahlGrundschulzuege(1);
         abfragevarianteRequestModel.setBedarfsmeldungFachreferate(List.of(abfragevarianteBedarfsmeldung));
 
-        final var abfragevarianteSachbearbeitungRequestModel =
-            new AbfragevarianteWeiteresVerfahrenEinpflegenBedarfsmeldungModel();
+        final var abfragevarianteSachbearbeitungRequestModel = new AbfragevarianteWeiteresVerfahrenEinpflegenBedarfsmeldungModel();
         abfragevarianteSachbearbeitungRequestModel.setArtAbfragevariante(ArtAbfrage.WEITERES_VERFAHREN);
         abfragevarianteSachbearbeitungRequestModel.setId(uuidAbfragevarianteSachbearbeitung);
         abfragevarianteSachbearbeitungRequestModel.setVersion(0L);
         final var abfragevarianteSachbearbeitungBedarfsmeldung = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldung.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungRequestModel.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldung)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldung));
 
         requestModel.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteRequestModel));
         requestModel.setAbfragevariantenSachbearbeitungWeiteresVerfahren(
-            List.of(abfragevarianteSachbearbeitungRequestModel)
-        );
+                List.of(abfragevarianteSachbearbeitungRequestModel));
 
         final var entityInDb = new WeiteresVerfahren();
         entityInDb.setId(uuid);
@@ -1535,8 +1477,7 @@ class AbfrageServiceTest {
 
         entityInDb.setAbfragevariantenWeiteresVerfahren(List.of(entityInDbAbfragevariante));
         entityInDb.setAbfragevariantenSachbearbeitungWeiteresVerfahren(
-            List.of(entityInDbAbfragevarianteSachbearbeitung)
-        );
+                List.of(entityInDbAbfragevarianteSachbearbeitung));
 
         Mockito.when(this.abfrageRepository.findById(entityInDb.getId())).thenReturn(Optional.of(entityInDb));
 
@@ -1565,15 +1506,13 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungToSave = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungToSave.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave));
 
         entityToSave.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteToSaveSave));
         entityToSave.setAbfragevariantenSachbearbeitungWeiteresVerfahren(List.of(abfragevarianteSachbearbeitungToSave));
@@ -1603,15 +1542,13 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungSaved = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungSaved.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved));
 
         entitySaved.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteSaved));
         entitySaved.setAbfragevariantenSachbearbeitungWeiteresVerfahren(List.of(abfragevarianteSachbearbeitungSaved));
@@ -1647,15 +1584,13 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungExpected = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungExpected.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungExpected)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungExpected));
 
         expected.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteExpected));
         expected.setAbfragevariantenSachbearbeitungWeiteresVerfahren(List.of(abfragevarianteSachbearbeitungExpected));
@@ -1665,7 +1600,8 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinpflegenBedarfsmeldungAbfrageNotSupportedBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException,
+            UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -1686,27 +1622,23 @@ class AbfrageServiceTest {
         abfragevarianteBedarfsmeldung.setAnzahlGrundschulzuege(1);
         abfragevarianteRequestModel.setBedarfsmeldungFachreferate(List.of(abfragevarianteBedarfsmeldung));
 
-        final var abfragevarianteSachbearbeitungRequestModel =
-            new AbfragevarianteBauleitplanverfahrenEinpflegenBedarfsmeldungModel();
+        final var abfragevarianteSachbearbeitungRequestModel = new AbfragevarianteBauleitplanverfahrenEinpflegenBedarfsmeldungModel();
         abfragevarianteSachbearbeitungRequestModel.setId(uuidAbfragevarianteSachbearbeitung);
         abfragevarianteSachbearbeitungRequestModel.setVersion(0L);
         final var abfragevarianteSachbearbeitungBedarfsmeldung = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldung.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungRequestModel.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldung)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldung));
 
         requestModel.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteRequestModel));
         requestModel.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitungRequestModel)
-        );
+                List.of(abfragevarianteSachbearbeitungRequestModel));
 
         final var entityInDb = new Bauleitplanverfahren();
         entityInDb.setId(uuid);
@@ -1722,8 +1654,7 @@ class AbfrageServiceTest {
 
         entityInDb.setAbfragevariantenBauleitplanverfahren(List.of(entityInDbAbfragevariante));
         entityInDb.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(entityInDbAbfragevarianteSachbearbeitung)
-        );
+                List.of(entityInDbAbfragevarianteSachbearbeitung));
 
         Mockito.when(this.abfrageRepository.findById(entityInDb.getId())).thenReturn(Optional.of(entityInDb));
 
@@ -1752,20 +1683,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungToSave = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungToSave.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave));
 
         entityToSave.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteToSaveSave));
         entityToSave.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungToSave));
 
         final var entitySaved = new Bauleitplanverfahren();
 
@@ -1792,20 +1720,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungSaved = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungSaved.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved));
 
         entitySaved.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteSaved));
         entitySaved.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungSaved));
 
         Mockito.when(this.abfrageRepository.saveAndFlush(entityToSave)).thenReturn(entitySaved);
 
@@ -1818,7 +1743,8 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinpflegenBedarfsmeldungAbfrageNotSupportedBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException,
+            UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -1827,8 +1753,7 @@ class AbfrageServiceTest {
         requestModel.setArtAbfrage(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
         requestModel.setVersion(0L);
 
-        final var abfragevarianteRequestModel =
-            new AbfragevarianteBaugenehmigungsverfahrenEinpflegenBedarfsmeldungModel();
+        final var abfragevarianteRequestModel = new AbfragevarianteBaugenehmigungsverfahrenEinpflegenBedarfsmeldungModel();
         abfragevarianteRequestModel.setId(uuidAbfragevariante);
         abfragevarianteRequestModel.setVersion(0L);
         final var abfragevarianteBedarfsmeldung = new BedarfsmeldungModel();
@@ -1840,27 +1765,23 @@ class AbfrageServiceTest {
         abfragevarianteBedarfsmeldung.setAnzahlGrundschulzuege(1);
         abfragevarianteRequestModel.setBedarfsmeldungFachreferate(List.of(abfragevarianteBedarfsmeldung));
 
-        final var abfragevarianteSachbearbeitungRequestModel =
-            new AbfragevarianteBaugenehmigungsverfahrenEinpflegenBedarfsmeldungModel();
+        final var abfragevarianteSachbearbeitungRequestModel = new AbfragevarianteBaugenehmigungsverfahrenEinpflegenBedarfsmeldungModel();
         abfragevarianteSachbearbeitungRequestModel.setId(uuidAbfragevarianteSachbearbeitung);
         abfragevarianteSachbearbeitungRequestModel.setVersion(0L);
         final var abfragevarianteSachbearbeitungBedarfsmeldung = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldung.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungRequestModel.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldung)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldung));
 
         requestModel.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteRequestModel));
         requestModel.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitungRequestModel)
-        );
+                List.of(abfragevarianteSachbearbeitungRequestModel));
 
         final var entityInDb = new Baugenehmigungsverfahren();
         entityInDb.setId(uuid);
@@ -1876,8 +1797,7 @@ class AbfrageServiceTest {
 
         entityInDb.setAbfragevariantenBaugenehmigungsverfahren(List.of(entityInDbAbfragevariante));
         entityInDb.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(entityInDbAbfragevarianteSachbearbeitung)
-        );
+                List.of(entityInDbAbfragevarianteSachbearbeitung));
 
         Mockito.when(this.abfrageRepository.findById(entityInDb.getId())).thenReturn(Optional.of(entityInDb));
 
@@ -1906,20 +1826,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungToSave = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungToSave.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave));
 
         entityToSave.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteToSaveSave));
         entityToSave.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungToSave));
 
         final var entitySaved = new Baugenehmigungsverfahren();
 
@@ -1946,20 +1863,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungSaved = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungSaved.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved));
 
         entitySaved.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteSaved));
         entitySaved.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungSaved));
 
         Mockito.when(this.abfrageRepository.saveAndFlush(entityToSave)).thenReturn(entitySaved);
 
@@ -1972,7 +1886,8 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinpflegenBedarfsmeldungAbfrageNotSupportedWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException,
+            UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -1993,27 +1908,23 @@ class AbfrageServiceTest {
         abfragevarianteBedarfsmeldung.setAnzahlGrundschulzuege(1);
         abfragevarianteRequestModel.setBedarfsmeldungFachreferate(List.of(abfragevarianteBedarfsmeldung));
 
-        final var abfragevarianteSachbearbeitungRequestModel =
-            new AbfragevarianteWeiteresVerfahrenEinpflegenBedarfsmeldungModel();
+        final var abfragevarianteSachbearbeitungRequestModel = new AbfragevarianteWeiteresVerfahrenEinpflegenBedarfsmeldungModel();
         abfragevarianteSachbearbeitungRequestModel.setId(uuidAbfragevarianteSachbearbeitung);
         abfragevarianteSachbearbeitungRequestModel.setVersion(0L);
         final var abfragevarianteSachbearbeitungBedarfsmeldung = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldung.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungRequestModel.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldung)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldung));
 
         requestModel.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteRequestModel));
         requestModel.setAbfragevariantenSachbearbeitungWeiteresVerfahren(
-            List.of(abfragevarianteSachbearbeitungRequestModel)
-        );
+                List.of(abfragevarianteSachbearbeitungRequestModel));
 
         final var entityInDb = new WeiteresVerfahren();
         entityInDb.setId(uuid);
@@ -2029,8 +1940,7 @@ class AbfrageServiceTest {
 
         entityInDb.setAbfragevariantenWeiteresVerfahren(List.of(entityInDbAbfragevariante));
         entityInDb.setAbfragevariantenSachbearbeitungWeiteresVerfahren(
-            List.of(entityInDbAbfragevarianteSachbearbeitung)
-        );
+                List.of(entityInDbAbfragevarianteSachbearbeitung));
 
         Mockito.when(this.abfrageRepository.findById(entityInDb.getId())).thenReturn(Optional.of(entityInDb));
 
@@ -2059,15 +1969,13 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungToSave = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungToSave.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave));
 
         entityToSave.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteToSaveSave));
         entityToSave.setAbfragevariantenSachbearbeitungWeiteresVerfahren(List.of(abfragevarianteSachbearbeitungToSave));
@@ -2097,15 +2005,13 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungSaved = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungSaved.setBedarfsmeldungFachreferate(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved));
 
         entitySaved.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteSaved));
         entitySaved.setAbfragevariantenSachbearbeitungWeiteresVerfahren(List.of(abfragevarianteSachbearbeitungSaved));
@@ -2121,7 +2027,8 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinplanungBedarfeBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -2143,28 +2050,24 @@ class AbfrageServiceTest {
         abfragevarianteBedarfsmeldung.setAnzahlGrundschulzuege(1);
         abfragevarianteRequestModel.setBedarfsmeldungAbfrageersteller(List.of(abfragevarianteBedarfsmeldung));
 
-        final var abfragevarianteSachbearbeitungRequestModel =
-            new AbfragevarianteBauleitplanverfahrenEinplanungBedarfeModel();
+        final var abfragevarianteSachbearbeitungRequestModel = new AbfragevarianteBauleitplanverfahrenEinplanungBedarfeModel();
         abfragevarianteSachbearbeitungRequestModel.setArtAbfragevariante(ArtAbfrage.BAULEITPLANVERFAHREN);
         abfragevarianteSachbearbeitungRequestModel.setId(uuidAbfragevarianteSachbearbeitung);
         abfragevarianteSachbearbeitungRequestModel.setVersion(0L);
         final var abfragevarianteSachbearbeitungBedarfsmeldung = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldung.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungRequestModel.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldung)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldung));
 
         requestModel.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteRequestModel));
         requestModel.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitungRequestModel)
-        );
+                List.of(abfragevarianteSachbearbeitungRequestModel));
 
         final var entityInDb = new Bauleitplanverfahren();
         entityInDb.setId(uuid);
@@ -2180,8 +2083,7 @@ class AbfrageServiceTest {
 
         entityInDb.setAbfragevariantenBauleitplanverfahren(List.of(entityInDbAbfragevariante));
         entityInDb.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(entityInDbAbfragevarianteSachbearbeitung)
-        );
+                List.of(entityInDbAbfragevarianteSachbearbeitung));
 
         Mockito.when(this.abfrageRepository.findById(entityInDb.getId())).thenReturn(Optional.of(entityInDb));
 
@@ -2210,20 +2112,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungToSave = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungToSave.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave));
 
         entityToSave.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteToSaveSave));
         entityToSave.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungToSave));
 
         final var entitySaved = new Bauleitplanverfahren();
 
@@ -2250,20 +2149,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungSaved = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungSaved.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved));
 
         entitySaved.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteSaved));
         entitySaved.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungSaved));
 
         Mockito.when(this.abfrageRepository.saveAndFlush(entityToSave)).thenReturn(entitySaved);
 
@@ -2296,27 +2192,25 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungExpected = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungExpected.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungExpected)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungExpected));
 
         expected.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteExpected));
         expected.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitungExpected)
-        );
+                List.of(abfragevarianteSachbearbeitungExpected));
 
         assertThat(result, is(expected));
     }
 
     @Test
     void patchEinplanungBedarfeBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -2338,28 +2232,24 @@ class AbfrageServiceTest {
         abfragevarianteBedarfsmeldung.setAnzahlGrundschulzuege(1);
         abfragevarianteRequestModel.setBedarfsmeldungAbfrageersteller(List.of(abfragevarianteBedarfsmeldung));
 
-        final var abfragevarianteSachbearbeitungRequestModel =
-            new AbfragevarianteBaugenehmigungsverfahrenEinplanungBedarfeModel();
+        final var abfragevarianteSachbearbeitungRequestModel = new AbfragevarianteBaugenehmigungsverfahrenEinplanungBedarfeModel();
         abfragevarianteSachbearbeitungRequestModel.setArtAbfragevariante(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
         abfragevarianteSachbearbeitungRequestModel.setId(uuidAbfragevarianteSachbearbeitung);
         abfragevarianteSachbearbeitungRequestModel.setVersion(0L);
         final var abfragevarianteSachbearbeitungBedarfsmeldung = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldung.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungRequestModel.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldung)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldung));
 
         requestModel.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteRequestModel));
         requestModel.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitungRequestModel)
-        );
+                List.of(abfragevarianteSachbearbeitungRequestModel));
 
         final var entityInDb = new Baugenehmigungsverfahren();
         entityInDb.setId(uuid);
@@ -2375,8 +2265,7 @@ class AbfrageServiceTest {
 
         entityInDb.setAbfragevariantenBaugenehmigungsverfahren(List.of(entityInDbAbfragevariante));
         entityInDb.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(entityInDbAbfragevarianteSachbearbeitung)
-        );
+                List.of(entityInDbAbfragevarianteSachbearbeitung));
 
         Mockito.when(this.abfrageRepository.findById(entityInDb.getId())).thenReturn(Optional.of(entityInDb));
 
@@ -2405,20 +2294,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungToSave = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungToSave.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave));
 
         entityToSave.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteToSaveSave));
         entityToSave.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungToSave));
 
         final var entitySaved = new Baugenehmigungsverfahren();
 
@@ -2445,20 +2331,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungSaved = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungSaved.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved));
 
         entitySaved.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteSaved));
         entitySaved.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungSaved));
 
         Mockito.when(this.abfrageRepository.saveAndFlush(entityToSave)).thenReturn(entitySaved);
 
@@ -2491,27 +2374,25 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungExpected = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungExpected.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungExpected)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungExpected));
 
         expected.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteExpected));
         expected.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitungExpected)
-        );
+                List.of(abfragevarianteSachbearbeitungExpected));
 
         assertThat(result, is(expected));
     }
 
     @Test
     void patchEinplanungBedarfeWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -2533,28 +2414,24 @@ class AbfrageServiceTest {
         abfragevarianteBedarfsmeldung.setAnzahlGrundschulzuege(1);
         abfragevarianteRequestModel.setBedarfsmeldungAbfrageersteller(List.of(abfragevarianteBedarfsmeldung));
 
-        final var abfragevarianteSachbearbeitungRequestModel =
-            new AbfragevarianteWeiteresVerfahrenEinplanungBedarfeModel();
+        final var abfragevarianteSachbearbeitungRequestModel = new AbfragevarianteWeiteresVerfahrenEinplanungBedarfeModel();
         abfragevarianteSachbearbeitungRequestModel.setArtAbfragevariante(ArtAbfrage.WEITERES_VERFAHREN);
         abfragevarianteSachbearbeitungRequestModel.setId(uuidAbfragevarianteSachbearbeitung);
         abfragevarianteSachbearbeitungRequestModel.setVersion(0L);
         final var abfragevarianteSachbearbeitungBedarfsmeldung = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldung.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungRequestModel.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldung)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldung));
 
         requestModel.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteRequestModel));
         requestModel.setAbfragevariantenSachbearbeitungWeiteresVerfahren(
-            List.of(abfragevarianteSachbearbeitungRequestModel)
-        );
+                List.of(abfragevarianteSachbearbeitungRequestModel));
 
         final var entityInDb = new WeiteresVerfahren();
         entityInDb.setId(uuid);
@@ -2570,8 +2447,7 @@ class AbfrageServiceTest {
 
         entityInDb.setAbfragevariantenWeiteresVerfahren(List.of(entityInDbAbfragevariante));
         entityInDb.setAbfragevariantenSachbearbeitungWeiteresVerfahren(
-            List.of(entityInDbAbfragevarianteSachbearbeitung)
-        );
+                List.of(entityInDbAbfragevarianteSachbearbeitung));
 
         Mockito.when(this.abfrageRepository.findById(entityInDb.getId())).thenReturn(Optional.of(entityInDb));
 
@@ -2600,15 +2476,13 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungToSave = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungToSave.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave));
 
         entityToSave.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteToSaveSave));
         entityToSave.setAbfragevariantenSachbearbeitungWeiteresVerfahren(List.of(abfragevarianteSachbearbeitungToSave));
@@ -2638,15 +2512,13 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungSaved = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungSaved.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved));
 
         entitySaved.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteSaved));
         entitySaved.setAbfragevariantenSachbearbeitungWeiteresVerfahren(List.of(abfragevarianteSachbearbeitungSaved));
@@ -2682,15 +2554,13 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungExpected = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungExpected.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungExpected.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungExpected)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungExpected));
 
         expected.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteExpected));
         expected.setAbfragevariantenSachbearbeitungWeiteresVerfahren(List.of(abfragevarianteSachbearbeitungExpected));
@@ -2700,7 +2570,7 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinplanungBedarfeAbfrageNotSupportedBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException {
+            throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -2721,27 +2591,23 @@ class AbfrageServiceTest {
         abfragevarianteBedarfsmeldung.setAnzahlGrundschulzuege(1);
         abfragevarianteRequestModel.setBedarfsmeldungAbfrageersteller(List.of(abfragevarianteBedarfsmeldung));
 
-        final var abfragevarianteSachbearbeitungRequestModel =
-            new AbfragevarianteBauleitplanverfahrenEinplanungBedarfeModel();
+        final var abfragevarianteSachbearbeitungRequestModel = new AbfragevarianteBauleitplanverfahrenEinplanungBedarfeModel();
         abfragevarianteSachbearbeitungRequestModel.setId(uuidAbfragevarianteSachbearbeitung);
         abfragevarianteSachbearbeitungRequestModel.setVersion(0L);
         final var abfragevarianteSachbearbeitungBedarfsmeldung = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldung.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungRequestModel.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldung)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldung));
 
         requestModel.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteRequestModel));
         requestModel.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitungRequestModel)
-        );
+                List.of(abfragevarianteSachbearbeitungRequestModel));
 
         final var entityInDb = new Bauleitplanverfahren();
         entityInDb.setId(uuid);
@@ -2757,8 +2623,7 @@ class AbfrageServiceTest {
 
         entityInDb.setAbfragevariantenBauleitplanverfahren(List.of(entityInDbAbfragevariante));
         entityInDb.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(entityInDbAbfragevarianteSachbearbeitung)
-        );
+                List.of(entityInDbAbfragevarianteSachbearbeitung));
 
         Mockito.when(this.abfrageRepository.findById(entityInDb.getId())).thenReturn(Optional.of(entityInDb));
 
@@ -2787,20 +2652,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungToSave = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungToSave.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave));
 
         entityToSave.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteToSaveSave));
         entityToSave.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungToSave));
 
         final var entitySaved = new Bauleitplanverfahren();
 
@@ -2827,20 +2689,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungSaved = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungSaved.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved));
 
         entitySaved.setAbfragevariantenBauleitplanverfahren(List.of(abfragevarianteSaved));
         entitySaved.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungSaved));
 
         Mockito.when(this.abfrageRepository.saveAndFlush(entityToSave)).thenReturn(entitySaved);
 
@@ -2855,7 +2714,7 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinplanungBedarfeAbfrageNotSupportedBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException {
+            throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -2876,27 +2735,23 @@ class AbfrageServiceTest {
         abfragevarianteBedarfsmeldung.setAnzahlGrundschulzuege(1);
         abfragevarianteRequestModel.setBedarfsmeldungAbfrageersteller(List.of(abfragevarianteBedarfsmeldung));
 
-        final var abfragevarianteSachbearbeitungRequestModel =
-            new AbfragevarianteBaugenehmigungsverfahrenEinplanungBedarfeModel();
+        final var abfragevarianteSachbearbeitungRequestModel = new AbfragevarianteBaugenehmigungsverfahrenEinplanungBedarfeModel();
         abfragevarianteSachbearbeitungRequestModel.setId(uuidAbfragevarianteSachbearbeitung);
         abfragevarianteSachbearbeitungRequestModel.setVersion(0L);
         final var abfragevarianteSachbearbeitungBedarfsmeldung = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldung.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungRequestModel.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldung)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldung));
 
         requestModel.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteRequestModel));
         requestModel.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitungRequestModel)
-        );
+                List.of(abfragevarianteSachbearbeitungRequestModel));
 
         final var entityInDb = new Baugenehmigungsverfahren();
         entityInDb.setId(uuid);
@@ -2912,8 +2767,7 @@ class AbfrageServiceTest {
 
         entityInDb.setAbfragevariantenBaugenehmigungsverfahren(List.of(entityInDbAbfragevariante));
         entityInDb.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(entityInDbAbfragevarianteSachbearbeitung)
-        );
+                List.of(entityInDbAbfragevarianteSachbearbeitung));
 
         Mockito.when(this.abfrageRepository.findById(entityInDb.getId())).thenReturn(Optional.of(entityInDb));
 
@@ -2942,20 +2796,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungToSave = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungToSave.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave));
 
         entityToSave.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteToSaveSave));
         entityToSave.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungToSave));
 
         final var entitySaved = new Baugenehmigungsverfahren();
 
@@ -2982,20 +2833,17 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungSaved = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungSaved.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved));
 
         entitySaved.setAbfragevariantenBaugenehmigungsverfahren(List.of(abfragevarianteSaved));
         entitySaved.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungSaved));
 
         Mockito.when(this.abfrageRepository.saveAndFlush(entityToSave)).thenReturn(entitySaved);
 
@@ -3010,7 +2858,7 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinplanungBedarfeAbfrageNotSupportedWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException {
+            throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -3031,27 +2879,23 @@ class AbfrageServiceTest {
         abfragevarianteBedarfsmeldung.setAnzahlGrundschulzuege(1);
         abfragevarianteRequestModel.setBedarfsmeldungAbfrageersteller(List.of(abfragevarianteBedarfsmeldung));
 
-        final var abfragevarianteSachbearbeitungRequestModel =
-            new AbfragevarianteWeiteresVerfahrenEinplanungBedarfeModel();
+        final var abfragevarianteSachbearbeitungRequestModel = new AbfragevarianteWeiteresVerfahrenEinplanungBedarfeModel();
         abfragevarianteSachbearbeitungRequestModel.setId(uuidAbfragevarianteSachbearbeitung);
         abfragevarianteSachbearbeitungRequestModel.setVersion(0L);
         final var abfragevarianteSachbearbeitungBedarfsmeldung = new BedarfsmeldungModel();
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldung.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldung.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungRequestModel.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldung)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldung));
 
         requestModel.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteRequestModel));
         requestModel.setAbfragevariantenSachbearbeitungWeiteresVerfahren(
-            List.of(abfragevarianteSachbearbeitungRequestModel)
-        );
+                List.of(abfragevarianteSachbearbeitungRequestModel));
 
         final var entityInDb = new WeiteresVerfahren();
         entityInDb.setId(uuid);
@@ -3067,8 +2911,7 @@ class AbfrageServiceTest {
 
         entityInDb.setAbfragevariantenWeiteresVerfahren(List.of(entityInDbAbfragevariante));
         entityInDb.setAbfragevariantenSachbearbeitungWeiteresVerfahren(
-            List.of(entityInDbAbfragevarianteSachbearbeitung)
-        );
+                List.of(entityInDbAbfragevarianteSachbearbeitung));
 
         Mockito.when(this.abfrageRepository.findById(entityInDb.getId())).thenReturn(Optional.of(entityInDb));
 
@@ -3097,15 +2940,13 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungToSave = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungToSave.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungToSave.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungToSave));
 
         entityToSave.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteToSaveSave));
         entityToSave.setAbfragevariantenSachbearbeitungWeiteresVerfahren(List.of(abfragevarianteSachbearbeitungToSave));
@@ -3135,15 +2976,13 @@ class AbfrageServiceTest {
         final var abfragevarianteSachbearbeitungBedarfsmeldungSaved = new Bedarfsmeldung();
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlEinrichtungen(1);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungTyp.GRUNDSCHULE
-        );
+                InfrastruktureinrichtungTyp.GRUNDSCHULE);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKinderkrippengruppen(2);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlKindergartengruppen(3);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlHortgruppen(4);
         abfragevarianteSachbearbeitungBedarfsmeldungSaved.setAnzahlGrundschulzuege(5);
         abfragevarianteSachbearbeitungSaved.setBedarfsmeldungAbfrageersteller(
-            List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved)
-        );
+                List.of(abfragevarianteSachbearbeitungBedarfsmeldungSaved));
 
         entitySaved.setAbfragevariantenWeiteresVerfahren(List.of(abfragevarianteSaved));
         entitySaved.setAbfragevariantenSachbearbeitungWeiteresVerfahren(List.of(abfragevarianteSachbearbeitungSaved));
@@ -3161,7 +3000,7 @@ class AbfrageServiceTest {
 
     @Test
     void deleteByIdAbfrageerstellung()
-        throws UserRoleNotAllowedException, EntityIsReferencedException, EntityNotFoundException, AbfrageStatusNotAllowedException, ReportingException {
+            throws UserRoleNotAllowedException, EntityIsReferencedException, EntityNotFoundException, AbfrageStatusNotAllowedException, ReportingException {
         final UUID id = UUID.randomUUID();
 
         String[] roles = { "abfrageerstellung" };
@@ -3186,7 +3025,7 @@ class AbfrageServiceTest {
 
     @Test
     void deleteByIdAdmin()
-        throws UserRoleNotAllowedException, EntityIsReferencedException, EntityNotFoundException, AbfrageStatusNotAllowedException, ReportingException {
+            throws UserRoleNotAllowedException, EntityIsReferencedException, EntityNotFoundException, AbfrageStatusNotAllowedException, ReportingException {
         final UUID id = UUID.randomUUID();
 
         String[] roles = { "admin" };
@@ -3211,7 +3050,7 @@ class AbfrageServiceTest {
 
     @Test
     void deleteByIdAdminNotSameSub()
-        throws UserRoleNotAllowedException, EntityIsReferencedException, EntityNotFoundException, AbfrageStatusNotAllowedException, ReportingException {
+            throws UserRoleNotAllowedException, EntityIsReferencedException, EntityNotFoundException, AbfrageStatusNotAllowedException, ReportingException {
         final UUID id = UUID.randomUUID();
 
         String[] roles = { "admin" };
@@ -3273,8 +3112,7 @@ class AbfrageServiceTest {
 
         Mockito.when(this.abfrageRepository.findById(entity.getId())).thenReturn(Optional.of(entity));
         Mockito.when(this.bauvorhabenRepository.findById(bauvorhaben.getId())).thenReturn(
-            Optional.of(bauvorhabenEntity)
-        );
+                Optional.of(bauvorhabenEntity));
         Mockito.when(this.bauvorhabenRepository.existsById(bauvorhaben.getId())).thenReturn(true);
         Mockito.when(this.bauvorhabenRepository.getReferenceById(bauvorhaben.getId())).thenReturn(bauvorhabenEntity);
         Mockito.when(this.authenticationUtils.getUserRoles()).thenReturn(List.of(roles));
@@ -3329,7 +3167,7 @@ class AbfrageServiceTest {
 
     @Test
     void throwUserRoleNotAllowedOrAbfrageStatusNotAllowedExceptionWhenNotTheCorrectUserWithTheCorrectRole()
-        throws UserRoleNotAllowedException, AbfrageStatusNotAllowedException {
+            throws UserRoleNotAllowedException, AbfrageStatusNotAllowedException {
         final UUID id = UUID.randomUUID();
         String[] roles = { "abfrageerstellung", "admin" };
         Mockito.when(this.authenticationUtils.getUserRoles()).thenReturn(List.of(roles));
@@ -3340,8 +3178,7 @@ class AbfrageServiceTest {
         model.setSub(sub);
         model.setStatusAbfrage(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG);
         this.abfrageService.throwUserRoleNotAllowedOrAbfrageStatusNotAllowedExceptionWhenNotTheCorrectUserWithTheCorrectRole(
-            model
-        );
+                model);
 
         roles = new String[] { "fachreferat" };
         model.setId(id);
@@ -3350,8 +3187,7 @@ class AbfrageServiceTest {
         Mockito.when(this.authenticationUtils.getUserRoles()).thenReturn(List.of(roles));
         try {
             this.abfrageService.throwUserRoleNotAllowedOrAbfrageStatusNotAllowedExceptionWhenNotTheCorrectUserWithTheCorrectRole(
-                model
-            );
+                    model);
         } catch (final UserRoleNotAllowedException exception) {
             assertThat(exception.getMessage(), is("Keine Berechtigung zum Löschen der Abfrage."));
         }
@@ -3363,13 +3199,11 @@ class AbfrageServiceTest {
         Mockito.when(this.authenticationUtils.getUserRoles()).thenReturn(List.of(roles));
         try {
             this.abfrageService.throwUserRoleNotAllowedOrAbfrageStatusNotAllowedExceptionWhenNotTheCorrectUserWithTheCorrectRole(
-                model
-            );
+                    model);
         } catch (final UserRoleNotAllowedException exception) {
             assertThat(
-                exception.getMessage(),
-                is("Keine Berechtigung zum Löschen der Abfrage, da diese durch einen anderen Nutzer angelegt wurde.")
-            );
+                    exception.getMessage(),
+                    is("Keine Berechtigung zum Löschen der Abfrage, da diese durch einen anderen Nutzer angelegt wurde."));
         }
 
         roles = new String[] { "abfrageerstellung" };
@@ -3379,8 +3213,7 @@ class AbfrageServiceTest {
         Mockito.when(this.authenticationUtils.getUserRoles()).thenReturn(List.of(roles));
         try {
             this.abfrageService.throwUserRoleNotAllowedOrAbfrageStatusNotAllowedExceptionWhenNotTheCorrectUserWithTheCorrectRole(
-                model
-            );
+                    model);
         } catch (final AbfrageStatusNotAllowedException exception) {
             assertThat(exception.getMessage(), is("Die Abfrage kann nur im Status 'angelegt' gelöscht werden."));
         }
@@ -3391,16 +3224,14 @@ class AbfrageServiceTest {
         model.setStatusAbfrage(StatusAbfrage.ANGELEGT);
         Mockito.when(this.authenticationUtils.getUserRoles()).thenReturn(List.of(roles));
         this.abfrageService.throwUserRoleNotAllowedOrAbfrageStatusNotAllowedExceptionWhenNotTheCorrectUserWithTheCorrectRole(
-            model
-        );
+                model);
     }
 
     @Test
     void throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben()
-        throws EntityIsReferencedException, EntityNotFoundException {
+            throws EntityIsReferencedException, EntityNotFoundException {
         this.abfrageService.throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(
-            new BauleitplanverfahrenModel()
-        );
+                new BauleitplanverfahrenModel());
 
         final BauleitplanverfahrenModel abfrage = new BauleitplanverfahrenModel();
         abfrage.setBauvorhaben(UUID.randomUUID());
@@ -3409,15 +3240,12 @@ class AbfrageServiceTest {
         bauvorhabenEntity.setId(abfrage.getBauvorhaben());
 
         Mockito.when(this.bauvorhabenRepository.findById(bauvorhabenEntity.getId())).thenReturn(
-            Optional.of(bauvorhabenEntity)
-        );
+                Optional.of(bauvorhabenEntity));
         Mockito.when(this.bauvorhabenRepository.existsById(bauvorhabenEntity.getId())).thenReturn(true);
         Mockito.when(this.bauvorhabenRepository.getReferenceById(bauvorhabenEntity.getId())).thenReturn(
-            bauvorhabenEntity
-        );
-        Assertions.assertThrows(EntityIsReferencedException.class, () ->
-            this.abfrageService.throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(abfrage)
-        );
+                bauvorhabenEntity);
+        Assertions.assertThrows(EntityIsReferencedException.class,
+                () -> this.abfrageService.throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(abfrage));
     }
 
     @Test
@@ -3426,16 +3254,13 @@ class AbfrageServiceTest {
         model.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
 
         this.abfrageService.throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-            model,
-            StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG
-        );
-
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageService.throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
                 model,
-                StatusAbfrage.ANGELEGT
-            )
-        );
+                StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
+
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class,
+                () -> this.abfrageService.throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
+                        model,
+                        StatusAbfrage.ANGELEGT));
     }
 
     @Test
@@ -3457,9 +3282,8 @@ class AbfrageServiceTest {
         Mockito.when(this.bauvorhabenRepository.save(bauvorhaben)).thenReturn(bauvorhaben);
 
         this.abfrageService.changeRelevantAbfragevarianteOnBauvorhabenChangeAbfrageAngelegtModel(
-            model,
-            originalAbfrage
-        );
+                model,
+                originalAbfrage);
 
         assertThat(bauvorhaben.getRelevanteAbfragevariante(), is(nullValue()));
 
@@ -3485,9 +3309,8 @@ class AbfrageServiceTest {
         Mockito.when(this.bauvorhabenRepository.save(bauvorhaben)).thenReturn(bauvorhaben);
 
         this.abfrageService.changeRelevantAbfragevarianteOnBauvorhabenChangeAbfrageAngelegtModel(
-            model,
-            originalAbfrage
-        );
+                model,
+                originalAbfrage);
 
         assertThat(bauvorhaben.getRelevanteAbfragevariante(), is(nullValue()));
 
@@ -3513,9 +3336,8 @@ class AbfrageServiceTest {
         Mockito.when(this.bauvorhabenRepository.save(bauvorhaben)).thenReturn(bauvorhaben);
 
         this.abfrageService.changeRelevantAbfragevarianteOnBauvorhabenChangeAbfrageAngelegtModel(
-            model,
-            originalAbfrage
-        );
+                model,
+                originalAbfrage);
 
         assertThat(bauvorhaben.getRelevanteAbfragevariante(), is(abfragevariante));
 
@@ -3542,9 +3364,8 @@ class AbfrageServiceTest {
         Mockito.when(this.bauvorhabenRepository.save(bauvorhaben)).thenReturn(bauvorhaben);
 
         this.abfrageService.changeRelevantAbfragevarianteOnBauvorhabenChangeAbfrageStartBearbeitung(
-            model,
-            originalAbfrage
-        );
+                model,
+                originalAbfrage);
 
         assertThat(bauvorhaben.getRelevanteAbfragevariante(), is(nullValue()));
 
@@ -3570,9 +3391,8 @@ class AbfrageServiceTest {
         Mockito.when(this.bauvorhabenRepository.save(bauvorhaben)).thenReturn(bauvorhaben);
 
         this.abfrageService.changeRelevantAbfragevarianteOnBauvorhabenChangeAbfrageStartBearbeitung(
-            model,
-            originalAbfrage
-        );
+                model,
+                originalAbfrage);
 
         assertThat(bauvorhaben.getRelevanteAbfragevariante(), is(nullValue()));
 
@@ -3598,9 +3418,8 @@ class AbfrageServiceTest {
         Mockito.when(this.bauvorhabenRepository.save(bauvorhaben)).thenReturn(bauvorhaben);
 
         this.abfrageService.changeRelevantAbfragevarianteOnBauvorhabenChangeAbfrageStartBearbeitung(
-            model,
-            originalAbfrage
-        );
+                model,
+                originalAbfrage);
 
         assertThat(bauvorhaben.getRelevanteAbfragevariante(), is(abfragevariante));
         Mockito.verify(this.bauvorhabenRepository, Mockito.times(0)).save(bauvorhaben);
@@ -3662,7 +3481,7 @@ class AbfrageServiceTest {
 
     @Test
     void blvInBgvBlvUebernehmenSourceArtAbfrageNotAllowed()
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, UserRoleNotAllowedException {
         final UUID id = UUID.randomUUID();
 
         Mockito.when(this.abfrageRepository.findById(id)).thenReturn(Optional.of(new WeiteresVerfahren()));

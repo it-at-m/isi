@@ -26,13 +26,12 @@ public abstract class KommentarInfrastruktureinrichtungDomainMapper {
     @Mapping(target = "bauvorhaben", ignore = true)
     @Mapping(target = "infrastruktureinrichtung", ignore = true)
     public abstract Kommentar model2Entity(final KommentarInfrastruktureinrichtungModel model)
-        throws EntityNotFoundException;
+            throws EntityNotFoundException;
 
     @AfterMapping
     void afterMappingModel2Entity(
-        final KommentarInfrastruktureinrichtungModel model,
-        @MappingTarget final Kommentar entity
-    ) throws EntityNotFoundException {
+            final KommentarInfrastruktureinrichtungModel model,
+            @MappingTarget final Kommentar entity) throws EntityNotFoundException {
         if (ObjectUtils.isNotEmpty(model.getInfrastruktureinrichtung())) {
             // Es wird nur eine Referenz gesetzt, um nicht den gesamten Objektgraphen der referenzierten Entität zu laden.
             if (!infrastruktureinrichtungRepository.existsById(model.getInfrastruktureinrichtung())) {
@@ -41,8 +40,7 @@ public abstract class KommentarInfrastruktureinrichtungDomainMapper {
                 throw new EntityNotFoundException(message);
             }
             entity.setInfrastruktureinrichtung(
-                infrastruktureinrichtungRepository.getReferenceById(model.getInfrastruktureinrichtung())
-            );
+                    infrastruktureinrichtungRepository.getReferenceById(model.getInfrastruktureinrichtung()));
         }
     }
 }

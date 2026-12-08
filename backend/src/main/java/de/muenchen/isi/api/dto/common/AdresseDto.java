@@ -14,22 +14,17 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class AdresseDto {
 
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String plz;
+    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String plz;
 
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String ort;
+    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String ort;
 
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String strasse;
+    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String strasse;
 
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String hausnummer;
+    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String hausnummer;
 
     private Wgs84Dto coordinate;
 
     private UtmDto coordinateUtm;
 
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String angabeLageErgaenzendeAdressinformation;
+    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String angabeLageErgaenzendeAdressinformation;
 }

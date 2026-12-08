@@ -30,14 +30,14 @@ public class ReportingdataTransferService {
      * Übermittelt die Abfrage samt der Bedarfe an die Reportingschnittstelle.
      *
      * @param model die Abfrage.
-     * @param bedarfForEachAbfragevariante die planungs- und sobonursächlichen Bedarfe je Abfragevariante repräsentiert
-     *                                     durch die eindeutige ID der Abfragevariante.
+     * @param bedarfForEachAbfragevariante die planungs- und sobonursächlichen Bedarfe je
+     *            Abfragevariante repräsentiert
+     *            durch die eindeutige ID der Abfragevariante.
      * @throws ReportingException falls die Datenübermittlung fehlgeschlagen ist.
      */
     public void transferAbfrageAndBedarfe(
-        final AbfrageModel model,
-        final Map<UUID, BedarfeForAbfragevarianteModel> bedarfForEachAbfragevariante
-    ) throws ReportingException {
+            final AbfrageModel model,
+            final Map<UUID, BedarfeForAbfragevarianteModel> bedarfForEachAbfragevariante) throws ReportingException {
         var reportingDto = reportingApiDomainMapper.model2ReportingDto(model);
         reportingDto = this.addBedarfeToAbfrage(reportingDto, bedarfForEachAbfragevariante);
         this.transferAbfrage(reportingDto);
@@ -63,46 +63,43 @@ public class ReportingdataTransferService {
      * Fügt die Bedarfe an die entsprechende Abfragevariante in der Abfrage an.
      *
      * @param abfrage zum Anfügen der Bedarfe.
-     * @param bedarfForEachAbfragevariante die planungs- und sobonursächlichen Bedarfe je Abfragevariante repräsentiert
-     *                                     durch die eindeutige ID der Abfragevariante.
+     * @param bedarfForEachAbfragevariante die planungs- und sobonursächlichen Bedarfe je
+     *            Abfragevariante repräsentiert
+     *            durch die eindeutige ID der Abfragevariante.
      * @return die Abfrage mit den an die Abfragevarianten angefügten Bedarfe.
      * @throws ReportingException falls es sich um keine bekannte Abfrage handelt.
      */
     protected AbfrageDto addBedarfeToAbfrage(
-        final AbfrageDto abfrage,
-        final Map<UUID, BedarfeForAbfragevarianteModel> bedarfForEachAbfragevariante
-    ) throws ReportingException {
+            final AbfrageDto abfrage,
+            final Map<UUID, BedarfeForAbfragevarianteModel> bedarfForEachAbfragevariante) throws ReportingException {
         if (AbfrageDto.ArtAbfrageEnum.BAULEITPLANVERFAHREN.equals(abfrage.getArtAbfrage())) {
             final var bauleitplanverfahren = (BauleitplanverfahrenDto) abfrage;
             Stream.concat(
-                ListUtils.emptyIfNull(bauleitplanverfahren.getAbfragevariantenBauleitplanverfahren()).stream(),
-                ListUtils.emptyIfNull(
-                    bauleitplanverfahren.getAbfragevariantenSachbearbeitungBauleitplanverfahren()
-                ).stream()
-            ).forEach(abfragevariante -> {
-                final var bedarfModel = bedarfForEachAbfragevariante.get(abfragevariante.getId());
-                reportingApiDomainMapper.reportingDtoAndBedarfe2ReportingDto(abfragevariante, bedarfModel);
-            });
+                    ListUtils.emptyIfNull(bauleitplanverfahren.getAbfragevariantenBauleitplanverfahren()).stream(),
+                    ListUtils.emptyIfNull(
+                            bauleitplanverfahren.getAbfragevariantenSachbearbeitungBauleitplanverfahren()).stream())
+                    .forEach(abfragevariante -> {
+                        final var bedarfModel = bedarfForEachAbfragevariante.get(abfragevariante.getId());
+                        reportingApiDomainMapper.reportingDtoAndBedarfe2ReportingDto(abfragevariante, bedarfModel);
+                    });
         } else if (AbfrageDto.ArtAbfrageEnum.BAUGENEHMIGUNGSVERFAHREN.equals(abfrage.getArtAbfrage())) {
             final var baugenehmigungsverfahren = (BaugenehmigungsverfahrenDto) abfrage;
             Stream.concat(
-                ListUtils.emptyIfNull(baugenehmigungsverfahren.getAbfragevariantenBaugenehmigungsverfahren()).stream(),
-                ListUtils.emptyIfNull(
-                    baugenehmigungsverfahren.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
-                ).stream()
-            ).forEach(abfragevariante -> {
-                final var bedarfModel = bedarfForEachAbfragevariante.get(abfragevariante.getId());
-                reportingApiDomainMapper.reportingDtoAndBedarfe2ReportingDto(abfragevariante, bedarfModel);
-            });
+                    ListUtils.emptyIfNull(baugenehmigungsverfahren.getAbfragevariantenBaugenehmigungsverfahren()).stream(),
+                    ListUtils.emptyIfNull(
+                            baugenehmigungsverfahren.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()).stream())
+                    .forEach(abfragevariante -> {
+                        final var bedarfModel = bedarfForEachAbfragevariante.get(abfragevariante.getId());
+                        reportingApiDomainMapper.reportingDtoAndBedarfe2ReportingDto(abfragevariante, bedarfModel);
+                    });
         } else if (AbfrageDto.ArtAbfrageEnum.WEITERES_VERFAHREN.equals(abfrage.getArtAbfrage())) {
             final var weiteresVerfahren = (WeiteresVerfahrenDto) abfrage;
             Stream.concat(
-                ListUtils.emptyIfNull(weiteresVerfahren.getAbfragevariantenWeiteresVerfahren()).stream(),
-                ListUtils.emptyIfNull(weiteresVerfahren.getAbfragevariantenSachbearbeitungWeiteresVerfahren()).stream()
-            ).forEach(abfragevariante -> {
-                final var bedarfModel = bedarfForEachAbfragevariante.get(abfragevariante.getId());
-                reportingApiDomainMapper.reportingDtoAndBedarfe2ReportingDto(abfragevariante, bedarfModel);
-            });
+                    ListUtils.emptyIfNull(weiteresVerfahren.getAbfragevariantenWeiteresVerfahren()).stream(),
+                    ListUtils.emptyIfNull(weiteresVerfahren.getAbfragevariantenSachbearbeitungWeiteresVerfahren()).stream()).forEach(abfragevariante -> {
+                        final var bedarfModel = bedarfForEachAbfragevariante.get(abfragevariante.getId());
+                        reportingApiDomainMapper.reportingDtoAndBedarfe2ReportingDto(abfragevariante, bedarfModel);
+                    });
         } else {
             throw new ReportingException("Für diese Art der Abfrage kann kein Reporting durchgeführt werden.");
         }
@@ -118,8 +115,7 @@ public class ReportingdataTransferService {
     public void deleteTransferedAbfrage(final AbfrageModel abfrage) throws ReportingException {
         try {
             final var artAbfrageReporting = reportingApiDomainMapper.artAbfrage2ArtAbfrageReporting(
-                abfrage.getArtAbfrage()
-            );
+                    abfrage.getArtAbfrage());
             reportingdataTransferRepository.deleteByIdAndArtAbfrage(abfrage.getId(), artAbfrageReporting);
         } catch (final Exception exception) {
             final var error = "Beim Löschen einer im Reporting vorhandenen Abfrage ist ein Fehler aufgetreten.";

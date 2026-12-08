@@ -57,16 +57,13 @@ class EtlInterfaceServiceTest {
         assertThat(queryParameter, is(queryParametersExpected));
 
         final var result = etlInterfaceService.checkResponse(
-            "<webresult><result>OK</result><message>Job started</message><id>26d57792-8d03-4c00-bcd3-53a763885ee0</id></webresult>"
-        );
+                "<webresult><result>OK</result><message>Job started</message><id>26d57792-8d03-4c00-bcd3-53a763885ee0</id></webresult>");
         assertThat(result, is(responseExpected));
     }
 
     @Test
     void triggerJobEtlInterfaceInvalidXmlResponse() {
-        Assertions.assertThrows(EtlInterfaceResponseException.class, () ->
-            etlInterfaceService.checkResponse("invalid xml")
-        ); //JsonProcessingException
+        Assertions.assertThrows(EtlInterfaceResponseException.class, () -> etlInterfaceService.checkResponse("invalid xml")); //JsonProcessingException
     }
 
     @Test

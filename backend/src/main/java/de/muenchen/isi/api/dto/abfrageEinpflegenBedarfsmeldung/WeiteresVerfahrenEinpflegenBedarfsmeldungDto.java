@@ -14,11 +14,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class WeiteresVerfahrenEinpflegenBedarfsmeldungDto extends AbfrageEinpflegenBedarfsmeldungDto {
 
-    @NotEmpty
-    @Size(min = 1, max = 5)
-    private List<@NotNull @Valid AbfragevarianteWeiteresVerfahrenEinpflegenBedarfsmeldungDto> abfragevariantenWeiteresVerfahren;
+    @NotEmpty @Size(min = 1, max = 5) private List<@NotNull @Valid AbfragevarianteWeiteresVerfahrenEinpflegenBedarfsmeldungDto> abfragevariantenWeiteresVerfahren;
 
-    @NotNull
-    @Size(min = 0, max = 5)
-    private List<@NotNull @Valid AbfragevarianteWeiteresVerfahrenEinpflegenBedarfsmeldungDto> abfragevariantenSachbearbeitungWeiteresVerfahren;
+    @NotNull @Size(min = 0, max = 5) private List<@NotNull @Valid AbfragevarianteWeiteresVerfahrenEinpflegenBedarfsmeldungDto> abfragevariantenSachbearbeitungWeiteresVerfahren;
 }

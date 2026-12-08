@@ -17,27 +17,29 @@ import lombok.ToString;
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 @JsonTypeInfo(
-    use = JsonTypeInfo.Id.NAME,
-    include = JsonTypeInfo.As.EXISTING_PROPERTY,
-    property = "artAbfrage",
-    visible = true
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.EXISTING_PROPERTY,
+        property = "artAbfrage",
+        visible = true
 )
-@JsonSubTypes({
-    @JsonSubTypes.Type(value = BauleitplanverfahrenDto.class, name = ArtAbfrage.Values.BAULEITPLANVERFAHREN),
-    @JsonSubTypes.Type(value = BaugenehmigungsverfahrenDto.class, name = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN),
-    @JsonSubTypes.Type(value = WeiteresVerfahrenDto.class, name = ArtAbfrage.Values.WEITERES_VERFAHREN),
-})
-@Schema(
-    description = "AbfrageDto",
-    discriminatorProperty = "artAbfrage",
-    discriminatorMapping = {
-        @DiscriminatorMapping(value = ArtAbfrage.Values.BAULEITPLANVERFAHREN, schema = BauleitplanverfahrenDto.class),
-        @DiscriminatorMapping(
-            value = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN,
-            schema = BaugenehmigungsverfahrenDto.class
-        ),
-        @DiscriminatorMapping(value = ArtAbfrage.Values.WEITERES_VERFAHREN, schema = WeiteresVerfahrenDto.class),
+@JsonSubTypes(
+    {
+            @JsonSubTypes.Type(value = BauleitplanverfahrenDto.class, name = ArtAbfrage.Values.BAULEITPLANVERFAHREN),
+            @JsonSubTypes.Type(value = BaugenehmigungsverfahrenDto.class, name = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN),
+            @JsonSubTypes.Type(value = WeiteresVerfahrenDto.class, name = ArtAbfrage.Values.WEITERES_VERFAHREN),
     }
+)
+@Schema(
+        description = "AbfrageDto",
+        discriminatorProperty = "artAbfrage",
+        discriminatorMapping = {
+                @DiscriminatorMapping(value = ArtAbfrage.Values.BAULEITPLANVERFAHREN, schema = BauleitplanverfahrenDto.class),
+                @DiscriminatorMapping(
+                        value = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN,
+                        schema = BaugenehmigungsverfahrenDto.class
+                ),
+                @DiscriminatorMapping(value = ArtAbfrage.Values.WEITERES_VERFAHREN, schema = WeiteresVerfahrenDto.class),
+        }
 )
 public abstract class AbfrageDto extends BaseEntityDto {
 

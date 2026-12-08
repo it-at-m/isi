@@ -6,6 +6,5 @@ import lombok.Data;
 @Data
 public abstract class GeometryDto {
 
-    @NotEmpty
-    private String type;
+    @NotEmpty private String type;
 }

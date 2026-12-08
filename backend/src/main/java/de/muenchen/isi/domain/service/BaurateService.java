@@ -20,7 +20,8 @@ import org.springframework.stereotype.Service;
 public class BaurateService {
 
     /**
-     * Größtes zulässiges Jahr für den Realisierungsbeginn. Verhindert einen Überlauf bei der Berechnung der Jahre.
+     * Größtes zulässiges Jahr für den Realisierungsbeginn. Verhindert einen Überlauf bei der Berechnung
+     * der Jahre.
      */
     public static final int MAX_REALISIERUNGSBEGINN = 9999;
 
@@ -29,24 +30,26 @@ public class BaurateService {
     /**
      * Bauratenermittlung auf Basis der idealtypischen Bauraten.
      *
-     * Ist im Parameter der Wert für die Wohneinheiten gegeben, so wird die Baurate ausschließlich für die Wohneinheiten ermittelt.
-     * Sind keine Wohneinheiten gegeben, so bezieht sich die Bauratenermittlung auf den Wert gegeben in Geschoßfläche Wohnen.
+     * Ist im Parameter der Wert für die Wohneinheiten gegeben, so wird die Baurate ausschließlich für
+     * die Wohneinheiten ermittelt.
+     * Sind keine Wohneinheiten gegeben, so bezieht sich die Bauratenermittlung auf den Wert gegeben in
+     * Geschoßfläche Wohnen.
      *
      * @param realisierungsbeginn
      * @param wohneinheiten
      * @param geschossflaecheWohnen
-     * @return die Bauraten auf Basis der idealtypische Bauraten ermittelt durch die in den Parameter gegebenen Informationen.
-     * @throws EntityNotFoundException falls für die gegebenen Parameter keine idealtypische Bauraten ermittelt werden können.
+     * @return die Bauraten auf Basis der idealtypische Bauraten ermittelt durch die in den Parameter
+     *         gegebenen Informationen.
+     * @throws EntityNotFoundException falls für die gegebenen Parameter keine idealtypische Bauraten
+     *             ermittelt werden können.
      */
     public List<BaurateModel> determineBauraten(
-        final Integer realisierungsbeginn,
-        final Long wohneinheiten,
-        final BigDecimal geschossflaecheWohnen
-    ) throws EntityNotFoundException {
+            final Integer realisierungsbeginn,
+            final Long wohneinheiten,
+            final BigDecimal geschossflaecheWohnen) throws EntityNotFoundException {
         if (realisierungsbeginn == null || realisierungsbeginn < 0 || realisierungsbeginn > MAX_REALISIERUNGSBEGINN) {
             throw new IllegalArgumentException(
-                "Der Realisierungsbeginn muss zwischen 0 und " + MAX_REALISIERUNGSBEGINN + " liegen."
-            );
+                    "Der Realisierungsbeginn muss zwischen 0 und " + MAX_REALISIERUNGSBEGINN + " liegen.");
         }
         final var idealtypischeBaurate = determineIdealtypischeBaurate(wohneinheiten, geschossflaecheWohnen);
         final var bauraten = new ArrayList<BaurateModel>();
@@ -64,15 +67,13 @@ public class BaurateService {
                 // Abrunden der Raten.
                 if (ObjectUtils.isNotEmpty(wohneinheiten)) {
                     rate = calculateRoundedDownRatenwertForGesamtwertAndRate(
-                        BigDecimal.valueOf(wohneinheiten),
-                        jahresrate.getRate()
-                    );
+                            BigDecimal.valueOf(wohneinheiten),
+                            jahresrate.getRate());
                     baurate.setWeGeplant(rate.intValue());
                 } else {
                     rate = calculateRoundedDownRatenwertForGesamtwertAndRate(
-                        geschossflaecheWohnen,
-                        jahresrate.getRate()
-                    );
+                            geschossflaecheWohnen,
+                            jahresrate.getRate());
                     baurate.setGfWohnenGeplant(rate);
                 }
                 partialSum = partialSum.add(rate);
@@ -93,32 +94,31 @@ public class BaurateService {
     }
 
     /**
-     * Ist im Parameter der Wert für die Wohneinheiten gegeben, so wird die Baurate ausschließlich für die Wohneinheiten ermittelt.
-     * Sind keine Wohneinheiten gegeben, so bezieht sich die Bauratenermittlung auf den Wert gegeben in Geschoßfläche Wohnen.
+     * Ist im Parameter der Wert für die Wohneinheiten gegeben, so wird die Baurate ausschließlich für
+     * die Wohneinheiten ermittelt.
+     * Sind keine Wohneinheiten gegeben, so bezieht sich die Bauratenermittlung auf den Wert gegeben in
+     * Geschoßfläche Wohnen.
      *
      * @param wohneinheiten
      * @param geschossflaecheWohnen
      * @return die idealtypischen Bauraten für die in den Parameter gegebenen Werte.
-     * @throws EntityNotFoundException falls für die gegebenen Parameter keine idealtypische Baurate ermittelt werden kann.
+     * @throws EntityNotFoundException falls für die gegebenen Parameter keine idealtypische Baurate
+     *             ermittelt werden kann.
      */
     protected IdealtypischeBaurate determineIdealtypischeBaurate(
-        final Long wohneinheiten,
-        final BigDecimal geschossflaecheWohnen
-    ) throws EntityNotFoundException {
+            final Long wohneinheiten,
+            final BigDecimal geschossflaecheWohnen) throws EntityNotFoundException {
         final IdealtypischeBaurate idealtypischeBaurate;
         if (ObjectUtils.isNotEmpty(wohneinheiten)) {
             idealtypischeBaurate = determineIdealtypischeBaurateForWertAndTyp(
-                BigDecimal.valueOf(wohneinheiten),
-                IdealtypischeBaurateTyp.ANZAHL_WOHNEINHEITEN_GESAMT
-            );
+                    BigDecimal.valueOf(wohneinheiten),
+                    IdealtypischeBaurateTyp.ANZAHL_WOHNEINHEITEN_GESAMT);
         } else if (ObjectUtils.isNotEmpty(geschossflaecheWohnen)) {
             idealtypischeBaurate = determineIdealtypischeBaurateForWertAndTyp(
-                geschossflaecheWohnen,
-                IdealtypischeBaurateTyp.GESCHOSSFLAECHE_WOHNEN_GESAMT
-            );
+                    geschossflaecheWohnen,
+                    IdealtypischeBaurateTyp.GESCHOSSFLAECHE_WOHNEN_GESAMT);
         } else {
-            final String errorMessage =
-                "Es konnten keine idealtypischen Bauraten für Wohneinheiten oder für Geschoßfläche Wohnen ermittelt werden.";
+            final String errorMessage = "Es konnten keine idealtypischen Bauraten für Wohneinheiten oder für Geschoßfläche Wohnen ermittelt werden.";
             final var exception = new EntityNotFoundException(errorMessage);
             log.error(errorMessage, exception);
             throw exception;
@@ -132,25 +132,25 @@ public class BaurateService {
      * @param wert
      * @param typ
      * @return die idealtypische Baurate für den gegebenen Wert und den Typ.
-     * @throws EntityNotFoundException falls für die gegebenen Parameter keine idealtypische Baurate ermittelt werden kann.
+     * @throws EntityNotFoundException falls für die gegebenen Parameter keine idealtypische Baurate
+     *             ermittelt werden kann.
      */
     protected IdealtypischeBaurate determineIdealtypischeBaurateForWertAndTyp(
-        final BigDecimal wert,
-        final IdealtypischeBaurateTyp typ
-    ) throws EntityNotFoundException {
+            final BigDecimal wert,
+            final IdealtypischeBaurateTyp typ) throws EntityNotFoundException {
         return idealtypischeBaurateRepository
-            .findByTypAndVonLessThanEqualAndBisExklusivGreaterThan(typ, wert)
-            .orElseThrow(() -> {
-                final StringBuilder errorMessage = new StringBuilder()
-                    .append("Für den Wert von ")
-                    .append(wert)
-                    .append(" des Typs ")
-                    .append(typ.getBezeichnung())
-                    .append(" konnte keine idealtypische Baurate ermittelt werden.");
-                final var exception = new EntityNotFoundException(errorMessage.toString());
-                log.error(errorMessage.toString(), exception);
-                return exception;
-            });
+                .findByTypAndVonLessThanEqualAndBisExklusivGreaterThan(typ, wert)
+                .orElseThrow(() -> {
+                    final StringBuilder errorMessage = new StringBuilder()
+                            .append("Für den Wert von ")
+                            .append(wert)
+                            .append(" des Typs ")
+                            .append(typ.getBezeichnung())
+                            .append(" konnte keine idealtypische Baurate ermittelt werden.");
+                    final var exception = new EntityNotFoundException(errorMessage.toString());
+                    log.error(errorMessage.toString(), exception);
+                    return exception;
+                });
     }
 
     /**
@@ -159,9 +159,8 @@ public class BaurateService {
      * @return den auf die nächste ganze Zahl gerundeten Wert der Rate
      */
     protected BigDecimal calculateRoundedDownRatenwertForGesamtwertAndRate(
-        final BigDecimal gesamtwert,
-        final BigDecimal rate
-    ) {
+            final BigDecimal gesamtwert,
+            final BigDecimal rate) {
         return gesamtwert.multiply(rate).setScale(0, RoundingMode.DOWN);
     }
 }

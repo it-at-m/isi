@@ -1,6 +1,5 @@
 package de.muenchen.isi.domain.model.common;
 
-import de.muenchen.isi.domain.model.filehandling.DokumentModel;
 import java.util.UUID;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

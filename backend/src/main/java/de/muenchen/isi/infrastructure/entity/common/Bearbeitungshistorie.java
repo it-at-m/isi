@@ -40,33 +40,36 @@ public class Bearbeitungshistorie {
     private LocalDateTime zeitpunkt;
 
     @Embedded
-    @AttributeOverrides({
-        @AttributeOverride(name = "name", column = @Column(name = "bearbeitende_person_name")),
-        @AttributeOverride(name = "email", column = @Column(name = "bearbeitende_person_email")),
-        @AttributeOverride(
-            name = "organisationseinheit",
-            column = @Column(name = "bearbeitende_person_organisationseinheit")
-        ),
-    })
+    @AttributeOverrides(
+        {
+                @AttributeOverride(name = "name", column = @Column(name = "bearbeitende_person_name")),
+                @AttributeOverride(name = "email", column = @Column(name = "bearbeitende_person_email")),
+                @AttributeOverride(
+                        name = "organisationseinheit",
+                        column = @Column(name = "bearbeitende_person_organisationseinheit")
+                ),
+        }
+    )
     private BearbeitendePerson bearbeitendePerson;
 
     /**
      * Ermittelt die Emailadressen aller Personen aus der Bearbeitungshistorie in Kleinbuchstaben.
      * <p>
-     * Der Platzhalter für Nutzer ohne Emailadresse identifiziert keine Person und wird deshalb nicht berücksichtigt.
+     * Der Platzhalter für Nutzer ohne Emailadresse identifiziert keine Person und wird deshalb nicht
+     * berücksichtigt.
      *
      * @param bearbeitungshistorie zur Ermittlung der Emailadressen.
      * @return die Emailadressen ohne Duplikate.
      */
     public static Set<String> getEmails(final List<Bearbeitungshistorie> bearbeitungshistorie) {
         return CollectionUtils.emptyIfNull(bearbeitungshistorie)
-            .stream()
-            .map(Bearbeitungshistorie::getBearbeitendePerson)
-            .filter(Objects::nonNull)
-            .map(BearbeitendePerson::getEmail)
-            .filter(StringUtils::isNotBlank)
-            .map(email -> email.toLowerCase(Locale.ROOT))
-            .filter(email -> !AuthenticationUtils.UNAUTHENTICATED_USER.equals(email))
-            .collect(Collectors.toCollection(LinkedHashSet::new));
+                .stream()
+                .map(Bearbeitungshistorie::getBearbeitendePerson)
+                .filter(Objects::nonNull)
+                .map(BearbeitendePerson::getEmail)
+                .filter(StringUtils::isNotBlank)
+                .map(email -> email.toLowerCase(Locale.ROOT))
+                .filter(email -> !AuthenticationUtils.UNAUTHENTICATED_USER.equals(email))
+                .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 }

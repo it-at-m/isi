@@ -7,7 +7,6 @@ import de.muenchen.isi.api.dto.infrastruktureinrichtung.Infrastruktureinrichtung
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.KindergartenDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.KinderkrippeDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.MittelschuleDto;
-import de.muenchen.isi.api.dto.infrastruktureinrichtung.NachbarschaftstreffDto;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Einrichtungstraeger;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.StatusInfrastruktureinrichtung;
 import jakarta.validation.ConstraintValidator;
@@ -19,14 +18,14 @@ import org.springframework.stereotype.Component;
 @Component
 @NoArgsConstructor
 public class EinrichtungstraegerValidator
-    implements ConstraintValidator<EinrichtungstraegerValid, InfrastruktureinrichtungDto>
-{
+        implements ConstraintValidator<EinrichtungstraegerValid, InfrastruktureinrichtungDto> {
 
     /**
      * Prüft, ob das Feld einrichtungstraeger nicht null ist.
-     * null ist jedoch erlaubt, wenn {@link InfrastruktureinrichtungDto#getStatus()} nicht {@link StatusInfrastruktureinrichtung#BESTAND} ist.
+     * null ist jedoch erlaubt, wenn {@link InfrastruktureinrichtungDto#getStatus()} nicht
+     * {@link StatusInfrastruktureinrichtung#BESTAND} ist.
      *
-     * @param value   {@link InfrastruktureinrichtungDto} zum Validieren.
+     * @param value {@link InfrastruktureinrichtungDto} zum Validieren.
      * @param context in welchem die Validierung stattfindet.
      * @return true, falls das Fertigstellungsjahr einen gültigen Wert hat, andernfalls false.
      */
@@ -38,33 +37,33 @@ public class EinrichtungstraegerValidator
     private boolean einrichtungstraegerValid(final InfrastruktureinrichtungDto value) {
         if (isStatusBestand(value)) {
             switch (value) {
-                case GrundschuleDto dto4 -> {
-                    var einrichtungstraeger = dto4.getSchule().getEinrichtungstraeger();
-                    return this.isValidEinrichtungstraegerSchule(einrichtungstraeger);
-                }
-                case MittelschuleDto dto3 -> {
-                    var einrichtungstraeger = dto3.getSchule().getEinrichtungstraeger();
-                    return this.isValidEinrichtungstraegerSchule(einrichtungstraeger);
-                }
-                case GsNachmittagBetreuungDto dto2 -> {
-                    var einrichtungstraeger = dto2.getEinrichtungstraeger();
-                    return this.isValidEinrichtungstraeger(einrichtungstraeger);
-                }
-                case HausFuerKinderDto dto1 -> {
-                    var einrichtungstraeger = dto1.getEinrichtungstraeger();
-                    return this.isValidEinrichtungstraeger(einrichtungstraeger);
-                }
-                case KindergartenDto dto -> {
-                    var einrichtungstraeger = dto.getEinrichtungstraeger();
-                    return this.isValidEinrichtungstraeger(einrichtungstraeger);
-                }
-                case KinderkrippeDto dto -> {
-                    var einrichtungstraeger = dto.getEinrichtungstraeger();
-                    return this.isValidEinrichtungstraeger(einrichtungstraeger);
-                }
-                default -> {
-                    return true;
-                }
+            case GrundschuleDto dto4 -> {
+                var einrichtungstraeger = dto4.getSchule().getEinrichtungstraeger();
+                return this.isValidEinrichtungstraegerSchule(einrichtungstraeger);
+            }
+            case MittelschuleDto dto3 -> {
+                var einrichtungstraeger = dto3.getSchule().getEinrichtungstraeger();
+                return this.isValidEinrichtungstraegerSchule(einrichtungstraeger);
+            }
+            case GsNachmittagBetreuungDto dto2 -> {
+                var einrichtungstraeger = dto2.getEinrichtungstraeger();
+                return this.isValidEinrichtungstraeger(einrichtungstraeger);
+            }
+            case HausFuerKinderDto dto1 -> {
+                var einrichtungstraeger = dto1.getEinrichtungstraeger();
+                return this.isValidEinrichtungstraeger(einrichtungstraeger);
+            }
+            case KindergartenDto dto -> {
+                var einrichtungstraeger = dto.getEinrichtungstraeger();
+                return this.isValidEinrichtungstraeger(einrichtungstraeger);
+            }
+            case KinderkrippeDto dto -> {
+                var einrichtungstraeger = dto.getEinrichtungstraeger();
+                return this.isValidEinrichtungstraeger(einrichtungstraeger);
+            }
+            default -> {
+                return true;
+            }
             }
         } else {
             return true;
@@ -72,10 +71,12 @@ public class EinrichtungstraegerValidator
     }
 
     /**
-     * Überprüft, ob ein {@link InfrastruktureinrichtungDto} nicht den Status {@link StatusInfrastruktureinrichtung#BESTAND} hat.
+     * Überprüft, ob ein {@link InfrastruktureinrichtungDto} nicht den Status
+     * {@link StatusInfrastruktureinrichtung#BESTAND} hat.
      *
      * @param value Die zu überprüfende {@link InfrastruktureinrichtungDto}.
-     * @return True, wenn der Status nicht {@link StatusInfrastruktureinrichtung#BESTAND} ist, ansonsten false.
+     * @return True, wenn der Status nicht {@link StatusInfrastruktureinrichtung#BESTAND} ist, ansonsten
+     *         false.
      */
     public boolean isStatusBestand(final InfrastruktureinrichtungDto value) {
         return value.getStatus() == StatusInfrastruktureinrichtung.BESTAND;
@@ -89,10 +90,8 @@ public class EinrichtungstraegerValidator
      * @return True, wenn der Einrichtungsträger gültig ist, ansonsten false.
      */
     public boolean isValidEinrichtungstraegerSchule(final Einrichtungstraeger einrichtungstraeger) {
-        return (
-            ObjectUtils.isNotEmpty(einrichtungstraeger) &&
-            Einrichtungstraeger.getEinrichtungstraegerSchulen().contains(einrichtungstraeger)
-        );
+        return (ObjectUtils.isNotEmpty(einrichtungstraeger) &&
+                Einrichtungstraeger.getEinrichtungstraegerSchulen().contains(einrichtungstraeger));
     }
 
     /**
@@ -103,9 +102,7 @@ public class EinrichtungstraegerValidator
      * @return True, wenn der Einrichtungsträger gültig ist, ansonsten false.
      */
     public boolean isValidEinrichtungstraeger(final Einrichtungstraeger einrichtungstraeger) {
-        return (
-            ObjectUtils.isNotEmpty(einrichtungstraeger) &&
-            Einrichtungstraeger.getEinrichtungstraeger().contains(einrichtungstraeger)
-        );
+        return (ObjectUtils.isNotEmpty(einrichtungstraeger) &&
+                Einrichtungstraeger.getEinrichtungstraeger().contains(einrichtungstraeger));
     }
 }

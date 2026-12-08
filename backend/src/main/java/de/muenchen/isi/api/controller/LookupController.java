@@ -29,9 +29,9 @@ public class LookupController {
     @GetMapping("lookup-lists")
     @Operation(summary = "Gibt die Lookuplisten zurück.")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK -> Lookuplisten wurden erfolgreich zurückgegeben."),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK -> Lookuplisten wurden erfolgreich zurückgegeben."),
+            }
     )
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_LOOKUP_LIST.name())")
     public ResponseEntity<LookupListsDto> getLookupLists() {

@@ -11,14 +11,14 @@ import org.springframework.stereotype.Component;
 @Component
 @NoArgsConstructor
 public class FertigstellungsjahrValidator
-    implements ConstraintValidator<FertigstellungsjahrValid, InfrastruktureinrichtungDto>
-{
+        implements ConstraintValidator<FertigstellungsjahrValid, InfrastruktureinrichtungDto> {
 
     /**
      * Prüft, ob das Feld {@link InfrastruktureinrichtungDto#getFertigstellungsjahr()} nicht null ist.
-     * null ist jedoch erlaubt, wenn {@link InfrastruktureinrichtungDto#getStatus()} gleich {@link StatusInfrastruktureinrichtung#BESTAND} ist.
+     * null ist jedoch erlaubt, wenn {@link InfrastruktureinrichtungDto#getStatus()} gleich
+     * {@link StatusInfrastruktureinrichtung#BESTAND} ist.
      *
-     * @param value   {@link InfrastruktureinrichtungDto} zum Validieren.
+     * @param value {@link InfrastruktureinrichtungDto} zum Validieren.
      * @param context in welchem die Validierung stattfindet.
      * @return true, falls das Fertigstellungsjahr einen gültigen Wert hat, andernfalls false.
      */

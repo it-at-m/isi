@@ -62,44 +62,37 @@ public class VersorgungsquoteGruppenstaerkeRepositoryTest {
         bildungseinrichtung3.setGueltigAb(LocalDate.parse("2010-01-01"));
 
         this.versorgungsquoteGruppenstaerkeRepository.saveAll(
-            List.of(bildungseinrichtung1, bildungseinrichtung2, bildungseinrichtung3)
-        );
+                List.of(bildungseinrichtung1, bildungseinrichtung2, bildungseinrichtung3));
 
-        Optional<VersorgungsquoteGruppenstaerke> result1 =
-            this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                bildungseinrichtung1.getInfrastruktureinrichtungTyp(),
-                LocalDate.parse("2003-05-05")
-            );
+        Optional<VersorgungsquoteGruppenstaerke> result1 = this.versorgungsquoteGruppenstaerkeRepository
+                .findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        bildungseinrichtung1.getInfrastruktureinrichtungTyp(),
+                        LocalDate.parse("2003-05-05"));
 
-        Optional<VersorgungsquoteGruppenstaerke> result2 =
-            this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                bildungseinrichtung2.getInfrastruktureinrichtungTyp(),
-                LocalDate.parse("2005-06-10")
-            );
+        Optional<VersorgungsquoteGruppenstaerke> result2 = this.versorgungsquoteGruppenstaerkeRepository
+                .findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        bildungseinrichtung2.getInfrastruktureinrichtungTyp(),
+                        LocalDate.parse("2005-06-10"));
 
-        Optional<VersorgungsquoteGruppenstaerke> result3 =
-            this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                bildungseinrichtung2.getInfrastruktureinrichtungTyp(),
-                LocalDate.parse("2007-10-15")
-            );
+        Optional<VersorgungsquoteGruppenstaerke> result3 = this.versorgungsquoteGruppenstaerkeRepository
+                .findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        bildungseinrichtung2.getInfrastruktureinrichtungTyp(),
+                        LocalDate.parse("2007-10-15"));
 
-        Optional<VersorgungsquoteGruppenstaerke> result4 =
-            this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                bildungseinrichtung3.getInfrastruktureinrichtungTyp(),
-                LocalDate.parse("2011-06-14")
-            );
+        Optional<VersorgungsquoteGruppenstaerke> result4 = this.versorgungsquoteGruppenstaerkeRepository
+                .findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        bildungseinrichtung3.getInfrastruktureinrichtungTyp(),
+                        LocalDate.parse("2011-06-14"));
 
-        Optional<VersorgungsquoteGruppenstaerke> result5 =
-            this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                bildungseinrichtung1.getInfrastruktureinrichtungTyp(),
-                LocalDate.parse("2005-06-10")
-            );
+        Optional<VersorgungsquoteGruppenstaerke> result5 = this.versorgungsquoteGruppenstaerkeRepository
+                .findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        bildungseinrichtung1.getInfrastruktureinrichtungTyp(),
+                        LocalDate.parse("2005-06-10"));
 
-        Optional<VersorgungsquoteGruppenstaerke> result6 =
-            this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                bildungseinrichtung2.getInfrastruktureinrichtungTyp(),
-                LocalDate.parse("2005-06-11")
-            );
+        Optional<VersorgungsquoteGruppenstaerke> result6 = this.versorgungsquoteGruppenstaerkeRepository
+                .findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        bildungseinrichtung2.getInfrastruktureinrichtungTyp(),
+                        LocalDate.parse("2005-06-11"));
 
         assertThat(result1.get(), is(bildungseinrichtung1));
         assertThat(result2.get(), is(bildungseinrichtung2));
@@ -127,17 +120,15 @@ public class VersorgungsquoteGruppenstaerkeRepositoryTest {
 
         this.versorgungsquoteGruppenstaerkeRepository.saveAll(List.of(bildungseinrichtung1, bildungseinrichtung2));
 
-        Optional<VersorgungsquoteGruppenstaerke> result1 =
-            this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                bildungseinrichtung1.getInfrastruktureinrichtungTyp(),
-                LocalDate.parse("1999-06-14")
-            );
+        Optional<VersorgungsquoteGruppenstaerke> result1 = this.versorgungsquoteGruppenstaerkeRepository
+                .findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        bildungseinrichtung1.getInfrastruktureinrichtungTyp(),
+                        LocalDate.parse("1999-06-14"));
 
-        Optional<VersorgungsquoteGruppenstaerke> result2 =
-            this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                bildungseinrichtung2.getInfrastruktureinrichtungTyp(),
-                LocalDate.parse("2005-05-04")
-            );
+        Optional<VersorgungsquoteGruppenstaerke> result2 = this.versorgungsquoteGruppenstaerkeRepository
+                .findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        bildungseinrichtung2.getInfrastruktureinrichtungTyp(),
+                        LocalDate.parse("2005-05-04"));
 
         Assertions.assertThrows(NoSuchElementException.class, () -> result1.get());
         Assertions.assertThrows(NoSuchElementException.class, () -> result2.get());
@@ -146,92 +137,65 @@ public class VersorgungsquoteGruppenstaerkeRepositoryTest {
     @Test
     void percentValicationCheckTest() {
         VersorgungsquoteGruppenstaerke value0 = createBildungseinrichtung(
-            new BigDecimal("0.500"),
-            LocalDate.parse("2000-01-01")
-        );
+                new BigDecimal("0.500"),
+                LocalDate.parse("2000-01-01"));
         Assertions.assertDoesNotThrow(() -> this.versorgungsquoteGruppenstaerkeRepository.save(value0));
         VersorgungsquoteGruppenstaerke value1 = createBildungseinrichtung(
-            new BigDecimal("0"),
-            LocalDate.parse("2001-01-01")
-        );
+                new BigDecimal("0"),
+                LocalDate.parse("2001-01-01"));
         Assertions.assertDoesNotThrow(() -> this.versorgungsquoteGruppenstaerkeRepository.save(value1));
         VersorgungsquoteGruppenstaerke value2 = createBildungseinrichtung(
-            new BigDecimal("0.0"),
-            LocalDate.parse("2002-01-01")
-        );
+                new BigDecimal("0.0"),
+                LocalDate.parse("2002-01-01"));
         Assertions.assertDoesNotThrow(() -> this.versorgungsquoteGruppenstaerkeRepository.save(value2));
         VersorgungsquoteGruppenstaerke value3 = createBildungseinrichtung(
-            new BigDecimal("0.00"),
-            LocalDate.parse("2003-01-01")
-        );
+                new BigDecimal("0.00"),
+                LocalDate.parse("2003-01-01"));
         Assertions.assertDoesNotThrow(() -> this.versorgungsquoteGruppenstaerkeRepository.save(value3));
         VersorgungsquoteGruppenstaerke value4 = createBildungseinrichtung(
-            new BigDecimal("0.000"),
-            LocalDate.parse("2004-01-01")
-        );
+                new BigDecimal("0.000"),
+                LocalDate.parse("2004-01-01"));
         Assertions.assertDoesNotThrow(() -> this.versorgungsquoteGruppenstaerkeRepository.save(value4));
         VersorgungsquoteGruppenstaerke value5 = createBildungseinrichtung(
-            new BigDecimal("1"),
-            LocalDate.parse("2005-01-01")
-        );
+                new BigDecimal("1"),
+                LocalDate.parse("2005-01-01"));
         Assertions.assertDoesNotThrow(() -> this.versorgungsquoteGruppenstaerkeRepository.save(value5));
         VersorgungsquoteGruppenstaerke value6 = createBildungseinrichtung(
-            new BigDecimal("1.0"),
-            LocalDate.parse("2006-01-01")
-        );
+                new BigDecimal("1.0"),
+                LocalDate.parse("2006-01-01"));
         Assertions.assertDoesNotThrow(() -> this.versorgungsquoteGruppenstaerkeRepository.save(value6));
         VersorgungsquoteGruppenstaerke value7 = createBildungseinrichtung(
-            new BigDecimal("1.00"),
-            LocalDate.parse("2007-01-01")
-        );
+                new BigDecimal("1.00"),
+                LocalDate.parse("2007-01-01"));
         Assertions.assertDoesNotThrow(() -> this.versorgungsquoteGruppenstaerkeRepository.save(value7));
         VersorgungsquoteGruppenstaerke value8 = createBildungseinrichtung(
-            new BigDecimal("1.000"),
-            LocalDate.parse("2008-01-01")
-        );
+                new BigDecimal("1.000"),
+                LocalDate.parse("2008-01-01"));
         Assertions.assertDoesNotThrow(() -> this.versorgungsquoteGruppenstaerkeRepository.save(value8));
         VersorgungsquoteGruppenstaerke value9 = createBildungseinrichtung(
-            new BigDecimal("1.01"),
-            LocalDate.parse("2009-01-01")
-        );
-        Assertions.assertThrows(DataIntegrityViolationException.class, () ->
-            this.versorgungsquoteGruppenstaerkeRepository.save(value9)
-        );
+                new BigDecimal("1.01"),
+                LocalDate.parse("2009-01-01"));
+        Assertions.assertThrows(DataIntegrityViolationException.class, () -> this.versorgungsquoteGruppenstaerkeRepository.save(value9));
         VersorgungsquoteGruppenstaerke value10 = createBildungseinrichtung(
-            new BigDecimal("1.1"),
-            LocalDate.parse("2010-01-01")
-        );
-        Assertions.assertThrows(DataIntegrityViolationException.class, () ->
-            this.versorgungsquoteGruppenstaerkeRepository.save(value10)
-        );
+                new BigDecimal("1.1"),
+                LocalDate.parse("2010-01-01"));
+        Assertions.assertThrows(DataIntegrityViolationException.class, () -> this.versorgungsquoteGruppenstaerkeRepository.save(value10));
         VersorgungsquoteGruppenstaerke value11 = createBildungseinrichtung(
-            new BigDecimal("1.001"),
-            LocalDate.parse("2011-01-01")
-        );
-        Assertions.assertThrows(DataIntegrityViolationException.class, () ->
-            this.versorgungsquoteGruppenstaerkeRepository.save(value11)
-        );
+                new BigDecimal("1.001"),
+                LocalDate.parse("2011-01-01"));
+        Assertions.assertThrows(DataIntegrityViolationException.class, () -> this.versorgungsquoteGruppenstaerkeRepository.save(value11));
         VersorgungsquoteGruppenstaerke value12 = createBildungseinrichtung(
-            new BigDecimal("-0.001"),
-            LocalDate.parse("2012-01-01")
-        );
-        Assertions.assertThrows(DataIntegrityViolationException.class, () ->
-            this.versorgungsquoteGruppenstaerkeRepository.save(value12)
-        );
+                new BigDecimal("-0.001"),
+                LocalDate.parse("2012-01-01"));
+        Assertions.assertThrows(DataIntegrityViolationException.class, () -> this.versorgungsquoteGruppenstaerkeRepository.save(value12));
         VersorgungsquoteGruppenstaerke value13 = createBildungseinrichtung(
-            new BigDecimal("-0.01"),
-            LocalDate.parse("2013-01-01")
-        );
-        Assertions.assertThrows(DataIntegrityViolationException.class, () ->
-            this.versorgungsquoteGruppenstaerkeRepository.save(value13)
-        );
+                new BigDecimal("-0.01"),
+                LocalDate.parse("2013-01-01"));
+        Assertions.assertThrows(DataIntegrityViolationException.class, () -> this.versorgungsquoteGruppenstaerkeRepository.save(value13));
         VersorgungsquoteGruppenstaerke value14 = createBildungseinrichtung(
-            new BigDecimal("-0.1"),
-            LocalDate.parse("2014-01-01")
-        );
-        Assertions.assertThrows(DataIntegrityViolationException.class, () ->
-            this.versorgungsquoteGruppenstaerkeRepository.save(value14)
-        );
+                new BigDecimal("-0.1"),
+                LocalDate.parse("2014-01-01"));
+        Assertions.assertThrows(DataIntegrityViolationException.class, () -> this.versorgungsquoteGruppenstaerkeRepository.save(value14));
     }
 
     private VersorgungsquoteGruppenstaerke createBildungseinrichtung(BigDecimal value, LocalDate gueltigAb) {

@@ -14,11 +14,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class BaugenehmigungsverfahrenEinplanungBedarfeDto extends AbfrageEinplanungBedarfeDto {
 
-    @NotEmpty
-    @Size(min = 1, max = 5)
-    private List<@NotNull @Valid AbfragevarianteBaugenehmigungsverfahrenEinplanungBedarfeDto> abfragevariantenBaugenehmigungsverfahren;
+    @NotEmpty @Size(min = 1, max = 5) private List<@NotNull @Valid AbfragevarianteBaugenehmigungsverfahrenEinplanungBedarfeDto> abfragevariantenBaugenehmigungsverfahren;
 
-    @NotNull
-    @Size(min = 0, max = 5)
-    private List<@NotNull @Valid AbfragevarianteBaugenehmigungsverfahrenEinplanungBedarfeDto> abfragevariantenSachbearbeitungBaugenehmigungsverfahren;
+    @NotNull @Size(min = 0, max = 5) private List<@NotNull @Valid AbfragevarianteBaugenehmigungsverfahrenEinplanungBedarfeDto> abfragevariantenSachbearbeitungBaugenehmigungsverfahren;
 }

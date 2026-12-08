@@ -11,11 +11,9 @@ import lombok.Data;
 @Data
 public class SchuleDto {
 
-    @NotNull
-    private Integer anzahlKlassen;
+    @NotNull private Integer anzahlKlassen;
 
-    @NotNull
-    private Integer anzahlPlaetze;
+    @NotNull private Integer anzahlPlaetze;
 
     private Einrichtungstraeger einrichtungstraeger;
 }

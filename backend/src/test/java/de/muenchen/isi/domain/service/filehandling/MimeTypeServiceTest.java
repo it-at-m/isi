@@ -43,12 +43,11 @@ class MimeTypeServiceTest {
 
     @Test
     void extractMediaTypeInformationForAllowedMediaType()
-        throws S3Exception, FileHandlingFailedException, MimeTypeExtractionFailedException, MimeTypeNotAllowedException {
+            throws S3Exception, FileHandlingFailedException, MimeTypeExtractionFailedException, MimeTypeNotAllowedException {
         InputStream file = this.getClass().getClassLoader().getResourceAsStream("pdf_for_test.pdf");
 
         Mockito.when(
-            this.s3OutPort.getFileContent(new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"))
-        ).thenReturn(file);
+                this.s3OutPort.getFileContent(new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"))).thenReturn(file);
 
         var filePathModel = new FilepathModel();
         filePathModel.setPathToFile("pathToFile/pdf_for_test.pdf");
@@ -66,8 +65,7 @@ class MimeTypeServiceTest {
 
         file = this.getClass().getClassLoader().getResourceAsStream("svg_for_test.svg");
         Mockito.when(
-            this.s3OutPort.getFileContent(new FileReference(BUCKET, "pathToFile/svg_for_test.svg"))
-        ).thenReturn(file);
+                this.s3OutPort.getFileContent(new FileReference(BUCKET, "pathToFile/svg_for_test.svg"))).thenReturn(file);
 
         filePathModel = new FilepathModel();
         filePathModel.setPathToFile("pathToFile/svg_for_test.svg");
@@ -77,21 +75,19 @@ class MimeTypeServiceTest {
             Assertions.fail();
         } catch (final MimeTypeNotAllowedException exception) {
             assertThat(
-                "Das Hochladen der Datei svg_for_test.svg des Typs SVG ist nicht erlaubt.",
-                is(exception.getMessage())
-            );
+                    "Das Hochladen der Datei svg_for_test.svg des Typs SVG ist nicht erlaubt.",
+                    is(exception.getMessage()));
         }
         Mockito.verify(this.s3OutPort, Mockito.times(1)).deleteFile(Mockito.any(FileReference.class));
     }
 
     @Test
     void extractMediaTypeInformation()
-        throws S3Exception, FileHandlingFailedException, MimeTypeExtractionFailedException {
+            throws S3Exception, FileHandlingFailedException, MimeTypeExtractionFailedException {
         final InputStream file = this.getClass().getClassLoader().getResourceAsStream("pdf_for_test.pdf");
 
         Mockito.when(
-            this.s3OutPort.getFileContent(new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"))
-        ).thenReturn(file);
+                this.s3OutPort.getFileContent(new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"))).thenReturn(file);
 
         final var filePathModel = new FilepathModel();
         filePathModel.setPathToFile("pathToFile/pdf_for_test.pdf");
@@ -106,8 +102,7 @@ class MimeTypeServiceTest {
         assertThat(result, is(expected));
 
         Mockito.verify(this.s3OutPort, Mockito.times(1)).getFileContent(
-            new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf")
-        );
+                new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"));
 
         // Prüfung ob InputStream geschlossen.
         try {
@@ -124,14 +119,10 @@ class MimeTypeServiceTest {
         filePathModel.setPathToFile("pathToFile/pdf_for_test.pdf");
 
         Mockito.when(this.s3OutPort.getFileContent(new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"))).thenThrow(
-            new S3Exception("outermessage", new Exception("innermessage"))
-        );
-        Assertions.assertThrows(FileHandlingFailedException.class, () ->
-            this.mimeTypeService.extractMediaTypeInformation(filePathModel)
-        );
+                new S3Exception("outermessage", new Exception("innermessage")));
+        Assertions.assertThrows(FileHandlingFailedException.class, () -> this.mimeTypeService.extractMediaTypeInformation(filePathModel));
         Mockito.verify(this.s3OutPort, Mockito.times(1)).getFileContent(
-            new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf")
-        );
+                new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"));
         Mockito.reset(this.s3OutPort);
     }
 
@@ -139,8 +130,7 @@ class MimeTypeServiceTest {
     void getInputStream() throws S3Exception, FileHandlingFailedException, IOException {
         final InputStream file = this.getClass().getClassLoader().getResourceAsStream("pdf_for_test.pdf");
         Mockito.when(
-            this.s3OutPort.getFileContent(new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"))
-        ).thenReturn(file);
+                this.s3OutPort.getFileContent(new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"))).thenReturn(file);
 
         final var filePathModel = new FilepathModel();
         filePathModel.setPathToFile("pathToFile/pdf_for_test.pdf");
@@ -149,8 +139,7 @@ class MimeTypeServiceTest {
         assertThat(file, is(file));
 
         Mockito.verify(this.s3OutPort, Mockito.times(1)).getFileContent(
-            new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf")
-        );
+                new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"));
 
         file.close();
     }
@@ -161,14 +150,10 @@ class MimeTypeServiceTest {
         filePathModel.setPathToFile("pathToFile/pdf_for_test.pdf");
 
         Mockito.when(this.s3OutPort.getFileContent(new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"))).thenThrow(
-            new S3Exception("outermessage", new Exception("innermessage"))
-        );
-        Assertions.assertThrows(FileHandlingFailedException.class, () ->
-            this.mimeTypeService.getInputStream(filePathModel)
-        );
+                new S3Exception("outermessage", new Exception("innermessage")));
+        Assertions.assertThrows(FileHandlingFailedException.class, () -> this.mimeTypeService.getInputStream(filePathModel));
         Mockito.verify(this.s3OutPort, Mockito.times(1)).getFileContent(
-            new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf")
-        );
+                new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"));
         Mockito.reset(this.s3OutPort);
     }
 
@@ -179,8 +164,7 @@ class MimeTypeServiceTest {
         this.mimeTypeService.deleteFile(filePathModel);
 
         Mockito.verify(this.s3OutPort, Mockito.times(1)).deleteFile(
-            new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf")
-        );
+                new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"));
     }
 
     @Test
@@ -189,14 +173,11 @@ class MimeTypeServiceTest {
         filePathModel.setPathToFile("pathToFile/pdf_for_test.pdf");
 
         Mockito.doThrow(new S3Exception("outermessage", new Exception("innermessage")))
-            .when(this.s3OutPort)
-            .deleteFile(new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"));
-        Assertions.assertThrows(FileHandlingFailedException.class, () ->
-            this.mimeTypeService.deleteFile(filePathModel)
-        );
+                .when(this.s3OutPort)
+                .deleteFile(new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"));
+        Assertions.assertThrows(FileHandlingFailedException.class, () -> this.mimeTypeService.deleteFile(filePathModel));
         Mockito.verify(this.s3OutPort, Mockito.times(1)).deleteFile(
-            new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf")
-        );
+                new FileReference(BUCKET, "pathToFile/pdf_for_test.pdf"));
         Mockito.reset(this.s3OutPort);
     }
 
@@ -236,24 +217,21 @@ class MimeTypeServiceTest {
         var mimeTypeInformationModel = new MimeTypeInformationModel();
         mimeTypeInformationModel.setAcronym("Acronym");
         String result = this.mimeTypeService.getAcronymOrDescriptionWhenAcronymEmptyOrTypeWhenDescriptionEmpty(
-            mimeTypeInformationModel
-        );
+                mimeTypeInformationModel);
         assertThat(result, is("Acronym"));
 
         mimeTypeInformationModel = new MimeTypeInformationModel();
         mimeTypeInformationModel.setAcronym("");
         mimeTypeInformationModel.setDescription("Description");
         result = this.mimeTypeService.getAcronymOrDescriptionWhenAcronymEmptyOrTypeWhenDescriptionEmpty(
-            mimeTypeInformationModel
-        );
+                mimeTypeInformationModel);
         assertThat(result, is("Description"));
 
         mimeTypeInformationModel = new MimeTypeInformationModel();
         mimeTypeInformationModel.setAcronym(null);
         mimeTypeInformationModel.setDescription("Description");
         result = this.mimeTypeService.getAcronymOrDescriptionWhenAcronymEmptyOrTypeWhenDescriptionEmpty(
-            mimeTypeInformationModel
-        );
+                mimeTypeInformationModel);
         assertThat(result, is("Description"));
 
         mimeTypeInformationModel = new MimeTypeInformationModel();
@@ -261,8 +239,7 @@ class MimeTypeServiceTest {
         mimeTypeInformationModel.setDescription("");
         mimeTypeInformationModel.setType("Type");
         result = this.mimeTypeService.getAcronymOrDescriptionWhenAcronymEmptyOrTypeWhenDescriptionEmpty(
-            mimeTypeInformationModel
-        );
+                mimeTypeInformationModel);
         assertThat(result, is("Type"));
 
         mimeTypeInformationModel = new MimeTypeInformationModel();
@@ -270,8 +247,7 @@ class MimeTypeServiceTest {
         mimeTypeInformationModel.setDescription(null);
         mimeTypeInformationModel.setType("Type");
         result = this.mimeTypeService.getAcronymOrDescriptionWhenAcronymEmptyOrTypeWhenDescriptionEmpty(
-            mimeTypeInformationModel
-        );
+                mimeTypeInformationModel);
         assertThat(result, is("Type"));
 
         mimeTypeInformationModel = new MimeTypeInformationModel();
@@ -279,8 +255,7 @@ class MimeTypeServiceTest {
         mimeTypeInformationModel.setDescription("");
         mimeTypeInformationModel.setType("Type");
         result = this.mimeTypeService.getAcronymOrDescriptionWhenAcronymEmptyOrTypeWhenDescriptionEmpty(
-            mimeTypeInformationModel
-        );
+                mimeTypeInformationModel);
         assertThat(result, is("Type"));
 
         mimeTypeInformationModel = new MimeTypeInformationModel();
@@ -288,8 +263,7 @@ class MimeTypeServiceTest {
         mimeTypeInformationModel.setDescription(null);
         mimeTypeInformationModel.setType("Type");
         result = this.mimeTypeService.getAcronymOrDescriptionWhenAcronymEmptyOrTypeWhenDescriptionEmpty(
-            mimeTypeInformationModel
-        );
+                mimeTypeInformationModel);
         assertThat(result, is("Type"));
     }
 }

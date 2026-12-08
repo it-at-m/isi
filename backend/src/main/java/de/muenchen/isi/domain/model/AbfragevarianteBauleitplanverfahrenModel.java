@@ -22,9 +22,8 @@ import lombok.ToString;
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 public class AbfragevarianteBauleitplanverfahrenModel
-    extends AbfragevarianteModel
-    implements WithBauratendateiInputModel
-{
+        extends AbfragevarianteModel
+        implements WithBauratendateiInputModel {
 
     private LocalDate satzungsbeschluss;
 

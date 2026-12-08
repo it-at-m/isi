@@ -11,9 +11,11 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 /**
- * Diese Klasse führt nach dem Boot des Backends bei korrekt gesetzter Property "spring.jpa.properties.hibernate.search.reindex-database" eine Reindizierung der Datenbank durch.
+ * Diese Klasse führt nach dem Boot des Backends bei korrekt gesetzter Property
+ * "spring.jpa.properties.hibernate.search.reindex-database" eine Reindizierung der Datenbank durch.
  *
- * Eine Reindizierung der in der Datenbank gespeicherten Entitäten ist z.B. dann erforderlich, falls eine Datenmodell- oder Indexänderung vorgenommen wurde.
+ * Eine Reindizierung der in der Datenbank gespeicherten Entitäten ist z.B. dann erforderlich, falls
+ * eine Datenmodell- oder Indexänderung vorgenommen wurde.
  */
 @Component
 @Data
@@ -29,17 +31,19 @@ public class DatabaseReindexer implements CommandLineRunner {
     /**
      * Ctor.
      *
-     * @param reindexDatabase als Property zum Triggern der Neuindexierung des Suchindex für alle indizierten Entitäten.
-     *                        Der Wert "true" führt die Neuindexierung des Suchindex nach dem Hochfahren des Backends durch.
-     *                        Der Wert "false" verhindert eine Neuindexierung des Suchindex nach dem Hochfahren des Backends.
+     * @param reindexDatabase als Property zum Triggern der Neuindexierung des Suchindex für alle
+     *            indizierten Entitäten.
+     *            Der Wert "true" führt die Neuindexierung des Suchindex nach dem Hochfahren des
+     *            Backends durch.
+     *            Der Wert "false" verhindert eine Neuindexierung des Suchindex nach dem Hochfahren des
+     *            Backends.
      * @param entityManager zur Neuindexierung des Suchindex.
      * @param searchPreparationService zur Ermittlung der zu indizierenden Entitätklassen.
      */
     public DatabaseReindexer(
-        @Value("${spring.jpa.properties.hibernate.search.reindex-database:false}") final boolean reindexDatabase,
-        final EntityManager entityManager,
-        final SearchPreparationService searchPreparationService
-    ) {
+            @Value("${spring.jpa.properties.hibernate.search.reindex-database:false}") final boolean reindexDatabase,
+            final EntityManager entityManager,
+            final SearchPreparationService searchPreparationService) {
         this.reindexDatabase = reindexDatabase;
         this.entityManager = entityManager;
         this.searchPreparationService = searchPreparationService;
@@ -52,9 +56,9 @@ public class DatabaseReindexer implements CommandLineRunner {
             final var searchQueryModel = getSearchQueryModelForAllEntities();
             final var searchableEntities = searchPreparationService.getSearchableEntities(searchQueryModel);
             Search.mapping(entityManager.getEntityManagerFactory())
-                .scope(searchableEntities)
-                .massIndexer()
-                .startAndWait();
+                    .scope(searchableEntities)
+                    .massIndexer()
+                    .startAndWait();
             log.info("Neuindexierung des Suchindex für die Datenbank abgeschlossen.");
         }
     }

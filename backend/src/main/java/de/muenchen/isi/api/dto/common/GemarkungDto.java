@@ -13,10 +13,7 @@ public class GemarkungDto {
 
     private String name;
 
-    @NotNull
-    private Set<@Valid FlurstueckDto> flurstuecke;
+    @NotNull private Set<@Valid FlurstueckDto> flurstuecke;
 
-    @Valid
-    @NotNull
-    private MultiPolygonGeometryDto multiPolygon;
+    @Valid @NotNull private MultiPolygonGeometryDto multiPolygon;
 }

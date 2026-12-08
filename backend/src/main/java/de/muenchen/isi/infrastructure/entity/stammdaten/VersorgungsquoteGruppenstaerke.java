@@ -17,10 +17,10 @@ import lombok.ToString;
 
 @Entity
 @Table(
-    uniqueConstraints = { @UniqueConstraint(columnNames = { "gueltigAb", "infrastruktureinrichtungTyp" }) },
-    indexes = {
-        @Index(name = "versorgungsqoute_gruppenstaerke", columnList = "gueltigAb, infrastruktureinrichtungTyp"),
-    }
+        uniqueConstraints = { @UniqueConstraint(columnNames = { "gueltigAb", "infrastruktureinrichtungTyp" }) },
+        indexes = {
+                @Index(name = "versorgungsqoute_gruppenstaerke", columnList = "gueltigAb, infrastruktureinrichtungTyp"),
+        }
 )
 @Data
 @ToString(callSuper = true)
@@ -35,12 +35,12 @@ public class VersorgungsquoteGruppenstaerke extends BaseEntity {
     private InfrastruktureinrichtungTyp infrastruktureinrichtungTyp;
 
     @Column(
-        columnDefinition = "numeric(4,3) not null check (versorgungsquote_planungsursaechlich >= 0 AND versorgungsquote_planungsursaechlich <= 1)"
+            columnDefinition = "numeric(4,3) not null check (versorgungsquote_planungsursaechlich >= 0 AND versorgungsquote_planungsursaechlich <= 1)"
     )
     private BigDecimal versorgungsquotePlanungsursaechlich;
 
     @Column(
-        columnDefinition = "numeric(4,3) not null check (versorgungsquote_sobon_ursaechlich >= 0 AND versorgungsquote_sobon_ursaechlich <= 1)"
+            columnDefinition = "numeric(4,3) not null check (versorgungsquote_sobon_ursaechlich >= 0 AND versorgungsquote_sobon_ursaechlich <= 1)"
     )
     private BigDecimal versorgungsquoteSobonUrsaechlich;
 

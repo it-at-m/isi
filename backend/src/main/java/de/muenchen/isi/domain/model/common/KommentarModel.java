@@ -1,7 +1,6 @@
 package de.muenchen.isi.domain.model.common;
 
 import de.muenchen.isi.domain.model.BaseEntityModel;
-import de.muenchen.isi.domain.model.common.BearbeitendePersonModel;
 import de.muenchen.isi.domain.model.filehandling.DokumentModel;
 import java.time.LocalDate;
 import java.util.List;

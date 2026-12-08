@@ -21,9 +21,8 @@ import lombok.ToString;
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 public class AbfragevarianteBaugenehmigungsverfahrenModel
-    extends AbfragevarianteModel
-    implements WithBauratendateiInputModel
-{
+        extends AbfragevarianteModel
+        implements WithBauratendateiInputModel {
 
     private List<WesentlicheRechtsgrundlage> wesentlicheRechtsgrundlage;
 

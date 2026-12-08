@@ -48,15 +48,15 @@ public class CacheControlConfiguration {
          * Same contract as for {@code super.doFilter}, but guaranteed to be
          * just invoked once per request within a single request thread.
          * See {@link OncePerRequestFilter#shouldNotFilterAsyncDispatch()} for details.
-         * <p>Provides HttpServletRequest and HttpServletResponse arguments instead of the
+         * <p>
+         * Provides HttpServletRequest and HttpServletResponse arguments instead of the
          * default ServletRequest and ServletResponse ones.
          */
         @Override
         protected void doFilterInternal(
-            final HttpServletRequest request,
-            final HttpServletResponse response,
-            final FilterChain filterChain
-        ) throws ServletException, IOException {
+                final HttpServletRequest request,
+                final HttpServletResponse response,
+                final FilterChain filterChain) throws ServletException, IOException {
             final String cacheControlHeaderValue = response.getHeader(HttpHeaders.CACHE_CONTROL);
             if (StringUtils.isBlank(cacheControlHeaderValue)) {
                 response.addHeader(HttpHeaders.CACHE_CONTROL, CACHE_CONTROL_HEADER_VALUES);

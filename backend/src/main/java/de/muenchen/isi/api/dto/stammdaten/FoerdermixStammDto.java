@@ -18,8 +18,6 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class FoerdermixStammDto extends BaseEntityDto {
 
-    @NotNull
-    @Valid
-    @HasFoerdermixRequiredSum
+    @NotNull @Valid @HasFoerdermixRequiredSum
     private FoerdermixDto foerdermix;
 }

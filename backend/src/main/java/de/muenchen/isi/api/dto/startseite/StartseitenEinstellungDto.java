@@ -10,14 +10,11 @@ import org.hibernate.search.engine.search.sort.dsl.SortOrder;
 @Data
 public class StartseitenEinstellungDto {
 
-    @NotNull
-    private SchnellfilterVorgaenge schnellfilter;
+    @NotNull private SchnellfilterVorgaenge schnellfilter;
 
-    @NotNull
-    private SortAttribute sortBy;
+    @NotNull private SortAttribute sortBy;
 
-    @NotNull
-    private SortOrder sortOrder;
+    @NotNull private SortOrder sortOrder;
 
     /**
      * Optionaler persönlicher Filter, der beim Laden der Anwendung in der Übersicht vorbelegt wird.

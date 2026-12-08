@@ -12,39 +12,41 @@ import lombok.Data;
 
 @Data
 @JsonTypeInfo(
-    use = JsonTypeInfo.Id.NAME,
-    include = JsonTypeInfo.As.EXISTING_PROPERTY,
-    property = "artAbfrage",
-    visible = true
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.EXISTING_PROPERTY,
+        property = "artAbfrage",
+        visible = true
 )
-@JsonSubTypes({
-    @JsonSubTypes.Type(
-        value = BauleitplanverfahrenStartBearbeitungDto.class,
-        name = ArtAbfrage.Values.BAULEITPLANVERFAHREN
-    ),
-    @JsonSubTypes.Type(
-        value = BaugenehmigungsverfahrenStartBearbeitungDto.class,
-        name = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN
-    ),
-    @JsonSubTypes.Type(value = WeiteresVerfahrenStartBearbeitungDto.class, name = ArtAbfrage.Values.WEITERES_VERFAHREN),
-})
-@Schema(
-    description = "AbfrageStartBearbeitungDto",
-    discriminatorProperty = "artAbfrage",
-    discriminatorMapping = {
-        @DiscriminatorMapping(
-            value = ArtAbfrage.Values.BAULEITPLANVERFAHREN,
-            schema = BauleitplanverfahrenStartBearbeitungDto.class
-        ),
-        @DiscriminatorMapping(
-            value = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN,
-            schema = BaugenehmigungsverfahrenStartBearbeitungDto.class
-        ),
-        @DiscriminatorMapping(
-            value = ArtAbfrage.Values.WEITERES_VERFAHREN,
-            schema = WeiteresVerfahrenStartBearbeitungDto.class
-        ),
+@JsonSubTypes(
+    {
+            @JsonSubTypes.Type(
+                    value = BauleitplanverfahrenStartBearbeitungDto.class,
+                    name = ArtAbfrage.Values.BAULEITPLANVERFAHREN
+            ),
+            @JsonSubTypes.Type(
+                    value = BaugenehmigungsverfahrenStartBearbeitungDto.class,
+                    name = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN
+            ),
+            @JsonSubTypes.Type(value = WeiteresVerfahrenStartBearbeitungDto.class, name = ArtAbfrage.Values.WEITERES_VERFAHREN),
     }
+)
+@Schema(
+        description = "AbfrageStartBearbeitungDto",
+        discriminatorProperty = "artAbfrage",
+        discriminatorMapping = {
+                @DiscriminatorMapping(
+                        value = ArtAbfrage.Values.BAULEITPLANVERFAHREN,
+                        schema = BauleitplanverfahrenStartBearbeitungDto.class
+                ),
+                @DiscriminatorMapping(
+                        value = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN,
+                        schema = BaugenehmigungsverfahrenStartBearbeitungDto.class
+                ),
+                @DiscriminatorMapping(
+                        value = ArtAbfrage.Values.WEITERES_VERFAHREN,
+                        schema = WeiteresVerfahrenStartBearbeitungDto.class
+                ),
+        }
 )
 public abstract class AbfrageStartBearbeitungDto {
 
@@ -55,6 +57,5 @@ public abstract class AbfrageStartBearbeitungDto {
 
     private UUID bauvorhaben;
 
-    @Size(max = 8000, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String linkEakte;
+    @Size(max = 8000, message = "Es sind maximal {max} Zeichen erlaubt") private String linkEakte;
 }

@@ -12,9 +12,7 @@ import org.hibernate.search.engine.search.sort.dsl.SortOrder;
 @EqualsAndHashCode(callSuper = true)
 public class SearchQueryAndSortingDto extends SearchQueryDto {
 
-    @NotNull
-    private SortAttribute sortBy;
+    @NotNull private SortAttribute sortBy;
 
-    @NotNull
-    private SortOrder sortOrder;
+    @NotNull private SortOrder sortOrder;
 }

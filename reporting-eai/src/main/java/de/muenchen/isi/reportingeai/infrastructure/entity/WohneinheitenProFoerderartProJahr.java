@@ -18,13 +18,13 @@ import lombok.ToString;
 @ToString(callSuper = true)
 @Entity
 @Table(
-    indexes = { @Index(name = "index_wohneinheiten_abfragevariante_fk", columnList = "abfragevariante_fk") },
-    uniqueConstraints = {
-        @UniqueConstraint(
-            name = "constraint_abfragevariante_fk_ursaechlichkeit_jahr_foerderart",
-            columnNames = { "abfragevariante_fk", "ursaechlichkeit", "jahr", "foerderart" }
-        ),
-    }
+        indexes = { @Index(name = "index_wohneinheiten_abfragevariante_fk", columnList = "abfragevariante_fk") },
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "constraint_abfragevariante_fk_ursaechlichkeit_jahr_foerderart",
+                        columnNames = { "abfragevariante_fk", "ursaechlichkeit", "jahr", "foerderart" }
+                ),
+        }
 )
 public class WohneinheitenProFoerderartProJahr extends BaseEntity {
 

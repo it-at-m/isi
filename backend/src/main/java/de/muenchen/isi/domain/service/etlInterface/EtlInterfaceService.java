@@ -26,29 +26,29 @@ public class EtlInterfaceService {
      */
     public void etlInterfaceTriggerDeleteAbfrageTransponierungItemsJob(final UUID id) throws ReportingException {
         final EtlTriggerJobDto etlTriggerJobDto = this.prepareJob(
-            "transponierung/wohneinheiten_pro_foerderart_pro_jahr/JobDeleteAll_wohneinheiten_pro_foerderart_pro_jahr_transponiert_OfAbfrage.kjb",
-            id
-        );
+                "transponierung/wohneinheiten_pro_foerderart_pro_jahr/JobDeleteAll_wohneinheiten_pro_foerderart_pro_jahr_transponiert_OfAbfrage.kjb",
+                id);
         this.etlInterfaceTriggerJob(etlTriggerJobDto);
     }
 
     /**
      * Ruft die Reporting-EAI Schnittstelle auf. Dieser Job führt eine Transponierung der Tabelle
-     * wohneinheiten_pro_foerderart_pro_jahr zu wohneinheiten_pro_foerderart_pro_jahr_transponiert für eine Abfrage durch
+     * wohneinheiten_pro_foerderart_pro_jahr zu wohneinheiten_pro_foerderart_pro_jahr_transponiert für
+     * eine Abfrage durch
      *
      * @param id ID der Abfrage
      * @throws ReportingException falls der Aufruf fehlgeschlagen ist.
      */
     public void etlInterfaceTriggerAbfrageTransponierungJob(final UUID id) throws ReportingException {
         final EtlTriggerJobDto etlTriggerJobDto = this.prepareJob(
-            "transponierung/wohneinheiten_pro_foerderart_pro_jahr/Job_Transponierung_Abfrage.kjb",
-            id
-        );
+                "transponierung/wohneinheiten_pro_foerderart_pro_jahr/Job_Transponierung_Abfrage.kjb",
+                id);
         this.etlInterfaceTriggerJob(etlTriggerJobDto);
     }
 
     /**
-     * Ruft die Reporting-EAI Schnittstelle auf, damit ein ETL-Job zur Übertragung einer Infrastruktureinrichtung
+     * Ruft die Reporting-EAI Schnittstelle auf, damit ein ETL-Job zur Übertragung einer
+     * Infrastruktureinrichtung
      * vom Backend zur Reporting DB aufgerufen wird
      *
      * @param id ID derInfrastruktureinrichtung
@@ -56,9 +56,8 @@ public class EtlInterfaceService {
      */
     public void etlInterfaceTriggerInfrastruktureinrichtungJob(final UUID id) throws ReportingException {
         final EtlTriggerJobDto etlTriggerJobDto = this.prepareJob(
-            "importFromBackend/infrastruktureinrichtung/Job_Import_Infrastruktureinrichtung.kjb",
-            id
-        );
+                "importFromBackend/infrastruktureinrichtung/Job_Import_Infrastruktureinrichtung.kjb",
+                id);
         this.etlInterfaceTriggerJob(etlTriggerJobDto);
     }
 
@@ -71,9 +70,8 @@ public class EtlInterfaceService {
      */
     public void etlInterfaceTriggerBauvorhabenJob(final UUID id) throws ReportingException {
         final EtlTriggerJobDto etlTriggerJobDto = this.prepareJob(
-            "importFromBackend/bauvorhaben/Job_Import_Bauvorhaben.kjb",
-            id
-        );
+                "importFromBackend/bauvorhaben/Job_Import_Bauvorhaben.kjb",
+                id);
         this.etlInterfaceTriggerJob(etlTriggerJobDto);
     }
 
@@ -112,10 +110,9 @@ public class EtlInterfaceService {
             try {
                 etlInterfaceRepository.etlTriggerJob(etlTriggerJobDto);
             } catch (final Exception exception) {
-                final var error =
-                    "Beim Aufruf des ETL-Systems (Pentaho), Job: " +
-                    etlTriggerJobDto.getJobname() +
-                    ", ist ein Fehler aufgetreten";
+                final var error = "Beim Aufruf des ETL-Systems (Pentaho), Job: " +
+                        etlTriggerJobDto.getJobname() +
+                        ", ist ein Fehler aufgetreten";
                 log.error(error, exception);
                 throw new ReportingException(error, exception);
             }

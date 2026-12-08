@@ -31,9 +31,7 @@ public class FoerdermixStammService {
      */
     public List<FoerdermixStammModel> getFoerdermixStaemme() {
         try (
-            final Stream<FoerdermixStamm> foerdermixStaemme =
-                this.foerdermixStammRepository.findAllByOrderByFoerdermixBezeichnungAsc()
-        ) {
+                final Stream<FoerdermixStamm> foerdermixStaemme = this.foerdermixStammRepository.findAllByOrderByFoerdermixBezeichnungAsc()) {
             return foerdermixStaemme.map(this.stammdatenDomainMapper::entity2Model).collect(Collectors.toList());
         }
     }
@@ -61,7 +59,7 @@ public class FoerdermixStammService {
      * @return das gespeicherte {@link FoerdermixStammModel}
      */
     public FoerdermixStammModel saveFoerdermixStamm(final FoerdermixStammModel foerdermixstamm)
-        throws OptimisticLockingException {
+            throws OptimisticLockingException {
         var entity = this.stammdatenDomainMapper.model2Entity(foerdermixstamm);
         try {
             entity = this.foerdermixStammRepository.saveAndFlush(entity);
@@ -77,11 +75,13 @@ public class FoerdermixStammService {
      *
      * @param foerdermix zum Updaten
      * @return das geupdatete {@link FoerdermixStammModel}
-     * @throws EntityNotFoundException    falls die Abfrage identifiziert durch die {@link FoerdermixStammModel#getId()} nicht gefunden wird
-     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität gespeichert ist
+     * @throws EntityNotFoundException falls die Abfrage identifiziert durch die
+     *             {@link FoerdermixStammModel#getId()} nicht gefunden wird
+     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität
+     *             gespeichert ist
      */
     public FoerdermixStammModel updateFoerdermixStamm(final FoerdermixStammModel foerdermix)
-        throws EntityNotFoundException, OptimisticLockingException {
+            throws EntityNotFoundException, OptimisticLockingException {
         this.getFoerdermixStammById(foerdermix.getId());
         return this.saveFoerdermixStamm(foerdermix);
     }
@@ -90,7 +90,8 @@ public class FoerdermixStammService {
      * Diese Methode löscht ein {@link FoerdermixStammModel}.
      *
      * @param id zum Identifizieren des {@link FoerdermixStammModel}
-     * @throws EntityNotFoundException falls die Abfrage identifiziert durch die {@link FoerdermixStammModel#getId()} nicht gefunden wird
+     * @throws EntityNotFoundException falls die Abfrage identifiziert durch die
+     *             {@link FoerdermixStammModel#getId()} nicht gefunden wird
      */
     public void deleteFoerdermixStammById(final UUID id) throws EntityNotFoundException {
         this.getFoerdermixStammById(id);

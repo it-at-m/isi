@@ -12,6 +12,5 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class MultiPolygonGeometryDto extends GeometryDto {
 
-    @NotEmpty
-    private List<List<List<List<BigDecimal>>>> coordinates;
+    @NotEmpty private List<List<List<List<BigDecimal>>>> coordinates;
 }

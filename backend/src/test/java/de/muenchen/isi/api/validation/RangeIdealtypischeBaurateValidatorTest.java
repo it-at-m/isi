@@ -9,8 +9,7 @@ import org.junit.jupiter.api.Test;
 
 class RangeIdealtypischeBaurateValidatorTest {
 
-    private final RangeIdealtypischeBaurateValidator rangeIdealtypischeBaurateValidator =
-        new RangeIdealtypischeBaurateValidator();
+    private final RangeIdealtypischeBaurateValidator rangeIdealtypischeBaurateValidator = new RangeIdealtypischeBaurateValidator();
 
     @Test
     void isValid() {

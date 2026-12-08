@@ -9,9 +9,8 @@ import org.springframework.stereotype.Component;
 @Component
 @NoArgsConstructor
 public class WeGfDistributionWeiteresVerfahrenValidator
-    extends DistributionValidator
-    implements ConstraintValidator<WeGfDistributionWeiteresVerfahrenValid, AbfragevarianteWeiteresVerfahrenAngelegtDto>
-{
+        extends DistributionValidator
+        implements ConstraintValidator<WeGfDistributionWeiteresVerfahrenValid, AbfragevarianteWeiteresVerfahrenAngelegtDto> {
 
     /**
      * Siehe {@link DistributionValidator#isWeGfDistributionValid}.
@@ -22,9 +21,8 @@ public class WeGfDistributionWeiteresVerfahrenValidator
      */
     @Override
     public boolean isValid(
-        final AbfragevarianteWeiteresVerfahrenAngelegtDto value,
-        final ConstraintValidatorContext context
-    ) {
+            final AbfragevarianteWeiteresVerfahrenAngelegtDto value,
+            final ConstraintValidatorContext context) {
         return this.isWeGfDistributionValid(value.getBauabschnitte(), value.getWeGesamt(), value.getGfWohnenGesamt());
     }
 }

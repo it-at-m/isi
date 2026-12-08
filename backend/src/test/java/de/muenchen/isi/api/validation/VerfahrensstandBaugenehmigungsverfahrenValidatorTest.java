@@ -8,8 +8,7 @@ import org.junit.jupiter.api.Test;
 
 class VerfahrensstandBaugenehmigungsverfahrenValidatorTest {
 
-    private final VerfahrensstandBaugenehmigungsverfahrenValidator verfahrensstandValidator =
-        new VerfahrensstandBaugenehmigungsverfahrenValidator();
+    private final VerfahrensstandBaugenehmigungsverfahrenValidator verfahrensstandValidator = new VerfahrensstandBaugenehmigungsverfahrenValidator();
 
     @Test
     void isValid() {

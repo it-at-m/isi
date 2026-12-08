@@ -51,46 +51,35 @@ public interface ResponseApiMapper {
     GeometryDto model2Dto(final GeometryModel model);
 
     FeatureCollectionDto<FeatureDto<StadtbezirkDto>> stadtbezirkeModel2Dto(
-        final FeatureCollectionModel<FeatureModel<StadtbezirkModel>> model
-    );
+            final FeatureCollectionModel<FeatureModel<StadtbezirkModel>> model);
 
     FeatureCollectionDto<FeatureDto<GemarkungDto>> gemarkungenModel2Dto(
-        final FeatureCollectionModel<FeatureModel<GemarkungModel>> model
-    );
+            final FeatureCollectionModel<FeatureModel<GemarkungModel>> model);
 
     FeatureCollectionDto<FeatureDto<FlurstueckDto>> flurstueckeModel2Dto(
-        final FeatureCollectionModel<FeatureModel<FlurstueckModel>> model
-    );
+            final FeatureCollectionModel<FeatureModel<FlurstueckModel>> model);
 
     FeatureCollectionDto<FeatureDto<SchulstandortDto>> schulstandorteModel2Dto(
-        final FeatureCollectionModel<FeatureModel<SchulstandortModel>> model
-    );
+            final FeatureCollectionModel<FeatureModel<SchulstandortModel>> model);
 
     FeatureCollectionDto<FeatureDto<BezirksteilDto>> bezirksteilModel2Dto(
-        final FeatureCollectionModel<FeatureModel<BezirksteilModel>> model
-    );
+            final FeatureCollectionModel<FeatureModel<BezirksteilModel>> model);
 
     FeatureCollectionDto<FeatureDto<GrundschulsprengelDto>> grundschulsprengelModel2Dto(
-        final FeatureCollectionModel<FeatureModel<GrundschulsprengelModel>> model
-    );
+            final FeatureCollectionModel<FeatureModel<GrundschulsprengelModel>> model);
 
     FeatureCollectionDto<FeatureDto<MittelschulsprengelDto>> mittelschulsprengelModel2Dto(
-        final FeatureCollectionModel<FeatureModel<MittelschulsprengelModel>> model
-    );
+            final FeatureCollectionModel<FeatureModel<MittelschulsprengelModel>> model);
 
     FeatureCollectionDto<FeatureDto<KitaplanungsbereichDto>> kitaplanungsbereichModel2Dto(
-        final FeatureCollectionModel<FeatureModel<KitaplanungsbereichModel>> model
-    );
+            final FeatureCollectionModel<FeatureModel<KitaplanungsbereichModel>> model);
 
     FeatureCollectionDto<FeatureDto<ViertelDto>> viertelModel2Dto(
-        final FeatureCollectionModel<FeatureModel<ViertelModel>> model
-    );
+            final FeatureCollectionModel<FeatureModel<ViertelModel>> model);
 
     FeatureCollectionDto<FeatureDto<BaublockDto>> baubloeckeModel2Dto(
-        final FeatureCollectionModel<FeatureModel<BaublockModel>> model
-    );
+            final FeatureCollectionModel<FeatureModel<BaublockModel>> model);
 
     FeatureCollectionDto<FeatureDto<BebauungsplanUmgriffDto>> bebauungsplaeneModel2Dto(
-        final FeatureCollectionModel<FeatureModel<BebauungsplanUmgriffModel>> model
-    );
+            final FeatureCollectionModel<FeatureModel<BebauungsplanUmgriffModel>> model);
 }

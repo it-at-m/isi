@@ -15,14 +15,9 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class BaugenehmigungsverfahrenStartBearbeitungDto extends AbfrageStartBearbeitungDto {
 
-    @Valid
-    private VerortungMultiPolygonDto verortung;
+    @Valid private VerortungMultiPolygonDto verortung;
 
-    @NotEmpty
-    @Size(min = 1, max = 5)
-    private List<@NotNull @Valid AbfragevarianteBaugenehmigungsverfahrenSachbearbeitungStartBearbeitungDto> abfragevariantenBaugenehmigungsverfahren;
+    @NotEmpty @Size(min = 1, max = 5) private List<@NotNull @Valid AbfragevarianteBaugenehmigungsverfahrenSachbearbeitungStartBearbeitungDto> abfragevariantenBaugenehmigungsverfahren;
 
-    @NotNull
-    @Size(min = 0, max = 5)
-    private List<@NotNull @Valid AbfragevarianteBaugenehmigungsverfahrenStartBearbeitungDto> abfragevariantenSachbearbeitungBaugenehmigungsverfahren;
+    @NotNull @Size(min = 0, max = 5) private List<@NotNull @Valid AbfragevarianteBaugenehmigungsverfahrenStartBearbeitungDto> abfragevariantenSachbearbeitungBaugenehmigungsverfahren;
 }

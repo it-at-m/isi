@@ -17,12 +17,14 @@ public class HasFoerdermixRequiredSumValidator implements ConstraintValidator<Ha
     public static final BigDecimal REQUIRED_SUM = BigDecimal.valueOf(100);
 
     /**
-     * Prüft ob die Summe der Klassenattribute genau den Wert {@link HasFoerdermixRequiredSumValidator#REQUIRED_SUM} ergibt.
+     * Prüft ob die Summe der Klassenattribute genau den Wert
+     * {@link HasFoerdermixRequiredSumValidator#REQUIRED_SUM} ergibt.
      * Attribute mit Wert "null" werden als {@link BigDecimal#ZERO} interpretiert.
      *
-     * @param value   {@link FoerdermixDto} zum Validieren.
+     * @param value {@link FoerdermixDto} zum Validieren.
      * @param context in welchem die Validierung statt findet.
-     * @return true falls die Summe den Wert {@link HasFoerdermixRequiredSumValidator#REQUIRED_SUM} entspricht, andernfalls false.
+     * @return true falls die Summe den Wert {@link HasFoerdermixRequiredSumValidator#REQUIRED_SUM}
+     *         entspricht, andernfalls false.
      */
     @Override
     public boolean isValid(final FoerdermixDto value, final ConstraintValidatorContext context) {

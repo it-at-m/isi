@@ -8,6 +8,7 @@ import de.muenchen.isi.TestConstants;
 import de.muenchen.isi.domain.service.transition.MockCustomUser;
 import de.muenchen.isi.infrastructure.entity.common.BearbeitendePerson;
 import de.muenchen.isi.infrastructure.entity.common.Kommentar;
+import java.time.LocalDate;
 import org.junit.jupiter.api.Test;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
@@ -32,7 +33,7 @@ class KommentarListenerTest {
         kommentarListener.beforeSave(entityToSave);
 
         final var expected = new Kommentar();
-        expected.setErstellungsdatum(java.time.LocalDate.now());
+        expected.setErstellungsdatum(LocalDate.now());
         final var bearbeitendePerson = new BearbeitendePerson();
         bearbeitendePerson.setName("Rob Winch");
         bearbeitendePerson.setEmail("rob@example.com");

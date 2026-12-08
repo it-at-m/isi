@@ -13,11 +13,10 @@ public class SwaggerConfiguration {
     @Bean
     public OpenAPI openAPI(@Value("${info.application.version}") final String buildVersion) {
         return new OpenAPI().info(
-            new Info()
-                .title("ISI MAstER EAI")
-                .version(buildVersion)
-                .description("ISI MAstER EAI - Service zum Abfragen von Adressen von MAstER")
-                .contact(new Contact().name("ISI Management").email("unbekannt@muenchen.de"))
-        );
+                new Info()
+                        .title("ISI MAstER EAI")
+                        .version(buildVersion)
+                        .description("ISI MAstER EAI - Service zum Abfragen von Adressen von MAstER")
+                        .contact(new Contact().name("ISI Management").email("unbekannt@muenchen.de")));
     }
 }

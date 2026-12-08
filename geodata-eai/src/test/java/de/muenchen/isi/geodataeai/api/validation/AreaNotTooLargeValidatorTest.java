@@ -26,13 +26,13 @@ class AreaNotTooLargeValidatorTest {
     @BeforeEach
     void beforeEach() throws IllegalAccessException {
         this.areaNotTooLargeValidator = new AreaNotTooLargeValidator(
-            this.geometryOperationService,
-            new RequestApiMapperImpl()
-        );
+                this.geometryOperationService,
+                new RequestApiMapperImpl());
         FieldUtils.writeField(this.areaNotTooLargeValidator, "maxAreaSquareKilometre", BigDecimal.valueOf(100), true);
         Mockito.reset(this.geometryOperationService);
     }
 
     @Test
-    void isValid() throws GeometryOperationFailedException {}
+    void isValid() throws GeometryOperationFailedException {
+    }
 }

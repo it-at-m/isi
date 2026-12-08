@@ -21,7 +21,6 @@ public class NachbarschaftstreffDto extends InfrastruktureinrichtungDto {
 
     private String kooperationFreieEingabe;
 
-    @NotNull
-    @NotUnspecified
+    @NotNull @NotUnspecified
     private UncertainBoolean sobonRelevant;
 }

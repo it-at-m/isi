@@ -38,25 +38,17 @@ public class AbfragevarianteBauleitplanverfahrenAngelegtDto implements Abfrageva
     @NotUnspecified
     private ArtAbfrage artAbfragevariante;
 
-    @NotNull
-    private Integer abfragevariantenNr;
+    @NotNull private Integer abfragevariantenNr;
 
-    @NotBlank
-    @Size(max = 30, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String name;
+    @NotBlank @Size(max = 30, message = "Es sind maximal {max} Zeichen erlaubt") private String name;
 
     private LocalDate satzungsbeschluss;
 
-    @NotEmpty
-    private List<@NotNull Planart> planart;
+    @NotEmpty private List<@NotNull Planart> planart;
 
-    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String planartFreieEingabe;
+    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt") private String planartFreieEingabe;
 
-    @NotNull
-    @Min(1900)
-    @Max(2100)
-    private Integer realisierungVon;
+    @NotNull @Min(1900) @Max(2100) private Integer realisierungVon;
 
     // Geschossfläche Wohnen
 
@@ -66,8 +58,7 @@ public class AbfragevarianteBauleitplanverfahrenAngelegtDto implements Abfrageva
 
     private BigDecimal gfWohnenBestandswohnbaurecht;
 
-    @NotNull
-    private Boolean gfWohnenSonderwohnformen;
+    @NotNull private Boolean gfWohnenSonderwohnformen;
 
     private BigDecimal gfWohnenStudentischesWohnen;
 
@@ -75,15 +66,13 @@ public class AbfragevarianteBauleitplanverfahrenAngelegtDto implements Abfrageva
 
     private BigDecimal gfWohnenWeiteresNichtInfrastrukturrelevantesWohnen;
 
-    @Size(max = 200, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String gfAnmerkung;
+    @Size(max = 200, message = "Es sind maximal {max} Zeichen erlaubt") private String gfAnmerkung;
 
     // Anzahl Wohneinheiten
 
     private Integer weGesamt;
 
-    @NotNull
-    private Boolean weSonderwohnformen;
+    @NotNull private Boolean weSonderwohnformen;
 
     private Integer weStudentischesWohnen;
 
@@ -91,10 +80,8 @@ public class AbfragevarianteBauleitplanverfahrenAngelegtDto implements Abfrageva
 
     private Integer weWeiteresNichtInfrastrukturrelevantesWohnen;
 
-    @Size(max = 200, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String weAnmerkung;
+    @Size(max = 200, message = "Es sind maximal {max} Zeichen erlaubt") private String weAnmerkung;
 
-    @NotEmpty
-    @TechnicalAttributesValid
+    @NotEmpty @TechnicalAttributesValid
     private List<@Valid @NotNull BauabschnittDto> bauabschnitte;
 }

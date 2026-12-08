@@ -19,21 +19,21 @@ import org.hibernate.search.mapper.pojo.mapping.definition.annotation.Projection
 // Bauvorhaben + Abfrage
 @ProjectionConstructor
 public record BauvorhabenAbfrageRecord(
-    // BaseEntity-Attribute
-    @IdProjection UUID id,
-    ResultType resultType,
-    LocalDateTime createdDateTime,
-    LocalDateTime lastModifiedDateTime,
-    @FieldProjection(path = "adresseJson") Adresse adresse,
-    @FieldProjection(path = "verortungJson") VerortungMultiPolygon verortung,
-    Verfahrensstand verfahrensstand,
-    // Bauvorhaben-Attribute
-    String nameVorhaben,
-    BigDecimal grundstuecksgroesse,
-    // Abfrage-Attribute
-    ArtAbfrage artAbfrage,
-    String name,
-    StatusAbfrage statusAbfrage,
-    UUID bauvorhabenId,
-    LocalDate fristBearbeitung
-) implements AbfrageProjection, BauvorhabenProjection {}
+        // BaseEntity-Attribute
+        @IdProjection UUID id,
+        ResultType resultType,
+        LocalDateTime createdDateTime,
+        LocalDateTime lastModifiedDateTime,
+        @FieldProjection(path = "adresseJson") Adresse adresse,
+        @FieldProjection(path = "verortungJson") VerortungMultiPolygon verortung,
+        Verfahrensstand verfahrensstand,
+        // Bauvorhaben-Attribute
+        String nameVorhaben,
+        BigDecimal grundstuecksgroesse,
+        // Abfrage-Attribute
+        ArtAbfrage artAbfrage,
+        String name,
+        StatusAbfrage statusAbfrage,
+        UUID bauvorhabenId,
+        LocalDate fristBearbeitung) implements AbfrageProjection, BauvorhabenProjection {
+}

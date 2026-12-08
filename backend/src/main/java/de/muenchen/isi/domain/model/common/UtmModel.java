@@ -1,6 +1,5 @@
 package de.muenchen.isi.domain.model.common;
 
-import jakarta.persistence.Embeddable;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 

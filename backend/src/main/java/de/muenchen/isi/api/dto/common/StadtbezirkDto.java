@@ -11,7 +11,5 @@ public class StadtbezirkDto {
 
     private String name;
 
-    @Valid
-    @NotNull
-    private MultiPolygonGeometryDto multiPolygon;
+    @Valid @NotNull private MultiPolygonGeometryDto multiPolygon;
 }

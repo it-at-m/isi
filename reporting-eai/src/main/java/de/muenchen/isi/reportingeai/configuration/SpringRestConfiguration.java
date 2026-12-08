@@ -32,9 +32,8 @@ public class SpringRestConfiguration implements RepositoryRestConfigurer {
      */
     @Override
     public void configureRepositoryRestConfiguration(
-        final RepositoryRestConfiguration config,
-        final CorsRegistry corsRegistry
-    ) {
+            final RepositoryRestConfiguration config,
+            final CorsRegistry corsRegistry) {
         // Es werden nur explizit mit @RepositoryRestResource annotierte Repositories als REST-Endpunkte exportiert.
         // Aktuell ist das keines, da alle Endpunkte über eigene Controller bereitgestellt werden.
         config.setRepositoryDetectionStrategy(RepositoryDetectionStrategies.ANNOTATED);

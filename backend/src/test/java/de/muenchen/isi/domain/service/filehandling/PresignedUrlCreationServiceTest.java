@@ -45,25 +45,22 @@ class PresignedUrlCreationServiceTest {
     void getFile() throws S3Exception, FileHandlingFailedException, MalformedURLException {
         final var pathToFile = "outerFolder/innerFolder/thefile.pdf";
 
-        final var url =
-            "https://storage.de/The-Bucket/outerFolder/innerFolder/thefile.pdf?abc=abcdf4sfskhsdfsfddsghjve884545klnfgv";
+        final var url = "https://storage.de/The-Bucket/outerFolder/innerFolder/thefile.pdf?abc=abcdf4sfskhsdfsfddsghjve884545klnfgv";
 
         final FileReference fileReference = new FileReference(BUCKET, pathToFile);
 
         final PresignedUrl presignedUrl = new PresignedUrl(new URL(url), pathToFile, PresignedUrl.Action.GET);
         Mockito.when(
-            this.s3OutPort.getPresignedUrl(
-                fileReference,
-                PresignedUrl.Action.GET,
-                Duration.ofMinutes(FILE_EXPIRATION_DATE)
-            )
-        ).thenReturn(presignedUrl);
+                this.s3OutPort.getPresignedUrl(
+                        fileReference,
+                        PresignedUrl.Action.GET,
+                        Duration.ofMinutes(FILE_EXPIRATION_DATE)))
+                .thenReturn(presignedUrl);
 
         final var expected = new PresignedUrlModel();
         expected.setHttpMethodToUse("GET");
         expected.setUrl(
-            "https://storage.de/The-Bucket/outerFolder/innerFolder/thefile.pdf?abc=abcdf4sfskhsdfsfddsghjve884545klnfgv"
-        );
+                "https://storage.de/The-Bucket/outerFolder/innerFolder/thefile.pdf?abc=abcdf4sfskhsdfsfddsghjve884545klnfgv");
 
         final var filePathModel = new FilepathModel();
         filePathModel.setPathToFile(pathToFile);
@@ -76,17 +73,14 @@ class PresignedUrlCreationServiceTest {
         final var pathToFile = "outerFolder/innerFolder/thefile.pdf";
 
         Mockito.when(
-            this.s3OutPort.getPresignedUrl(
-                new FileReference(BUCKET, pathToFile),
-                PresignedUrl.Action.GET,
-                Duration.ofMinutes(FILE_EXPIRATION_DATE)
-            )
-        ).thenThrow(new S3Exception("outermessage", new Exception("not found")));
+                this.s3OutPort.getPresignedUrl(
+                        new FileReference(BUCKET, pathToFile),
+                        PresignedUrl.Action.GET,
+                        Duration.ofMinutes(FILE_EXPIRATION_DATE)))
+                .thenThrow(new S3Exception("outermessage", new Exception("not found")));
         final var filePathModel1 = new FilepathModel();
         filePathModel1.setPathToFile(pathToFile);
-        Assertions.assertThrows(FileHandlingFailedException.class, () ->
-            this.presignedUrlCreationService.getFile(filePathModel1)
-        );
+        Assertions.assertThrows(FileHandlingFailedException.class, () -> this.presignedUrlCreationService.getFile(filePathModel1));
         Mockito.reset(this.s3OutPort);
     }
 
@@ -94,23 +88,20 @@ class PresignedUrlCreationServiceTest {
     void saveFile() throws S3Exception, FileHandlingFailedException, MalformedURLException {
         final var pathToFile = "outerFolder/innerFolder/thefile.pdf";
 
-        final var url =
-            "https://storage.de/The-Bucket/outerFolder/innerFolder/thefile.pdf?abc=abcdf4sfskhsdfsfddsghjve884545klnfgv";
+        final var url = "https://storage.de/The-Bucket/outerFolder/innerFolder/thefile.pdf?abc=abcdf4sfskhsdfsfddsghjve884545klnfgv";
         final PresignedUrl presignedUrl = new PresignedUrl(new URL(url), pathToFile, PresignedUrl.Action.PUT);
 
         Mockito.when(
-            this.s3OutPort.getPresignedUrl(
-                new FileReference(BUCKET, pathToFile),
-                PresignedUrl.Action.PUT,
-                Duration.ofMinutes(FILE_EXPIRATION_DATE)
-            )
-        ).thenReturn(presignedUrl);
+                this.s3OutPort.getPresignedUrl(
+                        new FileReference(BUCKET, pathToFile),
+                        PresignedUrl.Action.PUT,
+                        Duration.ofMinutes(FILE_EXPIRATION_DATE)))
+                .thenReturn(presignedUrl);
 
         final var expected = new PresignedUrlModel();
         expected.setHttpMethodToUse("PUT");
         expected.setUrl(
-            "https://storage.de/The-Bucket/outerFolder/innerFolder/thefile.pdf?abc=abcdf4sfskhsdfsfddsghjve884545klnfgv"
-        );
+                "https://storage.de/The-Bucket/outerFolder/innerFolder/thefile.pdf?abc=abcdf4sfskhsdfsfddsghjve884545klnfgv");
 
         final var filePathModel = new FilepathModel();
         filePathModel.setPathToFile(pathToFile);
@@ -123,17 +114,14 @@ class PresignedUrlCreationServiceTest {
         final var pathToFile = "outerFolder/innerFolder/thefile.pdf";
 
         Mockito.when(
-            this.s3OutPort.getPresignedUrl(
-                new FileReference(BUCKET, pathToFile),
-                PresignedUrl.Action.PUT,
-                Duration.ofMinutes(FILE_EXPIRATION_DATE)
-            )
-        ).thenThrow(new S3Exception("outermessage", new Exception("not found")));
+                this.s3OutPort.getPresignedUrl(
+                        new FileReference(BUCKET, pathToFile),
+                        PresignedUrl.Action.PUT,
+                        Duration.ofMinutes(FILE_EXPIRATION_DATE)))
+                .thenThrow(new S3Exception("outermessage", new Exception("not found")));
         final var filePathModel1 = new FilepathModel();
         filePathModel1.setPathToFile(pathToFile);
-        Assertions.assertThrows(FileHandlingFailedException.class, () ->
-            this.presignedUrlCreationService.saveFile(filePathModel1)
-        );
+        Assertions.assertThrows(FileHandlingFailedException.class, () -> this.presignedUrlCreationService.saveFile(filePathModel1));
         Mockito.reset(this.s3OutPort);
     }
 
@@ -141,23 +129,20 @@ class PresignedUrlCreationServiceTest {
     void deleteFile() throws S3Exception, FileHandlingFailedException, MalformedURLException {
         final var pathToFile = "outerFolder/innerFolder/thefile.pdf";
 
-        final var url =
-            "https://storage.de/The-Bucket/outerFolder/innerFolder/thefile.pdf?abc=abcdf4sfskhsdfsfddsghjve884545klnfgv";
+        final var url = "https://storage.de/The-Bucket/outerFolder/innerFolder/thefile.pdf?abc=abcdf4sfskhsdfsfddsghjve884545klnfgv";
 
         final PresignedUrl presignedUrl = new PresignedUrl(new URL(url), pathToFile, PresignedUrl.Action.DELETE);
         Mockito.when(
-            this.s3OutPort.getPresignedUrl(
-                new FileReference(BUCKET, pathToFile),
-                PresignedUrl.Action.DELETE,
-                Duration.ofMinutes(FILE_EXPIRATION_DATE)
-            )
-        ).thenReturn(presignedUrl);
+                this.s3OutPort.getPresignedUrl(
+                        new FileReference(BUCKET, pathToFile),
+                        PresignedUrl.Action.DELETE,
+                        Duration.ofMinutes(FILE_EXPIRATION_DATE)))
+                .thenReturn(presignedUrl);
 
         final var expected = new PresignedUrlModel();
         expected.setHttpMethodToUse("DELETE");
         expected.setUrl(
-            "https://storage.de/The-Bucket/outerFolder/innerFolder/thefile.pdf?abc=abcdf4sfskhsdfsfddsghjve884545klnfgv"
-        );
+                "https://storage.de/The-Bucket/outerFolder/innerFolder/thefile.pdf?abc=abcdf4sfskhsdfsfddsghjve884545klnfgv");
 
         final var filePathModel = new FilepathModel();
         filePathModel.setPathToFile(pathToFile);
@@ -171,18 +156,15 @@ class PresignedUrlCreationServiceTest {
         final var pathToFile = "outerFolder/innerFolder/thefile.pdf";
 
         Mockito.when(
-            this.s3OutPort.getPresignedUrl(
-                new FileReference(BUCKET, pathToFile),
-                PresignedUrl.Action.DELETE,
-                Duration.ofMinutes(FILE_EXPIRATION_DATE)
-            )
-        ).thenThrow(new S3Exception("outermessage", new Exception("not found")));
+                this.s3OutPort.getPresignedUrl(
+                        new FileReference(BUCKET, pathToFile),
+                        PresignedUrl.Action.DELETE,
+                        Duration.ofMinutes(FILE_EXPIRATION_DATE)))
+                .thenThrow(new S3Exception("outermessage", new Exception("not found")));
 
         final var filePathModel1 = new FilepathModel();
         filePathModel1.setPathToFile(pathToFile);
-        Assertions.assertThrows(FileHandlingFailedException.class, () ->
-            this.presignedUrlCreationService.deleteFile(filePathModel1)
-        );
+        Assertions.assertThrows(FileHandlingFailedException.class, () -> this.presignedUrlCreationService.deleteFile(filePathModel1));
         Mockito.reset(this.s3OutPort);
     }
 }

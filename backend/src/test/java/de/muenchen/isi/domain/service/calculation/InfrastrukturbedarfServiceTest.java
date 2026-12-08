@@ -48,10 +48,9 @@ class InfrastrukturbedarfServiceTest {
     @BeforeEach
     public void beforeEach() {
         this.infrastrukturbedarfService = new InfrastrukturbedarfService(
-            sobonOrientierungswertSozialeInfrastrukturRepository,
-            versorgungsquoteGruppenstaerkeRepository,
-            new StammdatenDomainMapperImpl()
-        );
+                sobonOrientierungswertSozialeInfrastrukturRepository,
+                versorgungsquoteGruppenstaerkeRepository,
+                new StammdatenDomainMapperImpl());
         Mockito.reset(sobonOrientierungswertSozialeInfrastrukturRepository, versorgungsquoteGruppenstaerkeRepository);
     }
 
@@ -109,47 +108,42 @@ class InfrastrukturbedarfServiceTest {
         var sobonOrientierungswertFoerderart1 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart1.setFoerderartBezeichnung("foerderart1");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERKRIPPE,
-                "foerderart1",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart1",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
         var sobonOrientierungswertFoerderart2 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart2.setFoerderartBezeichnung("foerderart2");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERKRIPPE,
-                "foerderart2",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart2",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
         var sobonOrientierungswertFoerderart3 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart3.setFoerderartBezeichnung("foerderart3");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERKRIPPE,
-                "foerderart3",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart3",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
 
         final var versorgungsQuote = new VersorgungsquoteGruppenstaerke();
         versorgungsQuote.setVersorgungsquotePlanungsursaechlich(BigDecimal.valueOf(60, 2));
         versorgungsQuote.setGruppenstaerke(12);
         Mockito.when(
-            this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                InfrastruktureinrichtungTyp.KINDERKRIPPE,
-                gueltigAb
-            )
-        ).thenReturn(Optional.of(versorgungsQuote));
+                this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        gueltigAb))
+                .thenReturn(Optional.of(versorgungsQuote));
 
         final var result = infrastrukturbedarfService.calculateBedarfForKinderkrippe(
-            wohneinheiten,
-            sobonJahr,
-            InfrastrukturbedarfService.ArtInfrastrukturbedarf.PLANUNGSURSAECHLICH,
-            gueltigAb
-        );
+                wohneinheiten,
+                sobonJahr,
+                InfrastrukturbedarfService.ArtInfrastrukturbedarf.PLANUNGSURSAECHLICH,
+                gueltigAb);
 
         final var expected = new ArrayList<InfrastrukturbedarfProJahrModel>();
         var bedarf = new InfrastrukturbedarfProJahrModel();
@@ -330,47 +324,42 @@ class InfrastrukturbedarfServiceTest {
         var sobonOrientierungswertFoerderart1 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart1.setFoerderartBezeichnung("foerderart1");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERGARTEN,
-                "foerderart1",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERGARTEN,
+                        "foerderart1",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
         var sobonOrientierungswertFoerderart2 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart2.setFoerderartBezeichnung("foerderart2");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERGARTEN,
-                "foerderart2",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERGARTEN,
+                        "foerderart2",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
         var sobonOrientierungswertFoerderart3 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart3.setFoerderartBezeichnung("foerderart3");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERGARTEN,
-                "foerderart3",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERGARTEN,
+                        "foerderart3",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
 
         final var versorgungsQuote = new VersorgungsquoteGruppenstaerke();
         versorgungsQuote.setVersorgungsquotePlanungsursaechlich(BigDecimal.valueOf(60, 2));
         versorgungsQuote.setGruppenstaerke(12);
         Mockito.when(
-            this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                InfrastruktureinrichtungTyp.KINDERGARTEN,
-                gueltigAb
-            )
-        ).thenReturn(Optional.of(versorgungsQuote));
+                this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        InfrastruktureinrichtungTyp.KINDERGARTEN,
+                        gueltigAb))
+                .thenReturn(Optional.of(versorgungsQuote));
 
         final var result = infrastrukturbedarfService.calculateBedarfForKindergarten(
-            wohneinheiten,
-            sobonJahr,
-            InfrastrukturbedarfService.ArtInfrastrukturbedarf.PLANUNGSURSAECHLICH,
-            gueltigAb
-        );
+                wohneinheiten,
+                sobonJahr,
+                InfrastrukturbedarfService.ArtInfrastrukturbedarf.PLANUNGSURSAECHLICH,
+                gueltigAb);
 
         final var expected = new ArrayList<InfrastrukturbedarfProJahrModel>();
         var bedarf = new InfrastrukturbedarfProJahrModel();
@@ -551,47 +540,42 @@ class InfrastrukturbedarfServiceTest {
         var sobonOrientierungswertFoerderart1 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart1.setFoerderartBezeichnung("foerderart1");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
-                "foerderart1",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
+                        "foerderart1",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
         var sobonOrientierungswertFoerderart2 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart2.setFoerderartBezeichnung("foerderart2");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
-                "foerderart2",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
+                        "foerderart2",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
         var sobonOrientierungswertFoerderart3 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart3.setFoerderartBezeichnung("foerderart3");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
-                "foerderart3",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
+                        "foerderart3",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
 
         final var versorgungsQuote = new VersorgungsquoteGruppenstaerke();
         versorgungsQuote.setVersorgungsquoteSobonUrsaechlich(BigDecimal.valueOf(60, 2));
         versorgungsQuote.setGruppenstaerke(12);
         Mockito.when(
-            this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
-                gueltigAb
-            )
-        ).thenReturn(Optional.of(versorgungsQuote));
+                this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
+                        gueltigAb))
+                .thenReturn(Optional.of(versorgungsQuote));
 
         final var result = infrastrukturbedarfService.calculateBedarfForGsNachmittagBetreuung(
-            wohneinheiten,
-            sobonJahr,
-            gueltigAb,
-            BigDecimal.valueOf(0.550)
-        );
+                wohneinheiten,
+                sobonJahr,
+                gueltigAb,
+                BigDecimal.valueOf(0.550));
 
         final var expected = new ArrayList<InfrastrukturbedarfProJahrModel>();
         var bedarf = new InfrastrukturbedarfProJahrModel();
@@ -772,47 +756,42 @@ class InfrastrukturbedarfServiceTest {
         var sobonOrientierungswertFoerderart1 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart1.setFoerderartBezeichnung("foerderart1");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
-                "foerderart1",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
+                        "foerderart1",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
         var sobonOrientierungswertFoerderart2 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart2.setFoerderartBezeichnung("foerderart2");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
-                "foerderart2",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
+                        "foerderart2",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
         var sobonOrientierungswertFoerderart3 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart3.setFoerderartBezeichnung("foerderart3");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
-                "foerderart3",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
+                        "foerderart3",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
 
         final var versorgungsQuote = new VersorgungsquoteGruppenstaerke();
         versorgungsQuote.setVersorgungsquoteSobonUrsaechlich(BigDecimal.valueOf(60, 2));
         versorgungsQuote.setGruppenstaerke(12);
         Mockito.when(
-            this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
-                gueltigAb
-            )
-        ).thenReturn(Optional.of(versorgungsQuote));
+                this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        InfrastruktureinrichtungTyp.GS_NACHMITTAG_BETREUUNG,
+                        gueltigAb))
+                .thenReturn(Optional.of(versorgungsQuote));
 
         final var result = infrastrukturbedarfService.calculateBedarfForGsNachmittagBetreuung(
-            wohneinheiten,
-            sobonJahr,
-            gueltigAb,
-            BigDecimal.valueOf(0.900)
-        );
+                wohneinheiten,
+                sobonJahr,
+                gueltigAb,
+                BigDecimal.valueOf(0.900));
 
         final var expected = new ArrayList<InfrastrukturbedarfProJahrModel>();
         var bedarf = new InfrastrukturbedarfProJahrModel();
@@ -993,46 +972,41 @@ class InfrastrukturbedarfServiceTest {
         var sobonOrientierungswertFoerderart1 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart1.setFoerderartBezeichnung("foerderart1");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.GRUNDSCHULE,
-                "foerderart1",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.GRUNDSCHULE,
+                        "foerderart1",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
         var sobonOrientierungswertFoerderart2 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart2.setFoerderartBezeichnung("foerderart2");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.GRUNDSCHULE,
-                "foerderart2",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.GRUNDSCHULE,
+                        "foerderart2",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
         var sobonOrientierungswertFoerderart3 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart3.setFoerderartBezeichnung("foerderart3");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.GRUNDSCHULE,
-                "foerderart3",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.GRUNDSCHULE,
+                        "foerderart3",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
 
         final var versorgungsQuote = new VersorgungsquoteGruppenstaerke();
         versorgungsQuote.setVersorgungsquoteSobonUrsaechlich(BigDecimal.valueOf(60, 2));
         versorgungsQuote.setGruppenstaerke(12);
         Mockito.when(
-            this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-                InfrastruktureinrichtungTyp.GRUNDSCHULE,
-                gueltigAb
-            )
-        ).thenReturn(Optional.of(versorgungsQuote));
+                this.versorgungsquoteGruppenstaerkeRepository.findFirstByInfrastruktureinrichtungTypAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                        InfrastruktureinrichtungTyp.GRUNDSCHULE,
+                        gueltigAb))
+                .thenReturn(Optional.of(versorgungsQuote));
 
         final var result = infrastrukturbedarfService.calculateBedarfForGrundschule(
-            wohneinheiten,
-            sobonJahr,
-            gueltigAb
-        );
+                wohneinheiten,
+                sobonJahr,
+                gueltigAb);
 
         final var expected = new ArrayList<InfrastrukturbedarfProJahrModel>();
         var bedarf = new InfrastrukturbedarfProJahrModel();
@@ -1212,30 +1186,27 @@ class InfrastrukturbedarfServiceTest {
         var sobonOrientierungswertFoerderart1 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart1.setFoerderartBezeichnung("foerderart1");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.UNSPECIFIED,
-                "foerderart1",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.UNSPECIFIED,
+                        "foerderart1",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
         var sobonOrientierungswertFoerderart2 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart2.setFoerderartBezeichnung("foerderart2");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.UNSPECIFIED,
-                "foerderart2",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.UNSPECIFIED,
+                        "foerderart2",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
         var sobonOrientierungswertFoerderart3 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart3.setFoerderartBezeichnung("foerderart3");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.UNSPECIFIED,
-                "foerderart3",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.UNSPECIFIED,
+                        "foerderart3",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
 
         final var result = infrastrukturbedarfService.calculateAlleEinwohner(wohneinheiten, sobonJahr);
 
@@ -1379,30 +1350,27 @@ class InfrastrukturbedarfServiceTest {
         var sobonOrientierungswertFoerderart1 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart1.setFoerderartBezeichnung("foerderart1");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERKRIPPE,
-                "foerderart1",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart1",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
         var sobonOrientierungswertFoerderart2 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart2.setFoerderartBezeichnung("foerderart2");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERKRIPPE,
-                "foerderart2",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart2",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
         var sobonOrientierungswertFoerderart3 = TestData.createSobonOrientierungswertSozialeInfrastrukturEntity();
         sobonOrientierungswertFoerderart3.setFoerderartBezeichnung("foerderart3");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERKRIPPE,
-                "foerderart3",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart3",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
 
         final var result = infrastrukturbedarfService.calculatePersonen(einrichtung, wohneinheiten, sobonJahr);
 
@@ -1501,10 +1469,9 @@ class InfrastrukturbedarfServiceTest {
         versorgungsQuote.setVersorgungsquoteSobonUrsaechlich(null);
         versorgungsQuote.setGruppenstaerke(10);
         var result = infrastrukturbedarfService.getVersorgungsquoteAndGruppenstaerkeWithBedarf(
-            bedarf,
-            versorgungsQuote,
-            InfrastrukturbedarfService.ArtInfrastrukturbedarf.PLANUNGSURSAECHLICH
-        );
+                bedarf,
+                versorgungsQuote,
+                InfrastrukturbedarfService.ArtInfrastrukturbedarf.PLANUNGSURSAECHLICH);
         var expected = new InfrastrukturbedarfProJahrModel();
         expected.setJahr("2031");
         expected.setAnzahlPersonenGesamt(BigDecimal.valueOf(100));
@@ -1517,10 +1484,9 @@ class InfrastrukturbedarfServiceTest {
         versorgungsQuote.setVersorgungsquoteSobonUrsaechlich(BigDecimal.valueOf(60, 2));
         versorgungsQuote.setGruppenstaerke(10);
         result = infrastrukturbedarfService.getVersorgungsquoteAndGruppenstaerkeWithBedarf(
-            bedarf,
-            versorgungsQuote,
-            InfrastrukturbedarfService.ArtInfrastrukturbedarf.SOBON_URSAECHLICH
-        );
+                bedarf,
+                versorgungsQuote,
+                InfrastrukturbedarfService.ArtInfrastrukturbedarf.SOBON_URSAECHLICH);
         expected = new InfrastrukturbedarfProJahrModel();
         expected.setJahr("2031");
         expected.setAnzahlPersonenGesamt(BigDecimal.valueOf(100));
@@ -1533,10 +1499,9 @@ class InfrastrukturbedarfServiceTest {
         versorgungsQuote.setVersorgungsquoteSobonUrsaechlich(null);
         versorgungsQuote.setGruppenstaerke(10);
         result = infrastrukturbedarfService.getVersorgungsquoteAndGruppenstaerkeWithBedarf(
-            bedarf,
-            versorgungsQuote,
-            InfrastrukturbedarfService.ArtInfrastrukturbedarf.PLANUNGSURSAECHLICH
-        );
+                bedarf,
+                versorgungsQuote,
+                InfrastrukturbedarfService.ArtInfrastrukturbedarf.PLANUNGSURSAECHLICH);
         expected = new InfrastrukturbedarfProJahrModel();
         expected.setJahr("2031");
         expected.setAnzahlPersonenGesamt(BigDecimal.valueOf(73));
@@ -1549,10 +1514,9 @@ class InfrastrukturbedarfServiceTest {
         versorgungsQuote.setVersorgungsquoteSobonUrsaechlich(BigDecimal.valueOf(580000000000000L, 15));
         versorgungsQuote.setGruppenstaerke(10);
         result = infrastrukturbedarfService.getVersorgungsquoteAndGruppenstaerkeWithBedarf(
-            bedarf,
-            versorgungsQuote,
-            InfrastrukturbedarfService.ArtInfrastrukturbedarf.SOBON_URSAECHLICH
-        );
+                bedarf,
+                versorgungsQuote,
+                InfrastrukturbedarfService.ArtInfrastrukturbedarf.SOBON_URSAECHLICH);
         expected = new InfrastrukturbedarfProJahrModel();
         expected.setJahr("2031");
         expected.setAnzahlPersonenGesamt(BigDecimal.valueOf(73));
@@ -1564,49 +1528,37 @@ class InfrastrukturbedarfServiceTest {
         versorgungsQuote.setVersorgungsquotePlanungsursaechlich(BigDecimal.valueOf(58, 2));
         versorgungsQuote.setVersorgungsquoteSobonUrsaechlich(null);
         versorgungsQuote.setGruppenstaerke(10);
-        Assertions.assertThrows(NullPointerException.class, () ->
-            infrastrukturbedarfService.getVersorgungsquoteAndGruppenstaerkeWithBedarf(
+        Assertions.assertThrows(NullPointerException.class, () -> infrastrukturbedarfService.getVersorgungsquoteAndGruppenstaerkeWithBedarf(
                 bedarf,
                 versorgungsQuote,
-                InfrastrukturbedarfService.ArtInfrastrukturbedarf.PLANUNGSURSAECHLICH
-            )
-        );
+                InfrastrukturbedarfService.ArtInfrastrukturbedarf.PLANUNGSURSAECHLICH));
 
         bedarf.setAnzahlPersonenGesamt(null);
         versorgungsQuote.setVersorgungsquotePlanungsursaechlich(null);
         versorgungsQuote.setVersorgungsquoteSobonUrsaechlich(BigDecimal.valueOf(58, 2));
         versorgungsQuote.setGruppenstaerke(10);
-        Assertions.assertThrows(NullPointerException.class, () ->
-            infrastrukturbedarfService.getVersorgungsquoteAndGruppenstaerkeWithBedarf(
+        Assertions.assertThrows(NullPointerException.class, () -> infrastrukturbedarfService.getVersorgungsquoteAndGruppenstaerkeWithBedarf(
                 bedarf,
                 versorgungsQuote,
-                InfrastrukturbedarfService.ArtInfrastrukturbedarf.SOBON_URSAECHLICH
-            )
-        );
+                InfrastrukturbedarfService.ArtInfrastrukturbedarf.SOBON_URSAECHLICH));
 
         bedarf.setAnzahlPersonenGesamt(BigDecimal.valueOf(73));
         versorgungsQuote.setVersorgungsquotePlanungsursaechlich(null);
         versorgungsQuote.setVersorgungsquoteSobonUrsaechlich(null);
         versorgungsQuote.setGruppenstaerke(10);
-        Assertions.assertThrows(NullPointerException.class, () ->
-            infrastrukturbedarfService.getVersorgungsquoteAndGruppenstaerkeWithBedarf(
+        Assertions.assertThrows(NullPointerException.class, () -> infrastrukturbedarfService.getVersorgungsquoteAndGruppenstaerkeWithBedarf(
                 bedarf,
                 versorgungsQuote,
-                InfrastrukturbedarfService.ArtInfrastrukturbedarf.PLANUNGSURSAECHLICH
-            )
-        );
+                InfrastrukturbedarfService.ArtInfrastrukturbedarf.PLANUNGSURSAECHLICH));
 
         bedarf.setAnzahlPersonenGesamt(BigDecimal.valueOf(73));
         versorgungsQuote.setVersorgungsquotePlanungsursaechlich(null);
         versorgungsQuote.setVersorgungsquoteSobonUrsaechlich(null);
         versorgungsQuote.setGruppenstaerke(10);
-        Assertions.assertThrows(NullPointerException.class, () ->
-            infrastrukturbedarfService.getVersorgungsquoteAndGruppenstaerkeWithBedarf(
+        Assertions.assertThrows(NullPointerException.class, () -> infrastrukturbedarfService.getVersorgungsquoteAndGruppenstaerkeWithBedarf(
                 bedarf,
                 versorgungsQuote,
-                InfrastrukturbedarfService.ArtInfrastrukturbedarf.SOBON_URSAECHLICH
-            )
-        );
+                InfrastrukturbedarfService.ArtInfrastrukturbedarf.SOBON_URSAECHLICH));
     }
 
     @Test
@@ -1709,48 +1661,43 @@ class InfrastrukturbedarfServiceTest {
         var sobonOrientierungswertFoerderart1 = new SobonOrientierungswertSozialeInfrastruktur();
         sobonOrientierungswertFoerderart1.setFoerderartBezeichnung("foerderart1");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERKRIPPE,
-                "foerderart1",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart1",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart1));
 
         var sobonOrientierungswertFoerderart2 = new SobonOrientierungswertSozialeInfrastruktur();
         sobonOrientierungswertFoerderart2.setFoerderartBezeichnung("foerderart2");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERKRIPPE,
-                "foerderart2",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart2",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart2));
 
         var sobonOrientierungswertFoerderart3 = new SobonOrientierungswertSozialeInfrastruktur();
         sobonOrientierungswertFoerderart3.setFoerderartBezeichnung("foerderart3");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERKRIPPE,
-                "foerderart3",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart3",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart3));
 
         var sobonOrientierungswertFoerderart4 = new SobonOrientierungswertSozialeInfrastruktur();
         sobonOrientierungswertFoerderart4.setFoerderartBezeichnung("foerderart4");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERKRIPPE,
-                "foerderart4",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderart4));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart4",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderart4));
 
         final var result = infrastrukturbedarfService.getSobonOrientierungswertGroupedByFoerderart(
-            wohneinheiten,
-            SobonOrientierungswertJahr.JAHR_2017,
-            InfrastruktureinrichtungTyp.KINDERKRIPPE
-        );
+                wohneinheiten,
+                SobonOrientierungswertJahr.JAHR_2017,
+                InfrastruktureinrichtungTyp.KINDERKRIPPE);
 
         final var expected = new HashMap<String, SobonOrientierungswertSozialeInfrastrukturModel>();
         var sobonOrientierungswertModel = new SobonOrientierungswertSozialeInfrastrukturModel();
@@ -1769,45 +1716,35 @@ class InfrastrukturbedarfServiceTest {
         assertThat(result, is(expected));
 
         Mockito.verify(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository,
-            Mockito.times(1)
-        ).findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-            InfrastruktureinrichtungTyp.KINDERKRIPPE,
-            "foerderart1",
-            SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-        );
+                this.sobonOrientierungswertSozialeInfrastrukturRepository,
+                Mockito.times(1)).findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart1",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung());
         Mockito.verify(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository,
-            Mockito.times(1)
-        ).findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-            InfrastruktureinrichtungTyp.KINDERKRIPPE,
-            "foerderart2",
-            SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-        );
+                this.sobonOrientierungswertSozialeInfrastrukturRepository,
+                Mockito.times(1)).findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart2",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung());
         Mockito.verify(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository,
-            Mockito.times(1)
-        ).findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-            InfrastruktureinrichtungTyp.KINDERKRIPPE,
-            "foerderart3",
-            SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-        );
+                this.sobonOrientierungswertSozialeInfrastrukturRepository,
+                Mockito.times(1)).findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart3",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung());
         Mockito.verify(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository,
-            Mockito.times(1)
-        ).findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-            InfrastruktureinrichtungTyp.KINDERKRIPPE,
-            "foerderart4",
-            SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-        );
+                this.sobonOrientierungswertSozialeInfrastrukturRepository,
+                Mockito.times(1)).findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart4",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung());
         Mockito.verify(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository,
-            Mockito.times(4)
-        ).findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-            Mockito.any(InfrastruktureinrichtungTyp.class),
-            Mockito.anyString(),
-            Mockito.anyString()
-        );
+                this.sobonOrientierungswertSozialeInfrastrukturRepository,
+                Mockito.times(4)).findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        Mockito.any(InfrastruktureinrichtungTyp.class),
+                        Mockito.anyString(),
+                        Mockito.anyString());
     }
 
     @Test
@@ -1823,41 +1760,34 @@ class InfrastrukturbedarfServiceTest {
         var sobonOrientierungswertFoerderartExisting = new SobonOrientierungswertSozialeInfrastruktur();
         sobonOrientierungswertFoerderartExisting.setFoerderartBezeichnung("foerderart-existing");
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERKRIPPE,
-                "foerderart-existing",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.of(sobonOrientierungswertFoerderartExisting));
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart-existing",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.of(sobonOrientierungswertFoerderartExisting));
 
         Mockito.when(
-            this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
-                InfrastruktureinrichtungTyp.KINDERKRIPPE,
-                "foerderart-NOT-existing",
-                SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()
-            )
-        ).thenReturn(Optional.empty());
+                this.sobonOrientierungswertSozialeInfrastrukturRepository.findFirstByEinrichtungstypAndFoerderartBezeichnungAndJahrBezeichnung(
+                        InfrastruktureinrichtungTyp.KINDERKRIPPE,
+                        "foerderart-NOT-existing",
+                        SobonOrientierungswertJahr.JAHR_2017.getBezeichnung()))
+                .thenReturn(Optional.empty());
 
-        Assertions.assertThrows(CalculationException.class, () ->
-            infrastrukturbedarfService.getSobonOrientierungswertGroupedByFoerderart(
+        Assertions.assertThrows(CalculationException.class, () -> infrastrukturbedarfService.getSobonOrientierungswertGroupedByFoerderart(
                 wohneinheiten,
                 SobonOrientierungswertJahr.JAHR_2017,
-                InfrastruktureinrichtungTyp.KINDERKRIPPE
-            )
-        );
+                InfrastruktureinrichtungTyp.KINDERKRIPPE));
     }
 
     @Test
     void calculateBedarfeStartAtYear20() {
         final var wohneinheiten = createListOfWohneinheiten(2019, 1);
-        final var sobonOrientierungswertSozialeInfrastruktur =
-            TestData.createSobonOrientierungswertSozialeInfrastrukturModel();
+        final var sobonOrientierungswertSozialeInfrastruktur = TestData.createSobonOrientierungswertSozialeInfrastrukturModel();
 
         final var result = infrastrukturbedarfService.calculatePersonenForWohneinheitProJahr(
-            2000,
-            wohneinheiten.get(0),
-            sobonOrientierungswertSozialeInfrastruktur
-        );
+                2000,
+                wohneinheiten.get(0),
+                sobonOrientierungswertSozialeInfrastruktur);
 
         final var expected = new ArrayList<PersonenProJahrModel>();
         var bedarf = new PersonenProJahrModel();
@@ -1871,14 +1801,12 @@ class InfrastrukturbedarfServiceTest {
     @Test
     void calculateBedarfeStartAtYear9() {
         final var wohneinheiten = createListOfWohneinheiten(2008, 1);
-        final var sobonOrientierungswertSozialeInfrastruktur =
-            TestData.createSobonOrientierungswertSozialeInfrastrukturModel();
+        final var sobonOrientierungswertSozialeInfrastruktur = TestData.createSobonOrientierungswertSozialeInfrastrukturModel();
 
         final var result = infrastrukturbedarfService.calculatePersonenForWohneinheitProJahr(
-            2000,
-            wohneinheiten.get(0),
-            sobonOrientierungswertSozialeInfrastruktur
-        );
+                2000,
+                wohneinheiten.get(0),
+                sobonOrientierungswertSozialeInfrastruktur);
 
         final var expected = new ArrayList<PersonenProJahrModel>();
         var bedarf = new PersonenProJahrModel();
@@ -1936,14 +1864,12 @@ class InfrastrukturbedarfServiceTest {
     @Test
     void calculateBedarfeStartAtYear1() {
         final var wohneinheiten = createListOfWohneinheiten(2000, 1);
-        final var sobonOrientierungswertSozialeInfrastruktur =
-            TestData.createSobonOrientierungswertSozialeInfrastrukturModel();
+        final var sobonOrientierungswertSozialeInfrastruktur = TestData.createSobonOrientierungswertSozialeInfrastrukturModel();
 
         final var result = infrastrukturbedarfService.calculatePersonenForWohneinheitProJahr(
-            2000,
-            wohneinheiten.get(0),
-            sobonOrientierungswertSozialeInfrastruktur
-        );
+                2000,
+                wohneinheiten.get(0),
+                sobonOrientierungswertSozialeInfrastruktur);
 
         final var expected = new ArrayList<PersonenProJahrModel>();
         var bedarf = new PersonenProJahrModel();
@@ -2042,9 +1968,8 @@ class InfrastrukturbedarfServiceTest {
     }
 
     private List<WohneinheitenProFoerderartProJahrModel> createListOfWohneinheiten(
-        final int firstYear,
-        final int size
-    ) {
+            final int firstYear,
+            final int size) {
         final var wohneinheiten = new ArrayList<WohneinheitenProFoerderartProJahrModel>();
         for (int index = 0; index < size; index++) {
             final var wohneinheit = new WohneinheitenProFoerderartProJahrModel();

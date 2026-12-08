@@ -11,9 +11,13 @@ import java.util.UUID;
  */
 public interface AbfrageProjection extends BaseProjection, AbfrageBauvorhabenProjection {
     ArtAbfrage artAbfrage();
+
     String name();
+
     StatusAbfrage statusAbfrage();
+
     UUID bauvorhabenId();
+
     LocalDate fristBearbeitung();
 
     default Verfahrensstand getVerfahrensstand() {

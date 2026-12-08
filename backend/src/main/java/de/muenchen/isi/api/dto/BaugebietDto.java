@@ -22,21 +22,14 @@ import lombok.ToString;
 @JahrDistributionValid
 public class BaugebietDto extends BaseEntityDto {
 
-    @NotBlank
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String bezeichnung;
+    @NotBlank @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String bezeichnung;
 
-    @NotNull
-    @NotUnspecified
+    @NotNull @NotUnspecified
     private ArtBaulicheNutzung artBaulicheNutzung;
 
-    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String artBaulicheNutzungFreieEingabe;
+    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt") private String artBaulicheNutzungFreieEingabe;
 
-    @NotNull
-    @Min(1900)
-    @Max(2100)
-    private Integer realisierungVon;
+    @NotNull @Min(1900) @Max(2100) private Integer realisierungVon;
 
     private BigDecimal gfWohnenGeplant;
 
@@ -50,14 +43,14 @@ public class BaugebietDto extends BaseEntityDto {
 
     private Integer weBaurechtlichFestgesetzt;
 
-    @NotEmpty
-    private List<@Valid @NotNull BaurateDto> bauraten;
+    @NotEmpty private List<@Valid @NotNull BaurateDto> bauraten;
 
     /**
-     * Eine Baugebiet wird als technisch markiert, sobald die Abfragevariante fachlich keinen Bauabschnitt und kein Baugebiet besitzt.
+     * Eine Baugebiet wird als technisch markiert, sobald die Abfragevariante fachlich keinen
+     * Bauabschnitt und kein Baugebiet besitzt.
      * Die Bauraten gruppieren sich fachlich somit direkt unter der Abfragevariante.
-     * Ein technisches Baugebiet fungiert somit als Dummy, um die im Datenmodell modellierte Hierarchie "Abfragevariante -> Bauabschnitt -> Baugebiet -> Baurate" sicherzustellen.
+     * Ein technisches Baugebiet fungiert somit als Dummy, um die im Datenmodell modellierte Hierarchie
+     * "Abfragevariante -> Bauabschnitt -> Baugebiet -> Baurate" sicherzustellen.
      **/
-    @NotNull
-    private Boolean technical;
+    @NotNull private Boolean technical;
 }

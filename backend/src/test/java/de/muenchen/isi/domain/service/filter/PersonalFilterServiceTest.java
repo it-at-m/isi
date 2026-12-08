@@ -132,13 +132,11 @@ class PersonalFilterServiceTest {
     @Test
     void saveMaxFiltersReachedThrowsMaxCreationsReachedException() throws Exception {
         final var vorhandene = IntStream.range(0, 10)
-            .mapToObj(index -> createFilter("filter" + index, LocalDateTime.now()))
-            .toArray(PersoenlicherFilter[]::new);
+                .mapToObj(index -> createFilter("filter" + index, LocalDateTime.now()))
+                .toArray(PersoenlicherFilter[]::new);
         when(benutzerService.getOrCreateBenutzer(any())).thenReturn(createBenutzer(vorhandene));
 
-        final var exception = assertThrows(MaxCreationsReachedException.class, () ->
-            personalFilterService.save(new PersonalFilterRequestModel())
-        );
+        final var exception = assertThrows(MaxCreationsReachedException.class, () -> personalFilterService.save(new PersonalFilterRequestModel()));
         assertThat(exception.getMessage(), containsString("Maximale Anzahl an persönlichen Filtern erreicht"));
         verify(benutzerService, never()).save(any());
     }
@@ -149,9 +147,7 @@ class PersonalFilterServiceTest {
         when(personalFilterDomainMapper.model2Entity(any())).thenReturn(new PersoenlicherFilter());
         when(benutzerService.save(any())).thenThrow(new OptimisticLockingException("Konflikt", new RuntimeException()));
 
-        assertThrows(OptimisticLockingException.class, () ->
-            personalFilterService.save(new PersonalFilterRequestModel())
-        );
+        assertThrows(OptimisticLockingException.class, () -> personalFilterService.save(new PersonalFilterRequestModel()));
     }
 
     @Test

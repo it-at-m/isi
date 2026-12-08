@@ -19,13 +19,17 @@ public class FoerdermixUmlageService {
     private final UmlegungFoerderartenRepository umlegungFoerderartenRepository;
 
     /**
-     * Diese Methode legt die Förderarten eines Fördermixes auf andere Förderarten um und gibt den umgelegten Fördermix zurück.
-     * Manche Förderarten dürfen nicht direkt in Berechnungen einfließen, da für sie Erfahrungswerte fehlen.
-     * Stattdessen müssen ihre Anteile in bestimmten Anteilen auf Förderarten mit Erfahrungswerten umgelegt werden.
+     * Diese Methode legt die Förderarten eines Fördermixes auf andere Förderarten um und gibt den
+     * umgelegten Fördermix zurück.
+     * Manche Förderarten dürfen nicht direkt in Berechnungen einfließen, da für sie Erfahrungswerte
+     * fehlen.
+     * Stattdessen müssen ihre Anteile in bestimmten Anteilen auf Förderarten mit Erfahrungswerten
+     * umgelegt werden.
      *
      * @param foerdermix Das {@link FoerdermixModel}, welches umgelegt werden soll.
      * @param gueltigAb Das Gültigkeitsdatum der Stammdaten, welche die Umlegung diktieren.
-     * @return Ein neues {@link FoerdermixModel}, in dem die umzulegenden Förderarten auf andere Förderarten verteilt wurden.
+     * @return Ein neues {@link FoerdermixModel}, in dem die umzulegenden Förderarten auf andere
+     *         Förderarten verteilt wurden.
      */
     public FoerdermixModel legeFoerdermixUm(final FoerdermixModel foerdermix, final LocalDate gueltigAb) {
         final var umgelegterFoerdermix = new FoerdermixModel();
@@ -35,24 +39,21 @@ public class FoerdermixUmlageService {
         if (foerdermix.getFoerderarten() != null) {
             for (final var foerderart : foerdermix.getFoerderarten()) {
                 if (foerderart.getBezeichnung() != null && foerderart.getAnteilProzent() != null) {
-                    final var umlegung =
-                        umlegungFoerderartenRepository.findFirstByBezeichnungAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
+                    final var umlegung = umlegungFoerderartenRepository.findFirstByBezeichnungAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
                             foerderart.getBezeichnung(),
-                            gueltigAb
-                        );
+                            gueltigAb);
                     if (umlegung.isPresent()) {
                         for (final var schluessel : umlegung.get().getUmlegungsschluessel().getFoerderarten()) {
                             final var umgelegterAnteil = foerderart
-                                .getAnteilProzent()
-                                .multiply(schluessel.getAnteilProzent().scaleByPowerOfTen(-2));
+                                    .getAnteilProzent()
+                                    .multiply(schluessel.getAnteilProzent().scaleByPowerOfTen(-2));
                             mergeFoerderart(umgelegteFoerderarten, schluessel.getBezeichnung(), umgelegterAnteil);
                         }
                     } else {
                         mergeFoerderart(
-                            umgelegteFoerderarten,
-                            foerderart.getBezeichnung(),
-                            foerderart.getAnteilProzent()
-                        );
+                                umgelegteFoerderarten,
+                                foerderart.getBezeichnung(),
+                                foerderart.getAnteilProzent());
                     }
                 }
             }
@@ -62,14 +63,13 @@ public class FoerdermixUmlageService {
     }
 
     protected void mergeFoerderart(
-        final List<FoerderartModel> foerderarten,
-        final String bezeichnung,
-        final BigDecimal anteilProzent
-    ) {
+            final List<FoerderartModel> foerderarten,
+            final String bezeichnung,
+            final BigDecimal anteilProzent) {
         final var foerderart = foerderarten
-            .stream()
-            .filter(bedarf -> bedarf.getBezeichnung().equals(bezeichnung))
-            .findAny();
+                .stream()
+                .filter(bedarf -> bedarf.getBezeichnung().equals(bezeichnung))
+                .findAny();
 
         if (foerderart.isEmpty()) {
             final var newFoerderart = new FoerderartModel();

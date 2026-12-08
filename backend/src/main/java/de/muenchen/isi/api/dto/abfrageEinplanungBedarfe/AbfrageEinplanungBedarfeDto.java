@@ -10,42 +10,44 @@ import lombok.Data;
 
 @Data
 @JsonTypeInfo(
-    use = JsonTypeInfo.Id.NAME,
-    include = JsonTypeInfo.As.EXISTING_PROPERTY,
-    property = "artAbfrage",
-    visible = true
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.EXISTING_PROPERTY,
+        property = "artAbfrage",
+        visible = true
 )
-@JsonSubTypes({
-    @JsonSubTypes.Type(
-        value = BauleitplanverfahrenEinplanungBedarfeDto.class,
-        name = ArtAbfrage.Values.BAULEITPLANVERFAHREN
-    ),
-    @JsonSubTypes.Type(
-        value = BaugenehmigungsverfahrenEinplanungBedarfeDto.class,
-        name = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN
-    ),
-    @JsonSubTypes.Type(
-        value = WeiteresVerfahrenEinplanungBedarfeDto.class,
-        name = ArtAbfrage.Values.WEITERES_VERFAHREN
-    ),
-})
-@Schema(
-    description = "AbfrageEinplanungBedarfeDto",
-    discriminatorProperty = "artAbfrage",
-    discriminatorMapping = {
-        @DiscriminatorMapping(
-            value = ArtAbfrage.Values.BAULEITPLANVERFAHREN,
-            schema = BauleitplanverfahrenEinplanungBedarfeDto.class
-        ),
-        @DiscriminatorMapping(
-            value = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN,
-            schema = BaugenehmigungsverfahrenEinplanungBedarfeDto.class
-        ),
-        @DiscriminatorMapping(
-            value = ArtAbfrage.Values.WEITERES_VERFAHREN,
-            schema = WeiteresVerfahrenEinplanungBedarfeDto.class
-        ),
+@JsonSubTypes(
+    {
+            @JsonSubTypes.Type(
+                    value = BauleitplanverfahrenEinplanungBedarfeDto.class,
+                    name = ArtAbfrage.Values.BAULEITPLANVERFAHREN
+            ),
+            @JsonSubTypes.Type(
+                    value = BaugenehmigungsverfahrenEinplanungBedarfeDto.class,
+                    name = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN
+            ),
+            @JsonSubTypes.Type(
+                    value = WeiteresVerfahrenEinplanungBedarfeDto.class,
+                    name = ArtAbfrage.Values.WEITERES_VERFAHREN
+            ),
     }
+)
+@Schema(
+        description = "AbfrageEinplanungBedarfeDto",
+        discriminatorProperty = "artAbfrage",
+        discriminatorMapping = {
+                @DiscriminatorMapping(
+                        value = ArtAbfrage.Values.BAULEITPLANVERFAHREN,
+                        schema = BauleitplanverfahrenEinplanungBedarfeDto.class
+                ),
+                @DiscriminatorMapping(
+                        value = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN,
+                        schema = BaugenehmigungsverfahrenEinplanungBedarfeDto.class
+                ),
+                @DiscriminatorMapping(
+                        value = ArtAbfrage.Values.WEITERES_VERFAHREN,
+                        schema = WeiteresVerfahrenEinplanungBedarfeDto.class
+                ),
+        }
 )
 public abstract class AbfrageEinplanungBedarfeDto {
 

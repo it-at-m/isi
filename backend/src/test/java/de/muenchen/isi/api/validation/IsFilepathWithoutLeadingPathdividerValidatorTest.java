@@ -7,8 +7,7 @@ import org.junit.jupiter.api.Test;
 
 class IsFilepathWithoutLeadingPathdividerValidatorTest {
 
-    private final IsFilepathWithoutLeadingPathdividerValidator isFilepathWithoutLeadingPathdividerValidator =
-        new IsFilepathWithoutLeadingPathdividerValidator();
+    private final IsFilepathWithoutLeadingPathdividerValidator isFilepathWithoutLeadingPathdividerValidator = new IsFilepathWithoutLeadingPathdividerValidator();
 
     @Test
     void isValid() {

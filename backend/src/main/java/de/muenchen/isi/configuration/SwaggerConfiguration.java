@@ -22,24 +22,23 @@ public class SwaggerConfiguration {
     @Bean
     public OpenAPI openAPI() {
         return new OpenAPI()
-            .components(new Components())
-            .info(
-                new Info()
-                    .title("ISI Backend API")
-                    .version(this.buildVersion)
-                    .description("ISI Backend - Service für das Informationssystem für soziale Infrastrukturplanung")
-                    .contact(new Contact().name("ISI Management").email("noreply@mail.de"))
-            );
+                .components(new Components())
+                .info(
+                        new Info()
+                                .title("ISI Backend API")
+                                .version(this.buildVersion)
+                                .description("ISI Backend - Service für das Informationssystem für soziale Infrastrukturplanung")
+                                .contact(new Contact().name("ISI Management").email("noreply@mail.de")));
     }
 
     @Bean
     public String[] whitelist() {
         return new String[] {
-            // -- swagger ui
-            "/v3/api-docs/**",
-            "/swagger-resources/**",
-            "/swagger-ui/**",
-            "/swagger-ui.html",
+                // -- swagger ui
+                "/v3/api-docs/**",
+                "/swagger-resources/**",
+                "/swagger-ui/**",
+                "/swagger-ui.html",
         };
     }
 }

@@ -19,13 +19,13 @@ import lombok.ToString;
 @ToString(callSuper = true)
 @Entity
 @Table(
-    indexes = { @Index(name = "index_bedarf_abfragevariante_fk", columnList = "abfragevariante_fk") },
-    uniqueConstraints = {
-        @UniqueConstraint(
-            name = "constraint_abfragevariante_fk_ursaechlichkeit_art_bedarf_jahr",
-            columnNames = { "abfragevariante_fk", "ursaechlichkeit", "artBedarf", "jahr" }
-        ),
-    }
+        indexes = { @Index(name = "index_bedarf_abfragevariante_fk", columnList = "abfragevariante_fk") },
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "constraint_abfragevariante_fk_ursaechlichkeit_art_bedarf_jahr",
+                        columnNames = { "abfragevariante_fk", "ursaechlichkeit", "artBedarf", "jahr" }
+                ),
+        }
 )
 public class BedarfProJahr extends BaseEntity {
 

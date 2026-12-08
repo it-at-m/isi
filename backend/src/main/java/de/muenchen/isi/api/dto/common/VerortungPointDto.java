@@ -11,9 +11,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class VerortungPointDto extends VerortungDto {
 
-    @Valid
-    @NotNull
-    private PointGeometryDto point;
+    @Valid @NotNull private PointGeometryDto point;
 
     private UtmDto pointUtm;
 }

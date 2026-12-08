@@ -4,7 +4,6 @@
  */
 package de.muenchen.isi.domain.model.common;
 
-import de.muenchen.isi.api.dto.common.UtmDto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

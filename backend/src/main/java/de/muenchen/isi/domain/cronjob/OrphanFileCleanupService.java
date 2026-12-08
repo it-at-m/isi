@@ -37,26 +37,26 @@ public class OrphanFileCleanupService {
     private final String bucket;
 
     public OrphanFileCleanupService(
-        @Value("${refarch.s3.bucket-name}") final String bucket,
-        final S3OutPort s3OutPort,
-        DokumentService dokumentService
-    ) {
+            @Value("${refarch.s3.bucket-name}") final String bucket,
+            final S3OutPort s3OutPort,
+            DokumentService dokumentService) {
         this.bucket = bucket;
         this.s3OutPort = s3OutPort;
         this.dokumentService = dokumentService;
     }
 
     /**
-     * Alle im S3-Storage befindlichen Dateien welche nicht durch ein Dokument im Backend referenziert sind,
+     * Alle im S3-Storage befindlichen Dateien welche nicht durch ein Dokument im Backend referenziert
+     * sind,
      * werden gelöscht.
      *
      * @throws CronJobFailedException falls innerhalb der Methode ein Fehler auftritt.
      */
     @Scheduled(cron = "${de.muenchen.isi.cronjob.s3.cleanup.orphan-files}")
     @SchedulerLock(
-        name = "orphanFileCleanupCron",
-        lockAtMostFor = "${de.muenchen.isi.cronjob.shedlock}",
-        lockAtLeastFor = "${de.muenchen.isi.cronjob.shedlock}"
+            name = "orphanFileCleanupCron",
+            lockAtMostFor = "${de.muenchen.isi.cronjob.shedlock}",
+            lockAtLeastFor = "${de.muenchen.isi.cronjob.shedlock}"
     )
     public void cleanUp() throws CronJobFailedException {
         log.info("Bereinigung verwaister Dateien gestartet.");
@@ -66,22 +66,25 @@ public class OrphanFileCleanupService {
     }
 
     /**
-     * In dieser Methode werden alle Dateipfade im S3-Storage ermittelt, welche nicht durch ein Dokument im Backend
+     * In dieser Methode werden alle Dateipfade im S3-Storage ermittelt, welche nicht durch ein Dokument
+     * im Backend
      * referenziert werden.
      *
-     * @return die Auflistung der Dateipfade im S3-Storage welche nicht durch Dokumente im Backend referenziert werden.
-     * @throws CronJobFailedException sobald beim Holen der Dateipfade vom S3-Storage oder der Dokumente von Backend ein Fehler auftritt.
+     * @return die Auflistung der Dateipfade im S3-Storage welche nicht durch Dokumente im Backend
+     *         referenziert werden.
+     * @throws CronJobFailedException sobald beim Holen der Dateipfade vom S3-Storage oder der Dokumente
+     *             von Backend ein Fehler auftritt.
      */
     protected Set<String> determineFilePathsInS3WhichAreNotReferencedByBackendDokuments()
-        throws CronJobFailedException {
+            throws CronJobFailedException {
         try {
             // Extrahieren der im S3-Storage gespeicherten Dateien.
             final ListResult filesInS3 = this.s3OutPort.getFilesWithPrefix(this.bucket, S3_ROOT_FOLDER, true);
             final Set<String> filePathsInS3 = filesInS3
-                .files()
-                .stream()
-                .map(FileMetadata::path)
-                .collect(Collectors.toSet());
+                    .files()
+                    .stream()
+                    .map(FileMetadata::path)
+                    .collect(Collectors.toSet());
             int nextPageNumber = 0;
             boolean isLastPage = false;
 
@@ -144,12 +147,12 @@ public class OrphanFileCleanupService {
 
     protected Set<String> getFilePaths(final DokumenteModel dokumenteModel) {
         return CollectionUtils.emptyIfNull(dokumenteModel.getDokumente())
-            .stream()
-            .filter(ObjectUtils::isNotEmpty)
-            .map(DokumentModel::getFilePath)
-            .filter(ObjectUtils::isNotEmpty)
-            .map(FilepathModel::getPathToFile)
-            .filter(StringUtils::isNotEmpty)
-            .collect(Collectors.toSet());
+                .stream()
+                .filter(ObjectUtils::isNotEmpty)
+                .map(DokumentModel::getFilePath)
+                .filter(ObjectUtils::isNotEmpty)
+                .map(FilepathModel::getPathToFile)
+                .filter(StringUtils::isNotEmpty)
+                .collect(Collectors.toSet());
     }
 }

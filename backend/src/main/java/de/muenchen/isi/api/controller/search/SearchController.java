@@ -42,21 +42,20 @@ public class SearchController {
     @PostMapping("/searchword-suggestion")
     @Operation(summary = "Suche nach Suchwortvorschläge für das im Request-Body gegebene Suchanfrage.")
     @ApiResponses(
-        value = {
-            @ApiResponse(
-                responseCode = "200",
-                description = "OK -> Es wurde eine erfolgreiche Suche nach Suchwortvorschlägen durchgeführt."
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT_FOUND -> Im Requestbody wurde kein zu durchsuchender Entitätstyp gewählt.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "OK -> Es wurde eine erfolgreiche Suche nach Suchwortvorschlägen durchgeführt."
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT_FOUND -> Im Requestbody wurde kein zu durchsuchender Entitätstyp gewählt.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<SuchwortSuggestionsDto> searchForSearchwordSuggestion(
-        @RequestBody @NotNull @Valid final SearchQueryDto searchQueryInformation
-    ) throws EntityNotFoundException {
+            @RequestBody @NotNull @Valid final SearchQueryDto searchQueryInformation) throws EntityNotFoundException {
         final var requestModel = searchApiMapper.dto2Model(searchQueryInformation);
         final var model = searchService.searchForSearchwordSuggestion(requestModel);
         final var dto = searchApiMapper.model2Dto(model);
@@ -67,21 +66,20 @@ public class SearchController {
     @Transactional(readOnly = true)
     @Operation(summary = "Suche nach Entitäten für die im Request-Body gegebene Suchanfrage.")
     @ApiResponses(
-        value = {
-            @ApiResponse(
-                responseCode = "200",
-                description = "OK -> Es wurde eine erfolgreiche Enititätssuche durchgeführt."
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT_FOUND -> Im Requestbody wurde kein zu durchsuchender Entitätstyp gewählt.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "OK -> Es wurde eine erfolgreiche Enititätssuche durchgeführt."
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT_FOUND -> Im Requestbody wurde kein zu durchsuchender Entitätstyp gewählt.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<SearchResultsDto> searchForEntities(
-        @RequestBody @NotNull @Valid final SearchQueryAndSortingDto searchQueryAndSortingInformation
-    ) throws EntityNotFoundException {
+            @RequestBody @NotNull @Valid final SearchQueryAndSortingDto searchQueryAndSortingInformation) throws EntityNotFoundException {
         final var requestModel = searchApiMapper.dto2Model(searchQueryAndSortingInformation);
         final var responseModel = entitySearchService.searchForEntities(requestModel);
         final var dto = searchApiMapper.model2Dto(responseModel);

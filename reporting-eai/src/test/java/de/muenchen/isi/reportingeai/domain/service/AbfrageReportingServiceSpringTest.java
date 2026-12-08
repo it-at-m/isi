@@ -41,8 +41,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 @ExtendWith(MockitoExtension.class)
 @SpringBootTest(
-    classes = { IsiReportingEaiApplication.class },
-    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
+        classes = { IsiReportingEaiApplication.class },
+        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
 )
 @ActiveProfiles(profiles = { TestConstants.SPRING_UNIT_TEST_PROFILE, TestConstants.SPRING_NO_SECURITY_PROFILE })
 @MockitoSettings(strictness = Strictness.LENIENT)
@@ -146,188 +146,158 @@ class AbfrageReportingServiceSpringTest {
         abfrageReportingService.save(abfrage);
 
         var foundSavedEntity = (Abfrage) abfrageReportingRepository
-            .findByAbfrageIdAndArtAbfrage(abfrage.getId(), abfrage.getArtAbfrage())
-            .get();
+                .findByAbfrageIdAndArtAbfrage(abfrage.getId(), abfrage.getArtAbfrage())
+                .get();
 
         assertThat(foundSavedEntity.getAbfrageId(), is(abfrage.getId()));
         assertThat(foundSavedEntity.getName(), is(abfrage.getName()));
         assertThat(foundSavedEntity.getFristBearbeitung(), is(abfrage.getFristBearbeitung()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getAbfragevariantenNr(),
-            is(abfrage.getAbfragevariantenBauleitplanverfahren().get(0).getAbfragevariantenNr())
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getAbfragevariantenNr(),
+                is(abfrage.getAbfragevariantenBauleitplanverfahren().get(0).getAbfragevariantenNr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getName(),
-            is(abfrage.getAbfragevariantenBauleitplanverfahren().get(0).getName())
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getName(),
+                is(abfrage.getAbfragevariantenBauleitplanverfahren().get(0).getName()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getJahr(),
-            is(
-                abfrage
-                    .getAbfragevariantenBauleitplanverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getJahr()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getJahr(),
+                is(
+                        abfrage
+                                .getAbfragevariantenBauleitplanverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getJahr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getFoerderart(),
-            is(
-                abfrage
-                    .getAbfragevariantenBauleitplanverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getFoerderart()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getFoerderart(),
+                is(
+                        abfrage
+                                .getAbfragevariantenBauleitplanverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getFoerderart()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getWohneinheiten(),
-            is(
-                abfrage
-                    .getAbfragevariantenBauleitplanverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getWohneinheiten()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getWohneinheiten(),
+                is(
+                        abfrage
+                                .getAbfragevariantenBauleitplanverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getWohneinheiten()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getJahr(),
-            is(
-                abfrage
-                    .getAbfragevariantenBauleitplanverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getJahr()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getJahr(),
+                is(
+                        abfrage
+                                .getAbfragevariantenBauleitplanverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getJahr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlPersonenGesamt(),
-            is(
-                abfrage
-                    .getAbfragevariantenBauleitplanverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlPersonenGesamt()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlPersonenGesamt(),
+                is(
+                        abfrage
+                                .getAbfragevariantenBauleitplanverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlPersonenGesamt()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlPersonenZuVersorgen(),
-            is(
-                abfrage
-                    .getAbfragevariantenBauleitplanverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlPersonenZuVersorgen()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlPersonenZuVersorgen(),
+                is(
+                        abfrage
+                                .getAbfragevariantenBauleitplanverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlPersonenZuVersorgen()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlGruppen(),
-            is(
-                abfrage
-                    .getAbfragevariantenBauleitplanverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlGruppen()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlGruppen(),
+                is(
+                        abfrage
+                                .getAbfragevariantenBauleitplanverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlGruppen()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getJahr(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungBauleitplanverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getJahr()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getJahr(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungBauleitplanverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getJahr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getFoerderart(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungBauleitplanverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getFoerderart()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getFoerderart(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungBauleitplanverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getFoerderart()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getWohneinheiten(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungBauleitplanverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getWohneinheiten()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getWohneinheiten(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungBauleitplanverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getWohneinheiten()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getJahr(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungBauleitplanverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getJahr()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getJahr(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungBauleitplanverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getJahr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlPersonenGesamt(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungBauleitplanverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlPersonenGesamt()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlPersonenGesamt(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungBauleitplanverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlPersonenGesamt()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlPersonenZuVersorgen(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungBauleitplanverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlPersonenZuVersorgen()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlPersonenZuVersorgen(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungBauleitplanverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlPersonenZuVersorgen()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlGruppen(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungBauleitplanverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlGruppen()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlGruppen(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungBauleitplanverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlGruppen()));
 
         abfrageReportingService.deleteById(abfrage.getId(), abfrage.getArtAbfrage());
 
@@ -420,188 +390,158 @@ class AbfrageReportingServiceSpringTest {
         abfrageReportingService.save(abfrage);
 
         var foundSavedEntity = (Abfrage) abfrageReportingRepository
-            .findByAbfrageIdAndArtAbfrage(abfrage.getId(), abfrage.getArtAbfrage())
-            .get();
+                .findByAbfrageIdAndArtAbfrage(abfrage.getId(), abfrage.getArtAbfrage())
+                .get();
 
         assertThat(foundSavedEntity.getAbfrageId(), is(abfrage.getId()));
         assertThat(foundSavedEntity.getName(), is(abfrage.getName()));
         assertThat(foundSavedEntity.getName(), is(abfrage.getName()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getAbfragevariantenNr(),
-            is(abfrage.getAbfragevariantenBaugenehmigungsverfahren().get(0).getAbfragevariantenNr())
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getAbfragevariantenNr(),
+                is(abfrage.getAbfragevariantenBaugenehmigungsverfahren().get(0).getAbfragevariantenNr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getName(),
-            is(abfrage.getAbfragevariantenBaugenehmigungsverfahren().get(0).getName())
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getName(),
+                is(abfrage.getAbfragevariantenBaugenehmigungsverfahren().get(0).getName()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getJahr(),
-            is(
-                abfrage
-                    .getAbfragevariantenBaugenehmigungsverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getJahr()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getJahr(),
+                is(
+                        abfrage
+                                .getAbfragevariantenBaugenehmigungsverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getJahr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getFoerderart(),
-            is(
-                abfrage
-                    .getAbfragevariantenBaugenehmigungsverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getFoerderart()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getFoerderart(),
+                is(
+                        abfrage
+                                .getAbfragevariantenBaugenehmigungsverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getFoerderart()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getWohneinheiten(),
-            is(
-                abfrage
-                    .getAbfragevariantenBaugenehmigungsverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getWohneinheiten()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getWohneinheiten(),
+                is(
+                        abfrage
+                                .getAbfragevariantenBaugenehmigungsverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getWohneinheiten()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getJahr(),
-            is(
-                abfrage
-                    .getAbfragevariantenBaugenehmigungsverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getJahr()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getJahr(),
+                is(
+                        abfrage
+                                .getAbfragevariantenBaugenehmigungsverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getJahr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlPersonenGesamt(),
-            is(
-                abfrage
-                    .getAbfragevariantenBaugenehmigungsverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlPersonenGesamt()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlPersonenGesamt(),
+                is(
+                        abfrage
+                                .getAbfragevariantenBaugenehmigungsverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlPersonenGesamt()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlPersonenZuVersorgen(),
-            is(
-                abfrage
-                    .getAbfragevariantenBaugenehmigungsverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlPersonenZuVersorgen()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlPersonenZuVersorgen(),
+                is(
+                        abfrage
+                                .getAbfragevariantenBaugenehmigungsverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlPersonenZuVersorgen()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlGruppen(),
-            is(
-                abfrage
-                    .getAbfragevariantenBaugenehmigungsverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlGruppen()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlGruppen(),
+                is(
+                        abfrage
+                                .getAbfragevariantenBaugenehmigungsverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlGruppen()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getJahr(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getJahr()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getJahr(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getJahr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getFoerderart(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getFoerderart()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getFoerderart(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getFoerderart()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getWohneinheiten(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getWohneinheiten()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getWohneinheiten(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getWohneinheiten()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getJahr(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getJahr()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getJahr(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getJahr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlPersonenGesamt(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlPersonenGesamt()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlPersonenGesamt(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlPersonenGesamt()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlPersonenZuVersorgen(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlPersonenZuVersorgen()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlPersonenZuVersorgen(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlPersonenZuVersorgen()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlGruppen(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlGruppen()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlGruppen(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlGruppen()));
 
         abfrageReportingService.deleteById(abfrage.getId(), abfrage.getArtAbfrage());
 
@@ -694,188 +634,158 @@ class AbfrageReportingServiceSpringTest {
         abfrageReportingService.save(abfrage);
 
         var foundSavedEntity = (Abfrage) abfrageReportingRepository
-            .findByAbfrageIdAndArtAbfrage(abfrage.getId(), abfrage.getArtAbfrage())
-            .get();
+                .findByAbfrageIdAndArtAbfrage(abfrage.getId(), abfrage.getArtAbfrage())
+                .get();
 
         assertThat(foundSavedEntity.getAbfrageId(), is(abfrage.getId()));
         assertThat(foundSavedEntity.getName(), is(abfrage.getName()));
         assertThat(foundSavedEntity.getName(), is(abfrage.getName()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getAbfragevariantenNr(),
-            is(abfrage.getAbfragevariantenWeiteresVerfahren().get(0).getAbfragevariantenNr())
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getAbfragevariantenNr(),
+                is(abfrage.getAbfragevariantenWeiteresVerfahren().get(0).getAbfragevariantenNr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getName(),
-            is(abfrage.getAbfragevariantenWeiteresVerfahren().get(0).getName())
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getName(),
+                is(abfrage.getAbfragevariantenWeiteresVerfahren().get(0).getName()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getJahr(),
-            is(
-                abfrage
-                    .getAbfragevariantenWeiteresVerfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getJahr()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getJahr(),
+                is(
+                        abfrage
+                                .getAbfragevariantenWeiteresVerfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getJahr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getFoerderart(),
-            is(
-                abfrage
-                    .getAbfragevariantenWeiteresVerfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getFoerderart()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getFoerderart(),
+                is(
+                        abfrage
+                                .getAbfragevariantenWeiteresVerfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getFoerderart()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getWohneinheiten(),
-            is(
-                abfrage
-                    .getAbfragevariantenWeiteresVerfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getWohneinheiten()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getWohneinheiten().get(0).getWohneinheiten(),
+                is(
+                        abfrage
+                                .getAbfragevariantenWeiteresVerfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getWohneinheiten()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getJahr(),
-            is(
-                abfrage
-                    .getAbfragevariantenWeiteresVerfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getJahr()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getJahr(),
+                is(
+                        abfrage
+                                .getAbfragevariantenWeiteresVerfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getJahr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlPersonenGesamt(),
-            is(
-                abfrage
-                    .getAbfragevariantenWeiteresVerfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlPersonenGesamt()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlPersonenGesamt(),
+                is(
+                        abfrage
+                                .getAbfragevariantenWeiteresVerfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlPersonenGesamt()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlPersonenZuVersorgen(),
-            is(
-                abfrage
-                    .getAbfragevariantenWeiteresVerfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlPersonenZuVersorgen()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlPersonenZuVersorgen(),
+                is(
+                        abfrage
+                                .getAbfragevariantenWeiteresVerfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlPersonenZuVersorgen()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlGruppen(),
-            is(
-                abfrage
-                    .getAbfragevariantenWeiteresVerfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlGruppen()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(0).getBedarfe().get(0).getAnzahlGruppen(),
+                is(
+                        abfrage
+                                .getAbfragevariantenWeiteresVerfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlGruppen()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getJahr(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungWeiteresVerfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getJahr()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getJahr(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungWeiteresVerfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getJahr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getFoerderart(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungWeiteresVerfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getFoerderart()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getFoerderart(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungWeiteresVerfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getFoerderart()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getWohneinheiten(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungWeiteresVerfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getWohneinheiten()
-                    .get(0)
-                    .getWohneinheiten()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getWohneinheiten().get(0).getWohneinheiten(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungWeiteresVerfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getWohneinheiten()
+                                .get(0)
+                                .getWohneinheiten()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getJahr(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungWeiteresVerfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getJahr()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getJahr(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungWeiteresVerfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getJahr()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlPersonenGesamt(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungWeiteresVerfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlPersonenGesamt()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlPersonenGesamt(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungWeiteresVerfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlPersonenGesamt()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlPersonenZuVersorgen(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungWeiteresVerfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlPersonenZuVersorgen()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlPersonenZuVersorgen(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungWeiteresVerfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlPersonenZuVersorgen()));
         assertThat(
-            foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlGruppen(),
-            is(
-                abfrage
-                    .getAbfragevariantenSachbearbeitungWeiteresVerfahren()
-                    .get(0)
-                    .getLangfristigerPlanungsursaechlicherBedarf()
-                    .getBedarfKinderkrippe()
-                    .get(0)
-                    .getAnzahlGruppen()
-            )
-        );
+                foundSavedEntity.getAbfragevarianten().get(1).getBedarfe().get(0).getAnzahlGruppen(),
+                is(
+                        abfrage
+                                .getAbfragevariantenSachbearbeitungWeiteresVerfahren()
+                                .get(0)
+                                .getLangfristigerPlanungsursaechlicherBedarf()
+                                .getBedarfKinderkrippe()
+                                .get(0)
+                                .getAnzahlGruppen()));
 
         abfrageReportingService.deleteById(abfrage.getId(), abfrage.getArtAbfrage());
 
@@ -894,11 +804,9 @@ class AbfrageReportingServiceSpringTest {
         final var bedarfA = varianteA.getLangfristigerPlanungsursaechlicherBedarf();
         bedarfA.setWohneinheiten(List.of(createWohneinheiten("2023", "förderart 1", BigDecimal.TEN)));
         bedarfA.setBedarfKinderkrippe(
-            List.of(
-                createInfrastrukturbedarf("2023", BigDecimal.ONE),
-                createInfrastrukturbedarf("2024", BigDecimal.TWO)
-            )
-        );
+                List.of(
+                        createInfrastrukturbedarf("2023", BigDecimal.ONE),
+                        createInfrastrukturbedarf("2024", BigDecimal.TWO)));
         final var varianteB = createAbfragevariante(2);
         abfrage.setAbfragevariantenBauleitplanverfahren(List.of(varianteA, varianteB));
 
@@ -924,23 +832,21 @@ class AbfrageReportingServiceSpringTest {
         entityManager.clear();
 
         final var updatedAbfrage = abfrageReportingRepository
-            .findByAbfrageIdAndArtAbfrage(abfrage.getId(), abfrage.getArtAbfrage())
-            .orElseThrow();
+                .findByAbfrageIdAndArtAbfrage(abfrage.getId(), abfrage.getArtAbfrage())
+                .orElseThrow();
         assertThat(updatedAbfrage.getAbfragevarianten().size(), is(2));
         assertThat(
-            updatedAbfrage
-                .getAbfragevarianten()
-                .stream()
-                .anyMatch(variante -> variante.getAbfragevarianteId().equals(varianteB.getId())),
-            is(false)
-        );
+                updatedAbfrage
+                        .getAbfragevarianten()
+                        .stream()
+                        .anyMatch(variante -> variante.getAbfragevarianteId().equals(varianteB.getId())),
+                is(false));
         assertThat(
-            updatedAbfrage
-                .getAbfragevarianten()
-                .stream()
-                .anyMatch(variante -> variante.getAbfragevarianteId().equals(varianteC.getId())),
-            is(true)
-        );
+                updatedAbfrage
+                        .getAbfragevarianten()
+                        .stream()
+                        .anyMatch(variante -> variante.getAbfragevarianteId().equals(varianteC.getId())),
+                is(true));
 
         final var updatedVarianteA = findAbfragevariante(abfrage, varianteA.getId());
         assertThat(updatedVarianteA.getId(), is(savedVarianteAId));
@@ -949,25 +855,22 @@ class AbfrageReportingServiceSpringTest {
         assertThat(updatedVarianteA.getWohneinheiten().size(), is(1));
         assertThat(updatedVarianteA.getWohneinheiten().get(0).getId(), is(savedWohneinheitenId));
         assertThat(
-            updatedVarianteA.getWohneinheiten().get(0).getWohneinheiten(),
-            comparesEqualTo(BigDecimal.valueOf(20))
-        );
+                updatedVarianteA.getWohneinheiten().get(0).getWohneinheiten(),
+                comparesEqualTo(BigDecimal.valueOf(20)));
 
         assertThat(updatedVarianteA.getBedarfe().size(), is(2));
         final var updatedKinderkrippe2023 = findBedarf(updatedVarianteA, ArtBedarf.KINDERKRIPPE, "2023");
         assertThat(updatedKinderkrippe2023.getId(), is(savedKinderkrippe2023Id));
         assertThat(updatedKinderkrippe2023.getAnzahlPersonenGesamt(), comparesEqualTo(BigDecimal.valueOf(5)));
         assertThat(
-            findBedarf(updatedVarianteA, ArtBedarf.KINDERGARTEN, "2023").getAnzahlPersonenGesamt(),
-            comparesEqualTo(BigDecimal.valueOf(7))
-        );
+                findBedarf(updatedVarianteA, ArtBedarf.KINDERGARTEN, "2023").getAnzahlPersonenGesamt(),
+                comparesEqualTo(BigDecimal.valueOf(7)));
         assertThat(
-            updatedVarianteA
-                .getBedarfe()
-                .stream()
-                .anyMatch(bedarf -> bedarf.getArtBedarf() == ArtBedarf.KINDERKRIPPE && "2024".equals(bedarf.getJahr())),
-            is(false)
-        );
+                updatedVarianteA
+                        .getBedarfe()
+                        .stream()
+                        .anyMatch(bedarf -> bedarf.getArtBedarf() == ArtBedarf.KINDERKRIPPE && "2024".equals(bedarf.getJahr())),
+                is(false));
     }
 
     private AbfragevarianteBauleitplanverfahrenModel createAbfragevariante(final int abfragevariantenNr) {
@@ -981,10 +884,9 @@ class AbfrageReportingServiceSpringTest {
     }
 
     private WohneinheitenProFoerderartProJahrModel createWohneinheiten(
-        final String jahr,
-        final String foerderart,
-        final BigDecimal anzahl
-    ) {
+            final String jahr,
+            final String foerderart,
+            final BigDecimal anzahl) {
         final var wohneinheiten = new WohneinheitenProFoerderartProJahrModel();
         wohneinheiten.setJahr(jahr);
         wohneinheiten.setFoerderart(foerderart);
@@ -1003,25 +905,24 @@ class AbfrageReportingServiceSpringTest {
 
     private Abfragevariante findAbfragevariante(final BauleitplanverfahrenModel abfrage, final UUID abfragevarianteId) {
         return abfrageReportingRepository
-            .findByAbfrageIdAndArtAbfrage(abfrage.getId(), abfrage.getArtAbfrage())
-            .orElseThrow()
-            .getAbfragevarianten()
-            .stream()
-            .filter(variante -> variante.getAbfragevarianteId().equals(abfragevarianteId))
-            .findFirst()
-            .orElseThrow();
+                .findByAbfrageIdAndArtAbfrage(abfrage.getId(), abfrage.getArtAbfrage())
+                .orElseThrow()
+                .getAbfragevarianten()
+                .stream()
+                .filter(variante -> variante.getAbfragevarianteId().equals(abfragevarianteId))
+                .findFirst()
+                .orElseThrow();
     }
 
     private BedarfProJahr findBedarf(
-        final Abfragevariante abfragevariante,
-        final ArtBedarf artBedarf,
-        final String jahr
-    ) {
+            final Abfragevariante abfragevariante,
+            final ArtBedarf artBedarf,
+            final String jahr) {
         return abfragevariante
-            .getBedarfe()
-            .stream()
-            .filter(bedarf -> bedarf.getArtBedarf() == artBedarf && jahr.equals(bedarf.getJahr()))
-            .findFirst()
-            .orElseThrow();
+                .getBedarfe()
+                .stream()
+                .filter(bedarf -> bedarf.getArtBedarf() == artBedarf && jahr.equals(bedarf.getJahr()))
+                .findFirst()
+                .orElseThrow();
     }
 }

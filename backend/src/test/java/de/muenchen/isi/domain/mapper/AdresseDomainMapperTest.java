@@ -22,8 +22,7 @@ import org.mockito.quality.Strictness;
 class AdresseDomainMapperTest {
 
     private final AdresseDomainMapper adresseDomainMapper = new AdresseDomainMapperImpl(
-        new KoordinatenDomainMapperImpl()
-    );
+            new KoordinatenDomainMapperImpl());
 
     @BeforeEach
     public void beforeEach() throws NoSuchFieldException, IllegalAccessException {

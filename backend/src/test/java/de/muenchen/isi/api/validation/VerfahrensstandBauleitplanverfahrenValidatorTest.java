@@ -8,8 +8,7 @@ import org.junit.jupiter.api.Test;
 
 class VerfahrensstandBauleitplanverfahrenValidatorTest {
 
-    private final VerfahrensstandBauleitplanverfahrenValidator verfahrensstandValidator =
-        new VerfahrensstandBauleitplanverfahrenValidator();
+    private final VerfahrensstandBauleitplanverfahrenValidator verfahrensstandValidator = new VerfahrensstandBauleitplanverfahrenValidator();
 
     @Test
     void isVerfahrensstandForBauleitplanverfahrenValid() {
@@ -31,36 +30,28 @@ class VerfahrensstandBauleitplanverfahrenValidatorTest {
         assertThat(this.verfahrensstandValidator.isValid(null, null), is(true));
         assertThat(this.verfahrensstandValidator.isValid(Verfahrensstand.UNSPECIFIED, null), is(true));
         assertThat(
-            this.verfahrensstandValidator.isValid(Verfahrensstand.SIMULIERT_VORBEREITUNG_AUFSTELLUNGSBESCHLUSS, null),
-            is(true)
-        );
+                this.verfahrensstandValidator.isValid(Verfahrensstand.SIMULIERT_VORBEREITUNG_AUFSTELLUNGSBESCHLUSS, null),
+                is(true));
         assertThat(
-            this.verfahrensstandValidator.isValid(Verfahrensstand.SIMULIERT_VORBEREITUNG_WETTBEWERBAUSLOBUNG, null),
-            is(true)
-        );
+                this.verfahrensstandValidator.isValid(Verfahrensstand.SIMULIERT_VORBEREITUNG_WETTBEWERBAUSLOBUNG, null),
+                is(true));
         assertThat(
-            this.verfahrensstandValidator.isValid(Verfahrensstand.VORBEREITUNG_FRUEHZEITIGE_BETEILIGUNG, null),
-            is(true)
-        );
+                this.verfahrensstandValidator.isValid(Verfahrensstand.VORBEREITUNG_FRUEHZEITIGE_BETEILIGUNG, null),
+                is(true));
         assertThat(
-            this.verfahrensstandValidator.isValid(
-                Verfahrensstand.VORBEREITUNG_BILLIGUNGSBESCHLUSS_STAEDTEBAULICHER_VERTRAG,
-                null
-            ),
-            is(true)
-        );
+                this.verfahrensstandValidator.isValid(
+                        Verfahrensstand.VORBEREITUNG_BILLIGUNGSBESCHLUSS_STAEDTEBAULICHER_VERTRAG,
+                        null),
+                is(true));
         assertThat(
-            this.verfahrensstandValidator.isValid(Verfahrensstand.VORBEREITUNG_SATZUNGSBESCHLUSS, null),
-            is(true)
-        );
+                this.verfahrensstandValidator.isValid(Verfahrensstand.VORBEREITUNG_SATZUNGSBESCHLUSS, null),
+                is(true));
         assertThat(
-            this.verfahrensstandValidator.isValid(Verfahrensstand.INKRAFTGETRETEN_VEROEFFENTLICHUNG_AMTSBLATT, null),
-            is(true)
-        );
+                this.verfahrensstandValidator.isValid(Verfahrensstand.INKRAFTGETRETEN_VEROEFFENTLICHUNG_AMTSBLATT, null),
+                is(true));
         assertThat(
-            this.verfahrensstandValidator.isValid(Verfahrensstand.INKRAFTGETRETEN_FOERDERMIXPLAN, null),
-            is(true)
-        );
+                this.verfahrensstandValidator.isValid(Verfahrensstand.INKRAFTGETRETEN_FOERDERMIXPLAN, null),
+                is(true));
         assertThat(this.verfahrensstandValidator.isValid(Verfahrensstand.FREIE_EINGABE, null), is(true));
     }
 }

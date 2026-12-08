@@ -40,8 +40,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/point")
 @Tag(
-    name = "Controller zur Extraktion von Feature auf Basis von Punkt-Koordinaten im Standard EPSG:4326 (WGS84)",
-    description = "API zum Abfragen des FeatureServers für Punkt-Koordinaten."
+        name = "Controller zur Extraktion von Feature auf Basis von Punkt-Koordinaten im Standard EPSG:4326 (WGS84)",
+        description = "API zum Abfragen des FeatureServers für Punkt-Koordinaten."
 )
 @Validated
 public class PointFeatureController {
@@ -55,18 +55,17 @@ public class PointFeatureController {
     @PostMapping("stadtbezirke")
     @Operation(summary = "Holt die Stadtbezirke die sich mit dem Punkt (im Standard EPSG:4326 (WGS84)) überschneiden.")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "Stadtbezirke erfolgreich abgefragt."),
-            @ApiResponse(
-                responseCode = "500",
-                description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "Stadtbezirke erfolgreich abgefragt."),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<FeatureCollectionDto<FeatureDto<StadtbezirkDto>>> getStadtbezirke(
-        @RequestBody @NotNull @Valid final PointGeometryDto point
-    ) throws FeatureRequestFailedException {
+            @RequestBody @NotNull @Valid final PointGeometryDto point) throws FeatureRequestFailedException {
         final var pointModel = requestApiMapper.dto2Model(point);
         final var featureCollectionModel = pointFeatureService.getStadtbezirke(pointModel);
         final var featureCollectionDto = responseApiMapper.stadtbezirkeModel2Dto(featureCollectionModel);
@@ -76,18 +75,17 @@ public class PointFeatureController {
     @PostMapping("gemarkungen")
     @Operation(summary = "Holt die Gemarkungen die sich mit dem Punkt (im Standard EPSG:4326 (WGS84)) überschneiden.")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "Gemarkungen erfolgreich abgefragt."),
-            @ApiResponse(
-                responseCode = "500",
-                description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "Gemarkungen erfolgreich abgefragt."),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<FeatureCollectionDto<FeatureDto<GemarkungDto>>> getGemarkungen(
-        @RequestBody @NotNull @Valid final PointGeometryDto point
-    ) throws FeatureRequestFailedException {
+            @RequestBody @NotNull @Valid final PointGeometryDto point) throws FeatureRequestFailedException {
         final var pointModel = requestApiMapper.dto2Model(point);
         final var featureCollectionModel = pointFeatureService.getGemarkungen(pointModel);
         final var featureCollectionDto = responseApiMapper.gemarkungenModel2Dto(featureCollectionModel);
@@ -97,18 +95,17 @@ public class PointFeatureController {
     @PostMapping("flurstuecke")
     @Operation(summary = "Holt die Flurstücke die sich mit dem Punkt (im Standard EPSG:4326 (WGS84)) überschneiden.")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "Flurstücke erfolgreich abgefragt."),
-            @ApiResponse(
-                responseCode = "500",
-                description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "Flurstücke erfolgreich abgefragt."),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<FeatureCollectionDto<FeatureDto<FlurstueckDto>>> getFlurstuecke(
-        @RequestBody @NotNull @Valid final PointGeometryDto point
-    ) throws FeatureRequestFailedException {
+            @RequestBody @NotNull @Valid final PointGeometryDto point) throws FeatureRequestFailedException {
         final var pointModel = requestApiMapper.dto2Model(point);
         final var featureCollectionModel = pointFeatureService.getFlurstuecke(pointModel);
         final var featureCollectionDto = responseApiMapper.flurstueckeModel2Dto(featureCollectionModel);
@@ -118,18 +115,17 @@ public class PointFeatureController {
     @PostMapping("bezirksteile")
     @Operation(summary = "Holt die Bezirksteile die sich mit dem Punkt (im Standard EPSG:4326 (WGS84)) überschneiden.")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "Bezirksteile erfolgreich abgefragt."),
-            @ApiResponse(
-                responseCode = "500",
-                description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "Bezirksteile erfolgreich abgefragt."),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<FeatureCollectionDto<FeatureDto<BezirksteilDto>>> getBezirksteile(
-        @RequestBody @NotNull @Valid final PointGeometryDto point
-    ) throws FeatureRequestFailedException {
+            @RequestBody @NotNull @Valid final PointGeometryDto point) throws FeatureRequestFailedException {
         final var pointModel = requestApiMapper.dto2Model(point);
         final var featureCollectionModel = pointFeatureService.getBezirksteile(pointModel);
         final var featureCollectionDto = responseApiMapper.bezirksteilModel2Dto(featureCollectionModel);
@@ -138,21 +134,20 @@ public class PointFeatureController {
 
     @PostMapping("grundschulsprengel")
     @Operation(
-        summary = "Holt die Grundschulsprengel die sich mit dem Punkt (im Standard EPSG:4326 (WGS84)) überschneiden."
+            summary = "Holt die Grundschulsprengel die sich mit dem Punkt (im Standard EPSG:4326 (WGS84)) überschneiden."
     )
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "Grundschulsprengel erfolgreich abgefragt."),
-            @ApiResponse(
-                responseCode = "500",
-                description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "Grundschulsprengel erfolgreich abgefragt."),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<FeatureCollectionDto<FeatureDto<GrundschulsprengelDto>>> getGrundschulsprengel(
-        @RequestBody @NotNull @Valid final PointGeometryDto point
-    ) throws FeatureRequestFailedException {
+            @RequestBody @NotNull @Valid final PointGeometryDto point) throws FeatureRequestFailedException {
         final var pointModel = requestApiMapper.dto2Model(point);
         final var featureCollectionModel = pointFeatureService.getGrundschulsprengel(pointModel);
         final var featureCollectionDto = responseApiMapper.grundschulsprengelModel2Dto(featureCollectionModel);
@@ -161,21 +156,20 @@ public class PointFeatureController {
 
     @PostMapping("mittelschulsprengel")
     @Operation(
-        summary = "Holt die Mittelschulsprengel die sich mit dem Punkt (im Standard EPSG:4326 (WGS84)) überschneiden."
+            summary = "Holt die Mittelschulsprengel die sich mit dem Punkt (im Standard EPSG:4326 (WGS84)) überschneiden."
     )
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "Mittelschulsprengel erfolgreich abgefragt."),
-            @ApiResponse(
-                responseCode = "500",
-                description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "Mittelschulsprengel erfolgreich abgefragt."),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<FeatureCollectionDto<FeatureDto<MittelschulsprengelDto>>> getMittelschulsprengel(
-        @RequestBody @NotNull @Valid final PointGeometryDto point
-    ) throws FeatureRequestFailedException {
+            @RequestBody @NotNull @Valid final PointGeometryDto point) throws FeatureRequestFailedException {
         final var pointModel = requestApiMapper.dto2Model(point);
         final var featureCollectionModel = pointFeatureService.getMittelschulsprengel(pointModel);
         final var featureCollectionDto = responseApiMapper.mittelschulsprengelModel2Dto(featureCollectionModel);
@@ -184,21 +178,20 @@ public class PointFeatureController {
 
     @PostMapping("kitaplanungsbereiche")
     @Operation(
-        summary = "Holt die Kitaplanungsbereiche die sich mit dem Punkt (im Standard EPSG:4326 (WGS84)) überschneiden."
+            summary = "Holt die Kitaplanungsbereiche die sich mit dem Punkt (im Standard EPSG:4326 (WGS84)) überschneiden."
     )
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "Kitaplanungsbereiche erfolgreich abgefragt."),
-            @ApiResponse(
-                responseCode = "500",
-                description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "Kitaplanungsbereiche erfolgreich abgefragt."),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<FeatureCollectionDto<FeatureDto<KitaplanungsbereichDto>>> getKitaplanungsbereiche(
-        @RequestBody @NotNull @Valid final PointGeometryDto point
-    ) throws FeatureRequestFailedException {
+            @RequestBody @NotNull @Valid final PointGeometryDto point) throws FeatureRequestFailedException {
         final var pointModel = requestApiMapper.dto2Model(point);
         final var featureCollectionModel = pointFeatureService.getKitaplanungsbereiche(pointModel);
         final var featureCollectionDto = responseApiMapper.kitaplanungsbereichModel2Dto(featureCollectionModel);
@@ -208,18 +201,17 @@ public class PointFeatureController {
     @PostMapping("viertel")
     @Operation(summary = "Holt die Viertel die sich mit dem Punkt (im Standard EPSG:4326 (WGS84)) überschneiden.")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "Viertel erfolgreich abgefragt."),
-            @ApiResponse(
-                responseCode = "500",
-                description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "Viertel erfolgreich abgefragt."),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<FeatureCollectionDto<FeatureDto<ViertelDto>>> getViertel(
-        @RequestBody @NotNull @Valid final PointGeometryDto point
-    ) throws FeatureRequestFailedException {
+            @RequestBody @NotNull @Valid final PointGeometryDto point) throws FeatureRequestFailedException {
         final var pointModel = requestApiMapper.dto2Model(point);
         final var featureCollectionModel = pointFeatureService.getViertel(pointModel);
         final var featureCollectionDto = responseApiMapper.viertelModel2Dto(featureCollectionModel);
@@ -229,18 +221,17 @@ public class PointFeatureController {
     @PostMapping("baubloecke")
     @Operation(summary = "Holt die Baublöcke die sich mit dem Punkt (im Standard EPSG:4326 (WGS84)) überschneiden.")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "Baublöcke erfolgreich abgefragt."),
-            @ApiResponse(
-                responseCode = "500",
-                description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "Baublöcke erfolgreich abgefragt."),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<FeatureCollectionDto<FeatureDto<BaublockDto>>> getBaubloecke(
-        @RequestBody @NotNull @Valid final PointGeometryDto point
-    ) throws FeatureRequestFailedException {
+            @RequestBody @NotNull @Valid final PointGeometryDto point) throws FeatureRequestFailedException {
         final var pointModel = requestApiMapper.dto2Model(point);
         final var featureCollectionModel = pointFeatureService.getBaubloecke(pointModel);
         final var featureCollectionDto = responseApiMapper.baubloeckeModel2Dto(featureCollectionModel);
@@ -249,21 +240,20 @@ public class PointFeatureController {
 
     @PostMapping("bebauungsplaene")
     @Operation(
-        summary = "Holt die Bebauungsplan-Umgriffe die sich mit dem Punkt (im Standard EPSG:4326 (WGS84)) überschneiden."
+            summary = "Holt die Bebauungsplan-Umgriffe die sich mit dem Punkt (im Standard EPSG:4326 (WGS84)) überschneiden."
     )
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "Bebauungsplan-Umgriffe erfolgreich abgefragt."),
-            @ApiResponse(
-                responseCode = "500",
-                description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "Bebauungsplan-Umgriffe erfolgreich abgefragt."),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<FeatureCollectionDto<FeatureDto<BebauungsplanUmgriffDto>>> getBebauungsplaene(
-        @RequestBody @NotNull @Valid final PointGeometryDto point
-    ) throws FeatureRequestFailedException {
+            @RequestBody @NotNull @Valid final PointGeometryDto point) throws FeatureRequestFailedException {
         final var pointModel = requestApiMapper.dto2Model(point);
         final var featureCollectionModel = pointFeatureService.getBebauungsplaene(pointModel);
         final var featureCollectionDto = responseApiMapper.bebauungsplaeneModel2Dto(featureCollectionModel);

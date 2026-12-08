@@ -24,7 +24,7 @@ public class FileInformationStammController {
 
     @GetMapping("stammdaten/file-information")
     @Operation(
-        description = "Gibt die in der Anwendung erlaubten Dateiendungen, maximalen Dateigrößen, ... zurück (z.B. .pdf)."
+            description = "Gibt die in der Anwendung erlaubten Dateiendungen, maximalen Dateigrößen, ... zurück (z.B. .pdf)."
     )
     @ApiResponses(value = { @ApiResponse(responseCode = "200", description = "OK") })
     @PreAuthorize(

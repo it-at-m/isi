@@ -9,7 +9,8 @@ import org.springframework.context.annotation.Configuration;
 
 /**
  * This class provides the caches.
- * To disable the caching functionality delete this class, remove the corresponding bean creation methods
+ * To disable the caching functionality delete this class, remove the corresponding bean creation
+ * methods
  * or remove the annotation {@link EnableCaching} above the class definition.
  */
 @Configuration

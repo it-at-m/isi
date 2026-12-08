@@ -10,8 +10,7 @@ import org.junit.jupiter.api.Test;
 
 class SobonOrientierungswertSozialeInfrastrukturModelTest {
 
-    private final SobonOrientierungswertSozialeInfrastrukturModel model =
-        TestData.createSobonOrientierungswertSozialeInfrastrukturModel();
+    private final SobonOrientierungswertSozialeInfrastrukturModel model = TestData.createSobonOrientierungswertSozialeInfrastrukturModel();
 
     @Test
     void getMittelwertEinwohnerNachErsterstellung10Jahre() {

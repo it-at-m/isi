@@ -60,18 +60,18 @@ public class BauvorhabenController {
     @Transactional(readOnly = true)
     @Operation(summary = "Lesen eines Bauvorhabens")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK"),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT FOUND -> Bauvorhaben mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK"),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT FOUND -> Bauvorhaben mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_READ_BAUVORHABEN.name())")
     public ResponseEntity<BauvorhabenDto> getBauvorhabenById(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException {
+            throws EntityNotFoundException {
         final var model = this.bauvorhabenService.getBauvorhabenById(id);
         final var dto = this.bauvorhabenApiMapper.model2Dto(model);
         return ResponseEntity.ok(dto);
@@ -81,41 +81,40 @@ public class BauvorhabenController {
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(summary = "Anlegen eines neuen Bauvorhabens")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "201", description = "CREATED -> Bauvorhaben wurde erfolgreich erstellt."),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Bauvorhaben konnte nicht erstellt werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "403",
-                description = "FORBIDDEN -> Keine Berechtigung um die Abfrage mit dem Bauvorhaben zu verknüpfen.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT_FOUND -> Die ausgewählte Abfrage existiert nicht mehr.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "409",
-                description = "CONFLICT -> Bauvorhaben konnte nicht erstellt werden, da bei einer Datenübernahme die Abfrage bereits ein Bauvorhaben referenziert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "201", description = "CREATED -> Bauvorhaben wurde erfolgreich erstellt."),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Bauvorhaben konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "FORBIDDEN -> Keine Berechtigung um die Abfrage mit dem Bauvorhaben zu verknüpfen.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT_FOUND -> Die ausgewählte Abfrage existiert nicht mehr.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "409",
+                            description = "CONFLICT -> Bauvorhaben konnte nicht erstellt werden, da bei einer Datenübernahme die Abfrage bereits ein Bauvorhaben referenziert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_BAUVORHABEN.name())")
     public ResponseEntity<BauvorhabenDto> createBauvorhaben(
-        @RequestBody @Valid @NotNull final BauvorhabenDto bauvorhabenDto,
-        @RequestParam(required = false) final UUID abfrageId
-    )
-        throws OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+            @RequestBody @Valid @NotNull final BauvorhabenDto bauvorhabenDto,
+            @RequestParam(required = false) final UUID abfrageId)
+            throws OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
         var model = this.bauvorhabenApiMapper.dto2Model(bauvorhabenDto);
         model = this.bauvorhabenService.saveBauvorhaben(model, abfrageId);
         final var saved = this.bauvorhabenApiMapper.model2Dto(model);
@@ -126,45 +125,45 @@ public class BauvorhabenController {
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(summary = "Aktualisierung eines Bauvorhabens")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK -> Bauvorhaben wurde erfolgreich aktualisiert."),
-            @ApiResponse(
-                responseCode = "403",
-                description = "FORBIDDEN -> Keine Berechtigung um die Abfrage mit dem Bauvorhaben zu verknüpfen.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Bauvorhaben konnte nicht erstellt werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT_FOUND -> Bauvorhaben mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "409",
-                description = "CONFLICT -> Bauvorhaben konnte nicht aktualisiert werden, da bei einer Datenübernahme die Abfrage bereits ein Bauvorhaben referenziert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "555",
-                description = "CUSTOM INTERNAL SERVER ERROR -> Die Dateien konnten nicht gelöscht werden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK -> Bauvorhaben wurde erfolgreich aktualisiert."),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "FORBIDDEN -> Keine Berechtigung um die Abfrage mit dem Bauvorhaben zu verknüpfen.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Bauvorhaben konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT_FOUND -> Bauvorhaben mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "409",
+                            description = "CONFLICT -> Bauvorhaben konnte nicht aktualisiert werden, da bei einer Datenübernahme die Abfrage bereits ein Bauvorhaben referenziert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "555",
+                            description = "CUSTOM INTERNAL SERVER ERROR -> Die Dateien konnten nicht gelöscht werden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_BAUVORHABEN.name())")
     public ResponseEntity<BauvorhabenDto> updateBauvorhaben(
-        @RequestBody @Valid @NotNull final BauvorhabenDto bauvorhabenDto
-    )
-        throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+            @RequestBody @Valid @NotNull final BauvorhabenDto bauvorhabenDto)
+            throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException, EntityIsReferencedException, UserRoleNotAllowedException,
+            ReportingException {
         var model = this.bauvorhabenApiMapper.dto2Model(bauvorhabenDto);
         model = this.bauvorhabenService.updateBauvorhaben(model);
         final var saved = this.bauvorhabenApiMapper.model2Dto(model);
@@ -174,49 +173,50 @@ public class BauvorhabenController {
     @PutMapping("bauvorhaben/change-relevante-abfragevariante")
     @Transactional(rollbackFor = { OptimisticLockingException.class, UniqueViolationException.class })
     @Operation(
-        summary = "Setzt die übergebene Abfragevariante als relevante Abfrage beim Bauvorhaben, welches mit der Abfrage der Abfragevariante verknüpft ist." +
-            "Ist die Abfragevariante bereits als relevant markiert, wird die relevante Abfragevariante des Bauvorhabens entfernt." +
-            "Eine Relevantsetzung kann nur vorgenommen werden, wenn die Abfrage ein Bauvorhaben referenziert," +
-            "die Abfrage im Status {@link StatusAbfrage#START_BEARBEITUNG} ist" +
-            "und noch keine andere Abfrage als relevant markiert wurde."
+            summary = "Setzt die übergebene Abfragevariante als relevante Abfrage beim Bauvorhaben, welches mit der Abfrage der Abfragevariante verknüpft ist."
+                    +
+                    "Ist die Abfragevariante bereits als relevant markiert, wird die relevante Abfragevariante des Bauvorhabens entfernt." +
+                    "Eine Relevantsetzung kann nur vorgenommen werden, wenn die Abfrage ein Bauvorhaben referenziert," +
+                    "die Abfrage im Status {@link StatusAbfrage#START_BEARBEITUNG} ist" +
+                    "und noch keine andere Abfrage als relevant markiert wurde."
     )
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK -> Relevante Abfragevariante erfolgreich geändert."),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Relevante Abfragevariante konnte nicht geändert werden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "403",
-                description = "FORBIDDEN -> Keine Berechtigung um die Abfrage zu bearbeiten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT_FOUND -> Abfrage oder Abfragevariante nicht gefunden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "409",
-                description = "CONFLICT -> Es wurde bereits eine andere Abfragevariante als relevant markiert oder die Abfrage referenziert kein Bauvorhaben.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK -> Relevante Abfragevariante erfolgreich geändert."),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Relevante Abfragevariante konnte nicht geändert werden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "FORBIDDEN -> Keine Berechtigung um die Abfrage zu bearbeiten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT_FOUND -> Abfrage oder Abfragevariante nicht gefunden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "409",
+                            description = "CONFLICT -> Es wurde bereits eine andere Abfragevariante als relevant markiert oder die Abfrage referenziert kein Bauvorhaben.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_PUT_ABFRAGEVARIANTE_RELEVANT.name())"
     )
     public ResponseEntity<BauvorhabenDto> putChangeRelevanteAbfragevariante(
-        @RequestParam(value = "abfragevariante-id", defaultValue = "") @NotNull final UUID abfragevarianteId
-    )
-        throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, BauvorhabenNotReferencedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+            @RequestParam(value = "abfragevariante-id", defaultValue = "") @NotNull final UUID abfragevarianteId)
+            throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException,
+            BauvorhabenNotReferencedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
         final var bauvorhaben = bauvorhabenService.changeRelevanteAbfragevariante(abfragevarianteId);
         final var saved = bauvorhabenApiMapper.model2Dto(bauvorhaben);
         return ResponseEntity.ok(saved);
@@ -226,23 +226,23 @@ public class BauvorhabenController {
     @Transactional
     @Operation(summary = "Löschen eines Bauvorhabens")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "204", description = "NO CONTENT"),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT FOUND -> Bauvorhaben mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "409",
-                description = "CONFLICT -> Das Bauvorhaben wird durch Abfragen referenziert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "204", description = "NO CONTENT"),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT FOUND -> Bauvorhaben mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "409",
+                            description = "CONFLICT -> Das Bauvorhaben wird durch Abfragen referenziert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_BAUVORHABEN.name())")
     public ResponseEntity<Void> deleteBauvorhaben(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException, EntityIsReferencedException, ReportingException {
+            throws EntityNotFoundException, EntityIsReferencedException, ReportingException {
         this.bauvorhabenService.deleteBauvorhaben(id);
         return ResponseEntity.noContent().build();
     }
@@ -250,38 +250,37 @@ public class BauvorhabenController {
     @Transactional(readOnly = true)
     @GetMapping("bauvorhaben/referenced/abfragen/{id}")
     @Operation(
-        summary = "Lade alle Abfragen die einem Bauvorhaben angehören",
-        description = "Das Ergebnis wird anhand des Erstellungsdatums aufsteigend sortiert."
+            summary = "Lade alle Abfragen die einem Bauvorhaben angehören",
+            description = "Das Ergebnis wird anhand des Erstellungsdatums aufsteigend sortiert."
     )
     @ApiResponses(value = { @ApiResponse(responseCode = "200", description = "OK") })
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_READ_BAUVORHABEN.name())")
     public ResponseEntity<List<AbfrageSearchResultDto>> getReferencedAbfrage(@PathVariable @NotNull final UUID id) {
         final var abfragen = this.bauvorhabenService
-            .getReferencedAbfrage(id)
-            .stream()
-            .map(this.searchApiMapper::model2Dto)
-            .map(AbfrageSearchResultDto.class::cast)
-            .collect(Collectors.toList());
+                .getReferencedAbfrage(id)
+                .stream()
+                .map(this.searchApiMapper::model2Dto)
+                .map(AbfrageSearchResultDto.class::cast)
+                .collect(Collectors.toList());
         return new ResponseEntity<>(abfragen, HttpStatus.OK);
     }
 
     @Transactional(readOnly = true)
     @GetMapping("bauvorhaben/referenced/infrastruktureinrichtung/{id}")
     @Operation(
-        summary = "Lade alle Infrastruktureinrichtungen die einem Bauvorhaben angehören",
-        description = "Das Ergebnis wird anhand des InfrastruktureinrichtungTyps und innerhalb des Types alphabetisch sortiert"
+            summary = "Lade alle Infrastruktureinrichtungen die einem Bauvorhaben angehören",
+            description = "Das Ergebnis wird anhand des InfrastruktureinrichtungTyps und innerhalb des Types alphabetisch sortiert"
     )
     @ApiResponses(value = { @ApiResponse(responseCode = "200", description = "OK") })
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_READ_BAUVORHABEN.name())")
     public ResponseEntity<List<InfrastruktureinrichtungSearchResultDto>> getReferencedInfrastruktureinrichtung(
-        @PathVariable @NotNull final UUID id
-    ) {
+            @PathVariable @NotNull final UUID id) {
         final var infrastruktureinrichtungen = this.bauvorhabenService
-            .getReferencedInfrastruktureinrichtungen(id)
-            .stream()
-            .map(this.searchApiMapper::model2Dto)
-            .map(InfrastruktureinrichtungSearchResultDto.class::cast)
-            .collect(Collectors.toList());
+                .getReferencedInfrastruktureinrichtungen(id)
+                .stream()
+                .map(this.searchApiMapper::model2Dto)
+                .map(InfrastruktureinrichtungSearchResultDto.class::cast)
+                .collect(Collectors.toList());
         return new ResponseEntity<>(infrastruktureinrichtungen, HttpStatus.OK);
     }
 }

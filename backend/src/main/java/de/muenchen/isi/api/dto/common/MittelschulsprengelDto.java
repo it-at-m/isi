@@ -9,7 +9,5 @@ public class MittelschulsprengelDto {
 
     private Long nummer;
 
-    @Valid
-    @NotNull
-    private MultiPolygonGeometryDto multiPolygon;
+    @Valid @NotNull private MultiPolygonGeometryDto multiPolygon;
 }

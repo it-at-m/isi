@@ -1,8 +1,6 @@
 package de.muenchen.isi.geodataeai.domain.model;
 
-import de.muenchen.isi.geodataeai.domain.model.type.FeaturePropertiesModel;
 import java.util.List;
-import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data

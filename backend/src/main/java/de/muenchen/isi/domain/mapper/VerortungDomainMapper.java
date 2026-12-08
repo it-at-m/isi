@@ -40,11 +40,9 @@ public abstract class VerortungDomainMapper {
                 final var centroidPointGeometry = new PointGeometry();
                 centroidPointGeometry.setType(TYPE_POINT_GEOMETRY);
                 centroidPointGeometry.setCoordinates(
-                    List.of(
-                        BigDecimal.valueOf(centroidWgs84.getLongitude()),
-                        BigDecimal.valueOf(centroidWgs84.getLatitude())
-                    )
-                );
+                        List.of(
+                                BigDecimal.valueOf(centroidWgs84.getLongitude()),
+                                BigDecimal.valueOf(centroidWgs84.getLatitude())));
                 entity.setCentroid(centroidPointGeometry);
 
                 final var centroidUtmModel = koordinatenService.wgs84ToUtm32(centroidWgs84Model);
@@ -83,9 +81,8 @@ public abstract class VerortungDomainMapper {
         } catch (final Exception exception) {
             entity.setPointUtm(null);
             log.error(
-                "Für die Verortung einer Punktkoordinate konnte keine UTM-Transformation durchgeführt werden.",
-                exception
-            );
+                    "Für die Verortung einer Punktkoordinate konnte keine UTM-Transformation durchgeführt werden.",
+                    exception);
         }
     }
 

@@ -28,15 +28,14 @@ class KommentarDomainBauvorhabenMapperTest {
     @Mock
     private BauvorhabenRepository bauvorhabenRepository;
 
-    private final KommentarBauvorhabenDomainMapper kommentarBauvorhabenDomainMapper =
-        new KommentarBauvorhabenDomainMapperImpl();
+    private final KommentarBauvorhabenDomainMapper kommentarBauvorhabenDomainMapper = new KommentarBauvorhabenDomainMapperImpl();
 
     @BeforeEach
     public void beforeEach() throws NoSuchFieldException, IllegalAccessException {
         Field field = kommentarBauvorhabenDomainMapper
-            .getClass()
-            .getSuperclass()
-            .getDeclaredField("bauvorhabenRepository");
+                .getClass()
+                .getSuperclass()
+                .getDeclaredField("bauvorhabenRepository");
         field.setAccessible(true);
         field.set(kommentarBauvorhabenDomainMapper, bauvorhabenRepository);
         Mockito.reset(this.bauvorhabenRepository);
@@ -81,9 +80,8 @@ class KommentarDomainBauvorhabenMapperTest {
 
         final var finalKommentar = kommentar;
         final var finalKommentarBauvorhabenModel = kommentarBauvorhabenModel;
-        final var exception = assertThrows(EntityNotFoundException.class, () ->
-            kommentarBauvorhabenDomainMapper.afterMappingModel2Entity(finalKommentarBauvorhabenModel, finalKommentar)
-        );
+        final var exception = assertThrows(EntityNotFoundException.class,
+                () -> kommentarBauvorhabenDomainMapper.afterMappingModel2Entity(finalKommentarBauvorhabenModel, finalKommentar));
         assertThat(exception.getMessage(), is("Bauvorhaben für den Kommentar nicht gefunden"));
         Mockito.verify(this.bauvorhabenRepository, Mockito.times(0)).getReferenceById(uuidBauvorhaben);
         Mockito.reset(this.bauvorhabenRepository);

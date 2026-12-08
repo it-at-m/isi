@@ -61,27 +61,25 @@ public class SecurityContextFactory implements WithSecurityContextFactory<MockCu
         resourceAccessObject.put("isi", isi);
 
         final var jwtPrincipal = new Jwt(
-            "the-token-value",
-            Instant.now(),
-            Instant.now().plusSeconds(1800),
-            Map.of("header1", new Object()),
-            Map.of(
-                "sub",
-                customUser.sub(),
-                "surname",
-                customUser.surname(),
-                "givenname",
-                customUser.givenname(),
-                "department",
-                customUser.department(),
-                "email",
-                customUser.email(),
-                "username",
-                customUser.username(),
-                "resource_access",
-                resourceAccessObject
-            )
-        );
+                "the-token-value",
+                Instant.now(),
+                Instant.now().plusSeconds(1800),
+                Map.of("header1", new Object()),
+                Map.of(
+                        "sub",
+                        customUser.sub(),
+                        "surname",
+                        customUser.surname(),
+                        "givenname",
+                        customUser.givenname(),
+                        "department",
+                        customUser.department(),
+                        "email",
+                        customUser.email(),
+                        "username",
+                        customUser.username(),
+                        "resource_access",
+                        resourceAccessObject));
 
         final var grantedAuthorities = AuthorityUtils.createAuthorityList(authoritiesRoles.toArray(String[]::new));
         final var authentication = new JwtAuthenticationToken(jwtPrincipal, grantedAuthorities);

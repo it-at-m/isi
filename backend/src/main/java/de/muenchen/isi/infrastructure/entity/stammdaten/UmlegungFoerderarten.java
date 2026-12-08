@@ -14,9 +14,9 @@ import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(
-    uniqueConstraints = {
-        @UniqueConstraint(name = "UniqueUmlegungFoerderarten", columnNames = { "bezeichnung", "gueltigAb" }),
-    }
+        uniqueConstraints = {
+                @UniqueConstraint(name = "UniqueUmlegungFoerderarten", columnNames = { "bezeichnung", "gueltigAb" }),
+        }
 )
 @Data
 @ToString(callSuper = true)

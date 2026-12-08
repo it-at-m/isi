@@ -30,7 +30,6 @@ import de.muenchen.isi.infrastructure.entity.enums.lookup.WesentlicheRechtsgrund
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Grundschule;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kindergarten;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kinderkrippe;
-import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Nachbarschaftstreff;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Schule;
 import de.muenchen.isi.infrastructure.repository.BauvorhabenRepository;
 import de.muenchen.isi.infrastructure.repository.InfrastruktureinrichtungRepository;
@@ -127,9 +126,7 @@ class InfrastruktureinrichtungServiceTest {
         assertThat(model.getInfrastruktureinrichtungTyp(), is(entity.getInfrastruktureinrichtungTyp()));
         assertThat(model.getId(), is(entity.getId()));
 
-        Assertions.assertThrows(EntityNotFoundException.class, () ->
-            this.infrastruktureinrichtungService.getInfrastruktureinrichtungById(UUID.randomUUID())
-        );
+        Assertions.assertThrows(EntityNotFoundException.class, () -> this.infrastruktureinrichtungService.getInfrastruktureinrichtungById(UUID.randomUUID()));
     }
 
     @Test
@@ -162,23 +159,20 @@ class InfrastruktureinrichtungServiceTest {
         assertThat(savedMittelschule.getInfrastruktureinrichtungTyp(), is(InfrastruktureinrichtungTyp.MITTELSCHULE));
         assertThat(savedMittelschule.getClass(), is(mittelschule.getClass()));
         assertThat(
-            ((MittelschuleModel) savedMittelschule).getSchule().getAnzahlKlassen(),
-            is(mittelschule.getSchule().getAnzahlKlassen())
-        );
+                ((MittelschuleModel) savedMittelschule).getSchule().getAnzahlKlassen(),
+                is(mittelschule.getSchule().getAnzahlKlassen()));
         assertThat(
-            ((MittelschuleModel) savedMittelschule).getSchule().getAnzahlPlaetze(),
-            is(mittelschule.getSchule().getAnzahlPlaetze())
-        );
+                ((MittelschuleModel) savedMittelschule).getSchule().getAnzahlPlaetze(),
+                is(mittelschule.getSchule().getAnzahlPlaetze()));
 
         Mockito.verify(this.etlInterfaceService, Mockito.times(1)).etlInterfaceTriggerInfrastruktureinrichtungJob(
-            savedMittelschule.getId()
-        );
+                savedMittelschule.getId());
     }
 
     @Test
     @Transactional
     void saveInfrastruktureinrichtungNachbarschaftstreff()
-        throws OptimisticLockingException, EntityNotFoundException, ReportingException {
+            throws OptimisticLockingException, EntityNotFoundException, ReportingException {
         var bauvorhaben = new Bauvorhaben();
         bauvorhaben.setNameVorhaben("Bauvorhaben");
         bauvorhaben.setVerfahrensstand(Verfahrensstand.RAHMENPLANUNG);
@@ -196,34 +190,30 @@ class InfrastruktureinrichtungServiceTest {
         nachbarschaftstreff.setBauvorhaben(bauvorhaben.getId());
 
         final var savedNachbarschaftstreff = this.infrastruktureinrichtungService.saveInfrastruktureinrichtung(
-            nachbarschaftstreff
-        );
+                nachbarschaftstreff);
 
         assertThat(savedNachbarschaftstreff.getId(), is(notNullValue()));
         assertThat(savedNachbarschaftstreff.getVersion(), is(0L));
         assertThat(savedNachbarschaftstreff.getNameEinrichtung(), is("Nachbarschaftstreff Riem Arcaden"));
         assertThat(savedNachbarschaftstreff.getBauvorhaben(), is(bauvorhaben.getId()));
         assertThat(
-            savedNachbarschaftstreff.getInfrastruktureinrichtungTyp(),
-            is(InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF)
-        );
+                savedNachbarschaftstreff.getInfrastruktureinrichtungTyp(),
+                is(InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF));
         assertThat(savedNachbarschaftstreff.getClass(), is(nachbarschaftstreff.getClass()));
         assertThat(((NachbarschaftstreffModel) savedNachbarschaftstreff).getKooperation(), is(Kooperation.SONSTIGES));
         assertThat(
-            ((NachbarschaftstreffModel) savedNachbarschaftstreff).getKooperationFreieEingabe(),
-            is("meine persönliche Kooperation")
-        );
+                ((NachbarschaftstreffModel) savedNachbarschaftstreff).getKooperationFreieEingabe(),
+                is("meine persönliche Kooperation"));
         assertThat(((NachbarschaftstreffModel) savedNachbarschaftstreff).getSobonRelevant(), is(UncertainBoolean.TRUE));
 
         Mockito.verify(this.etlInterfaceService, Mockito.times(1)).etlInterfaceTriggerInfrastruktureinrichtungJob(
-            savedNachbarschaftstreff.getId()
-        );
+                savedNachbarschaftstreff.getId());
     }
 
     @Test
     @Transactional
     void updateInfrastruktureinrichtung()
-        throws OptimisticLockingException, EntityNotFoundException, ReportingException {
+            throws OptimisticLockingException, EntityNotFoundException, ReportingException {
         var bauvorhaben = new Bauvorhaben();
         bauvorhaben.setNameVorhaben("Bauvorhaben");
         bauvorhaben.setVerfahrensstand(Verfahrensstand.RAHMENPLANUNG);
@@ -244,8 +234,7 @@ class InfrastruktureinrichtungServiceTest {
         assertThat(savedMittelschule.getVersion(), is(0L));
 
         Mockito.verify(this.etlInterfaceService, Mockito.times(1)).etlInterfaceTriggerInfrastruktureinrichtungJob(
-            savedMittelschule.getId()
-        );
+                savedMittelschule.getId());
         Mockito.reset(this.etlInterfaceService);
 
         savedMittelschule.setNameEinrichtung("Mittelschule XXX");
@@ -253,48 +242,40 @@ class InfrastruktureinrichtungServiceTest {
         savedMittelschule.setBearbeitungshistorie(new ArrayList<>());
 
         final var updatedMittelschule = this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(
-            savedMittelschule
-        );
+                savedMittelschule);
 
         assertThat(updatedMittelschule.getId(), is(savedMittelschule.getId()));
         assertThat(updatedMittelschule.getVersion(), is(1L));
         assertThat(updatedMittelschule.getNameEinrichtung(), is("Mittelschule XXX"));
         assertThat(
-            updatedMittelschule.getBearbeitungshistorie().stream().map(BearbeitungshistorieModel::getArt).toList(),
-            is(List.of(BearbeitungsArt.ERSTELLT, BearbeitungsArt.AKTUALISIERT))
-        );
+                updatedMittelschule.getBearbeitungshistorie().stream().map(BearbeitungshistorieModel::getArt).toList(),
+                is(List.of(BearbeitungsArt.ERSTELLT, BearbeitungsArt.AKTUALISIERT)));
         assertThat(updatedMittelschule.getBauvorhaben(), is(bauvorhaben.getId()));
         assertThat(updatedMittelschule.getInfrastruktureinrichtungTyp(), is(InfrastruktureinrichtungTyp.MITTELSCHULE));
         assertThat(updatedMittelschule.getClass(), is(savedMittelschule.getClass()));
         assertThat(
-            ((MittelschuleModel) updatedMittelschule).getSchule().getAnzahlKlassen(),
-            is(((MittelschuleModel) savedMittelschule).getSchule().getAnzahlKlassen())
-        );
+                ((MittelschuleModel) updatedMittelschule).getSchule().getAnzahlKlassen(),
+                is(((MittelschuleModel) savedMittelschule).getSchule().getAnzahlKlassen()));
         assertThat(
-            ((MittelschuleModel) updatedMittelschule).getSchule().getAnzahlPlaetze(),
-            is(((MittelschuleModel) savedMittelschule).getSchule().getAnzahlPlaetze())
-        );
+                ((MittelschuleModel) updatedMittelschule).getSchule().getAnzahlPlaetze(),
+                is(((MittelschuleModel) savedMittelschule).getSchule().getAnzahlPlaetze()));
 
         updatedMittelschule.setVersion(0L);
-        Assertions.assertThrows(OptimisticLockingException.class, () ->
-            this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(updatedMittelschule)
-        );
+        Assertions.assertThrows(OptimisticLockingException.class,
+                () -> this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(updatedMittelschule));
 
         updatedMittelschule.setId(UUID.randomUUID());
-        Assertions.assertThrows(EntityNotFoundException.class, () ->
-            this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(updatedMittelschule)
-        );
+        Assertions.assertThrows(EntityNotFoundException.class, () -> this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(updatedMittelschule));
 
         Mockito.verify(this.etlInterfaceService, Mockito.times(1)).etlInterfaceTriggerInfrastruktureinrichtungJob(
-            savedMittelschule.getId()
-        );
+                savedMittelschule.getId());
         Mockito.reset(this.etlInterfaceService);
     }
 
     @Test
     @Transactional
     void updateInfrastruktureinrichtungFasstWiederholteAktualisierungenZusammen()
-        throws OptimisticLockingException, EntityNotFoundException, ReportingException {
+            throws OptimisticLockingException, EntityNotFoundException, ReportingException {
         final MittelschuleModel mittelschule = new MittelschuleModel();
         mittelschule.setNameEinrichtung("Mittelschule");
         mittelschule.setStatus(StatusInfrastruktureinrichtung.UNGESICHERTE_PLANUNG);
@@ -306,19 +287,17 @@ class InfrastruktureinrichtungServiceTest {
         final var erstellt = this.infrastruktureinrichtungService.saveInfrastruktureinrichtung(mittelschule);
         final var einmalAktualisiert = this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(erstellt);
         final var zweimalAktualisiert = this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(
-            einmalAktualisiert
-        );
+                einmalAktualisiert);
 
         assertThat(
-            zweimalAktualisiert.getBearbeitungshistorie().stream().map(BearbeitungshistorieModel::getArt).toList(),
-            is(List.of(BearbeitungsArt.ERSTELLT, BearbeitungsArt.AKTUALISIERT))
-        );
+                zweimalAktualisiert.getBearbeitungshistorie().stream().map(BearbeitungshistorieModel::getArt).toList(),
+                is(List.of(BearbeitungsArt.ERSTELLT, BearbeitungsArt.AKTUALISIERT)));
     }
 
     @Test
     @Transactional
     void updateInfrastruktureinrichtungNachbarschaftstreff()
-        throws OptimisticLockingException, EntityNotFoundException, ReportingException {
+            throws OptimisticLockingException, EntityNotFoundException, ReportingException {
         var bauvorhaben = new Bauvorhaben();
         bauvorhaben.setNameVorhaben("Bauvorhaben");
         bauvorhaben.setVerfahrensstand(Verfahrensstand.RAHMENPLANUNG);
@@ -336,53 +315,44 @@ class InfrastruktureinrichtungServiceTest {
         nachbarschaftstreff.setBauvorhaben(bauvorhaben.getId());
 
         final var savedNachbarschaftstreff = this.infrastruktureinrichtungService.saveInfrastruktureinrichtung(
-            nachbarschaftstreff
-        );
+                nachbarschaftstreff);
         assertThat(savedNachbarschaftstreff.getVersion(), is(0L));
 
         Mockito.verify(this.etlInterfaceService, Mockito.times(1)).etlInterfaceTriggerInfrastruktureinrichtungJob(
-            savedNachbarschaftstreff.getId()
-        );
+                savedNachbarschaftstreff.getId());
         Mockito.reset(this.etlInterfaceService);
 
         savedNachbarschaftstreff.setNameEinrichtung("Nachbarschaftstreff Platz der Menschenrechte");
 
         final var updatedNachbarschaftstreff = this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(
-            savedNachbarschaftstreff
-        );
+                savedNachbarschaftstreff);
 
         assertThat(updatedNachbarschaftstreff.getId(), is(savedNachbarschaftstreff.getId()));
         assertThat(updatedNachbarschaftstreff.getVersion(), is(1L));
         assertThat(updatedNachbarschaftstreff.getNameEinrichtung(), is("Nachbarschaftstreff Platz der Menschenrechte"));
         assertThat(updatedNachbarschaftstreff.getBauvorhaben(), is(bauvorhaben.getId()));
         assertThat(
-            updatedNachbarschaftstreff.getInfrastruktureinrichtungTyp(),
-            is(InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF)
-        );
+                updatedNachbarschaftstreff.getInfrastruktureinrichtungTyp(),
+                is(InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF));
         assertThat(updatedNachbarschaftstreff.getClass(), is(savedNachbarschaftstreff.getClass()));
         assertThat(((NachbarschaftstreffModel) updatedNachbarschaftstreff).getKooperation(), is(Kooperation.SONSTIGES));
         assertThat(
-            ((NachbarschaftstreffModel) updatedNachbarschaftstreff).getKooperationFreieEingabe(),
-            is("meine persönliche Kooperation")
-        );
+                ((NachbarschaftstreffModel) updatedNachbarschaftstreff).getKooperationFreieEingabe(),
+                is("meine persönliche Kooperation"));
         assertThat(
-            ((NachbarschaftstreffModel) updatedNachbarschaftstreff).getSobonRelevant(),
-            is(UncertainBoolean.TRUE)
-        );
+                ((NachbarschaftstreffModel) updatedNachbarschaftstreff).getSobonRelevant(),
+                is(UncertainBoolean.TRUE));
 
         updatedNachbarschaftstreff.setVersion(0L);
-        Assertions.assertThrows(OptimisticLockingException.class, () ->
-            this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(updatedNachbarschaftstreff)
-        );
+        Assertions.assertThrows(OptimisticLockingException.class,
+                () -> this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(updatedNachbarschaftstreff));
 
         updatedNachbarschaftstreff.setId(UUID.randomUUID());
-        Assertions.assertThrows(EntityNotFoundException.class, () ->
-            this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(updatedNachbarschaftstreff)
-        );
+        Assertions.assertThrows(EntityNotFoundException.class,
+                () -> this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(updatedNachbarschaftstreff));
 
         Mockito.verify(this.etlInterfaceService, Mockito.times(1)).etlInterfaceTriggerInfrastruktureinrichtungJob(
-            savedNachbarschaftstreff.getId()
-        );
+                savedNachbarschaftstreff.getId());
         Mockito.reset(this.etlInterfaceService);
     }
 
@@ -393,18 +363,15 @@ class InfrastruktureinrichtungServiceTest {
 
         this.infrastruktureinrichtungService.deleteInfrastruktureinrichtungById(entity.getId());
 
-        Assertions.assertThrows(EntityNotFoundException.class, () ->
-            this.infrastruktureinrichtungService.deleteInfrastruktureinrichtungById(entity.getId())
-        );
+        Assertions.assertThrows(EntityNotFoundException.class, () -> this.infrastruktureinrichtungService.deleteInfrastruktureinrichtungById(entity.getId()));
     }
 
     @Test
     @Transactional
     void throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben()
-        throws EntityIsReferencedException {
+            throws EntityIsReferencedException {
         this.infrastruktureinrichtungService.throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben(
-            new KinderkrippeModel()
-        );
+                new KinderkrippeModel());
 
         var bauvorhaben = new Bauvorhaben();
         bauvorhaben.setNameVorhaben("Bauvorhaben");
@@ -415,10 +382,8 @@ class InfrastruktureinrichtungServiceTest {
 
         final InfrastruktureinrichtungModel infrastruktureinrichtung = new KindergartenModel();
         infrastruktureinrichtung.setBauvorhaben(bauvorhaben.getId());
-        Assertions.assertThrows(EntityIsReferencedException.class, () ->
-            this.infrastruktureinrichtungService.throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben(
-                infrastruktureinrichtung
-            )
-        );
+        Assertions.assertThrows(EntityIsReferencedException.class,
+                () -> this.infrastruktureinrichtungService.throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben(
+                        infrastruktureinrichtung));
     }
 }

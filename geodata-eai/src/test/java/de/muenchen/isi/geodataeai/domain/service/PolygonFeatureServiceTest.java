@@ -74,47 +74,45 @@ class PolygonFeatureServiceTest {
     public void beforeEach() throws NoSuchFieldException, IllegalAccessException {
         this.responseDomainMapper = new ResponseDomainMapperImpl();
         Field fieldGeometryOperationService = responseDomainMapper
-            .getClass()
-            .getSuperclass()
-            .getDeclaredField("geometryOperationService");
+                .getClass()
+                .getSuperclass()
+                .getDeclaredField("geometryOperationService");
         fieldGeometryOperationService.setAccessible(true);
         fieldGeometryOperationService.set(responseDomainMapper, geometryOperationService);
         this.polygonFeatureService = new PolygonFeatureService(
-            responseDomainMapper,
-            geometryOperationService,
-            arcgisRestClient
-        );
+                responseDomainMapper,
+                geometryOperationService,
+                arcgisRestClient);
         Mockito.reset(arcgisRestClient);
     }
 
     @Test
     void getStadtbezirke()
-        throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException, FeatureRequestFailedException {
+            throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException,
+            FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(new Coordinate[] {
-                new Coordinate(10.646196, 49.641926),
-                new Coordinate(11.693760, 49.619309),
-                new Coordinate(10.995384, 49.157142),
-                new Coordinate(10.646196, 49.641926),
-            })
-        );
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Stadtbezirk>>>>() {};
+                geometryFactory.createLinearRing(new Coordinate[] {
+                        new Coordinate(10.646196, 49.641926),
+                        new Coordinate(11.693760, 49.619309),
+                        new Coordinate(10.995384, 49.157142),
+                        new Coordinate(10.646196, 49.641926),
+                }));
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Stadtbezirk>>>>() {
+        };
 
         final var stadtbezirk = new Stadtbezirk();
         stadtbezirk.setName("NAME");
         Feature<Stadtbezirk> arcgisFeature = new Feature<>();
         ArcgisRings rings = new ArcgisRings();
         rings.setRings(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                    List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                    List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                        )));
         arcgisFeature.setAttributes(stadtbezirk);
         arcgisFeature.setGeometry(rings);
         Layer<Feature<Stadtbezirk>> arcgisLayer = new Layer<>();
@@ -124,28 +122,23 @@ class PolygonFeatureServiceTest {
         arcgisLayerResponse.setLayers(List.of(arcgisLayer));
 
         Mockito.when(
-            arcgisRestClient.getFeatureData(
-                FeatureServerLayer.STADTBEZIRKE,
-                SpatialRelation.INTERSECTS,
-                polygon,
-                typeRef
-            )
-        ).thenReturn(arcgisLayerResponse);
+                arcgisRestClient.getFeatureData(
+                        FeatureServerLayer.STADTBEZIRKE,
+                        SpatialRelation.INTERSECTS,
+                        polygon,
+                        typeRef))
+                .thenReturn(arcgisLayerResponse);
 
         final var multiPolygonGeometryModelRequest = new MultiPolygonGeometryModel();
         multiPolygonGeometryModelRequest.setType("MultiPolygon");
         multiPolygonGeometryModelRequest.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
-                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
-                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
+                                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
+                                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))))));
 
         final var result = polygonFeatureService.getStadtbezirke(multiPolygonGeometryModelRequest);
 
@@ -154,17 +147,14 @@ class PolygonFeatureServiceTest {
         final var multiPolygonGeometryModel = new MultiPolygonGeometryModel();
         multiPolygonGeometryModel.setType("MultiPolygon");
         multiPolygonGeometryModel.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                                ))));
         final var featureModel = new FeatureModel<StadtbezirkModel>();
         featureModel.setProperties(stadtbezirkModel);
         featureModel.setGeometry(multiPolygonGeometryModel);
@@ -176,32 +166,31 @@ class PolygonFeatureServiceTest {
 
     @Test
     void getGemarkungen()
-        throws FeatureRequestFailedException, ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException {
+            throws FeatureRequestFailedException, ArcgisNonRequestException, ClientNonRequestException, ClientRequestException,
+            GeometryOperationFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(new Coordinate[] {
-                new Coordinate(10.646196, 49.641926),
-                new Coordinate(11.693760, 49.619309),
-                new Coordinate(10.995384, 49.157142),
-                new Coordinate(10.646196, 49.641926),
-            })
-        );
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Gemarkung>>>>() {};
+                geometryFactory.createLinearRing(new Coordinate[] {
+                        new Coordinate(10.646196, 49.641926),
+                        new Coordinate(11.693760, 49.619309),
+                        new Coordinate(10.995384, 49.157142),
+                        new Coordinate(10.646196, 49.641926),
+                }));
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Gemarkung>>>>() {
+        };
 
         final var gemarkung = new Gemarkung();
         gemarkung.setGemarkungName("NAME");
         Feature<Gemarkung> arcgisFeature = new Feature<>();
         ArcgisRings rings = new ArcgisRings();
         rings.setRings(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                    List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                    List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                        )));
         arcgisFeature.setAttributes(gemarkung);
         arcgisFeature.setGeometry(rings);
         Layer<Feature<Gemarkung>> arcgisLayer = new Layer<>();
@@ -211,23 +200,18 @@ class PolygonFeatureServiceTest {
         arcgisLayerResponse.setLayers(List.of(arcgisLayer));
 
         Mockito.when(
-            arcgisRestClient.getFeatureData(FeatureServerLayer.GEMARKUNG, SpatialRelation.INTERSECTS, polygon, typeRef)
-        ).thenReturn(arcgisLayerResponse);
+                arcgisRestClient.getFeatureData(FeatureServerLayer.GEMARKUNG, SpatialRelation.INTERSECTS, polygon, typeRef)).thenReturn(arcgisLayerResponse);
 
         final var multiPolygonGeometryModelRequest = new MultiPolygonGeometryModel();
         multiPolygonGeometryModelRequest.setType("MultiPolygon");
         multiPolygonGeometryModelRequest.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
-                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
-                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
+                                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
+                                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))))));
 
         final var result = polygonFeatureService.getGemarkungen(multiPolygonGeometryModelRequest);
 
@@ -236,17 +220,14 @@ class PolygonFeatureServiceTest {
         final var multiPolygonGeometryModel = new MultiPolygonGeometryModel();
         multiPolygonGeometryModel.setType("MultiPolygon");
         multiPolygonGeometryModel.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                                ))));
         final var featureModel = new FeatureModel<GemarkungModel>();
         featureModel.setProperties(gemarkungModel);
         featureModel.setGeometry(multiPolygonGeometryModel);
@@ -258,32 +239,31 @@ class PolygonFeatureServiceTest {
 
     @Test
     void getFlurstuecke()
-        throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, FeatureRequestFailedException, GeometryOperationFailedException {
+            throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, FeatureRequestFailedException,
+            GeometryOperationFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(new Coordinate[] {
-                new Coordinate(10.646196, 49.641926),
-                new Coordinate(11.693760, 49.619309),
-                new Coordinate(10.995384, 49.157142),
-                new Coordinate(10.646196, 49.641926),
-            })
-        );
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {};
+                geometryFactory.createLinearRing(new Coordinate[] {
+                        new Coordinate(10.646196, 49.641926),
+                        new Coordinate(11.693760, 49.619309),
+                        new Coordinate(10.995384, 49.157142),
+                        new Coordinate(10.646196, 49.641926),
+                }));
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {
+        };
 
         final var flurstueck = new Flurstueck();
         flurstueck.setLage("LAGE");
         Feature<Flurstueck> arcgisFeature = new Feature<>();
         ArcgisRings rings = new ArcgisRings();
         rings.setRings(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                    List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                    List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                        )));
         arcgisFeature.setAttributes(flurstueck);
         arcgisFeature.setGeometry(rings);
         Layer<Feature<Flurstueck>> arcgisLayer = new Layer<>();
@@ -293,28 +273,23 @@ class PolygonFeatureServiceTest {
         arcgisLayerResponse.setLayers(List.of(arcgisLayer));
 
         Mockito.when(
-            arcgisRestClient.getFeatureData(
-                FeatureServerLayer.FLURSTUECKE,
-                SpatialRelation.INTERSECTS,
-                polygon,
-                typeRef
-            )
-        ).thenReturn(arcgisLayerResponse);
+                arcgisRestClient.getFeatureData(
+                        FeatureServerLayer.FLURSTUECKE,
+                        SpatialRelation.INTERSECTS,
+                        polygon,
+                        typeRef))
+                .thenReturn(arcgisLayerResponse);
 
         final var multiPolygonGeometryModelRequest = new MultiPolygonGeometryModel();
         multiPolygonGeometryModelRequest.setType("MultiPolygon");
         multiPolygonGeometryModelRequest.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
-                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
-                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
+                                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
+                                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))))));
 
         final var result = polygonFeatureService.getFlurstuecke(multiPolygonGeometryModelRequest);
 
@@ -323,17 +298,14 @@ class PolygonFeatureServiceTest {
         final var multiPolygonGeometryModel = new MultiPolygonGeometryModel();
         multiPolygonGeometryModel.setType("MultiPolygon");
         multiPolygonGeometryModel.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                                ))));
         final var featureModel = new FeatureModel<FlurstueckModel>();
         featureModel.setProperties(flurstueckModel);
         featureModel.setGeometry(multiPolygonGeometryModel);
@@ -345,18 +317,19 @@ class PolygonFeatureServiceTest {
 
     @Test
     void getFlurstueckeInnerhalbUmgriff()
-        throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, FeatureRequestFailedException, GeometryOperationFailedException {
+            throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, FeatureRequestFailedException,
+            GeometryOperationFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(new Coordinate[] {
-                new Coordinate(0, 0),
-                new Coordinate(0, 10),
-                new Coordinate(10, 10),
-                new Coordinate(10, 0),
-                new Coordinate(0, 0),
-            })
-        );
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {};
+                geometryFactory.createLinearRing(new Coordinate[] {
+                        new Coordinate(0, 0),
+                        new Coordinate(0, 10),
+                        new Coordinate(10, 10),
+                        new Coordinate(10, 0),
+                        new Coordinate(0, 0),
+                }));
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {
+        };
 
         // Flurstück, dessen Zentroid innerhalb des Umgriffs liegt und das keine Straße ist -> wird erwartet.
         final var flurstueckInnerhalb = new Flurstueck();
@@ -389,29 +362,24 @@ class PolygonFeatureServiceTest {
         arcgisLayerResponse.setLayers(List.of(arcgisLayer));
 
         Mockito.when(
-            arcgisRestClient.getFeatureData(
-                FeatureServerLayer.FLURSTUECKE,
-                SpatialRelation.INTERSECTS,
-                polygon,
-                typeRef
-            )
-        ).thenReturn(arcgisLayerResponse);
+                arcgisRestClient.getFeatureData(
+                        FeatureServerLayer.FLURSTUECKE,
+                        SpatialRelation.INTERSECTS,
+                        polygon,
+                        typeRef))
+                .thenReturn(arcgisLayerResponse);
 
         final var multiPolygonGeometryModelRequest = new MultiPolygonGeometryModel();
         multiPolygonGeometryModelRequest.setType("MultiPolygon");
         multiPolygonGeometryModelRequest.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(0), BigDecimal.valueOf(0)),
-                        List.of(BigDecimal.valueOf(0), BigDecimal.valueOf(10)),
-                        List.of(BigDecimal.valueOf(10), BigDecimal.valueOf(10)),
-                        List.of(BigDecimal.valueOf(10), BigDecimal.valueOf(0)),
-                        List.of(BigDecimal.valueOf(0), BigDecimal.valueOf(0))
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(0), BigDecimal.valueOf(0)),
+                                        List.of(BigDecimal.valueOf(0), BigDecimal.valueOf(10)),
+                                        List.of(BigDecimal.valueOf(10), BigDecimal.valueOf(10)),
+                                        List.of(BigDecimal.valueOf(10), BigDecimal.valueOf(0)),
+                                        List.of(BigDecimal.valueOf(0), BigDecimal.valueOf(0))))));
 
         final var result = polygonFeatureService.getFlurstueckeInnerhalbUmgriff(multiPolygonGeometryModelRequest);
 
@@ -422,32 +390,30 @@ class PolygonFeatureServiceTest {
     private ArcgisRings createRingsForSquare(final double from, final double to) {
         final var rings = new ArcgisRings();
         rings.setRings(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.valueOf(from), BigDecimal.valueOf(from)),
-                    List.of(BigDecimal.valueOf(from), BigDecimal.valueOf(to)),
-                    List.of(BigDecimal.valueOf(to), BigDecimal.valueOf(to)),
-                    List.of(BigDecimal.valueOf(to), BigDecimal.valueOf(from)),
-                    List.of(BigDecimal.valueOf(from), BigDecimal.valueOf(from))
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.valueOf(from), BigDecimal.valueOf(from)),
+                                List.of(BigDecimal.valueOf(from), BigDecimal.valueOf(to)),
+                                List.of(BigDecimal.valueOf(to), BigDecimal.valueOf(to)),
+                                List.of(BigDecimal.valueOf(to), BigDecimal.valueOf(from)),
+                                List.of(BigDecimal.valueOf(from), BigDecimal.valueOf(from)))));
         return rings;
     }
 
     @Test
     void getSchulstandorte()
-        throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException, FeatureRequestFailedException {
+            throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException,
+            FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(new Coordinate[] {
-                new Coordinate(10.646196, 49.641926),
-                new Coordinate(11.693760, 49.619309),
-                new Coordinate(10.995384, 49.157142),
-                new Coordinate(10.646196, 49.641926),
-            })
-        );
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Schulstandort>>>>() {};
+                geometryFactory.createLinearRing(new Coordinate[] {
+                        new Coordinate(10.646196, 49.641926),
+                        new Coordinate(11.693760, 49.619309),
+                        new Coordinate(10.995384, 49.157142),
+                        new Coordinate(10.646196, 49.641926),
+                }));
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Schulstandort>>>>() {
+        };
 
         final var schulstandort = new Schulstandort();
         schulstandort.setSchulname("NAME");
@@ -464,28 +430,23 @@ class PolygonFeatureServiceTest {
         arcgisLayerResponse.setLayers(List.of(arcgisLayer));
 
         Mockito.when(
-            arcgisRestClient.getFeatureData(
-                FeatureServerLayer.SCHULSTANDORT,
-                SpatialRelation.INTERSECTS,
-                polygon,
-                typeRef
-            )
-        ).thenReturn(arcgisLayerResponse);
+                arcgisRestClient.getFeatureData(
+                        FeatureServerLayer.SCHULSTANDORT,
+                        SpatialRelation.INTERSECTS,
+                        polygon,
+                        typeRef))
+                .thenReturn(arcgisLayerResponse);
 
         final var multiPolygonGeometryModelRequest = new MultiPolygonGeometryModel();
         multiPolygonGeometryModelRequest.setType("MultiPolygon");
         multiPolygonGeometryModelRequest.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
-                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
-                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
+                                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
+                                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))))));
 
         final var result = polygonFeatureService.getSchulstandorte(multiPolygonGeometryModelRequest);
 
@@ -505,32 +466,31 @@ class PolygonFeatureServiceTest {
 
     @Test
     void getBezirksteile()
-        throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException, FeatureRequestFailedException {
+            throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException,
+            FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(new Coordinate[] {
-                new Coordinate(10.646196, 49.641926),
-                new Coordinate(11.693760, 49.619309),
-                new Coordinate(10.995384, 49.157142),
-                new Coordinate(10.646196, 49.641926),
-            })
-        );
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Bezirksteil>>>>() {};
+                geometryFactory.createLinearRing(new Coordinate[] {
+                        new Coordinate(10.646196, 49.641926),
+                        new Coordinate(11.693760, 49.619309),
+                        new Coordinate(10.995384, 49.157142),
+                        new Coordinate(10.646196, 49.641926),
+                }));
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Bezirksteil>>>>() {
+        };
 
         final var bezirksteil = new Bezirksteil();
         bezirksteil.setBezirksteilNummer("12");
         Feature<Bezirksteil> arcgisFeature = new Feature<>();
         ArcgisRings rings = new ArcgisRings();
         rings.setRings(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                    List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                    List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                        )));
         arcgisFeature.setAttributes(bezirksteil);
         arcgisFeature.setGeometry(rings);
         Layer<Feature<Bezirksteil>> arcgisLayer = new Layer<>();
@@ -540,28 +500,23 @@ class PolygonFeatureServiceTest {
         arcgisLayerResponse.setLayers(List.of(arcgisLayer));
 
         Mockito.when(
-            arcgisRestClient.getFeatureData(
-                FeatureServerLayer.BEZIRKSTEILE,
-                SpatialRelation.INTERSECTS,
-                polygon,
-                typeRef
-            )
-        ).thenReturn(arcgisLayerResponse);
+                arcgisRestClient.getFeatureData(
+                        FeatureServerLayer.BEZIRKSTEILE,
+                        SpatialRelation.INTERSECTS,
+                        polygon,
+                        typeRef))
+                .thenReturn(arcgisLayerResponse);
 
         final var multiPolygonGeometryModelRequest = new MultiPolygonGeometryModel();
         multiPolygonGeometryModelRequest.setType("MultiPolygon");
         multiPolygonGeometryModelRequest.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
-                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
-                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
+                                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
+                                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))))));
 
         final var result = polygonFeatureService.getBezirksteile(multiPolygonGeometryModelRequest);
 
@@ -570,17 +525,14 @@ class PolygonFeatureServiceTest {
         final var multiPolygonGeometryModel = new MultiPolygonGeometryModel();
         multiPolygonGeometryModel.setType("MultiPolygon");
         multiPolygonGeometryModel.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                                ))));
         final var featureModel = new FeatureModel<BezirksteilModel>();
         featureModel.setProperties(bezirksteilModel);
         featureModel.setGeometry(multiPolygonGeometryModel);
@@ -592,17 +544,18 @@ class PolygonFeatureServiceTest {
 
     @Test
     void getGrundschulsprengel()
-        throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException, FeatureRequestFailedException {
+            throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException,
+            FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(new Coordinate[] {
-                new Coordinate(10.646196, 49.641926),
-                new Coordinate(11.693760, 49.619309),
-                new Coordinate(10.995384, 49.157142),
-                new Coordinate(10.646196, 49.641926),
-            })
-        );
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Grundschulsprengel>>>>() {};
+                geometryFactory.createLinearRing(new Coordinate[] {
+                        new Coordinate(10.646196, 49.641926),
+                        new Coordinate(11.693760, 49.619309),
+                        new Coordinate(10.995384, 49.157142),
+                        new Coordinate(10.646196, 49.641926),
+                }));
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Grundschulsprengel>>>>() {
+        };
 
         final var grundschulsprengel = new Grundschulsprengel();
         grundschulsprengel.setSchulnummer(42L);
@@ -610,15 +563,13 @@ class PolygonFeatureServiceTest {
         Feature<Grundschulsprengel> arcgisFeature = new Feature<>();
         ArcgisRings rings = new ArcgisRings();
         rings.setRings(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                    List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                    List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                        )));
         arcgisFeature.setAttributes(grundschulsprengel);
         arcgisFeature.setGeometry(rings);
         Layer<Feature<Grundschulsprengel>> arcgisLayer = new Layer<>();
@@ -628,28 +579,23 @@ class PolygonFeatureServiceTest {
         arcgisLayerResponse.setLayers(List.of(arcgisLayer));
 
         Mockito.when(
-            arcgisRestClient.getFeatureData(
-                FeatureServerLayer.SCHULSPRENGEL,
-                SpatialRelation.INTERSECTS,
-                polygon,
-                typeRef
-            )
-        ).thenReturn(arcgisLayerResponse);
+                arcgisRestClient.getFeatureData(
+                        FeatureServerLayer.SCHULSPRENGEL,
+                        SpatialRelation.INTERSECTS,
+                        polygon,
+                        typeRef))
+                .thenReturn(arcgisLayerResponse);
 
         final var multiPolygonGeometryModelRequest = new MultiPolygonGeometryModel();
         multiPolygonGeometryModelRequest.setType("MultiPolygon");
         multiPolygonGeometryModelRequest.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
-                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
-                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
+                                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
+                                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))))));
 
         final var result = polygonFeatureService.getGrundschulsprengel(multiPolygonGeometryModelRequest);
 
@@ -660,17 +606,14 @@ class PolygonFeatureServiceTest {
         final var multiPolygonGeometryModel = new MultiPolygonGeometryModel();
         multiPolygonGeometryModel.setType("MultiPolygon");
         multiPolygonGeometryModel.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                                ))));
         final var featureModel = new FeatureModel<GrundschulsprengelModel>();
         featureModel.setProperties(grundschulsprengelModel);
         featureModel.setGeometry(multiPolygonGeometryModel);
@@ -682,17 +625,18 @@ class PolygonFeatureServiceTest {
 
     @Test
     void getMittelschulsprengel()
-        throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException, FeatureRequestFailedException {
+            throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException,
+            FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(new Coordinate[] {
-                new Coordinate(10.646196, 49.641926),
-                new Coordinate(11.693760, 49.619309),
-                new Coordinate(10.995384, 49.157142),
-                new Coordinate(10.646196, 49.641926),
-            })
-        );
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Mittelschulsprengel>>>>() {};
+                geometryFactory.createLinearRing(new Coordinate[] {
+                        new Coordinate(10.646196, 49.641926),
+                        new Coordinate(11.693760, 49.619309),
+                        new Coordinate(10.995384, 49.157142),
+                        new Coordinate(10.646196, 49.641926),
+                }));
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Mittelschulsprengel>>>>() {
+        };
 
         final var mittelschulsprengel = new Mittelschulsprengel();
         mittelschulsprengel.setSchulnummer(42L);
@@ -700,15 +644,13 @@ class PolygonFeatureServiceTest {
         Feature<Mittelschulsprengel> arcgisFeature = new Feature<>();
         ArcgisRings rings = new ArcgisRings();
         rings.setRings(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                    List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                    List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                        )));
         arcgisFeature.setAttributes(mittelschulsprengel);
         arcgisFeature.setGeometry(rings);
         Layer<Feature<Mittelschulsprengel>> arcgisLayer = new Layer<>();
@@ -718,28 +660,23 @@ class PolygonFeatureServiceTest {
         arcgisLayerResponse.setLayers(List.of(arcgisLayer));
 
         Mockito.when(
-            arcgisRestClient.getFeatureData(
-                FeatureServerLayer.SCHULSPRENGEL,
-                SpatialRelation.INTERSECTS,
-                polygon,
-                typeRef
-            )
-        ).thenReturn(arcgisLayerResponse);
+                arcgisRestClient.getFeatureData(
+                        FeatureServerLayer.SCHULSPRENGEL,
+                        SpatialRelation.INTERSECTS,
+                        polygon,
+                        typeRef))
+                .thenReturn(arcgisLayerResponse);
 
         final var multiPolygonGeometryModelRequest = new MultiPolygonGeometryModel();
         multiPolygonGeometryModelRequest.setType("MultiPolygon");
         multiPolygonGeometryModelRequest.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
-                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
-                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
+                                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
+                                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))))));
 
         final var result = polygonFeatureService.getMittelschulsprengel(multiPolygonGeometryModelRequest);
 
@@ -750,17 +687,14 @@ class PolygonFeatureServiceTest {
         final var multiPolygonGeometryModel = new MultiPolygonGeometryModel();
         multiPolygonGeometryModel.setType("MultiPolygon");
         multiPolygonGeometryModel.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                                ))));
         final var featureModel = new FeatureModel<MittelschulsprengelModel>();
         featureModel.setProperties(mittelschulsprengelModel);
         featureModel.setGeometry(multiPolygonGeometryModel);
@@ -772,32 +706,31 @@ class PolygonFeatureServiceTest {
 
     @Test
     void getKitaplanungsbereiche()
-        throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException, FeatureRequestFailedException {
+            throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException,
+            FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(new Coordinate[] {
-                new Coordinate(10.646196, 49.641926),
-                new Coordinate(11.693760, 49.619309),
-                new Coordinate(10.995384, 49.157142),
-                new Coordinate(10.646196, 49.641926),
-            })
-        );
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Kitaplanungsbereich>>>>() {};
+                geometryFactory.createLinearRing(new Coordinate[] {
+                        new Coordinate(10.646196, 49.641926),
+                        new Coordinate(11.693760, 49.619309),
+                        new Coordinate(10.995384, 49.157142),
+                        new Coordinate(10.646196, 49.641926),
+                }));
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Kitaplanungsbereich>>>>() {
+        };
 
         final var kitaplanungsbereich = new Kitaplanungsbereich();
         kitaplanungsbereich.setKitaPlb(42L);
         Feature<Kitaplanungsbereich> arcgisFeature = new Feature<>();
         ArcgisRings rings = new ArcgisRings();
         rings.setRings(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                    List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                    List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                        )));
         arcgisFeature.setAttributes(kitaplanungsbereich);
         arcgisFeature.setGeometry(rings);
         Layer<Feature<Kitaplanungsbereich>> arcgisLayer = new Layer<>();
@@ -807,28 +740,23 @@ class PolygonFeatureServiceTest {
         arcgisLayerResponse.setLayers(List.of(arcgisLayer));
 
         Mockito.when(
-            arcgisRestClient.getFeatureData(
-                FeatureServerLayer.KITAPLANUNGSBEREICHE,
-                SpatialRelation.INTERSECTS,
-                polygon,
-                typeRef
-            )
-        ).thenReturn(arcgisLayerResponse);
+                arcgisRestClient.getFeatureData(
+                        FeatureServerLayer.KITAPLANUNGSBEREICHE,
+                        SpatialRelation.INTERSECTS,
+                        polygon,
+                        typeRef))
+                .thenReturn(arcgisLayerResponse);
 
         final var multiPolygonGeometryModelRequest = new MultiPolygonGeometryModel();
         multiPolygonGeometryModelRequest.setType("MultiPolygon");
         multiPolygonGeometryModelRequest.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
-                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
-                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
+                                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
+                                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))))));
 
         final var result = polygonFeatureService.getKitaplanungsbereiche(multiPolygonGeometryModelRequest);
 
@@ -837,17 +765,14 @@ class PolygonFeatureServiceTest {
         final var multiPolygonGeometryModel = new MultiPolygonGeometryModel();
         multiPolygonGeometryModel.setType("MultiPolygon");
         multiPolygonGeometryModel.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                                ))));
         final var featureModel = new FeatureModel<KitaplanungsbereichModel>();
         featureModel.setProperties(kitaplanungsbereichModel);
         featureModel.setGeometry(multiPolygonGeometryModel);
@@ -859,32 +784,31 @@ class PolygonFeatureServiceTest {
 
     @Test
     void getViertel()
-        throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException, FeatureRequestFailedException {
+            throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, GeometryOperationFailedException,
+            FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(new Coordinate[] {
-                new Coordinate(10.646196, 49.641926),
-                new Coordinate(11.693760, 49.619309),
-                new Coordinate(10.995384, 49.157142),
-                new Coordinate(10.646196, 49.641926),
-            })
-        );
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Viertel>>>>() {};
+                geometryFactory.createLinearRing(new Coordinate[] {
+                        new Coordinate(10.646196, 49.641926),
+                        new Coordinate(11.693760, 49.619309),
+                        new Coordinate(10.995384, 49.157142),
+                        new Coordinate(10.646196, 49.641926),
+                }));
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Viertel>>>>() {
+        };
 
         final var viertel = new Viertel();
         viertel.setViertelNummer("4210");
         Feature<Viertel> arcgisFeature = new Feature<>();
         ArcgisRings rings = new ArcgisRings();
         rings.setRings(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                    List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                    List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                        )));
         arcgisFeature.setAttributes(viertel);
         arcgisFeature.setGeometry(rings);
         Layer<Feature<Viertel>> arcgisLayer = new Layer<>();
@@ -894,23 +818,18 @@ class PolygonFeatureServiceTest {
         arcgisLayerResponse.setLayers(List.of(arcgisLayer));
 
         Mockito.when(
-            arcgisRestClient.getFeatureData(FeatureServerLayer.VIERTEL, SpatialRelation.INTERSECTS, polygon, typeRef)
-        ).thenReturn(arcgisLayerResponse);
+                arcgisRestClient.getFeatureData(FeatureServerLayer.VIERTEL, SpatialRelation.INTERSECTS, polygon, typeRef)).thenReturn(arcgisLayerResponse);
 
         final var multiPolygonGeometryModelRequest = new MultiPolygonGeometryModel();
         multiPolygonGeometryModelRequest.setType("MultiPolygon");
         multiPolygonGeometryModelRequest.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
-                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
-                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
-                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926)),
+                                        List.of(BigDecimal.valueOf(11.693760), BigDecimal.valueOf(49.619309)),
+                                        List.of(BigDecimal.valueOf(10.995384), BigDecimal.valueOf(49.157142)),
+                                        List.of(BigDecimal.valueOf(10.646196), BigDecimal.valueOf(49.641926))))));
 
         final var result = polygonFeatureService.getViertel(multiPolygonGeometryModelRequest);
 
@@ -919,17 +838,14 @@ class PolygonFeatureServiceTest {
         final var multiPolygonGeometryModel = new MultiPolygonGeometryModel();
         multiPolygonGeometryModel.setType("MultiPolygon");
         multiPolygonGeometryModel.setCoordinates(
-            List.of(
                 List.of(
-                    List.of(
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                    )
-                )
-            )
-        );
+                        List.of(
+                                List.of(
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                        List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                        List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                        List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                                ))));
         final var featureModel = new FeatureModel<ViertelModel>();
         featureModel.setProperties(viertelModel);
         featureModel.setGeometry(multiPolygonGeometryModel);
@@ -941,32 +857,30 @@ class PolygonFeatureServiceTest {
 
     @Test
     void extractFeature()
-        throws FeatureRequestFailedException, ArcgisNonRequestException, ClientNonRequestException, ClientRequestException {
+            throws FeatureRequestFailedException, ArcgisNonRequestException, ClientNonRequestException, ClientRequestException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var polygon = geometryFactory.createPolygon(
-            geometryFactory.createLinearRing(new Coordinate[] {
-                new Coordinate(10.646196, 49.641926),
-                new Coordinate(11.693760, 49.619309),
-                new Coordinate(10.995384, 49.157142),
-                new Coordinate(10.646196, 49.641926),
-            })
-        );
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Stadtbezirk>>>>() {};
+                geometryFactory.createLinearRing(new Coordinate[] {
+                        new Coordinate(10.646196, 49.641926),
+                        new Coordinate(11.693760, 49.619309),
+                        new Coordinate(10.995384, 49.157142),
+                        new Coordinate(10.646196, 49.641926),
+                }));
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Stadtbezirk>>>>() {
+        };
 
         final var stadtbezirk = new Stadtbezirk();
         stadtbezirk.setName("NAME");
         Feature<Stadtbezirk> arcgisFeature = new Feature<>();
         ArcgisRings rings = new ArcgisRings();
         rings.setRings(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
-                    List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
-                    List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
-                    List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)), //
+                                List.of(BigDecimal.valueOf(11.493650), BigDecimal.valueOf(57.854240)), //
+                                List.of(BigDecimal.valueOf(9.677872), BigDecimal.valueOf(55.336981)), //
+                                List.of(BigDecimal.valueOf(8.700144), BigDecimal.valueOf(57.872815)) //
+                        )));
         arcgisFeature.setAttributes(stadtbezirk);
         arcgisFeature.setGeometry(rings);
         Layer<Feature<Stadtbezirk>> arcgisLayer = new Layer<>();
@@ -976,36 +890,33 @@ class PolygonFeatureServiceTest {
         arcgisLayerResponse.setLayers(List.of(arcgisLayer));
 
         Mockito.when(
-            arcgisRestClient.getFeatureData(
-                FeatureServerLayer.STADTBEZIRKE,
-                SpatialRelation.INTERSECTS,
-                polygon,
-                typeRef
-            )
-        ).thenReturn(arcgisLayerResponse);
+                arcgisRestClient.getFeatureData(
+                        FeatureServerLayer.STADTBEZIRKE,
+                        SpatialRelation.INTERSECTS,
+                        polygon,
+                        typeRef))
+                .thenReturn(arcgisLayerResponse);
 
         final var result = polygonFeatureService.extractFeature(
-            FeatureServerLayer.STADTBEZIRKE,
-            List.of(polygon),
-            typeRef
-        );
+                FeatureServerLayer.STADTBEZIRKE,
+                List.of(polygon),
+                typeRef);
 
         final var expected = Set.of(arcgisFeature);
 
         assertThat(result, is(expected));
         Mockito.verify(this.arcgisRestClient, Mockito.times(1)).getFeatureData(
-            FeatureServerLayer.STADTBEZIRKE,
-            SpatialRelation.INTERSECTS,
-            polygon,
-            typeRef
-        );
+                FeatureServerLayer.STADTBEZIRKE,
+                SpatialRelation.INTERSECTS,
+                polygon,
+                typeRef);
         Mockito.reset(arcgisRestClient);
 
         // --
 
         Mockito.doThrow(new ArcgisNonRequestException("outermessage"))
-            .when(this.arcgisRestClient)
-            .getFeatureData(FeatureServerLayer.STADTBEZIRKE, SpatialRelation.INTERSECTS, polygon, typeRef);
+                .when(this.arcgisRestClient)
+                .getFeatureData(FeatureServerLayer.STADTBEZIRKE, SpatialRelation.INTERSECTS, polygon, typeRef);
 
         Assertions.assertThrows(FeatureRequestFailedException.class, () -> {
             polygonFeatureService.extractFeature(FeatureServerLayer.STADTBEZIRKE, List.of(polygon), typeRef);
@@ -1015,8 +926,8 @@ class PolygonFeatureServiceTest {
         // --
 
         Mockito.doThrow(new ClientRequestException("outermessage"))
-            .when(this.arcgisRestClient)
-            .getFeatureData(FeatureServerLayer.STADTBEZIRKE, SpatialRelation.INTERSECTS, polygon, typeRef);
+                .when(this.arcgisRestClient)
+                .getFeatureData(FeatureServerLayer.STADTBEZIRKE, SpatialRelation.INTERSECTS, polygon, typeRef);
 
         Assertions.assertThrows(FeatureRequestFailedException.class, () -> {
             polygonFeatureService.extractFeature(FeatureServerLayer.STADTBEZIRKE, List.of(polygon), typeRef);
@@ -1026,8 +937,8 @@ class PolygonFeatureServiceTest {
         // --
 
         Mockito.doThrow(new ClientNonRequestException("outermessage"))
-            .when(this.arcgisRestClient)
-            .getFeatureData(FeatureServerLayer.STADTBEZIRKE, SpatialRelation.INTERSECTS, polygon, typeRef);
+                .when(this.arcgisRestClient)
+                .getFeatureData(FeatureServerLayer.STADTBEZIRKE, SpatialRelation.INTERSECTS, polygon, typeRef);
 
         Assertions.assertThrows(FeatureRequestFailedException.class, () -> {
             polygonFeatureService.extractFeature(FeatureServerLayer.STADTBEZIRKE, List.of(polygon), typeRef);

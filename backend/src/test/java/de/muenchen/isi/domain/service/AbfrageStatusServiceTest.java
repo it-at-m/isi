@@ -69,40 +69,28 @@ class AbfrageStatusServiceTest {
     void statusAenderungEntityNotFoundExcpetion() {
         final var uuid = UUID.randomUUID();
         final var anmerkung = "";
-        Assertions.assertThrows(EntityNotFoundException.class, () ->
-            this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung)
-        );
-        Assertions.assertThrows(EntityNotFoundException.class, () ->
-            this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung)
-        );
-        Assertions.assertThrows(EntityNotFoundException.class, () ->
-            this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung)
-        );
-        Assertions.assertThrows(EntityNotFoundException.class, () ->
-            this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung)
-        );
-        Assertions.assertThrows(EntityNotFoundException.class, () ->
-            this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung)
-        );
-        Assertions.assertThrows(EntityNotFoundException.class, () ->
-            this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung)
-        );
-        Assertions.assertThrows(EntityNotFoundException.class, () ->
-            this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(EntityNotFoundException.class, () -> this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung));
+        Assertions.assertThrows(EntityNotFoundException.class, () -> this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung));
+        Assertions.assertThrows(EntityNotFoundException.class, () -> this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung));
+        Assertions.assertThrows(EntityNotFoundException.class, () -> this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung));
+        Assertions.assertThrows(EntityNotFoundException.class, () -> this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung));
+        Assertions.assertThrows(EntityNotFoundException.class, () -> this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung));
+        Assertions.assertThrows(EntityNotFoundException.class, () -> this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung));
     }
 
     @Test
     @Transactional
     @MockCustomUser
     void freigabeInfrasturkturabfrageVonAngelegt()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.freigabeInfrasturkturabfrageVonAngelegt(TestData.createBauleitplanverfahrenModel());
         this.freigabeInfrasturkturabfrageVonAngelegt(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void freigabeInfrasturkturabfrageVonAngelegt(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -114,63 +102,49 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG));
 
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.START_BEARBEITUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPLANUNG_BEDARFE);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPLANUNG_BEDARFE));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ABBRUCH);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.freigabeAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ABBRUCH));
     }
@@ -179,13 +153,15 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void abbrechenAbfrageVonUebermitteltZurBearbeitung()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.abbrechenAbfrageVonUebermitteltZurBearbeitung(TestData.createBauleitplanverfahrenModel());
         this.abbrechenAbfrageVonUebermitteltZurBearbeitung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void abbrechenAbfrageVonUebermitteltZurBearbeitung(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -201,27 +177,21 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ANGELEGT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT));
     }
@@ -230,13 +200,15 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void inBearbeitungSetztVonUebermitteltZurBearbeitung()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.inBearbeitungSetztVonUebermitteltZurBearbeitung(TestData.createBauleitplanverfahrenModel());
         this.inBearbeitungSetztVonUebermitteltZurBearbeitung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void inBearbeitungSetztVonUebermitteltZurBearbeitung(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -252,27 +224,21 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.inBearbeitungSetzenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.inBearbeitungSetzenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ANGELEGT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.inBearbeitungSetzenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.inBearbeitungSetzenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.inBearbeitungSetzenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.inBearbeitungSetzenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT));
     }
@@ -281,7 +247,8 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void inBearbeitungSetzenSetztBauratenmethodikVorbelegungAnhandStart42VerfahrenFuerBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         // Datum vor dem Stichtag 07/2026 -> alte Bauratenmethodik
         BauleitplanverfahrenModel bauleitplanverfahren = TestData.createBauleitplanverfahrenModel();
         bauleitplanverfahren.setStart42Verfahren(LocalDate.of(2026, 3, 1));
@@ -296,13 +263,12 @@ class AbfrageStatusServiceTest {
         bauleitplanverfahren = (BauleitplanverfahrenModel) this.abfrageService.getById(uuid);
         assertThat(bauleitplanverfahren.getBauratenmethodikVorbelegung(), is(Bauratenmethodik.ALTE_BAURATENMETHODIK));
         assertThat(
-            bauleitplanverfahren
-                .getAbfragevariantenBauleitplanverfahren()
-                .get(0)
-                .getSobonBerechnung()
-                .getBauratenmethodik(),
-            is(Bauratenmethodik.ALTE_BAURATENMETHODIK)
-        );
+                bauleitplanverfahren
+                        .getAbfragevariantenBauleitplanverfahren()
+                        .get(0)
+                        .getSobonBerechnung()
+                        .getBauratenmethodik(),
+                is(Bauratenmethodik.ALTE_BAURATENMETHODIK));
 
         // Datum ab dem Stichtag 07/2026 -> neue Bauratenmethodik
         bauleitplanverfahren = TestData.createBauleitplanverfahrenModel();
@@ -318,13 +284,12 @@ class AbfrageStatusServiceTest {
         bauleitplanverfahren = (BauleitplanverfahrenModel) this.abfrageService.getById(uuid);
         assertThat(bauleitplanverfahren.getBauratenmethodikVorbelegung(), is(Bauratenmethodik.NEUE_BAURATENMETHODIK));
         assertThat(
-            bauleitplanverfahren
-                .getAbfragevariantenBauleitplanverfahren()
-                .get(0)
-                .getSobonBerechnung()
-                .getBauratenmethodik(),
-            is(Bauratenmethodik.NEUE_BAURATENMETHODIK)
-        );
+                bauleitplanverfahren
+                        .getAbfragevariantenBauleitplanverfahren()
+                        .get(0)
+                        .getSobonBerechnung()
+                        .getBauratenmethodik(),
+                is(Bauratenmethodik.NEUE_BAURATENMETHODIK));
 
         // Datum unbekannt -> keine Vorbelegung, manuelle Auswahl durch Sachbearbeitung notwendig
         bauleitplanverfahren = TestData.createBauleitplanverfahrenModel();
@@ -340,26 +305,27 @@ class AbfrageStatusServiceTest {
         bauleitplanverfahren = (BauleitplanverfahrenModel) this.abfrageService.getById(uuid);
         assertThat(bauleitplanverfahren.getBauratenmethodikVorbelegung(), is(nullValue()));
         assertThat(
-            bauleitplanverfahren
-                .getAbfragevariantenBauleitplanverfahren()
-                .get(0)
-                .getSobonBerechnung()
-                .getBauratenmethodik(),
-            is(nullValue())
-        );
+                bauleitplanverfahren
+                        .getAbfragevariantenBauleitplanverfahren()
+                        .get(0)
+                        .getSobonBerechnung()
+                        .getBauratenmethodik(),
+                is(nullValue()));
     }
 
     @Test
     @Transactional
     @MockCustomUser
     void abbrechenAbfrageVonStartBearbeitung()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.abbrechenAbfrageVonStartBearbeitung(TestData.createBauleitplanverfahrenModel());
         this.abbrechenAbfrageVonStartBearbeitung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void abbrechenAbfrageVonStartBearbeitung(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -375,27 +341,21 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ANGELEGT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT));
     }
@@ -404,13 +364,15 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void abbrechenAbfrageVonEinpflegenBedarfsmeldung()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.abbrechenAbfrageVonEinpflegenBedarfsmeldung(TestData.createBauleitplanverfahrenModel());
         this.abbrechenAbfrageVonEinpflegenBedarfsmeldung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void abbrechenAbfrageVonEinpflegenBedarfsmeldung(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -426,27 +388,21 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ANGELEGT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT));
     }
@@ -455,13 +411,15 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void abbrechenAbfrageVonEinplanungBedarfe()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.abbrechenAbfrageVonEinplanungBedarfe(TestData.createBauleitplanverfahrenModel());
         this.abbrechenAbfrageVonEinplanungBedarfe(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void abbrechenAbfrageVonEinplanungBedarfe(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -477,27 +435,21 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ANGELEGT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.abbrechenAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT));
     }
@@ -506,13 +458,15 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void zurueckAnAbfrageerstellungVonStartBearbeitung()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.zurueckAnAbfrageerstellungVonStartBearbeitung(TestData.createBauleitplanverfahrenModel());
         this.zurueckAnAbfrageerstellungVonStartBearbeitung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void zurueckAnAbfrageerstellungVonStartBearbeitung(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -528,45 +482,35 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPLANUNG_BEDARFE);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPLANUNG_BEDARFE));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ABBRUCH);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ABBRUCH));
     }
@@ -575,13 +519,15 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void zurueckAnAbfrageerstellungVonUebermitteltZurBearbeitung()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.zurueckAnAbfrageerstellungVonUebermitteltZurBearbeitung(TestData.createBauleitplanverfahrenModel());
         this.zurueckAnAbfrageerstellungVonUebermitteltZurBearbeitung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void zurueckAnAbfrageerstellungVonUebermitteltZurBearbeitung(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -597,45 +543,35 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPLANUNG_BEDARFE);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPLANUNG_BEDARFE));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ABBRUCH);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ABBRUCH));
     }
@@ -644,13 +580,15 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void zurueckAnSachbearbeitungVonEinpflegenBedarfsmeldung()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.zurueckAnSachbearbeitungVonEinpflegenBedarfsmeldung(TestData.createBauleitplanverfahrenModel());
         this.zurueckAnSachbearbeitungVonEinpflegenBedarfsmeldung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void zurueckAnSachbearbeitungVonEinpflegenBedarfsmeldung(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -666,27 +604,21 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.zurueckAnSachbearbeitungAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.zurueckAnSachbearbeitungAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.zurueckAnSachbearbeitungAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.zurueckAnSachbearbeitungAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ABBRUCH);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.zurueckAnSachbearbeitungAbfrage(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.zurueckAnSachbearbeitungAbfrage(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ABBRUCH));
     }
@@ -695,13 +627,15 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void erledigtOhneFachreferatVonStartBearbeitung()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.erledigtOhneFachreferatVonStartBearbeitung(TestData.createBauleitplanverfahrenModel());
         this.erledigtOhneFachreferatVonStartBearbeitung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void erledigtOhneFachreferatVonStartBearbeitung(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -717,63 +651,49 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ANGELEGT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPLANUNG_BEDARFE);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPLANUNG_BEDARFE));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ABBRUCH);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ABBRUCH));
     }
@@ -782,13 +702,15 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void verschickenDerStellungnahmeVonStartBearbeitung()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.verschickenDerStellungnahmeVonStartBearbeitung(TestData.createBauleitplanverfahrenModel());
         this.verschickenDerStellungnahmeVonStartBearbeitung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void verschickenDerStellungnahmeVonStartBearbeitung(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -804,63 +726,49 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ANGELEGT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPLANUNG_BEDARFE);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPLANUNG_BEDARFE));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ABBRUCH);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.verschickenDerStellungnahme(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ABBRUCH));
     }
@@ -869,13 +777,15 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void bedarfsmeldungErfolgtVonEinpflegenBedarfsmeldung()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.bedarfsmeldungErfolgtVonEinpflegenBedarfsmeldung(TestData.createBauleitplanverfahrenModel());
         this.bedarfsmeldungErfolgtVonEinpflegenBedarfsmeldung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void bedarfsmeldungErfolgtVonEinpflegenBedarfsmeldung(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -891,63 +801,49 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ANGELEGT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.START_BEARBEITUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPLANUNG_BEDARFE);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPLANUNG_BEDARFE));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ABBRUCH);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.bedarfsmeldungErfolgt(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ABBRUCH));
     }
@@ -956,13 +852,15 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void erledigtMitFachreferatVonEinplanungBedarfe()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.erledigtMitFachreferatVonEinplanungBedarfe(TestData.createBauleitplanverfahrenModel());
         this.erledigtMitFachreferatVonEinplanungBedarfe(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void erledigtMitFachreferatVonEinplanungBedarfe(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -978,63 +876,49 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ANGELEGT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.START_BEARBEITUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ABBRUCH);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ABBRUCH));
     }
@@ -1043,15 +927,16 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void erneuteBearbeitungSachbearbeitungVonErledigtMitFachereferat()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.erneuteBearbeitungSachbearbeitungVonErledigtMitFachereferat(TestData.createBauleitplanverfahrenModel());
         this.erneuteBearbeitungSachbearbeitungVonErledigtMitFachereferat(
-            TestData.createBaugenehmigungsverfahrenModel()
-        );
+                TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void erneuteBearbeitungSachbearbeitungVonErledigtMitFachereferat(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -1067,45 +952,35 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ANGELEGT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.START_BEARBEITUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPLANUNG_BEDARFE);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPLANUNG_BEDARFE));
 
@@ -1121,15 +996,16 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void erneuteBearbeitungSachbearbeitungVonErledigtOhneFachereferat()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.erneuteBearbeitungSachbearbeitungVonErledigtOhneFachereferat(TestData.createBauleitplanverfahrenModel());
         this.erneuteBearbeitungSachbearbeitungVonErledigtOhneFachereferat(
-            TestData.createBaugenehmigungsverfahrenModel()
-        );
+                TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void erneuteBearbeitungSachbearbeitungVonErledigtOhneFachereferat(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -1145,45 +1021,35 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ANGELEGT));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erledigtMitFachreferat(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.START_BEARBEITUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG));
 
         abfrage = this.abfrageService.getById(uuid);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPLANUNG_BEDARFE);
         this.abfrageService.save(abfrage);
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung)
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(uuid, anmerkung));
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.EINPLANUNG_BEDARFE));
 
@@ -1199,15 +1065,16 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void erneuteBearbeitungSachbearbeitungVonAbbruchUndErneutAbbrechen()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.erneuteBearbeitungSachbearbeitungVonAbbruchUndErneutAbbrechen(TestData.createBauleitplanverfahrenModel());
         this.erneuteBearbeitungSachbearbeitungVonAbbruchUndErneutAbbrechen(
-            TestData.createBaugenehmigungsverfahrenModel()
-        );
+                TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void erneuteBearbeitungSachbearbeitungVonAbbruchUndErneutAbbrechen(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = this.abfrageService.save(abfrageToTest);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
         abfrage = this.abfrageService.save(abfrage);
@@ -1221,9 +1088,8 @@ class AbfrageStatusServiceTest {
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.START_BEARBEITUNG));
         assertThat(abfrage.getAnmerkung(), is("Bitte die Abfrage zeitnah behandeln\nEntkopplung vom Bauvorhaben"));
         Mockito.verify(this.sendWorkAssignmentInformationService).sendWorkAssignmentInformationAsync(
-            ArgumentMatchers.argThat(model -> uuid.equals(model.getId())),
-            ArgumentMatchers.eq(StatusAbfrageEvents.ERNEUTE_BEARBEITUNG)
-        );
+                ArgumentMatchers.argThat(model -> uuid.equals(model.getId())),
+                ArgumentMatchers.eq(StatusAbfrageEvents.ERNEUTE_BEARBEITUNG));
 
         this.abfrageStatusService.abbrechenAbfrage(uuid, "");
         assertThat(this.abfrageService.getById(uuid).getStatusAbfrage(), is(StatusAbfrage.ABBRUCH));
@@ -1233,15 +1099,14 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void inBearbeitungSetzenSpeichertKeineBauratenmethodikVorbelegungBeiUnerlaubtemStatus()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException,
+            UserRoleNotAllowedException {
         final BauleitplanverfahrenModel bauleitplanverfahren = TestData.createBauleitplanverfahrenModel();
         bauleitplanverfahren.setStart42Verfahren(LocalDate.of(2026, 3, 1));
         bauleitplanverfahren.setStart42VerfahrenDatumUnbekannt(false);
         final var uuid = this.abfrageService.save(bauleitplanverfahren).getId();
 
-        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.abfrageStatusService.inBearbeitungSetzenAbfrage(uuid, "")
-        );
+        Assertions.assertThrows(AbfrageStatusNotAllowedException.class, () -> this.abfrageStatusService.inBearbeitungSetzenAbfrage(uuid, ""));
 
         final var abfrage = (BauleitplanverfahrenModel) this.abfrageService.getById(uuid);
         assertThat(abfrage.getStatusAbfrage(), is(StatusAbfrage.ANGELEGT));
@@ -1252,13 +1117,15 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void addAbfrageAnmerkungTest()
-        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException,
+            AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.addAbfrageAnmerkungTest(TestData.createBauleitplanverfahrenModel());
         this.addAbfrageAnmerkungTest(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void addAbfrageAnmerkungTest(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException,
+            StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "Test";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -1277,13 +1144,15 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void addAbfrageAnmerkungStringLengthExceededExceptionTest()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException,
+            UserRoleNotAllowedException {
         this.addAbfrageAnmerkungStringLengthExceededExceptionTest(TestData.createBauleitplanverfahrenModel());
         this.addAbfrageAnmerkungStringLengthExceededExceptionTest(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void addAbfrageAnmerkungStringLengthExceededExceptionTest(final AbfrageModel abfrageToTest)
-        throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, CalculationException, ReportingException,
+            UserRoleNotAllowedException {
         final var anmerkung = new String(new char[2000]).replace("\0", "A");
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -1291,9 +1160,7 @@ class AbfrageStatusServiceTest {
         abfrage = this.abfrageService.save(abfrage);
         final var uuid = abfrage.getId();
 
-        Assertions.assertThrows(StringLengthExceededException.class, () ->
-            this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung)
-        );
+        Assertions.assertThrows(StringLengthExceededException.class, () -> this.abfrageStatusService.erledigtOhneFachreferat(uuid, anmerkung));
 
         abfrage = this.abfrageService.getById(uuid);
         assertThat(abfrage.getAnmerkung(), is("Bitte die Abfrage zeitnah behandeln"));

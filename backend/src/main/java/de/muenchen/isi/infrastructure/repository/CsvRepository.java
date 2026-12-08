@@ -22,18 +22,18 @@ public class CsvRepository {
      *
      * @param csvImportFile zum Auslesen der {@link StaedtebaulicheOrientierungswertCsv}s.
      * @return das {@link StaedtebaulicheOrientierungswertCsv} je Zeile.
-     * @throws CsvDataTypeMismatchException   falls nicht der passende Typ in Feld steht.
-     * @throws CsvRequiredFieldEmptyException falls ein Feld keinen Wert (null oder leerer String) beinhaltet.
+     * @throws CsvDataTypeMismatchException falls nicht der passende Typ in Feld steht.
+     * @throws CsvRequiredFieldEmptyException falls ein Feld keinen Wert (null oder leerer String)
+     *             beinhaltet.
      */
     public List<StaedtebaulicheOrientierungswertCsv> readAllStaedtebaulicheOrientierungswertCsv(
-        final InputStreamReader csvImportFile
-    ) throws CsvDataTypeMismatchException, CsvRequiredFieldEmptyException {
+            final InputStreamReader csvImportFile) throws CsvDataTypeMismatchException, CsvRequiredFieldEmptyException {
         try {
             final var csvToBean = new CsvToBeanBuilder<StaedtebaulicheOrientierungswertCsv>(csvImportFile)
-                .withSeparator(CSV_SEPERATOR)
-                .withFieldAsNull(CSVReaderNullFieldIndicator.BOTH)
-                .withType(StaedtebaulicheOrientierungswertCsv.class)
-                .build();
+                    .withSeparator(CSV_SEPERATOR)
+                    .withFieldAsNull(CSVReaderNullFieldIndicator.BOTH)
+                    .withType(StaedtebaulicheOrientierungswertCsv.class)
+                    .build();
             return Collections.list(IteratorUtils.asEnumeration(csvToBean.iterator()));
         } catch (final RuntimeException exception) {
             throw this.checkAndCastAndThrowCorrectException(exception);
@@ -46,17 +46,17 @@ public class CsvRepository {
      * @param csvImportFile zum Auslesen der {@link SobonOrientierungswertSozialeInfrastrukturCsv}s
      * @return das {@link SobonOrientierungswertSozialeInfrastrukturCsv} je Zeile
      * @throws CsvDataTypeMismatchException falls nicht der passende Typ in Feld steht
-     * @throws CsvRequiredFieldEmptyException falls ein Feld keinen Wert (null oder leerer String) beinhaltet
+     * @throws CsvRequiredFieldEmptyException falls ein Feld keinen Wert (null oder leerer String)
+     *             beinhaltet
      */
     public List<SobonOrientierungswertSozialeInfrastrukturCsv> readAllSobonOrientierungswertSozialeInfrastrukturCsv(
-        final InputStreamReader csvImportFile
-    ) throws CsvDataTypeMismatchException, CsvRequiredFieldEmptyException {
+            final InputStreamReader csvImportFile) throws CsvDataTypeMismatchException, CsvRequiredFieldEmptyException {
         try {
             final var csvToBean = new CsvToBeanBuilder<SobonOrientierungswertSozialeInfrastrukturCsv>(csvImportFile)
-                .withSeparator(CSV_SEPERATOR)
-                .withFieldAsNull(CSVReaderNullFieldIndicator.BOTH)
-                .withType(SobonOrientierungswertSozialeInfrastrukturCsv.class)
-                .build();
+                    .withSeparator(CSV_SEPERATOR)
+                    .withFieldAsNull(CSVReaderNullFieldIndicator.BOTH)
+                    .withType(SobonOrientierungswertSozialeInfrastrukturCsv.class)
+                    .build();
             return Collections.list(IteratorUtils.asEnumeration(csvToBean.iterator()));
         } catch (final RuntimeException exception) {
             throw this.checkAndCastAndThrowCorrectException(exception);
@@ -64,18 +64,22 @@ public class CsvRepository {
     }
 
     /**
-     * Diese Methode führt für die {@link RuntimeException} einen Cast auf {@link CsvDataTypeMismatchException}
-     * und {@link CsvRequiredFieldEmptyException} durch falls dieser möglich ist, anderfalls wird die {@link RuntimeException}
+     * Diese Methode führt für die {@link RuntimeException} einen Cast auf
+     * {@link CsvDataTypeMismatchException}
+     * und {@link CsvRequiredFieldEmptyException} durch falls dieser möglich ist, anderfalls wird die
+     * {@link RuntimeException}
      * zurückgegeben.
      *
      * @param exception zum Prüfen und gegebenfalls casten.
      * @return die im Parameter gegebene {@link RuntimeException} falls kein Cast und Throw der
-     * Exceptions {@link CsvDataTypeMismatchException} und {@link CsvRequiredFieldEmptyException} möglich ist.
-     * @throws CsvDataTypeMismatchException   falls nicht der passende Typ in Feld steht.
-     * @throws CsvRequiredFieldEmptyException falls ein Feld keinen Wert (null oder leerer String) beinhaltet.
+     *         Exceptions {@link CsvDataTypeMismatchException} und
+     *         {@link CsvRequiredFieldEmptyException} möglich ist.
+     * @throws CsvDataTypeMismatchException falls nicht der passende Typ in Feld steht.
+     * @throws CsvRequiredFieldEmptyException falls ein Feld keinen Wert (null oder leerer String)
+     *             beinhaltet.
      */
     protected RuntimeException checkAndCastAndThrowCorrectException(final RuntimeException exception)
-        throws CsvDataTypeMismatchException, CsvRequiredFieldEmptyException {
+            throws CsvDataTypeMismatchException, CsvRequiredFieldEmptyException {
         final var cause = exception.getCause();
         if (cause.getClass().equals(CsvDataTypeMismatchException.class)) {
             throw (CsvDataTypeMismatchException) cause;

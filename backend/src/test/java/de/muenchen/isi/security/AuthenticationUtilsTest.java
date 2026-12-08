@@ -33,17 +33,16 @@ class AuthenticationUtilsTest {
         final var result = authenticationUtils.getUserAuthorities();
 
         final var expected = List.of(
-            AuthoritiesEnum.ISI_BACKEND_FREIGABE_ABFRAGE,
-            AuthoritiesEnum.ISI_BACKEND_ABBRECHEN_ABFRAGE,
-            AuthoritiesEnum.ISI_BACKEND_ZURUECK_AN_ABFRAGEERSTELLUNG_ABFRAGE,
-            AuthoritiesEnum.ISI_BACKEND_IN_BEARBEITUNG_SETZTEN_ABFRAGE,
-            AuthoritiesEnum.ISI_BACKEND_ZURUECK_AN_SACHBEARBEITUNG_ABFRAGE,
-            AuthoritiesEnum.ISI_BACKEND_KEINE_BEARBEITUNG_NOETIG_ABFRAGE,
-            AuthoritiesEnum.ISI_BACKEND_VERSCHICKEN_DER_STELLUNGNAHME_ABFRAGE,
-            AuthoritiesEnum.ISI_BACKEND_BEDARFSMELDUNG_ERFOLGTE_ABFRAGE,
-            AuthoritiesEnum.ISI_BACKEND_SPEICHERN_VON_SOZIALINFRASTRUKTUR_VERSORGUNG_ABFRAGE,
-            AuthoritiesEnum.ISI_BACKEND_ERNEUTE_BEARBEITUNG_ABFRAGE
-        );
+                AuthoritiesEnum.ISI_BACKEND_FREIGABE_ABFRAGE,
+                AuthoritiesEnum.ISI_BACKEND_ABBRECHEN_ABFRAGE,
+                AuthoritiesEnum.ISI_BACKEND_ZURUECK_AN_ABFRAGEERSTELLUNG_ABFRAGE,
+                AuthoritiesEnum.ISI_BACKEND_IN_BEARBEITUNG_SETZTEN_ABFRAGE,
+                AuthoritiesEnum.ISI_BACKEND_ZURUECK_AN_SACHBEARBEITUNG_ABFRAGE,
+                AuthoritiesEnum.ISI_BACKEND_KEINE_BEARBEITUNG_NOETIG_ABFRAGE,
+                AuthoritiesEnum.ISI_BACKEND_VERSCHICKEN_DER_STELLUNGNAHME_ABFRAGE,
+                AuthoritiesEnum.ISI_BACKEND_BEDARFSMELDUNG_ERFOLGTE_ABFRAGE,
+                AuthoritiesEnum.ISI_BACKEND_SPEICHERN_VON_SOZIALINFRASTRUKTUR_VERSORGUNG_ABFRAGE,
+                AuthoritiesEnum.ISI_BACKEND_ERNEUTE_BEARBEITUNG_ABFRAGE);
 
         assertThat(result, is(expected));
     }
@@ -220,9 +219,7 @@ class AuthenticationUtilsTest {
     void getSubFromAuthenticatedUserUnauthenticated() {
         final var meldung = "Sie müssen authentifiziert sein, um die Startseiteneinstellungen zu verwenden";
 
-        final var exception = assertThrows(UserRoleNotAllowedException.class, () ->
-            authenticationUtils.getSubFromAuthenticatedUser(meldung)
-        );
+        final var exception = assertThrows(UserRoleNotAllowedException.class, () -> authenticationUtils.getSubFromAuthenticatedUser(meldung));
 
         assertThat(exception.getMessage(), is(meldung));
     }
@@ -231,9 +228,7 @@ class AuthenticationUtilsTest {
     void getSubFromAuthenticatedUserUebernimmtDieUebergebeneFehlermeldung() {
         final var meldung = "Sie müssen authentifiziert sein, um mit persönlichen Filtern interagieren zu können";
 
-        final var exception = assertThrows(UserRoleNotAllowedException.class, () ->
-            authenticationUtils.getSubFromAuthenticatedUser(meldung)
-        );
+        final var exception = assertThrows(UserRoleNotAllowedException.class, () -> authenticationUtils.getSubFromAuthenticatedUser(meldung));
 
         assertThat(exception.getMessage(), is(meldung));
     }

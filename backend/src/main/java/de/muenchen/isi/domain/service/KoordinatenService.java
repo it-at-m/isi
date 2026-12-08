@@ -21,7 +21,6 @@ import org.locationtech.jts.geom.MultiPolygon;
 import org.locationtech.jts.geom.Point;
 import org.springframework.stereotype.Service;
 import tools.jackson.core.JacksonException;
-import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.ObjectWriter;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -74,18 +73,16 @@ public class KoordinatenService {
         } catch (TransformException exception) {
             log.error(exception.getMessage());
             throw new KoordinatenException(
-                "Bei der Transformation der Koordinate ist ein Fehler aufgetreten.",
-                exception
-            );
+                    "Bei der Transformation der Koordinate ist ein Fehler aufgetreten.",
+                    exception);
         }
 
         log.debug(
-            "WGS84 {},{} nach UTM {},{} transformiert.",
-            wgs84.getLatitude(),
-            wgs84.getLongitude(),
-            utm.getEast(),
-            utm.getNorth()
-        );
+                "WGS84 {},{} nach UTM {},{} transformiert.",
+                wgs84.getLatitude(),
+                wgs84.getLongitude(),
+                utm.getEast(),
+                utm.getNorth());
         return utm;
     }
 
@@ -110,31 +107,32 @@ public class KoordinatenService {
         } catch (TransformException exception) {
             log.error(exception.getMessage());
             throw new KoordinatenException(
-                "Bei der Transformation der Koordinate ist ein Fehler aufgetreten.",
-                exception
-            );
+                    "Bei der Transformation der Koordinate ist ein Fehler aufgetreten.",
+                    exception);
         }
 
         log.debug(
-            "UTM {},{} nach WGS84 {},{} transformiert.",
-            utm.getEast(),
-            utm.getNorth(),
-            wgs84.getLatitude(),
-            wgs84.getLongitude()
-        );
+                "UTM {},{} nach WGS84 {},{} transformiert.",
+                utm.getEast(),
+                utm.getNorth(),
+                wgs84.getLatitude(),
+                wgs84.getLongitude());
         return wgs84;
     }
 
     /**
-     * Erstellt ein JTS MultiPolygon-Objekt aus einem {@link MultiPolygonGeometry} Objekt. Die Methode verwendet
+     * Erstellt ein JTS MultiPolygon-Objekt aus einem {@link MultiPolygonGeometry} Objekt. Die Methode
+     * verwendet
      * GeoJSON zur Konvertierung.
      *
-     * @param multiPolygonGeometry Das {@link MultiPolygonGeometry} Objekt, das in ein JTS MultiPolygon umgewandelt werden soll.
+     * @param multiPolygonGeometry Das {@link MultiPolygonGeometry} Objekt, das in ein JTS MultiPolygon
+     *            umgewandelt werden soll.
      * @return Ein JTS MultiPolygon-Objekt, das aus dem MultiPolygonGeometry erstellt wurde.
-     * @throws GeometryOperationFailedException Wenn die Geometrieoperation fehlschlägt oder das MultiPolygon nicht verarbeitet werden kann.
+     * @throws GeometryOperationFailedException Wenn die Geometrieoperation fehlschlägt oder das
+     *             MultiPolygon nicht verarbeitet werden kann.
      */
     public MultiPolygon createMultiPolygon(final MultiPolygonGeometry multiPolygonGeometry)
-        throws GeometryOperationFailedException {
+            throws GeometryOperationFailedException {
         final GeometryJSON jsonGeometry = new GeometryJSON(NUMBER_GEO_JSON_DECIMALS);
         try {
             final String geoJsonMultiPolygon = OBJECT_WRITER.writeValueAsString(multiPolygonGeometry);
@@ -147,16 +145,20 @@ public class KoordinatenService {
     }
 
     /**
-     * Ermittelt den Schwerpunkt (Centroid) eines {@link MultiPolygonGeometry} Objekts und gibt die Koordinaten
-     * als {@link Wgs84} zurück. Falls die Geometrieoperation fehlschlägt oder das MultiPolygon nicht verarbeitet werden kann,
+     * Ermittelt den Schwerpunkt (Centroid) eines {@link MultiPolygonGeometry} Objekts und gibt die
+     * Koordinaten
+     * als {@link Wgs84} zurück. Falls die Geometrieoperation fehlschlägt oder das MultiPolygon nicht
+     * verarbeitet werden kann,
      * wird eine GeometryOperationFailedException ausgelöst.
      *
-     * @param multiPolygonGeometry Das {@link MultiPolygonGeometry}Objekt, dessen Schwerpunkt ermittelt werden soll.
+     * @param multiPolygonGeometry Das {@link MultiPolygonGeometry}Objekt, dessen Schwerpunkt ermittelt
+     *            werden soll.
      * @return Ein {@link Wgs84} Objekt mit den Koordinaten des Schwerpunkts des MultiPolygons.
-     * @throws GeometryOperationFailedException Wenn die Geometrieoperation fehlschlägt oder das MultiPolygon nicht verarbeitet werden kann.
+     * @throws GeometryOperationFailedException Wenn die Geometrieoperation fehlschlägt oder das
+     *             MultiPolygon nicht verarbeitet werden kann.
      */
     public Wgs84 getMultiPolygonCentroid(final MultiPolygonGeometry multiPolygonGeometry)
-        throws GeometryOperationFailedException {
+            throws GeometryOperationFailedException {
         Point schwerpunkt = createMultiPolygon(multiPolygonGeometry).getCentroid();
         Wgs84 wgs84 = new Wgs84();
         wgs84.setLatitude(schwerpunkt.getY());

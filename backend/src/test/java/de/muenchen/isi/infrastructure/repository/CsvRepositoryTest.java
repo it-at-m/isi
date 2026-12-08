@@ -30,16 +30,13 @@ class CsvRepositoryTest {
 
     private static final String NAME_CSV_TESTFILE_SOBON = "testfile_SoBoNOrientierungswerteSozialeInfrastruktur.csv";
 
-    private static final String NAME_CSV_TESTFILE_SOBON_NOT_VALID =
-        "testfile_SoBoNOrientierungswerteSozialeInfrastrukturNotValid.csv";
+    private static final String NAME_CSV_TESTFILE_SOBON_NOT_VALID = "testfile_SoBoNOrientierungswerteSozialeInfrastrukturNotValid.csv";
 
-    private static final String NAME_CSV_TESTFILE_SOBON_EMPTY =
-        "testfile_SoBoNOrientierungswerteSozialeInfrastrukturEmpty.csv";
+    private static final String NAME_CSV_TESTFILE_SOBON_EMPTY = "testfile_SoBoNOrientierungswerteSozialeInfrastrukturEmpty.csv";
 
     private static final String NAME_CSV_TESTFILE_SO = "testfile_StaedtebaulicheOrientierungswerte.csv";
 
-    private static final String NAME_CSV_TESTFILE_SO_NOT_VALID =
-        "testfile_StaedtebaulicheOrientierungswerteNotValid.csv";
+    private static final String NAME_CSV_TESTFILE_SO_NOT_VALID = "testfile_StaedtebaulicheOrientierungswerteNotValid.csv";
 
     private static final String NAME_CSV_TESTFILE_SO_EMPTY = "testfile_StaedtebaulicheOrientierungswerteEmpty.csv";
     private final CsvRepository csvRepository = new CsvRepository();
@@ -69,9 +66,8 @@ class CsvRepositoryTest {
 
     @Test
     void readAllStaedtebaulicheOrientierungswertCsv()
-        throws CsvDataTypeMismatchException, CsvRequiredFieldEmptyException {
-        final List<StaedtebaulicheOrientierungswertCsv> resultList =
-            this.csvRepository.readAllStaedtebaulicheOrientierungswertCsv(this.testfileSo);
+            throws CsvDataTypeMismatchException, CsvRequiredFieldEmptyException {
+        final List<StaedtebaulicheOrientierungswertCsv> resultList = this.csvRepository.readAllStaedtebaulicheOrientierungswertCsv(this.testfileSo);
 
         final var firstExpected = new StaedtebaulicheOrientierungswertCsv();
         firstExpected.setGueltigAb(LocalDate.parse("2021-01-01"));
@@ -92,23 +88,21 @@ class CsvRepositoryTest {
 
     @Test
     void readAllStaedtebaulicheOrientierungswertCsvNotValid() {
-        Assertions.assertThrows(CsvDataTypeMismatchException.class, () ->
-            this.csvRepository.readAllStaedtebaulicheOrientierungswertCsv(this.testfileSoNotValid)
-        );
+        Assertions.assertThrows(CsvDataTypeMismatchException.class,
+                () -> this.csvRepository.readAllStaedtebaulicheOrientierungswertCsv(this.testfileSoNotValid));
     }
 
     @Test
     void readAllStaedtebaulicheOrientierungswertCsvEmpty() {
-        Assertions.assertThrows(CsvRequiredFieldEmptyException.class, () ->
-            this.csvRepository.readAllStaedtebaulicheOrientierungswertCsv(this.testfileSoEmpty)
-        );
+        Assertions.assertThrows(CsvRequiredFieldEmptyException.class,
+                () -> this.csvRepository.readAllStaedtebaulicheOrientierungswertCsv(this.testfileSoEmpty));
     }
 
     @Test
     void readAllSobonOrientierungswertSozialeInfrastrukturCsv()
-        throws CsvRequiredFieldEmptyException, CsvDataTypeMismatchException {
-        final List<SobonOrientierungswertSozialeInfrastrukturCsv> resultList =
-            this.csvRepository.readAllSobonOrientierungswertSozialeInfrastrukturCsv(this.testfileSobon);
+            throws CsvRequiredFieldEmptyException, CsvDataTypeMismatchException {
+        final List<SobonOrientierungswertSozialeInfrastrukturCsv> resultList = this.csvRepository
+                .readAllSobonOrientierungswertSozialeInfrastrukturCsv(this.testfileSobon);
 
         final var firstExpected = new SobonOrientierungswertSozialeInfrastrukturCsv();
         firstExpected.setGueltigAb(LocalDate.parse("2021-01-01"));
@@ -152,15 +146,13 @@ class CsvRepositoryTest {
 
     @Test
     void readAllSobonOrientierungswertSozialeInfrastrukturCsvEmpty() {
-        Assertions.assertThrows(CsvRequiredFieldEmptyException.class, () ->
-            this.csvRepository.readAllSobonOrientierungswertSozialeInfrastrukturCsv(this.testfileSobonEmpty)
-        );
+        Assertions.assertThrows(CsvRequiredFieldEmptyException.class,
+                () -> this.csvRepository.readAllSobonOrientierungswertSozialeInfrastrukturCsv(this.testfileSobonEmpty));
     }
 
     @Test
     void readAllSobonOrientierungswertSozialeInfrastrukturCsvNotValid() {
-        Assertions.assertThrows(CsvDataTypeMismatchException.class, () ->
-            this.csvRepository.readAllSobonOrientierungswertSozialeInfrastrukturCsv(this.testfileSobonNotValid)
-        );
+        Assertions.assertThrows(CsvDataTypeMismatchException.class,
+                () -> this.csvRepository.readAllSobonOrientierungswertSozialeInfrastrukturCsv(this.testfileSobonNotValid));
     }
 }

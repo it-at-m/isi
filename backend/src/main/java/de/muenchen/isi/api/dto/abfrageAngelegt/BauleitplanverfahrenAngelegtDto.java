@@ -26,44 +26,33 @@ import lombok.ToString;
 @Start42VerfahrenValid
 public class BauleitplanverfahrenAngelegtDto extends AbfrageAngelegtDto {
 
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String bebauungsplannummer;
+    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String bebauungsplannummer;
 
-    @NotNull
-    @NotUnspecified
+    @NotNull @NotUnspecified
     private UncertainBoolean sobonRelevant;
 
     private SobonVerfahrensgrundsaetzeJahr sobonJahr;
 
-    @NotNull
-    @NotUnspecified
+    @NotNull @NotUnspecified
     @VerfahrensstandBauleitplanverfahrenValid
     private Verfahrensstand verfahrensstand;
 
-    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String verfahrensstandFreieEingabe;
+    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt") private String verfahrensstandFreieEingabe;
 
-    @Valid
-    private AdresseDto adresse;
+    @Valid private AdresseDto adresse;
 
-    @Valid
-    private VerortungMultiPolygonDto verortung;
+    @Valid private VerortungMultiPolygonDto verortung;
 
     @HasAllowedNumberOfDocuments
     private List<@Valid DokumentDto> dokumente;
 
-    @NotNull
-    private LocalDate fristBearbeitung;
+    @NotNull private LocalDate fristBearbeitung;
 
-    @NotNull
-    private UncertainBoolean mitzeichnungBeschlussentwurf;
+    @NotNull private UncertainBoolean mitzeichnungBeschlussentwurf;
 
     private LocalDate start42Verfahren;
 
-    @NotNull
-    private Boolean start42VerfahrenDatumUnbekannt;
+    @NotNull private Boolean start42VerfahrenDatumUnbekannt;
 
-    @NotEmpty
-    @Size(min = 1, max = 5)
-    private List<@Valid @NotNull AbfragevarianteBauleitplanverfahrenAngelegtDto> abfragevariantenBauleitplanverfahren;
+    @NotEmpty @Size(min = 1, max = 5) private List<@Valid @NotNull AbfragevarianteBauleitplanverfahrenAngelegtDto> abfragevariantenBauleitplanverfahren;
 }

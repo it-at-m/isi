@@ -36,7 +36,8 @@ public class AuthenticationUtils {
     private static final String TOKEN_ROLES = "roles";
 
     /**
-     * Die Methode extrahiert die Authorities des Nutzers aus der {@link Authentication} des {@link SecurityContextHolder}.
+     * Die Methode extrahiert die Authorities des Nutzers aus der {@link Authentication} des
+     * {@link SecurityContextHolder}.
      *
      * @return Liste der Authorities aus {@link AuthoritiesEnum} des Nutzers
      */
@@ -56,7 +57,8 @@ public class AuthenticationUtils {
     }
 
     /**
-     * Die Methode extrahiert den Nutzernamen aus dem {@link Jwt} der {@link Authentication} des {@link SecurityContextHolder}.
+     * Die Methode extrahiert den Nutzernamen aus dem {@link Jwt} der {@link Authentication} des
+     * {@link SecurityContextHolder}.
      *
      * @return den Nutzernamen oder einen Platzhalter fall kein {@link Jwt} verfügbar
      */
@@ -74,7 +76,8 @@ public class AuthenticationUtils {
     }
 
     /**
-     * Die Methode extrahiert den Nachnamen aus dem {@link Jwt} der {@link Authentication} des {@link SecurityContextHolder}.
+     * Die Methode extrahiert den Nachnamen aus dem {@link Jwt} der {@link Authentication} des
+     * {@link SecurityContextHolder}.
      *
      * @return den Nachnamen oder einen Platzhalter fall kein {@link Jwt} verfügbar
      */
@@ -92,7 +95,8 @@ public class AuthenticationUtils {
     }
 
     /**
-     * Die Methode extrahiert den Vornamen aus dem {@link Jwt} der {@link Authentication} des {@link SecurityContextHolder}.
+     * Die Methode extrahiert den Vornamen aus dem {@link Jwt} der {@link Authentication} des
+     * {@link SecurityContextHolder}.
      *
      * @return die vorname oder einen Platzhalter fall kein {@link Jwt} verfügbar
      */
@@ -110,7 +114,8 @@ public class AuthenticationUtils {
     }
 
     /**
-     * Die Methode extrahiert die Emailadresse aus dem {@link Jwt} der {@link Authentication} des {@link SecurityContextHolder}.
+     * Die Methode extrahiert die Emailadresse aus dem {@link Jwt} der {@link Authentication} des
+     * {@link SecurityContextHolder}.
      *
      * @return die Emailadresse oder einen Platzhalter fall kein {@link Jwt} verfügbar
      */
@@ -128,7 +133,8 @@ public class AuthenticationUtils {
     }
 
     /**
-     * Die Methode extrahiert die Organisationseinheit aus dem {@link Jwt} der {@link Authentication} des {@link SecurityContextHolder}.
+     * Die Methode extrahiert die Organisationseinheit aus dem {@link Jwt} der {@link Authentication}
+     * des {@link SecurityContextHolder}.
      *
      * @return die Organisationseinheit oder einen Platzhalter falls kein {@link Jwt} verfügbar
      */
@@ -146,7 +152,8 @@ public class AuthenticationUtils {
     }
 
     /**
-     * Die Methode extrahiert den eindeutigen Identifier (sub) aus dem {@link Jwt} der {@link Authentication} des {@link SecurityContextHolder}.
+     * Die Methode extrahiert den eindeutigen Identifier (sub) aus dem {@link Jwt} der
+     * {@link Authentication} des {@link SecurityContextHolder}.
      *
      * @return den eindeutigen Identifier (sub) oder einen Platzhalter falls kein {@link Jwt} verfügbar
      */
@@ -176,7 +183,7 @@ public class AuthenticationUtils {
      * Gibt den userSub des authentifizierten Nutzers zurück, sofern es kein Fallback-Wert ist.
      *
      * @param fehlermeldung die Fehlermeldung für den Fall, dass der Nutzer nicht authentifiziert ist.
-     *                      Sie benennt den fachlichen Kontext des Aufrufers.
+     *            Sie benennt den fachlichen Kontext des Aufrufers.
      * @return den userSub, siehe getUserSub.
      * @throws UserRoleNotAllowedException falls der Nutzer den Fallback-Sub zugewiesen hat.
      */
@@ -189,7 +196,8 @@ public class AuthenticationUtils {
     }
 
     /**
-     * Die Methode extrahiert die Nutzerrollen des Nutzers aus dem {@link Jwt} der {@link Authentication} des {@link SecurityContextHolder}.
+     * Die Methode extrahiert die Nutzerrollen des Nutzers aus dem {@link Jwt} der
+     * {@link Authentication} des {@link SecurityContextHolder}.
      *
      * @return Liste der Nutzerrollen des Nutzers
      */
@@ -216,12 +224,13 @@ public class AuthenticationUtils {
 
     public boolean isOnlyRoleAnwender() {
         return getUserRoles()
-            .stream()
-            .allMatch(s -> s.contains(ROLE_ANWENDER));
+                .stream()
+                .allMatch(s -> s.contains(ROLE_ANWENDER));
     }
 
     /**
-     * Die Methode erstellt die zu {@link BearbeitendePerson} mit den aus dem {@link Jwt} der {@link Authentication}
+     * Die Methode erstellt die zu {@link BearbeitendePerson} mit den aus dem {@link Jwt} der
+     * {@link Authentication}
      * des {@link SecurityContextHolder} extrahierten Informationen.
      *
      * @return die zu {@link BearbeitendePerson} oder einen Platzhalter falls kein {@link Jwt} verfügbar

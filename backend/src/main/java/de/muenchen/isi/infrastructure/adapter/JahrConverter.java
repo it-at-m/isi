@@ -12,10 +12,10 @@ public class JahrConverter extends AbstractBeanField {
     @Override
     protected Object convert(String value) {
         final var dateTimeFormatter = new DateTimeFormatterBuilder()
-            .appendPattern("yyyy")
-            .parseDefaulting(ChronoField.MONTH_OF_YEAR, 1)
-            .parseDefaulting(ChronoField.DAY_OF_MONTH, 1)
-            .toFormatter();
+                .appendPattern("yyyy")
+                .parseDefaulting(ChronoField.MONTH_OF_YEAR, 1)
+                .parseDefaulting(ChronoField.DAY_OF_MONTH, 1)
+                .toFormatter();
         return LocalDate.parse(value, dateTimeFormatter);
     }
 }

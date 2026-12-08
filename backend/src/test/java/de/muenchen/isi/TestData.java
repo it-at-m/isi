@@ -22,7 +22,13 @@ import de.muenchen.isi.domain.model.abfrageAngelegt.AbfragevarianteWeiteresVerfa
 import de.muenchen.isi.domain.model.abfrageAngelegt.BaugenehmigungsverfahrenAngelegtModel;
 import de.muenchen.isi.domain.model.abfrageAngelegt.BauleitplanverfahrenAngelegtModel;
 import de.muenchen.isi.domain.model.abfrageAngelegt.WeiteresVerfahrenAngelegtModel;
-import de.muenchen.isi.domain.model.common.*;
+import de.muenchen.isi.domain.model.common.AdresseModel;
+import de.muenchen.isi.domain.model.common.FlurstueckModel;
+import de.muenchen.isi.domain.model.common.GemarkungModel;
+import de.muenchen.isi.domain.model.common.MultiPolygonGeometryModel;
+import de.muenchen.isi.domain.model.common.SobonBerechnungModel;
+import de.muenchen.isi.domain.model.common.StadtbezirkModel;
+import de.muenchen.isi.domain.model.common.VerortungMultiPolygonModel;
 import de.muenchen.isi.domain.model.common.Wgs84Model;
 import de.muenchen.isi.domain.model.filehandling.DokumentModel;
 import de.muenchen.isi.domain.model.filehandling.FilepathModel;
@@ -49,14 +55,12 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import lombok.SneakyThrows;
-import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
 public class TestData {
 
     public static SobonOrientierungswertSozialeInfrastruktur createSobonOrientierungswertSozialeInfrastrukturEntity() {
-        SobonOrientierungswertSozialeInfrastruktur sobonOrientierungswertSozialeInfrastruktur =
-            new SobonOrientierungswertSozialeInfrastruktur();
+        SobonOrientierungswertSozialeInfrastruktur sobonOrientierungswertSozialeInfrastruktur = new SobonOrientierungswertSozialeInfrastruktur();
         sobonOrientierungswertSozialeInfrastruktur.setGueltigAb(LocalDate.now());
         sobonOrientierungswertSozialeInfrastruktur.setAltersklasse(Altersklasse.NULL_ZWEI);
         sobonOrientierungswertSozialeInfrastruktur.setEinrichtungstyp(InfrastruktureinrichtungTyp.KINDERKRIPPE);
@@ -88,8 +92,7 @@ public class TestData {
         coordinate.setLatitude(48.1556795465256);
         coordinate.setLongitude(11.5568456350688);
         bauleitplanverfahren.setAdresse(
-            new AdresseModel("80331", "München", "Lothstraße", "7", coordinate, null, null)
-        );
+                new AdresseModel("80331", "München", "Lothstraße", "7", coordinate, null, null));
         bauleitplanverfahren.setFristBearbeitung(LocalDate.of(2022, 12, 31));
         bauleitplanverfahren.setAnmerkung("Bitte die Abfrage zeitnah behandeln");
         bauleitplanverfahren.setVerfahrensstand(Verfahrensstand.VORBEREITUNG_FRUEHZEITIGE_BETEILIGUNG);
@@ -100,8 +103,7 @@ public class TestData {
         bauleitplanverfahren.setMitzeichnungBeschlussentwurf(UncertainBoolean.FALSE);
         bauleitplanverfahren.setStart42VerfahrenDatumUnbekannt(true);
         bauleitplanverfahren.setAbfragevariantenBauleitplanverfahren(
-            List.of(createAbfragevarianteBauleitplanverfahrenModel())
-        );
+                List.of(createAbfragevarianteBauleitplanverfahrenModel()));
         return bauleitplanverfahren;
     }
 
@@ -114,15 +116,13 @@ public class TestData {
         coordinate.setLatitude(48.1556795465256);
         coordinate.setLongitude(11.5568456350688);
         baugenehmigungsverfahren.setAdresse(
-            new AdresseModel("80331", "München", "Lothstraße", "7", coordinate, null, null)
-        );
+                new AdresseModel("80331", "München", "Lothstraße", "7", coordinate, null, null));
         baugenehmigungsverfahren.setFristBearbeitung(LocalDate.of(2022, 12, 31));
         baugenehmigungsverfahren.setAnmerkung("Bitte die Abfrage zeitnah behandeln");
         baugenehmigungsverfahren.setVerfahrensstand(Verfahrensstand.STAEDTEBAULICHE_SANIERUNGSMASSNAHME);
         baugenehmigungsverfahren.setVerortung(createVerortung());
         baugenehmigungsverfahren.setAbfragevariantenBaugenehmigungsverfahren(
-            List.of(createAbfragevarianteBaugenehmigungsverfahrenModel())
-        );
+                List.of(createAbfragevarianteBaugenehmigungsverfahrenModel()));
         return baugenehmigungsverfahren;
     }
 
@@ -155,8 +155,7 @@ public class TestData {
         coordinate.setLatitude(48.1556795465256);
         coordinate.setLongitude(11.5568456350688);
         bauleitplanverfahren.setAdresse(
-            new AdresseModel("80331", "München", "Lothstraße", "7", coordinate, null, null)
-        );
+                new AdresseModel("80331", "München", "Lothstraße", "7", coordinate, null, null));
         bauleitplanverfahren.setFristBearbeitung(LocalDate.of(2022, 12, 31));
         bauleitplanverfahren.setAnmerkung("Bitte die Abfrage zeitnah behandeln");
         bauleitplanverfahren.setVerfahrensstand(Verfahrensstand.SIMULIERT_VORBEREITUNG_WETTBEWERBAUSLOBUNG);
@@ -165,8 +164,7 @@ public class TestData {
         bauleitplanverfahren.setMitzeichnungBeschlussentwurf(UncertainBoolean.FALSE);
         bauleitplanverfahren.setStart42VerfahrenDatumUnbekannt(true);
         bauleitplanverfahren.setAbfragevariantenBauleitplanverfahren(
-            List.of(createAbfragevarianteBauleitplanverfahrenAngelegtModel())
-        );
+                List.of(createAbfragevarianteBauleitplanverfahrenAngelegtModel()));
         return bauleitplanverfahren;
     }
 
@@ -178,15 +176,13 @@ public class TestData {
         coordinate.setLatitude(48.1556795465256);
         coordinate.setLongitude(11.5568456350688);
         baugenehmigungsverfahren.setAdresse(
-            new AdresseModel("80331", "München", "Lothstraße", "7", coordinate, null, null)
-        );
+                new AdresseModel("80331", "München", "Lothstraße", "7", coordinate, null, null));
         baugenehmigungsverfahren.setFristBearbeitung(LocalDate.of(2022, 12, 31));
         baugenehmigungsverfahren.setAnmerkung("Bitte die Abfrage zeitnah behandeln");
         baugenehmigungsverfahren.setVerfahrensstand(Verfahrensstand.POTENTIALUNTERSUCHUNG);
         baugenehmigungsverfahren.setVerortung(createVerortung());
         baugenehmigungsverfahren.setAbfragevariantenBaugenehmigungsverfahren(
-            List.of(createAbfragevarianteBaugenehmigungsverfahrenAngelegtModel())
-        );
+                List.of(createAbfragevarianteBaugenehmigungsverfahrenAngelegtModel()));
         return baugenehmigungsverfahren;
     }
 
@@ -198,8 +194,7 @@ public class TestData {
         coordinate.setLatitude(48.1556795465256);
         coordinate.setLongitude(11.5568456350688);
         bauleitplanverfahren.setAdresse(
-            new AdresseModel("80331", "München", "Lothstraße", "7", coordinate, null, null)
-        );
+                new AdresseModel("80331", "München", "Lothstraße", "7", coordinate, null, null));
         bauleitplanverfahren.setFristBearbeitung(LocalDate.of(2022, 12, 31));
         bauleitplanverfahren.setAnmerkung("Bitte die Abfrage zeitnah behandeln");
         bauleitplanverfahren.setVerfahrensstand(Verfahrensstand.INKRAFTGETRETEN_VEROEFFENTLICHUNG_AMTSBLATT);
@@ -207,8 +202,7 @@ public class TestData {
         bauleitplanverfahren.setSobonRelevant(UncertainBoolean.FALSE);
         bauleitplanverfahren.setMitzeichnungBeschlussentwurf(UncertainBoolean.FALSE);
         bauleitplanverfahren.setAbfragevariantenWeiteresVerfahren(
-            List.of(createAbfragevarianteWeiteresVerfahrenAngelegtModel())
-        );
+                List.of(createAbfragevarianteWeiteresVerfahrenAngelegtModel()));
         return bauleitplanverfahren;
     }
 
@@ -236,8 +230,7 @@ public class TestData {
         abfragevariante.setAbfragevariantenNr(1);
         abfragevariante.setName("Name Abfragevariante 11");
         abfragevariante.setWesentlicheRechtsgrundlage(
-            List.of(WesentlicheRechtsgrundlage.BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG_PARAGRAPH_9_IVM_34)
-        );
+                List.of(WesentlicheRechtsgrundlage.BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG_PARAGRAPH_9_IVM_34));
         abfragevariante.setGfWohnenSonderwohnformen(false);
         abfragevariante.setGfWohnenGesamt(BigDecimal.valueOf(1234.56));
         abfragevariante.setWeSonderwohnformen(false);
@@ -286,8 +279,7 @@ public class TestData {
         abfragevariante.setAbfragevariantenNr(1);
         abfragevariante.setName("Name Abfragevariante 112");
         abfragevariante.setWesentlicheRechtsgrundlage(
-            List.of(WesentlicheRechtsgrundlage.BEPLANTER_BEREICH_PARAGRAPH_30_MIT_BEFREIUNG_PARAGRAPH_31)
-        );
+                List.of(WesentlicheRechtsgrundlage.BEPLANTER_BEREICH_PARAGRAPH_30_MIT_BEFREIUNG_PARAGRAPH_31));
         abfragevariante.setGfWohnenSonderwohnformen(false);
         abfragevariante.setGfWohnenGesamt(BigDecimal.valueOf(1234.56));
         abfragevariante.setWeSonderwohnformen(false);
@@ -302,8 +294,7 @@ public class TestData {
         abfragevariante.setAbfragevariantenNr(1);
         abfragevariante.setName("Name Abfragevariante 92");
         abfragevariante.setWesentlicheRechtsgrundlage(
-            List.of(WesentlicheRechtsgrundlage.BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG)
-        );
+                List.of(WesentlicheRechtsgrundlage.BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG));
         abfragevariante.setGfWohnenSonderwohnformen(false);
         abfragevariante.setGfWohnenGesamt(BigDecimal.valueOf(1234.56));
         abfragevariante.setWeSonderwohnformen(false);
@@ -409,18 +400,18 @@ public class TestData {
     @SneakyThrows
     public static MultiPolygonGeometryModel createMultipolygon() {
         final var multipolygon = """
-        { "type": "MultiPolygon",
-            "coordinates": [
-                [
-                    [[40, 40], [20, 45], [45, 30], [40, 40]]
-                ],
-                [
-                    [[20, 35], [10, 30], [10, 10], [30, 5], [45, 20], [20, 35]],
-                    [[30, 20], [20, 15], [20, 25], [30, 20]]
-                ]
-            ]
-        }\
-        """;
+                { "type": "MultiPolygon",
+                    "coordinates": [
+                        [
+                            [[40, 40], [20, 45], [45, 30], [40, 40]]
+                        ],
+                        [
+                            [[20, 35], [10, 30], [10, 10], [30, 5], [45, 20], [20, 35]],
+                            [[30, 20], [20, 15], [20, 25], [30, 20]]
+                        ]
+                    ]
+                }\
+                """;
         return new JsonMapper().readValue(multipolygon, MultiPolygonGeometryModel.class);
     }
 

@@ -2,7 +2,6 @@ package de.muenchen.isi.security;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
-import static org.hamcrest.Matchers.isA;
 
 import java.time.Instant;
 import java.util.List;
@@ -38,42 +37,37 @@ class CustomJwtAuthenticationConverterTest {
     @Test
     void convert() throws IllegalAccessException {
         final var jwt = new Jwt(
-            "the-tokenvalue",
-            Instant.now().minusSeconds(10),
-            Instant.now().plusSeconds(10),
-            Map.of("header1", "the-header-value"),
-            Map.of("sub", "123456789", UserInfoDataService.CLAIM_SURNAME, "surname-to-overwrite")
-        );
+                "the-tokenvalue",
+                Instant.now().minusSeconds(10),
+                Instant.now().plusSeconds(10),
+                Map.of("header1", "the-header-value"),
+                Map.of("sub", "123456789", UserInfoDataService.CLAIM_SURNAME, "surname-to-overwrite"));
 
         var response = new UserInfoDataService.UserInfoData();
         response.setAuthorities(List.of(new SimpleGrantedAuthority("authority-1")));
         response.setClaims(
-            Map.of(
-                UserInfoDataService.CLAIM_SURNAME,
-                "the-surname",
-                UserInfoDataService.CLAIM_DEPARTMENT,
-                "the-department"
-            )
-        );
+                Map.of(
+                        UserInfoDataService.CLAIM_SURNAME,
+                        "the-surname",
+                        UserInfoDataService.CLAIM_DEPARTMENT,
+                        "the-department"));
 
         Mockito.when(userInfoDataService.loadUserInfoData(jwt)).thenReturn(response);
 
         var result = customJwtAuthenticationConverter.convert(jwt);
 
         var jwtExpected = new Jwt(
-            "the-tokenvalue",
-            jwt.getIssuedAt(),
-            jwt.getExpiresAt(),
-            Map.of("header1", "the-header-value"),
-            Map.of(
-                "sub",
-                "123456789",
-                UserInfoDataService.CLAIM_SURNAME,
-                "the-surname",
-                UserInfoDataService.CLAIM_DEPARTMENT,
-                "the-department"
-            )
-        );
+                "the-tokenvalue",
+                jwt.getIssuedAt(),
+                jwt.getExpiresAt(),
+                Map.of("header1", "the-header-value"),
+                Map.of(
+                        "sub",
+                        "123456789",
+                        UserInfoDataService.CLAIM_SURNAME,
+                        "the-surname",
+                        UserInfoDataService.CLAIM_DEPARTMENT,
+                        "the-department"));
 
         var expected = new JwtAuthenticationToken(jwtExpected, List.of(new SimpleGrantedAuthority("authority-1")));
 
@@ -81,25 +75,20 @@ class CustomJwtAuthenticationConverterTest {
         var jwtResultFromJwtAuthenticationToken = (Jwt) FieldUtils.readField(result, "token", true);
         var jwtExpectedFromJwtAuthenticationToken = (Jwt) FieldUtils.readField(expected, "token", true);
         assertThat(
-            jwtResultFromJwtAuthenticationToken.getTokenValue(),
-            is(jwtExpectedFromJwtAuthenticationToken.getTokenValue())
-        );
+                jwtResultFromJwtAuthenticationToken.getTokenValue(),
+                is(jwtExpectedFromJwtAuthenticationToken.getTokenValue()));
         assertThat(
-            jwtResultFromJwtAuthenticationToken.getIssuedAt(),
-            is(jwtExpectedFromJwtAuthenticationToken.getIssuedAt())
-        );
+                jwtResultFromJwtAuthenticationToken.getIssuedAt(),
+                is(jwtExpectedFromJwtAuthenticationToken.getIssuedAt()));
         assertThat(
-            jwtResultFromJwtAuthenticationToken.getExpiresAt(),
-            is(jwtExpectedFromJwtAuthenticationToken.getExpiresAt())
-        );
+                jwtResultFromJwtAuthenticationToken.getExpiresAt(),
+                is(jwtExpectedFromJwtAuthenticationToken.getExpiresAt()));
         assertThat(
-            jwtResultFromJwtAuthenticationToken.getHeaders(),
-            is(jwtExpectedFromJwtAuthenticationToken.getHeaders())
-        );
+                jwtResultFromJwtAuthenticationToken.getHeaders(),
+                is(jwtExpectedFromJwtAuthenticationToken.getHeaders()));
         assertThat(
-            jwtResultFromJwtAuthenticationToken.getClaims(),
-            is(jwtExpectedFromJwtAuthenticationToken.getClaims())
-        );
+                jwtResultFromJwtAuthenticationToken.getClaims(),
+                is(jwtExpectedFromJwtAuthenticationToken.getClaims()));
 
         Mockito.verify(userInfoDataService, Mockito.times(1)).loadUserInfoData(jwt);
     }

@@ -15,8 +15,6 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class MittelschuleDto extends InfrastruktureinrichtungDto {
 
-    @Valid
-    @NotNull
-    private SchuleDto schule;
+    @Valid @NotNull private SchuleDto schule;
     // TBD: Mittelschulsprengel
 }

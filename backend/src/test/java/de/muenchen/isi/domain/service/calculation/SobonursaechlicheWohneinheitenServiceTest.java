@@ -27,6 +27,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -57,11 +59,10 @@ public class SobonursaechlicheWohneinheitenServiceTest {
     public void beforeEach() {
         final var foerdermixUmlageService = new FoerdermixUmlageService(umlegungFoerderartenRepository);
         this.sobonursaechlicheWohneinheitenService = new SobonursaechlicheWohneinheitenService(
-            foerdermixUmlageService,
-            staedtebaulicheOrientierungswertRepository,
-            baurateDomainMapper,
-            idealtypischeBaurateRepository
-        );
+                foerdermixUmlageService,
+                staedtebaulicheOrientierungswertRepository,
+                baurateDomainMapper,
+                idealtypischeBaurateRepository);
         Mockito.reset(umlegungFoerderartenRepository, staedtebaulicheOrientierungswertRepository);
     }
 
@@ -69,8 +70,7 @@ public class SobonursaechlicheWohneinheitenServiceTest {
     void calculateSobonursaechlicheWohneinheitenTest() throws CalculationException {
         FoerdermixUmlageServiceTest.fillUmlegungFoerderartenRepository(umlegungFoerderartenRepository);
         PlanungsursaechlicheWohneinheitenServiceTest.fillStaedtebaulicheOrientierungswertRepository(
-            staedtebaulicheOrientierungswertRepository
-        );
+                staedtebaulicheOrientierungswertRepository);
 
         // Fördermixe
         final var FF50 = new FoerderartModel();
@@ -101,19 +101,17 @@ public class SobonursaechlicheWohneinheitenServiceTest {
 
         // 1. Test unter 1000 Wohneinheiten
         final var expected = List.of(
-            new WohneinheitenProFoerderartProJahrModel(FF, "2024", new BigDecimal("157.894736842105263")),
-            new WohneinheitenProFoerderartProJahrModel(EOF, "2024", new BigDecimal("66.666666666666667")),
-            new WohneinheitenProFoerderartProJahrModel(MM, "2024", new BigDecimal("90.000000000000000"))
-        );
+                new WohneinheitenProFoerderartProJahrModel(FF, "2024", new BigDecimal("157.894736842105263")),
+                new WohneinheitenProFoerderartProJahrModel(EOF, "2024", new BigDecimal("66.666666666666667")),
+                new WohneinheitenProFoerderartProJahrModel(MM, "2024", new BigDecimal("90.000000000000000")));
 
         final var actual = sobonursaechlicheWohneinheitenService.calculateSobonursaechlicheWohneinheiten(
-            new BigDecimal(30000),
-            bauabschnitte,
-            SobonOrientierungswertJahr.JAHR_2022,
-            LocalDate.of(2013, 1, 1),
-            meinFoerdermix,
-            Bauratenmethodik.ALTE_BAURATENMETHODIK
-        );
+                new BigDecimal(30000),
+                bauabschnitte,
+                SobonOrientierungswertJahr.JAHR_2022,
+                LocalDate.of(2013, 1, 1),
+                meinFoerdermix,
+                Bauratenmethodik.ALTE_BAURATENMETHODIK);
 
         System.out.println("----------------- TEST A ---------------------------------");
         for (WohneinheitenProFoerderartProJahrModel weModel : actual) {
@@ -127,22 +125,20 @@ public class SobonursaechlicheWohneinheitenServiceTest {
 
         // 2. Test über 1000 Wohneinheiten mit einem 1000er Block/Jahr
         final var expectedB = List.of(
-            new WohneinheitenProFoerderartProJahrModel(FF, "2024", new BigDecimal("501.952035694366947")),
-            new WohneinheitenProFoerderartProJahrModel(EOF, "2024", new BigDecimal("211.935303959843822")),
-            new WohneinheitenProFoerderartProJahrModel(MM, "2024", new BigDecimal("286.112660345789160")),
-            new WohneinheitenProFoerderartProJahrModel(FF, "2025", new BigDecimal("182.258490621422526")),
-            new WohneinheitenProFoerderartProJahrModel(EOF, "2025", new BigDecimal("76.953584929045067")),
-            new WohneinheitenProFoerderartProJahrModel(MM, "2025", new BigDecimal("103.887339654210840"))
-        );
+                new WohneinheitenProFoerderartProJahrModel(FF, "2024", new BigDecimal("501.952035694366947")),
+                new WohneinheitenProFoerderartProJahrModel(EOF, "2024", new BigDecimal("211.935303959843822")),
+                new WohneinheitenProFoerderartProJahrModel(MM, "2024", new BigDecimal("286.112660345789160")),
+                new WohneinheitenProFoerderartProJahrModel(FF, "2025", new BigDecimal("182.258490621422526")),
+                new WohneinheitenProFoerderartProJahrModel(EOF, "2025", new BigDecimal("76.953584929045067")),
+                new WohneinheitenProFoerderartProJahrModel(MM, "2025", new BigDecimal("103.887339654210840")));
 
         final var actualB = sobonursaechlicheWohneinheitenService.calculateSobonursaechlicheWohneinheiten(
-            new BigDecimal(130000),
-            bauabschnitte,
-            SobonOrientierungswertJahr.JAHR_2022,
-            LocalDate.of(2013, 1, 1),
-            meinFoerdermix,
-            Bauratenmethodik.ALTE_BAURATENMETHODIK
-        );
+                new BigDecimal(130000),
+                bauabschnitte,
+                SobonOrientierungswertJahr.JAHR_2022,
+                LocalDate.of(2013, 1, 1),
+                meinFoerdermix,
+                Bauratenmethodik.ALTE_BAURATENMETHODIK);
 
         System.out.println("----------------- TEST B ---------------------------------");
         for (WohneinheitenProFoerderartProJahrModel weModel : actualB) {
@@ -156,25 +152,23 @@ public class SobonursaechlicheWohneinheitenServiceTest {
 
         // 3. Test über 1000 Wohneinheiten mit zwei 1000er Blöcken/Jahren
         final var expectedC = List.of(
-            new WohneinheitenProFoerderartProJahrModel(FF, "2024", new BigDecimal("501.952035694367000")),
-            new WohneinheitenProFoerderartProJahrModel(EOF, "2024", new BigDecimal("211.935303959843844")),
-            new WohneinheitenProFoerderartProJahrModel(MM, "2024", new BigDecimal("286.112660345789190")),
-            new WohneinheitenProFoerderartProJahrModel(FF, "2025", new BigDecimal("501.952035694367000")),
-            new WohneinheitenProFoerderartProJahrModel(EOF, "2025", new BigDecimal("211.935303959843844")),
-            new WohneinheitenProFoerderartProJahrModel(MM, "2025", new BigDecimal("286.112660345789190")),
-            new WohneinheitenProFoerderartProJahrModel(FF, "2026", new BigDecimal("206.622244400739684")),
-            new WohneinheitenProFoerderartProJahrModel(EOF, "2026", new BigDecimal("87.240503191423422")),
-            new WohneinheitenProFoerderartProJahrModel(MM, "2026", new BigDecimal("117.774679308421620"))
-        );
+                new WohneinheitenProFoerderartProJahrModel(FF, "2024", new BigDecimal("501.952035694367000")),
+                new WohneinheitenProFoerderartProJahrModel(EOF, "2024", new BigDecimal("211.935303959843844")),
+                new WohneinheitenProFoerderartProJahrModel(MM, "2024", new BigDecimal("286.112660345789190")),
+                new WohneinheitenProFoerderartProJahrModel(FF, "2025", new BigDecimal("501.952035694367000")),
+                new WohneinheitenProFoerderartProJahrModel(EOF, "2025", new BigDecimal("211.935303959843844")),
+                new WohneinheitenProFoerderartProJahrModel(MM, "2025", new BigDecimal("286.112660345789190")),
+                new WohneinheitenProFoerderartProJahrModel(FF, "2026", new BigDecimal("206.622244400739684")),
+                new WohneinheitenProFoerderartProJahrModel(EOF, "2026", new BigDecimal("87.240503191423422")),
+                new WohneinheitenProFoerderartProJahrModel(MM, "2026", new BigDecimal("117.774679308421620")));
 
         final var actualC = sobonursaechlicheWohneinheitenService.calculateSobonursaechlicheWohneinheiten(
-            new BigDecimal(230000),
-            bauabschnitte,
-            SobonOrientierungswertJahr.JAHR_2022,
-            LocalDate.of(2013, 1, 1),
-            meinFoerdermix,
-            Bauratenmethodik.ALTE_BAURATENMETHODIK
-        );
+                new BigDecimal(230000),
+                bauabschnitte,
+                SobonOrientierungswertJahr.JAHR_2022,
+                LocalDate.of(2013, 1, 1),
+                meinFoerdermix,
+                Bauratenmethodik.ALTE_BAURATENMETHODIK);
 
         System.out.println("----------------- TEST C ---------------------------------");
         for (WohneinheitenProFoerderartProJahrModel weModel : actualC) {
@@ -191,8 +185,7 @@ public class SobonursaechlicheWohneinheitenServiceTest {
         // Regression test: when total WE is an exact multiple of 1000 the remainder block must NOT be emitted.
         // Setup: no umlegung (mocks return empty), FF anteil=100%, orientation=95 → 190000 GF → exactly 2000 WE.
         PlanungsursaechlicheWohneinheitenServiceTest.fillStaedtebaulicheOrientierungswertRepository(
-            staedtebaulicheOrientierungswertRepository
-        );
+                staedtebaulicheOrientierungswertRepository);
 
         final var ff100 = new FoerderartModel();
         ff100.setBezeichnung(FF);
@@ -213,18 +206,16 @@ public class SobonursaechlicheWohneinheitenServiceTest {
 
         // sobonGf=190000, orientation=95, anteil=100% → WE = 190000/95 = 2000 exactly (2 blocks of 1000, no rest)
         final var actual = sobonursaechlicheWohneinheitenService.calculateSobonursaechlicheWohneinheiten(
-            new BigDecimal(190000),
-            Collections.singletonList(bauabschnitt),
-            SobonOrientierungswertJahr.JAHR_2022,
-            LocalDate.of(2013, 1, 1),
-            foerdermix,
-            Bauratenmethodik.ALTE_BAURATENMETHODIK
-        );
+                new BigDecimal(190000),
+                Collections.singletonList(bauabschnitt),
+                SobonOrientierungswertJahr.JAHR_2022,
+                LocalDate.of(2013, 1, 1),
+                foerdermix,
+                Bauratenmethodik.ALTE_BAURATENMETHODIK);
 
         final var expected = List.of(
-            new WohneinheitenProFoerderartProJahrModel(FF, "2024", new BigDecimal("1000.000000000000000")),
-            new WohneinheitenProFoerderartProJahrModel(FF, "2025", new BigDecimal("1000.000000000000000"))
-        );
+                new WohneinheitenProFoerderartProJahrModel(FF, "2024", new BigDecimal("1000.000000000000000")),
+                new WohneinheitenProFoerderartProJahrModel(FF, "2025", new BigDecimal("1000.000000000000000")));
         assertThat(actual, containsInAnyOrder(expected.toArray()));
     }
 
@@ -232,8 +223,7 @@ public class SobonursaechlicheWohneinheitenServiceTest {
     void calculateSobonursaechlicheWohneinheitenNeueBauratenmethodik() throws CalculationException {
         FoerdermixUmlageServiceTest.fillUmlegungFoerderartenRepository(umlegungFoerderartenRepository);
         PlanungsursaechlicheWohneinheitenServiceTest.fillStaedtebaulicheOrientierungswertRepository(
-            staedtebaulicheOrientierungswertRepository
-        );
+                staedtebaulicheOrientierungswertRepository);
 
         final var FF50 = new FoerderartModel();
         FF50.setBezeichnung(FF);
@@ -277,33 +267,30 @@ public class SobonursaechlicheWohneinheitenServiceTest {
         idealtypischeBaurate.setJahresraten(List.of(jahresrate1, jahresrate2));
 
         Mockito.when(
-            idealtypischeBaurateRepository.findByTypAndVonLessThanEqualAndBisExklusivGreaterThan(
-                Mockito.eq(IdealtypischeBaurateTyp.ANZAHL_WOHNEINHEITEN_GESAMT),
-                Mockito.any(BigDecimal.class)
-            )
-        ).thenReturn(java.util.Optional.of(idealtypischeBaurate));
+                idealtypischeBaurateRepository.findByTypAndVonLessThanEqualAndBisExklusivGreaterThan(
+                        Mockito.eq(IdealtypischeBaurateTyp.ANZAHL_WOHNEINHEITEN_GESAMT),
+                        Mockito.any(BigDecimal.class)))
+                .thenReturn(Optional.of(idealtypischeBaurate));
 
         // Für sobonGf=30000, JAHR_2022, 2013-01-01 ergibt calculateWohneinheiten:
         // FF: 157.894736842105263, EOF: 66.666666666666667, MM: 90.000000000000000
         // Jahr 1 (ausgabeJahr=2024): FF * 0.60 floor 15, EOF * 0.60 floor 15, MM * 0.60 floor 15
         // Jahr 2 (ausgabeJahr=2025, letztes): Reste
         final var expected = List.of(
-            new WohneinheitenProFoerderartProJahrModel(FF, "2024", new BigDecimal("94.736842105263157")),
-            new WohneinheitenProFoerderartProJahrModel(EOF, "2024", new BigDecimal("40.000000000000000")),
-            new WohneinheitenProFoerderartProJahrModel(MM, "2024", new BigDecimal("54.000000000000000")),
-            new WohneinheitenProFoerderartProJahrModel(FF, "2025", new BigDecimal("63.157894736842106")),
-            new WohneinheitenProFoerderartProJahrModel(EOF, "2025", new BigDecimal("26.666666666666667")),
-            new WohneinheitenProFoerderartProJahrModel(MM, "2025", new BigDecimal("36.000000000000000"))
-        );
+                new WohneinheitenProFoerderartProJahrModel(FF, "2024", new BigDecimal("94.736842105263157")),
+                new WohneinheitenProFoerderartProJahrModel(EOF, "2024", new BigDecimal("40.000000000000000")),
+                new WohneinheitenProFoerderartProJahrModel(MM, "2024", new BigDecimal("54.000000000000000")),
+                new WohneinheitenProFoerderartProJahrModel(FF, "2025", new BigDecimal("63.157894736842106")),
+                new WohneinheitenProFoerderartProJahrModel(EOF, "2025", new BigDecimal("26.666666666666667")),
+                new WohneinheitenProFoerderartProJahrModel(MM, "2025", new BigDecimal("36.000000000000000")));
 
         final var actual = sobonursaechlicheWohneinheitenService.calculateSobonursaechlicheWohneinheiten(
-            new BigDecimal(30000),
-            bauabschnitte,
-            SobonOrientierungswertJahr.JAHR_2022,
-            LocalDate.of(2013, 1, 1),
-            meinFoerdermix,
-            Bauratenmethodik.NEUE_BAURATENMETHODIK
-        );
+                new BigDecimal(30000),
+                bauabschnitte,
+                SobonOrientierungswertJahr.JAHR_2022,
+                LocalDate.of(2013, 1, 1),
+                meinFoerdermix,
+                Bauratenmethodik.NEUE_BAURATENMETHODIK);
 
         assertThat(actual, containsInAnyOrder(expected.toArray()));
     }
@@ -312,8 +299,7 @@ public class SobonursaechlicheWohneinheitenServiceTest {
     void calculateSobonursaechlicheWohneinheitenNeueBauratenmethodikKeineBaurateGefunden() {
         FoerdermixUmlageServiceTest.fillUmlegungFoerderartenRepository(umlegungFoerderartenRepository);
         PlanungsursaechlicheWohneinheitenServiceTest.fillStaedtebaulicheOrientierungswertRepository(
-            staedtebaulicheOrientierungswertRepository
-        );
+                staedtebaulicheOrientierungswertRepository);
 
         final var FF50 = new FoerderartModel();
         FF50.setBezeichnung(FF);
@@ -334,21 +320,18 @@ public class SobonursaechlicheWohneinheitenServiceTest {
         final var bauabschnitte = Collections.singletonList(bauabschnitt);
 
         Mockito.when(
-            idealtypischeBaurateRepository.findByTypAndVonLessThanEqualAndBisExklusivGreaterThan(
-                Mockito.eq(IdealtypischeBaurateTyp.ANZAHL_WOHNEINHEITEN_GESAMT),
-                Mockito.any(BigDecimal.class)
-            )
-        ).thenReturn(java.util.Optional.empty());
+                idealtypischeBaurateRepository.findByTypAndVonLessThanEqualAndBisExklusivGreaterThan(
+                        Mockito.eq(IdealtypischeBaurateTyp.ANZAHL_WOHNEINHEITEN_GESAMT),
+                        Mockito.any(BigDecimal.class)))
+                .thenReturn(Optional.empty());
 
-        org.junit.jupiter.api.Assertions.assertThrows(CalculationException.class, () ->
-            sobonursaechlicheWohneinheitenService.calculateSobonursaechlicheWohneinheiten(
-                new BigDecimal(30000),
-                bauabschnitte,
-                SobonOrientierungswertJahr.JAHR_2022,
-                LocalDate.of(2013, 1, 1),
-                meinFoerdermix,
-                Bauratenmethodik.NEUE_BAURATENMETHODIK
-            )
-        );
+        Assertions.assertThrows(CalculationException.class,
+                () -> sobonursaechlicheWohneinheitenService.calculateSobonursaechlicheWohneinheiten(
+                        new BigDecimal(30000),
+                        bauabschnitte,
+                        SobonOrientierungswertJahr.JAHR_2022,
+                        LocalDate.of(2013, 1, 1),
+                        meinFoerdermix,
+                        Bauratenmethodik.NEUE_BAURATENMETHODIK));
     }
 }

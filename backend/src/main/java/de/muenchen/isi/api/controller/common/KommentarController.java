@@ -55,8 +55,7 @@ public class KommentarController {
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_READ_KOMMENTAR_BAUVORHABEN.name())"
     )
     public ResponseEntity<List<KommentarBauvorhabenDto>> getKommentareForBauvorhaben(
-        @PathVariable @NotNull final UUID bauvorhabenId
-    ) {
+            @PathVariable @NotNull final UUID bauvorhabenId) {
         final var models = kommentarService.getKommentareForBauvorhaben(bauvorhabenId);
         final var dtos = models.stream().map(kommentarApiMapper::model2Dto).collect(Collectors.toList());
         return ResponseEntity.ok(dtos);
@@ -70,8 +69,7 @@ public class KommentarController {
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_READ_KOMMENTAR_INFRASTRUKTUREINRICHTUNG.name())"
     )
     public ResponseEntity<List<KommentarInfrastruktureinrichtungDto>> getKommentareForInfrastruktureinrichtung(
-        @PathVariable @NotNull final UUID infrastruktureinrichtungId
-    ) {
+            @PathVariable @NotNull final UUID infrastruktureinrichtungId) {
         final var models = kommentarService.getKommentareForInfrastruktureinrichtung(infrastruktureinrichtungId);
         final var dtos = models.stream().map(kommentarApiMapper::model2Dto).collect(Collectors.toList());
         return ResponseEntity.ok(dtos);
@@ -81,26 +79,25 @@ public class KommentarController {
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(summary = "Anlegen eines neuen Kommentars für ein Bauvorhaben")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "201", description = "CREATED -> Kommentar wurde erfolgreich erstellt."),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "201", description = "CREATED -> Kommentar wurde erfolgreich erstellt."),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_KOMMENTAR_BAUVORHABEN.name())"
     )
     public ResponseEntity<KommentarBauvorhabenDto> createKommentarForBauvorhaben(
-        @RequestBody @Valid @NotNull final KommentarBauvorhabenDto kommentarDto
-    ) throws EntityNotFoundException, OptimisticLockingException {
+            @RequestBody @Valid @NotNull final KommentarBauvorhabenDto kommentarDto) throws EntityNotFoundException, OptimisticLockingException {
         if (kommentarDto.getId() != null || kommentarDto.getBauvorhaben() == null) {
             return ResponseEntity.badRequest().build();
         }
@@ -114,26 +111,25 @@ public class KommentarController {
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(summary = "Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "201", description = "CREATED -> Kommentar wurde erfolgreich erstellt."),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "201", description = "CREATED -> Kommentar wurde erfolgreich erstellt."),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG.name())"
     )
     public ResponseEntity<KommentarInfrastruktureinrichtungDto> createKommentarForInfrastruktureinrichtung(
-        @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto
-    ) throws EntityNotFoundException, OptimisticLockingException {
+            @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto) throws EntityNotFoundException, OptimisticLockingException {
         if (kommentarDto.getId() != null || kommentarDto.getInfrastruktureinrichtung() == null) {
             return ResponseEntity.badRequest().build();
         }
@@ -146,29 +142,28 @@ public class KommentarController {
     @PostMapping("infrastruktureinrichtung/bedarfsmeldung_sozialplanung")
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(
-        summary = "Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung"
+            summary = "Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung"
     )
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "201", description = "CREATED -> Kommentar wurde erfolgreich erstellt."),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "201", description = "CREATED -> Kommentar wurde erfolgreich erstellt."),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_SOZIALPLANUNG.name())"
     )
     public ResponseEntity<KommentarInfrastruktureinrichtungDto> createKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung(
-        @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto
-    ) throws EntityNotFoundException, OptimisticLockingException {
+            @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto) throws EntityNotFoundException, OptimisticLockingException {
         if (kommentarDto.getId() != null || kommentarDto.getInfrastruktureinrichtung() == null) {
             return ResponseEntity.badRequest().build();
         }
@@ -182,36 +177,34 @@ public class KommentarController {
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(summary = "Aktualisierung eines Kommentars eines Bauvorhabens")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK -> Kommentar wurde erfolgreich aktualisiert."),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT_FOUND -> Kommentar mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK -> Kommentar wurde erfolgreich aktualisiert."),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT_FOUND -> Kommentar mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_KOMMENTAR_BAUVORHABEN.name())"
     )
     public ResponseEntity<KommentarBauvorhabenDto> updateKommentarForBauvorhaben(
-        @RequestBody @Valid @NotNull final KommentarBauvorhabenDto kommentarDto
-    ) throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException {
+            @RequestBody @Valid @NotNull final KommentarBauvorhabenDto kommentarDto)
+            throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException {
         final var savedKommentar = this.kommentarService.getKommentarEntityById(kommentarDto.getId());
-        if (
-            savedKommentar.getBauvorhaben() == null ||
-            !savedKommentar.getBauvorhaben().getId().equals(kommentarDto.getBauvorhaben())
-        ) {
+        if (savedKommentar.getBauvorhaben() == null ||
+                !savedKommentar.getBauvorhaben().getId().equals(kommentarDto.getBauvorhaben())) {
             return ResponseEntity.badRequest().build();
         }
         var model = this.kommentarApiMapper.dto2Model(kommentarDto);
@@ -224,36 +217,34 @@ public class KommentarController {
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(summary = "Aktualisierung eines Kommentars für eine Infrastruktureinrichtung")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK -> Kommentar wurde erfolgreich aktualisiert."),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT_FOUND -> Kommentar mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK -> Kommentar wurde erfolgreich aktualisiert."),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT_FOUND -> Kommentar mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG.name())"
     )
     public ResponseEntity<KommentarInfrastruktureinrichtungDto> updateKommentarForInfrastruktureinrichtung(
-        @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto
-    ) throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException {
+            @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto)
+            throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException {
         final var savedKommentar = this.kommentarService.getKommentarEntityById(kommentarDto.getId());
-        if (
-            savedKommentar.getInfrastruktureinrichtung() == null ||
-            !savedKommentar.getInfrastruktureinrichtung().getId().equals(kommentarDto.getInfrastruktureinrichtung())
-        ) {
+        if (savedKommentar.getInfrastruktureinrichtung() == null ||
+                !savedKommentar.getInfrastruktureinrichtung().getId().equals(kommentarDto.getInfrastruktureinrichtung())) {
             return ResponseEntity.badRequest().build();
         }
         var model = this.kommentarApiMapper.dto2Model(kommentarDto);
@@ -265,39 +256,37 @@ public class KommentarController {
     @PutMapping("infrastruktureinrichtung/bedarfsmeldung_sozialplanung")
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(
-        summary = "Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung"
+            summary = "Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung"
     )
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK -> Kommentar wurde erfolgreich aktualisiert."),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT_FOUND -> Kommentar mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK -> Kommentar wurde erfolgreich aktualisiert."),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT_FOUND -> Kommentar mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_SOZIALPLANUNG.name())"
     )
     public ResponseEntity<KommentarInfrastruktureinrichtungDto> updateKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung(
-        @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto
-    ) throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException {
+            @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto)
+            throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException {
         final var savedKommentar = this.kommentarService.getKommentarEntityById(kommentarDto.getId());
-        if (
-            savedKommentar.getInfrastruktureinrichtung() == null ||
-            !savedKommentar.getInfrastruktureinrichtung().getId().equals(kommentarDto.getInfrastruktureinrichtung())
-        ) {
+        if (savedKommentar.getInfrastruktureinrichtung() == null ||
+                !savedKommentar.getInfrastruktureinrichtung().getId().equals(kommentarDto.getInfrastruktureinrichtung())) {
             return ResponseEntity.badRequest().build();
         }
         var model = this.kommentarApiMapper.dto2Model(kommentarDto);
@@ -310,25 +299,25 @@ public class KommentarController {
     @Transactional
     @Operation(summary = "Löschen eines Kommentars eines Bauvorhabens")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "204", description = "NO CONTENT"),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Kommentar konnte nicht gelöscht werden",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT FOUND -> Kommentar mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "204", description = "NO CONTENT"),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Kommentar konnte nicht gelöscht werden",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT FOUND -> Kommentar mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_KOMMENTAR_BAUVORHABEN.name())"
     )
     public ResponseEntity<Void> deleteKommentarForBauvorhaben(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException {
+            throws EntityNotFoundException {
         final var kommentar = this.kommentarService.getKommentarEntityById(id);
         // Verify it's a Bauvorhaben comment
         if (kommentar.getBauvorhaben() == null) {
@@ -343,25 +332,25 @@ public class KommentarController {
     @Transactional
     @Operation(summary = "Löschen eines Kommentars einer Infrastruktureinrichtung")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "204", description = "NO CONTENT"),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Kommentar konnte nicht gelöscht werden",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT FOUND -> Kommentar mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "204", description = "NO CONTENT"),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Kommentar konnte nicht gelöscht werden",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT FOUND -> Kommentar mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG.name())"
     )
     public ResponseEntity<Void> deleteKommentarForInfrastruktureinrichtung(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException {
+            throws EntityNotFoundException {
         final var kommentar = this.kommentarService.getKommentarEntityById(id);
         // Überprüfen ob der Kommentar zu einer Infrastruktureinrichtung gehört
         if (kommentar.getInfrastruktureinrichtung() == null) {
@@ -375,29 +364,28 @@ public class KommentarController {
     @DeleteMapping("infrastruktureinrichtung/bedarfsmeldung_sozialplanung/{id}")
     @Transactional
     @Operation(
-        summary = "Löschen eines Kommentars einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung"
+            summary = "Löschen eines Kommentars einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung"
     )
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "204", description = "NO CONTENT"),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Kommentar konnte nicht gelöscht werden",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT FOUND -> Kommentar mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "204", description = "NO CONTENT"),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Kommentar konnte nicht gelöscht werden",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT FOUND -> Kommentar mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_SOZIALPLANUNG.name())"
     )
     public ResponseEntity<Void> deleteKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung(
-        @PathVariable @NotNull final UUID id
-    ) throws EntityNotFoundException {
+            @PathVariable @NotNull final UUID id) throws EntityNotFoundException {
         final var kommentar = this.kommentarService.getKommentarEntityById(id);
         // Überprüfen ob der Kommentar zu einer Infrastruktureinrichtung gehört
         if (kommentar.getInfrastruktureinrichtung() == null) {

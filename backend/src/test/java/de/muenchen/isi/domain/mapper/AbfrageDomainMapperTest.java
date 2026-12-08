@@ -48,23 +48,19 @@ public class AbfrageDomainMapperTest {
     private final BauabschnittDomainMapper bauabschnittDomainMapper = new BauabschnittDomainMapperImpl();
 
     private final AbfragevarianteDomainMapper abfragevarianteDomainMapper = new AbfragevarianteDomainMapperImpl(
-        bauabschnittDomainMapper
-    );
+            bauabschnittDomainMapper);
 
     private final VerortungDomainMapper verortungDomainMapper = new VerortungDomainMapperImpl(
-        new KoordinatenDomainMapperImpl()
-    );
+            new KoordinatenDomainMapperImpl());
 
     private final AdresseDomainMapper adresseDomainMapper = new AdresseDomainMapperImpl(
-        new KoordinatenDomainMapperImpl()
-    );
+            new KoordinatenDomainMapperImpl());
 
     private final AbfrageDomainMapper abfrageDomainMapper = new AbfrageDomainMapperImpl(
-        abfragevarianteDomainMapper,
-        dokumentDomainMapper,
-        verortungDomainMapper,
-        adresseDomainMapper
-    );
+            abfragevarianteDomainMapper,
+            dokumentDomainMapper,
+            verortungDomainMapper,
+            adresseDomainMapper);
 
     @Mock
     private BauvorhabenRepository bauvorhabenRepository;
@@ -86,12 +82,10 @@ public class AbfrageDomainMapperTest {
         bauleitplanverfahrenModel.setVersion(1L);
         bauleitplanverfahrenModel.setName("Abfrage");
 
-        AbfragevarianteBauleitplanverfahrenAngelegtModel abfragevarianteAngelegtModel =
-            new AbfragevarianteBauleitplanverfahrenAngelegtModel();
+        AbfragevarianteBauleitplanverfahrenAngelegtModel abfragevarianteAngelegtModel = new AbfragevarianteBauleitplanverfahrenAngelegtModel();
         abfragevarianteAngelegtModel.setName("Abfragevariante 1");
 
-        AbfragevarianteBauleitplanverfahrenAngelegtModel abfragevarianteAngelegtModel2 =
-            new AbfragevarianteBauleitplanverfahrenAngelegtModel();
+        AbfragevarianteBauleitplanverfahrenAngelegtModel abfragevarianteAngelegtModel2 = new AbfragevarianteBauleitplanverfahrenAngelegtModel();
         abfragevarianteAngelegtModel2.setName("Abfragevariante 2");
 
         List<AbfragevarianteBauleitplanverfahrenAngelegtModel> abfragevarianten = new ArrayList<>();
@@ -105,28 +99,23 @@ public class AbfrageDomainMapperTest {
         assertThat(result.getVersion(), is(bauleitplanverfahrenModel.getVersion()));
         assertThat(result.getName(), is(bauleitplanverfahrenModel.getName()));
         assertThat(
-            result.getAbfragevariantenBauleitplanverfahren().get(0).getName(),
-            is(bauleitplanverfahrenModel.getAbfragevariantenBauleitplanverfahren().get(0).getName())
-        );
+                result.getAbfragevariantenBauleitplanverfahren().get(0).getName(),
+                is(bauleitplanverfahrenModel.getAbfragevariantenBauleitplanverfahren().get(0).getName()));
         assertThat(
-            result.getAbfragevariantenBauleitplanverfahren().get(1).getName(),
-            is(bauleitplanverfahrenModel.getAbfragevariantenBauleitplanverfahren().get(1).getName())
-        );
+                result.getAbfragevariantenBauleitplanverfahren().get(1).getName(),
+                is(bauleitplanverfahrenModel.getAbfragevariantenBauleitplanverfahren().get(1).getName()));
     }
 
     @Test
     public void abfrageErstellungAbfrageToAbfrageNoExistingAbfragevarianteBaugenehmigungsverfahren() {
-        BaugenehmigungsverfahrenAngelegtModel baugenehmigungsverfahrenModel =
-            new BaugenehmigungsverfahrenAngelegtModel();
+        BaugenehmigungsverfahrenAngelegtModel baugenehmigungsverfahrenModel = new BaugenehmigungsverfahrenAngelegtModel();
         baugenehmigungsverfahrenModel.setVersion(1L);
         baugenehmigungsverfahrenModel.setName("Abfrage");
 
-        AbfragevarianteBaugenehmigungsverfahrenAngelegtModel abfragevarianteAngelegtModel =
-            new AbfragevarianteBaugenehmigungsverfahrenAngelegtModel();
+        AbfragevarianteBaugenehmigungsverfahrenAngelegtModel abfragevarianteAngelegtModel = new AbfragevarianteBaugenehmigungsverfahrenAngelegtModel();
         abfragevarianteAngelegtModel.setName("Abfragevariante 1");
 
-        AbfragevarianteBaugenehmigungsverfahrenAngelegtModel abfragevarianteAngelegtModel2 =
-            new AbfragevarianteBaugenehmigungsverfahrenAngelegtModel();
+        AbfragevarianteBaugenehmigungsverfahrenAngelegtModel abfragevarianteAngelegtModel2 = new AbfragevarianteBaugenehmigungsverfahrenAngelegtModel();
         abfragevarianteAngelegtModel2.setName("Abfragevariante 2");
 
         List<AbfragevarianteBaugenehmigungsverfahrenAngelegtModel> abfragevarianten = new ArrayList<>();
@@ -136,20 +125,17 @@ public class AbfrageDomainMapperTest {
         baugenehmigungsverfahrenModel.setAbfragevariantenBaugenehmigungsverfahren(abfragevarianten);
 
         var result = abfrageDomainMapper.request2Model(
-            baugenehmigungsverfahrenModel,
-            new BaugenehmigungsverfahrenModel()
-        );
+                baugenehmigungsverfahrenModel,
+                new BaugenehmigungsverfahrenModel());
 
         assertThat(result.getVersion(), is(baugenehmigungsverfahrenModel.getVersion()));
         assertThat(result.getName(), is(baugenehmigungsverfahrenModel.getName()));
         assertThat(
-            result.getAbfragevariantenBaugenehmigungsverfahren().get(0).getName(),
-            is(baugenehmigungsverfahrenModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getName())
-        );
+                result.getAbfragevariantenBaugenehmigungsverfahren().get(0).getName(),
+                is(baugenehmigungsverfahrenModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getName()));
         assertThat(
-            result.getAbfragevariantenBaugenehmigungsverfahren().get(1).getName(),
-            is(baugenehmigungsverfahrenModel.getAbfragevariantenBaugenehmigungsverfahren().get(1).getName())
-        );
+                result.getAbfragevariantenBaugenehmigungsverfahren().get(1).getName(),
+                is(baugenehmigungsverfahrenModel.getAbfragevariantenBaugenehmigungsverfahren().get(1).getName()));
     }
 
     @Test
@@ -158,12 +144,10 @@ public class AbfrageDomainMapperTest {
         weiteresVerfahrenModel.setVersion(1L);
         weiteresVerfahrenModel.setName("Abfrage");
 
-        AbfragevarianteWeiteresVerfahrenAngelegtModel abfragevarianteAngelegtModel =
-            new AbfragevarianteWeiteresVerfahrenAngelegtModel();
+        AbfragevarianteWeiteresVerfahrenAngelegtModel abfragevarianteAngelegtModel = new AbfragevarianteWeiteresVerfahrenAngelegtModel();
         abfragevarianteAngelegtModel.setName("Abfragevariante 1");
 
-        AbfragevarianteWeiteresVerfahrenAngelegtModel abfragevarianteAngelegtModel2 =
-            new AbfragevarianteWeiteresVerfahrenAngelegtModel();
+        AbfragevarianteWeiteresVerfahrenAngelegtModel abfragevarianteAngelegtModel2 = new AbfragevarianteWeiteresVerfahrenAngelegtModel();
         abfragevarianteAngelegtModel2.setName("Abfragevariante 2");
 
         List<AbfragevarianteWeiteresVerfahrenAngelegtModel> abfragevarianten = new ArrayList<>();
@@ -177,13 +161,11 @@ public class AbfrageDomainMapperTest {
         assertThat(result.getVersion(), is(weiteresVerfahrenModel.getVersion()));
         assertThat(result.getName(), is(weiteresVerfahrenModel.getName()));
         assertThat(
-            result.getAbfragevariantenWeiteresVerfahren().get(0).getName(),
-            is(weiteresVerfahrenModel.getAbfragevariantenWeiteresVerfahren().get(0).getName())
-        );
+                result.getAbfragevariantenWeiteresVerfahren().get(0).getName(),
+                is(weiteresVerfahrenModel.getAbfragevariantenWeiteresVerfahren().get(0).getName()));
         assertThat(
-            result.getAbfragevariantenWeiteresVerfahren().get(1).getName(),
-            is(weiteresVerfahrenModel.getAbfragevariantenWeiteresVerfahren().get(1).getName())
-        );
+                result.getAbfragevariantenWeiteresVerfahren().get(1).getName(),
+                is(weiteresVerfahrenModel.getAbfragevariantenWeiteresVerfahren().get(1).getName()));
     }
 
     @Test
@@ -193,12 +175,10 @@ public class AbfrageDomainMapperTest {
         bauleitplanverfahrenAngelegtModel.setVersion(1L);
         bauleitplanverfahrenAngelegtModel.setName("Abfrage");
 
-        AbfragevarianteBauleitplanverfahrenAngelegtModel abfragevarianteAngelegtModel =
-            new AbfragevarianteBauleitplanverfahrenAngelegtModel();
+        AbfragevarianteBauleitplanverfahrenAngelegtModel abfragevarianteAngelegtModel = new AbfragevarianteBauleitplanverfahrenAngelegtModel();
         abfragevarianteAngelegtModel.setName("Abfragevariante 1");
 
-        AbfragevarianteBauleitplanverfahrenAngelegtModel abfragevarianteAngelegtModel2 =
-            new AbfragevarianteBauleitplanverfahrenAngelegtModel();
+        AbfragevarianteBauleitplanverfahrenAngelegtModel abfragevarianteAngelegtModel2 = new AbfragevarianteBauleitplanverfahrenAngelegtModel();
         abfragevarianteAngelegtModel2.setName("Abfragevariante 2");
         abfragevarianteAngelegtModel2.setId(abfragevarianteId);
 
@@ -225,29 +205,24 @@ public class AbfrageDomainMapperTest {
         assertThat(result.getVersion(), is(bauleitplanverfahrenAngelegtModel.getVersion()));
         assertThat(result.getName(), is(bauleitplanverfahrenAngelegtModel.getName()));
         assertThat(
-            result.getAbfragevariantenBauleitplanverfahren().get(0).getName(),
-            is(bauleitplanverfahrenAngelegtModel.getAbfragevariantenBauleitplanverfahren().get(0).getName())
-        );
+                result.getAbfragevariantenBauleitplanverfahren().get(0).getName(),
+                is(bauleitplanverfahrenAngelegtModel.getAbfragevariantenBauleitplanverfahren().get(0).getName()));
         assertThat(
-            result.getAbfragevariantenBauleitplanverfahren().get(1).getName(),
-            is(bauleitplanverfahrenAngelegtModel.getAbfragevariantenBauleitplanverfahren().get(1).getName())
-        );
+                result.getAbfragevariantenBauleitplanverfahren().get(1).getName(),
+                is(bauleitplanverfahrenAngelegtModel.getAbfragevariantenBauleitplanverfahren().get(1).getName()));
     }
 
     @Test
     public void abfrageErstellungAbfrageToAbfrageExistingAbfragevarianteBaugenehmigungsverfahren() {
         var abfragevarianteId = UUID.randomUUID();
-        BaugenehmigungsverfahrenAngelegtModel baugenehmigungsverfahrenAngelegtModel =
-            new BaugenehmigungsverfahrenAngelegtModel();
+        BaugenehmigungsverfahrenAngelegtModel baugenehmigungsverfahrenAngelegtModel = new BaugenehmigungsverfahrenAngelegtModel();
         baugenehmigungsverfahrenAngelegtModel.setVersion(1L);
         baugenehmigungsverfahrenAngelegtModel.setName("Abfrage");
 
-        AbfragevarianteBaugenehmigungsverfahrenAngelegtModel abfragevarianteAngelegtModel =
-            new AbfragevarianteBaugenehmigungsverfahrenAngelegtModel();
+        AbfragevarianteBaugenehmigungsverfahrenAngelegtModel abfragevarianteAngelegtModel = new AbfragevarianteBaugenehmigungsverfahrenAngelegtModel();
         abfragevarianteAngelegtModel.setName("Abfragevariante 1");
 
-        AbfragevarianteBaugenehmigungsverfahrenAngelegtModel abfragevarianteAngelegtModel2 =
-            new AbfragevarianteBaugenehmigungsverfahrenAngelegtModel();
+        AbfragevarianteBaugenehmigungsverfahrenAngelegtModel abfragevarianteAngelegtModel2 = new AbfragevarianteBaugenehmigungsverfahrenAngelegtModel();
         abfragevarianteAngelegtModel2.setName("Abfragevariante 2");
         abfragevarianteAngelegtModel2.setId(abfragevarianteId);
 
@@ -258,8 +233,7 @@ public class AbfrageDomainMapperTest {
 
         BaugenehmigungsverfahrenModel baugenehmigungsverfahrenModel = new BaugenehmigungsverfahrenModel();
 
-        AbfragevarianteBaugenehmigungsverfahrenModel abfragevarianteModel =
-            new AbfragevarianteBaugenehmigungsverfahrenModel();
+        AbfragevarianteBaugenehmigungsverfahrenModel abfragevarianteModel = new AbfragevarianteBaugenehmigungsverfahrenModel();
         abfragevarianteModel.setName("Abfragevariante 3");
         abfragevarianteModel.setId(abfragevarianteId);
 
@@ -269,24 +243,20 @@ public class AbfrageDomainMapperTest {
         baugenehmigungsverfahrenModel.setAbfragevariantenBaugenehmigungsverfahren(abfragevariantenModelList);
 
         baugenehmigungsverfahrenAngelegtModel.setAbfragevariantenBaugenehmigungsverfahren(
-            abfragevarianteAngelegtModels
-        );
+                abfragevarianteAngelegtModels);
 
         var result = abfrageDomainMapper.request2Model(
-            baugenehmigungsverfahrenAngelegtModel,
-            baugenehmigungsverfahrenModel
-        );
+                baugenehmigungsverfahrenAngelegtModel,
+                baugenehmigungsverfahrenModel);
 
         assertThat(result.getVersion(), is(baugenehmigungsverfahrenAngelegtModel.getVersion()));
         assertThat(result.getName(), is(baugenehmigungsverfahrenAngelegtModel.getName()));
         assertThat(
-            result.getAbfragevariantenBaugenehmigungsverfahren().get(0).getName(),
-            is(baugenehmigungsverfahrenAngelegtModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getName())
-        );
+                result.getAbfragevariantenBaugenehmigungsverfahren().get(0).getName(),
+                is(baugenehmigungsverfahrenAngelegtModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getName()));
         assertThat(
-            result.getAbfragevariantenBaugenehmigungsverfahren().get(1).getName(),
-            is(baugenehmigungsverfahrenAngelegtModel.getAbfragevariantenBaugenehmigungsverfahren().get(1).getName())
-        );
+                result.getAbfragevariantenBaugenehmigungsverfahren().get(1).getName(),
+                is(baugenehmigungsverfahrenAngelegtModel.getAbfragevariantenBaugenehmigungsverfahren().get(1).getName()));
     }
 
     @Test
@@ -296,12 +266,10 @@ public class AbfrageDomainMapperTest {
         weiteresVerfahrenAngelegtModel.setVersion(1L);
         weiteresVerfahrenAngelegtModel.setName("Abfrage");
 
-        AbfragevarianteWeiteresVerfahrenAngelegtModel abfragevarianteAngelegtModel =
-            new AbfragevarianteWeiteresVerfahrenAngelegtModel();
+        AbfragevarianteWeiteresVerfahrenAngelegtModel abfragevarianteAngelegtModel = new AbfragevarianteWeiteresVerfahrenAngelegtModel();
         abfragevarianteAngelegtModel.setName("Abfragevariante 1");
 
-        AbfragevarianteWeiteresVerfahrenAngelegtModel abfragevarianteAngelegtModel2 =
-            new AbfragevarianteWeiteresVerfahrenAngelegtModel();
+        AbfragevarianteWeiteresVerfahrenAngelegtModel abfragevarianteAngelegtModel2 = new AbfragevarianteWeiteresVerfahrenAngelegtModel();
         abfragevarianteAngelegtModel2.setName("Abfragevariante 2");
         abfragevarianteAngelegtModel2.setId(abfragevarianteId);
 
@@ -328,13 +296,11 @@ public class AbfrageDomainMapperTest {
         assertThat(result.getVersion(), is(weiteresVerfahrenAngelegtModel.getVersion()));
         assertThat(result.getName(), is(weiteresVerfahrenAngelegtModel.getName()));
         assertThat(
-            result.getAbfragevariantenWeiteresVerfahren().get(0).getName(),
-            is(weiteresVerfahrenAngelegtModel.getAbfragevariantenWeiteresVerfahren().get(0).getName())
-        );
+                result.getAbfragevariantenWeiteresVerfahren().get(0).getName(),
+                is(weiteresVerfahrenAngelegtModel.getAbfragevariantenWeiteresVerfahren().get(0).getName()));
         assertThat(
-            result.getAbfragevariantenWeiteresVerfahren().get(1).getName(),
-            is(weiteresVerfahrenAngelegtModel.getAbfragevariantenWeiteresVerfahren().get(1).getName())
-        );
+                result.getAbfragevariantenWeiteresVerfahren().get(1).getName(),
+                is(weiteresVerfahrenAngelegtModel.getAbfragevariantenWeiteresVerfahren().get(1).getName()));
     }
 
     @Test
@@ -352,8 +318,7 @@ public class AbfrageDomainMapperTest {
         abfragevarianteSachbearbeitung2.setName("Abfragevariante 2");
 
         bauleitplanverfahren.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2)
-        );
+                List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2));
 
         final var result = abfrageDomainMapper.request2Model(bauleitplanverfahren, new BauleitplanverfahrenModel());
 
@@ -391,13 +356,11 @@ public class AbfrageDomainMapperTest {
         abfragevarianteSachbearbeitung2.setName("Abfragevariante 2");
 
         baugenehmigungsverfahren.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2)
-        );
+                List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2));
 
         final var result = abfrageDomainMapper.request2Model(
-            baugenehmigungsverfahren,
-            new BaugenehmigungsverfahrenModel()
-        );
+                baugenehmigungsverfahren,
+                new BaugenehmigungsverfahrenModel());
 
         final var expected = new BaugenehmigungsverfahrenModel();
         expected.setVersion(99L);
@@ -414,8 +377,7 @@ public class AbfrageDomainMapperTest {
 
         expected.setAbfragevariantenBaugenehmigungsverfahren(List.of());
         expected.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevariante1, abfragevariante2)
-        );
+                List.of(abfragevariante1, abfragevariante2));
 
         assertThat(result, is(expected));
     }
@@ -435,8 +397,7 @@ public class AbfrageDomainMapperTest {
         abfragevarianteSachbearbeitung2.setName("Abfragevariante 2");
 
         weiteresVerfahren.setAbfragevariantenSachbearbeitungWeiteresVerfahren(
-            List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2)
-        );
+                List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2));
 
         final var result = abfrageDomainMapper.request2Model(weiteresVerfahren, new WeiteresVerfahrenModel());
 
@@ -476,8 +437,7 @@ public class AbfrageDomainMapperTest {
         abfragevarianteSachbearbeitung2.setName("New Name Abfragevariante 2");
 
         bauleitplanverfahren.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2)
-        );
+                List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2));
 
         final var savedBauleitplanverfahren = new BauleitplanverfahrenModel();
         savedBauleitplanverfahren.setAbfragevariantenBauleitplanverfahren(List.of());
@@ -494,8 +454,7 @@ public class AbfrageDomainMapperTest {
         savedAbfragevariante2.setName("Old Name Abfragevariante 2");
 
         savedBauleitplanverfahren.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            List.of(savedAbfragevariante1, savedAbfragevariante2)
-        );
+                List.of(savedAbfragevariante1, savedAbfragevariante2));
 
         final var result = abfrageDomainMapper.request2Model(bauleitplanverfahren, savedBauleitplanverfahren);
 
@@ -537,8 +496,7 @@ public class AbfrageDomainMapperTest {
         abfragevarianteSachbearbeitung2.setName("New Name Abfragevariante 2");
 
         baugenehmigungsverfahren.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2)
-        );
+                List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2));
 
         final var savedBaugenehmigungsverfahren = new BaugenehmigungsverfahrenModel();
         savedBaugenehmigungsverfahren.setAbfragevariantenBaugenehmigungsverfahren(List.of());
@@ -555,8 +513,7 @@ public class AbfrageDomainMapperTest {
         savedAbfragevariante2.setName("Old Name Abfragevariante 2");
 
         savedBaugenehmigungsverfahren.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(savedAbfragevariante1, savedAbfragevariante2)
-        );
+                List.of(savedAbfragevariante1, savedAbfragevariante2));
 
         final var result = abfrageDomainMapper.request2Model(baugenehmigungsverfahren, savedBaugenehmigungsverfahren);
 
@@ -577,8 +534,7 @@ public class AbfrageDomainMapperTest {
         abfragevariante2.setName("New Name Abfragevariante 2");
 
         expected.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            List.of(abfragevariante1, abfragevariante2)
-        );
+                List.of(abfragevariante1, abfragevariante2));
 
         assertThat(result, is(expected));
     }
@@ -600,8 +556,7 @@ public class AbfrageDomainMapperTest {
         abfragevarianteSachbearbeitung2.setName("New Name Abfragevariante 2");
 
         weiteresVerfahren.setAbfragevariantenSachbearbeitungWeiteresVerfahren(
-            List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2)
-        );
+                List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2));
 
         final var savedWeiteresVerfahren = new WeiteresVerfahrenModel();
         savedWeiteresVerfahren.setAbfragevariantenWeiteresVerfahren(List.of());
@@ -618,8 +573,7 @@ public class AbfrageDomainMapperTest {
         savedAbfragevariante2.setName("Old Name Abfragevariante 2");
 
         savedWeiteresVerfahren.setAbfragevariantenSachbearbeitungWeiteresVerfahren(
-            List.of(savedAbfragevariante1, savedAbfragevariante2)
-        );
+                List.of(savedAbfragevariante1, savedAbfragevariante2));
 
         final var result = abfrageDomainMapper.request2Model(weiteresVerfahren, savedWeiteresVerfahren);
 
@@ -650,21 +604,18 @@ public class AbfrageDomainMapperTest {
         bauleitplanverfahren.setVersion(99L);
         bauleitplanverfahren.setAbfragevariantenSachbearbeitungBauleitplanverfahren(List.of());
 
-        var abfragevarianteSachbearbeitung1 =
-            new AbfragevarianteBauleitplanverfahrenSachbearbeitungStartBearbeitungModel();
+        var abfragevarianteSachbearbeitung1 = new AbfragevarianteBauleitplanverfahrenSachbearbeitungStartBearbeitungModel();
         abfragevarianteSachbearbeitung1.setId(UUID.randomUUID());
         abfragevarianteSachbearbeitung1.setVersion(1L);
         abfragevarianteSachbearbeitung1.setAnmerkung("Test1");
 
-        var abfragevarianteSachbearbeitung2 =
-            new AbfragevarianteBauleitplanverfahrenSachbearbeitungStartBearbeitungModel();
+        var abfragevarianteSachbearbeitung2 = new AbfragevarianteBauleitplanverfahrenSachbearbeitungStartBearbeitungModel();
         abfragevarianteSachbearbeitung2.setId(UUID.randomUUID());
         abfragevarianteSachbearbeitung2.setVersion(2L);
         abfragevarianteSachbearbeitung2.setAnmerkung("Test2");
 
         bauleitplanverfahren.setAbfragevariantenBauleitplanverfahren(
-            List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2)
-        );
+                List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2));
 
         final var modelFromDb = new BauleitplanverfahrenModel();
         modelFromDb.setVersion(99L);
@@ -679,8 +630,7 @@ public class AbfrageDomainMapperTest {
         abfragevarianteModelFromDb2.setVersion(2L);
 
         modelFromDb.setAbfragevariantenBauleitplanverfahren(
-            List.of(abfragevarianteModelFromDb1, abfragevarianteModelFromDb2)
-        );
+                List.of(abfragevarianteModelFromDb1, abfragevarianteModelFromDb2));
 
         final var result = abfrageDomainMapper.request2Model(bauleitplanverfahren, modelFromDb);
 
@@ -711,21 +661,18 @@ public class AbfrageDomainMapperTest {
         baugenehmigungsverfahren.setVersion(99L);
         baugenehmigungsverfahren.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(List.of());
 
-        var abfragevarianteSachbearbeitung1 =
-            new AbfragevarianteBaugenehmigungsverfahrenSachbearbeitungStartBearbeitungModel();
+        var abfragevarianteSachbearbeitung1 = new AbfragevarianteBaugenehmigungsverfahrenSachbearbeitungStartBearbeitungModel();
         abfragevarianteSachbearbeitung1.setId(UUID.randomUUID());
         abfragevarianteSachbearbeitung1.setVersion(1L);
         abfragevarianteSachbearbeitung1.setAnmerkung("Test1");
 
-        var abfragevarianteSachbearbeitung2 =
-            new AbfragevarianteBaugenehmigungsverfahrenSachbearbeitungStartBearbeitungModel();
+        var abfragevarianteSachbearbeitung2 = new AbfragevarianteBaugenehmigungsverfahrenSachbearbeitungStartBearbeitungModel();
         abfragevarianteSachbearbeitung2.setId(UUID.randomUUID());
         abfragevarianteSachbearbeitung2.setVersion(2L);
         abfragevarianteSachbearbeitung2.setAnmerkung("Test2");
 
         baugenehmigungsverfahren.setAbfragevariantenBaugenehmigungsverfahren(
-            List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2)
-        );
+                List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2));
 
         final var modelFromDb = new BaugenehmigungsverfahrenModel();
         modelFromDb.setVersion(99L);
@@ -740,8 +687,7 @@ public class AbfrageDomainMapperTest {
         abfragevarianteModelFromDb2.setVersion(2L);
 
         modelFromDb.setAbfragevariantenBaugenehmigungsverfahren(
-            List.of(abfragevarianteModelFromDb1, abfragevarianteModelFromDb2)
-        );
+                List.of(abfragevarianteModelFromDb1, abfragevarianteModelFromDb2));
 
         final var result = abfrageDomainMapper.request2Model(baugenehmigungsverfahren, modelFromDb);
 
@@ -762,8 +708,7 @@ public class AbfrageDomainMapperTest {
         abfragevarianteExpected2.setAnmerkung("Test2");
 
         expected.setAbfragevariantenBaugenehmigungsverfahren(
-            List.of(abfragevarianteExpected1, abfragevarianteExpected2)
-        );
+                List.of(abfragevarianteExpected1, abfragevarianteExpected2));
 
         assertThat(result, is(expected));
     }
@@ -774,21 +719,18 @@ public class AbfrageDomainMapperTest {
         weiteresVerfahren.setVersion(99L);
         weiteresVerfahren.setAbfragevariantenSachbearbeitungWeiteresVerfahren(List.of());
 
-        var abfragevarianteSachbearbeitung1 =
-            new AbfragevarianteWeiteresVerfahrenSachbearbeitungStartBearbeitungModel();
+        var abfragevarianteSachbearbeitung1 = new AbfragevarianteWeiteresVerfahrenSachbearbeitungStartBearbeitungModel();
         abfragevarianteSachbearbeitung1.setId(UUID.randomUUID());
         abfragevarianteSachbearbeitung1.setVersion(1L);
         abfragevarianteSachbearbeitung1.setAnmerkung("Test1");
 
-        var abfragevarianteSachbearbeitung2 =
-            new AbfragevarianteWeiteresVerfahrenSachbearbeitungStartBearbeitungModel();
+        var abfragevarianteSachbearbeitung2 = new AbfragevarianteWeiteresVerfahrenSachbearbeitungStartBearbeitungModel();
         abfragevarianteSachbearbeitung2.setId(UUID.randomUUID());
         abfragevarianteSachbearbeitung2.setVersion(2L);
         abfragevarianteSachbearbeitung2.setAnmerkung("Test2");
 
         weiteresVerfahren.setAbfragevariantenWeiteresVerfahren(
-            List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2)
-        );
+                List.of(abfragevarianteSachbearbeitung1, abfragevarianteSachbearbeitung2));
 
         final var modelFromDb = new WeiteresVerfahrenModel();
         modelFromDb.setVersion(99L);
@@ -803,8 +745,7 @@ public class AbfrageDomainMapperTest {
         abfragevarianteModelFromDb2.setVersion(2L);
 
         modelFromDb.setAbfragevariantenWeiteresVerfahren(
-            List.of(abfragevarianteModelFromDb1, abfragevarianteModelFromDb2)
-        );
+                List.of(abfragevarianteModelFromDb1, abfragevarianteModelFromDb2));
 
         final var result = abfrageDomainMapper.request2Model(weiteresVerfahren, modelFromDb);
 

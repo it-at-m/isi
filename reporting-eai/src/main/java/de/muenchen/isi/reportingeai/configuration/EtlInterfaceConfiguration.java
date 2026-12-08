@@ -21,10 +21,9 @@ public class EtlInterfaceConfiguration {
      */
     @Bean
     public PentahoApi pentahoApi(
-        @Value("${isi.pentaho.url:http://localhost:8087}") final String url,
-        @Value("${isi.pentaho.user:cluster}") final String user,
-        @Value("${isi.pentaho.password:cluster}") final String password
-    ) {
+            @Value("${isi.pentaho.url:http://localhost:8087}") final String url,
+            @Value("${isi.pentaho.user:cluster}") final String user,
+            @Value("${isi.pentaho.password:cluster}") final String password) {
         final var api = new PentahoApi();
         api.setApiClient(this.pentahoApiClient(url, user, password));
         return api;
@@ -34,8 +33,8 @@ public class EtlInterfaceConfiguration {
         final var webClientBuilder = WebClient.builder();
         webClientBuilder.baseUrl(url);
         webClientBuilder
-            .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
-            .filter(ExchangeFilterFunctions.basicAuthentication(user, password));
+                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                .filter(ExchangeFilterFunctions.basicAuthentication(user, password));
         final var apiClient = new PentahoApi();
         apiClient.setApiClient(webClientBuilder.build());
         return apiClient.getApiClient();

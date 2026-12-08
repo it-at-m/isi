@@ -459,7 +459,7 @@ public class SearchDomainMapperTest {
 
     @Test
     void getCoordinateFromAdresseOrAdresseNullAndVerortungWithStoredCentroidWithoutMultiPolygon()
-        throws GeometryOperationFailedException {
+            throws GeometryOperationFailedException {
         VerortungMultiPolygon verortung = new VerortungMultiPolygon();
         verortung.setMultiPolygon(null);
         PointGeometry centroid = new PointGeometry();
@@ -475,7 +475,7 @@ public class SearchDomainMapperTest {
 
     @Test
     void getCoordinateFromAdresseOrAdresseNullAndVerortungWithIncompleteStoredCentroid()
-        throws GeometryOperationFailedException {
+            throws GeometryOperationFailedException {
         VerortungMultiPolygon verortung = new VerortungMultiPolygon();
         MultiPolygonGeometry multiPolygon = new MultiPolygonGeometry();
         multiPolygon.setType("MultiPolygon");
@@ -584,8 +584,7 @@ public class SearchDomainMapperTest {
         Mockito.when(projection.getVerortung()).thenReturn(verortung);
         Mockito.when(projection.getAdresse()).thenReturn(adresse);
 
-        BauvorhabenSearchResultModel result =
-            (BauvorhabenSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(projection);
+        BauvorhabenSearchResultModel result = (BauvorhabenSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(projection);
 
         assertThat(result.getType(), is(SearchResultType.BAUVORHABEN));
         assertThat(result.getNameVorhaben(), is("Test Vorhaben"));
@@ -629,8 +628,7 @@ public class SearchDomainMapperTest {
         Mockito.when(projection.getBauvorhabenId()).thenReturn(uuid);
         Mockito.when(projection.getAdresse()).thenReturn(adresse);
         Mockito.when(projection.getVerortung()).thenReturn(verortung);
-        AbfrageSearchResultModel result =
-            (AbfrageSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(projection);
+        AbfrageSearchResultModel result = (AbfrageSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(projection);
 
         assertThat(result.getType(), is(SearchResultType.ABFRAGE));
         assertThat(result.getName(), is("Test Abfrage"));
@@ -654,8 +652,7 @@ public class SearchDomainMapperTest {
         final var pointGeometryModel = new PointGeometry();
         pointGeometryModel.setType("Point");
         pointGeometryModel.setCoordinates(
-            List.of(BigDecimal.valueOf(11.542026984158708), BigDecimal.valueOf(48.108341907595324))
-        );
+                List.of(BigDecimal.valueOf(11.542026984158708), BigDecimal.valueOf(48.108341907595324)));
         point.setPoint(pointGeometryModel);
         final var stadtbezirk = new Stadtbezirk();
         stadtbezirk.setNummer("06");
@@ -668,10 +665,9 @@ public class SearchDomainMapperTest {
         Mockito.when(projection.getId()).thenReturn(uuid);
         Mockito.when(projection.getBauvorhabenName()).thenReturn("Test Bauvorhaben");
         Mockito.when(projection.getVerortungPoint()).thenReturn(point);
-        InfrastruktureinrichtungSearchResultModel result =
-            (InfrastruktureinrichtungSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(
-                projection
-            );
+        InfrastruktureinrichtungSearchResultModel result = (InfrastruktureinrichtungSearchResultModel) searchDomainMapper
+                .mapProjectionRecordToSearchResultModel(
+                        projection);
 
         assertThat(result.getType(), is(SearchResultType.INFRASTRUKTUREINRICHTUNG));
         assertThat(result.getNameEinrichtung(), is("Test Einrichtung"));
@@ -693,10 +689,9 @@ public class SearchDomainMapperTest {
         InfrastrukturRecord projection = Mockito.mock(InfrastrukturRecord.class);
         Mockito.when(projection.getVerortungPoint()).thenReturn(null);
 
-        InfrastruktureinrichtungSearchResultModel result =
-            (InfrastruktureinrichtungSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(
-                projection
-            );
+        InfrastruktureinrichtungSearchResultModel result = (InfrastruktureinrichtungSearchResultModel) searchDomainMapper
+                .mapProjectionRecordToSearchResultModel(
+                        projection);
 
         assertThat(result.getStadtbezirke(), is(nullValue()));
     }
@@ -710,9 +705,8 @@ public class SearchDomainMapperTest {
         });
 
         assertThat(
-            exception.getMessage(),
-            is("Projection type: " + unknownProjection.getClass().getName() + " nicht unterstützt")
-        );
+                exception.getMessage(),
+                is("Projection type: " + unknownProjection.getClass().getName() + " nicht unterstützt"));
     }
 
     @Test
@@ -736,8 +730,7 @@ public class SearchDomainMapperTest {
         adresse.setCoordinate(wgs84);
 
         BauvorhabenInfrastruktureinrichtungRecord projection = Mockito.mock(
-            BauvorhabenInfrastruktureinrichtungRecord.class
-        );
+                BauvorhabenInfrastruktureinrichtungRecord.class);
         Mockito.when(projection.resultType()).thenReturn(ResultType.BAUVORHABEN);
         Mockito.when(projection.getId()).thenReturn(uuid);
         Mockito.when(projection.getNameVorhaben()).thenReturn("Test Vorhaben");
@@ -746,8 +739,7 @@ public class SearchDomainMapperTest {
         Mockito.when(projection.getVerortung()).thenReturn(verortung);
         Mockito.when(projection.getAdresse()).thenReturn(adresse);
 
-        BauvorhabenSearchResultModel result =
-            (BauvorhabenSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(projection);
+        BauvorhabenSearchResultModel result = (BauvorhabenSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(projection);
 
         assertThat(result.getType(), is(SearchResultType.BAUVORHABEN));
         assertThat(result.getNameVorhaben(), is("Test Vorhaben"));
@@ -772,12 +764,10 @@ public class SearchDomainMapperTest {
         final var pointGeometryModel = new PointGeometry();
         pointGeometryModel.setType("Point");
         pointGeometryModel.setCoordinates(
-            List.of(BigDecimal.valueOf(11.542026984158708), BigDecimal.valueOf(48.108341907595324))
-        );
+                List.of(BigDecimal.valueOf(11.542026984158708), BigDecimal.valueOf(48.108341907595324)));
         point.setPoint(pointGeometryModel);
         BauvorhabenInfrastruktureinrichtungRecord projection = Mockito.mock(
-            BauvorhabenInfrastruktureinrichtungRecord.class
-        );
+                BauvorhabenInfrastruktureinrichtungRecord.class);
         Mockito.when(projection.resultType()).thenReturn(ResultType.INFRASTRUKTUREINRICHTUNG);
         Mockito.when(projection.getInfrastruktureinrichtungTyp()).thenReturn(InfrastruktureinrichtungTyp.KINDERKRIPPE);
         Mockito.when(projection.getNameEinrichtung()).thenReturn("Test Einrichtung");
@@ -785,10 +775,9 @@ public class SearchDomainMapperTest {
         Mockito.when(projection.getBauvorhabenName()).thenReturn("Test Bauvorhaben");
         Mockito.when(projection.getVerortungPoint()).thenReturn(point);
 
-        InfrastruktureinrichtungSearchResultModel result =
-            (InfrastruktureinrichtungSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(
-                projection
-            );
+        InfrastruktureinrichtungSearchResultModel result = (InfrastruktureinrichtungSearchResultModel) searchDomainMapper
+                .mapProjectionRecordToSearchResultModel(
+                        projection);
 
         assertThat(result.getType(), is(SearchResultType.INFRASTRUKTUREINRICHTUNG));
         assertThat(result.getNameEinrichtung(), is("Test Einrichtung"));
@@ -830,8 +819,7 @@ public class SearchDomainMapperTest {
         Mockito.when(projection.getVerortung()).thenReturn(verortung);
         Mockito.when(projection.getAdresse()).thenReturn(adresse);
 
-        BauvorhabenSearchResultModel result =
-            (BauvorhabenSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(projection);
+        BauvorhabenSearchResultModel result = (BauvorhabenSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(projection);
 
         assertThat(result.getType(), is(SearchResultType.BAUVORHABEN));
         assertThat(result.getNameVorhaben(), is("Test Vorhaben"));
@@ -876,8 +864,7 @@ public class SearchDomainMapperTest {
         Mockito.when(projection.getBauvorhabenId()).thenReturn(uuid);
         Mockito.when(projection.getAdresse()).thenReturn(adresse);
         Mockito.when(projection.getVerortung()).thenReturn(verortung);
-        AbfrageSearchResultModel result =
-            (AbfrageSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(projection);
+        AbfrageSearchResultModel result = (AbfrageSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(projection);
 
         assertThat(result.getType(), is(SearchResultType.ABFRAGE));
         assertThat(result.getName(), is("Test Abfrage"));
@@ -922,8 +909,7 @@ public class SearchDomainMapperTest {
         Mockito.when(projection.getAdresse()).thenReturn(adresse);
         Mockito.when(projection.getVerortung()).thenReturn(verortung);
 
-        AbfrageSearchResultModel result =
-            (AbfrageSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(projection);
+        AbfrageSearchResultModel result = (AbfrageSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(projection);
 
         assertThat(result.getType(), is(SearchResultType.ABFRAGE));
         assertThat(result.getName(), is("Test Abfrage"));
@@ -947,8 +933,7 @@ public class SearchDomainMapperTest {
         final var pointGeometryModel = new PointGeometry();
         pointGeometryModel.setType("Point");
         pointGeometryModel.setCoordinates(
-            List.of(BigDecimal.valueOf(11.542026984158708), BigDecimal.valueOf(48.108341907595324))
-        );
+                List.of(BigDecimal.valueOf(11.542026984158708), BigDecimal.valueOf(48.108341907595324)));
         point.setPoint(pointGeometryModel);
         AbfrageInfrastruktureinrichtungRecord projection = Mockito.mock(AbfrageInfrastruktureinrichtungRecord.class);
         Mockito.when(projection.resultType()).thenReturn(ResultType.INFRASTRUKTUREINRICHTUNG);
@@ -958,10 +943,9 @@ public class SearchDomainMapperTest {
         Mockito.when(projection.getBauvorhabenName()).thenReturn("Test Bauvorhaben");
         Mockito.when(projection.getVerortungPoint()).thenReturn(point);
 
-        InfrastruktureinrichtungSearchResultModel result =
-            (InfrastruktureinrichtungSearchResultModel) searchDomainMapper.mapProjectionRecordToSearchResultModel(
-                projection
-            );
+        InfrastruktureinrichtungSearchResultModel result = (InfrastruktureinrichtungSearchResultModel) searchDomainMapper
+                .mapProjectionRecordToSearchResultModel(
+                        projection);
 
         assertThat(result.getType(), is(SearchResultType.INFRASTRUKTUREINRICHTUNG));
         assertThat(result.getNameEinrichtung(), is("Test Einrichtung"));

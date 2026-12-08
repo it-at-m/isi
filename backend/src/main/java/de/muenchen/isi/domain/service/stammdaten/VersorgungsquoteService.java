@@ -23,9 +23,9 @@ public class VersorgungsquoteService {
      */
     public List<VersorgungsquoteSobonHortModel> getVersorgungsquoteHortSobon() {
         return this.versorgungsquoteSobonHortRepository
-            .findAll()
-            .stream()
-            .map(this.stammdatenDomainMapper::entity2Model)
-            .collect(Collectors.toList());
+                .findAll()
+                .stream()
+                .map(this.stammdatenDomainMapper::entity2Model)
+                .collect(Collectors.toList());
     }
 }

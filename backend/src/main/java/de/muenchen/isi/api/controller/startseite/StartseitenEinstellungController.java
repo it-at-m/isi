@@ -38,17 +38,17 @@ public class StartseitenEinstellungController {
 
     @GetMapping
     @Operation(
-        summary = "Lesen der persönlichen Startseiteneinstellungen. Sind keine gespeichert, werden die Standardeinstellungen zurückgegeben."
+            summary = "Lesen der persönlichen Startseiteneinstellungen. Sind keine gespeichert, werden die Standardeinstellungen zurückgegeben."
     )
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK"),
-            @ApiResponse(
-                responseCode = "403",
-                description = "FORBIDDEN -> Keine Berechtigung, um die Startseiteneinstellungen anzusehen.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK"),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "FORBIDDEN -> Keine Berechtigung, um die Startseiteneinstellungen anzusehen.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public StartseitenEinstellungDto getStartseitenEinstellung() throws UserRoleNotAllowedException {
         final var model = startseitenEinstellungService.getStartseitenEinstellung();
@@ -58,29 +58,28 @@ public class StartseitenEinstellungController {
     @PutMapping
     @Operation(summary = "Speichern der persönlichen Startseiteneinstellungen.")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK -> Einstellungen wurden erfolgreich gespeichert."),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Einstellungen konnten nicht gespeichert werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "403",
-                description = "FORBIDDEN -> Keine Berechtigung, um die Startseiteneinstellungen zu speichern.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK -> Einstellungen wurden erfolgreich gespeichert."),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Einstellungen konnten nicht gespeichert werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "FORBIDDEN -> Keine Berechtigung, um die Startseiteneinstellungen zu speichern.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @Transactional(rollbackFor = OptimisticLockingException.class)
     public StartseitenEinstellungDto saveStartseitenEinstellung(
-        @RequestBody @Valid @NotNull StartseitenEinstellungDto startseitenEinstellungDto
-    ) throws UserRoleNotAllowedException, OptimisticLockingException {
+            @RequestBody @Valid @NotNull StartseitenEinstellungDto startseitenEinstellungDto) throws UserRoleNotAllowedException, OptimisticLockingException {
         final var requestModel = startseitenEinstellungApiMapper.dto2Model(startseitenEinstellungDto);
         final var responseModel = startseitenEinstellungService.save(requestModel);
         return startseitenEinstellungApiMapper.model2Dto(responseModel);

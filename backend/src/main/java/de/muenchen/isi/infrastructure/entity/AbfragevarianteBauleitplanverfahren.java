@@ -45,14 +45,14 @@ import org.hibernate.search.mapper.pojo.mapping.definition.annotation.NonStandar
 @Entity(name = "abfrgvar_bauleitplnvrfhrn")
 @DiscriminatorValue(ArtAbfrage.Values.BAULEITPLANVERFAHREN)
 @Table(
-    name = "abfrgvar_bauleitplnvrfhrn",
-    indexes = {
-        @Index(name = "abfrgvar_bauleitplnvrfhrn_id_index", columnList = "abfrgvar_bauleitplnvrfhrn_id"),
-        @Index(
-            name = "abfrgvar_schbrbtng_bauleitplnvrfhrn_id_index",
-            columnList = "abfrgvar_schbrbtng_bauleitplnvrfhrn_id"
-        ),
-    }
+        name = "abfrgvar_bauleitplnvrfhrn",
+        indexes = {
+                @Index(name = "abfrgvar_bauleitplnvrfhrn_id_index", columnList = "abfrgvar_bauleitplnvrfhrn_id"),
+                @Index(
+                        name = "abfrgvar_schbrbtng_bauleitplnvrfhrn_id_index",
+                        columnList = "abfrgvar_schbrbtng_bauleitplnvrfhrn_id"
+                ),
+        }
 )
 @Data
 @ToString(callSuper = true)
@@ -71,8 +71,8 @@ public class AbfragevarianteBauleitplanverfahren extends Abfragevariante {
 
     @KeywordField(valueBridge = @ValueBridgeRef(type = IntegerToStringValueBridge.class))
     @NonStandardField(
-        name = "realisierungVon" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = IntegerSuggestionBinder.class)
+            name = "realisierungVon" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = IntegerSuggestionBinder.class)
     )
     @Column(nullable = false)
     private Integer realisierungVon;
@@ -130,25 +130,27 @@ public class AbfragevarianteBauleitplanverfahren extends Abfragevariante {
     private SobonOrientierungswertJahr sobonOrientierungswertJahrPlanungsursaechlich;
 
     @Embedded
-    @AttributeOverrides({
-        @AttributeOverride(
-            name = "isASobonBerechnung",
-            column = @Column(name = "is_a_sobon_berechnung", nullable = true)
-        ),
-        @AttributeOverride(
-            name = "sobonFoerdermix.bezeichnung",
-            column = @Column(name = "sobon_foerdermix_bezeichnung", nullable = true)
-        ),
-        @AttributeOverride(
-            name = "sobonFoerdermix.bezeichnungJahr",
-            column = @Column(name = "sobon_foerdermix_bezeichnung_jahr", nullable = true)
-        ),
-        @AttributeOverride(
-            name = "sobonFoerdermix.sobonOrientierungswertJahrSobonUrsaechlich",
-            column = @Column(name = "sobon_orientierungswert_jahr_sobon_ursaechlich", nullable = true)
-        ),
-        @AttributeOverride(name = "bauratenmethodik", column = @Column(name = "bauratenmethodik", nullable = true)),
-    })
+    @AttributeOverrides(
+        {
+                @AttributeOverride(
+                        name = "isASobonBerechnung",
+                        column = @Column(name = "is_a_sobon_berechnung", nullable = true)
+                ),
+                @AttributeOverride(
+                        name = "sobonFoerdermix.bezeichnung",
+                        column = @Column(name = "sobon_foerdermix_bezeichnung", nullable = true)
+                ),
+                @AttributeOverride(
+                        name = "sobonFoerdermix.bezeichnungJahr",
+                        column = @Column(name = "sobon_foerdermix_bezeichnung_jahr", nullable = true)
+                ),
+                @AttributeOverride(
+                        name = "sobonFoerdermix.sobonOrientierungswertJahrSobonUrsaechlich",
+                        column = @Column(name = "sobon_orientierungswert_jahr_sobon_ursaechlich", nullable = true)
+                ),
+                @AttributeOverride(name = "bauratenmethodik", column = @Column(name = "bauratenmethodik", nullable = true)),
+        }
+    )
     private SobonBerechnung sobonBerechnung;
 
     @Column

@@ -108,40 +108,43 @@ public class Bauvorhaben extends BaseEntity {
      */
     @Transient
     @GenericField(
-        name = "resultType",
-        projectable = Projectable.YES,
-        valueBridge = @ValueBridgeRef(type = ResultTypeValueBridge.class)
+            name = "resultType",
+            projectable = Projectable.YES,
+            valueBridge = @ValueBridgeRef(type = ResultTypeValueBridge.class)
     )
     @IndexingDependency(
-        reindexOnUpdate = ReindexOnUpdate.NO,
-        extraction = @ContainerExtraction(extract = ContainerExtract.NO)
+            reindexOnUpdate = ReindexOnUpdate.NO,
+            extraction = @ContainerExtraction(extract = ContainerExtract.NO)
     )
     public ResultType getResultType() {
         return ResultType.BAUVORHABEN;
     }
 
     @Embedded
-    @AttributeOverrides({
-        @AttributeOverride(name = "name", column = @Column(name = "bearbeitende_person_name")),
-        @AttributeOverride(name = "email", column = @Column(name = "bearbeitende_person_email")),
-        @AttributeOverride(
-            name = "organisationseinheit",
-            column = @Column(name = "bearbeitende_person_organisationseinheit")
-        ),
-    })
+    @AttributeOverrides(
+        {
+                @AttributeOverride(name = "name", column = @Column(name = "bearbeitende_person_name")),
+                @AttributeOverride(name = "email", column = @Column(name = "bearbeitende_person_email")),
+                @AttributeOverride(
+                        name = "organisationseinheit",
+                        column = @Column(name = "bearbeitende_person_organisationseinheit")
+                ),
+        }
+    )
     private BearbeitendePerson bearbeitendePerson;
 
     @ElementCollection
     @CollectionTable(
-        indexes = {
-            @Index(name = "bauvorhaben_bearbeitungshistorie_bauvorhaben_id_index", columnList = "bauvorhaben_id"),
-        }
+            indexes = {
+                    @Index(name = "bauvorhaben_bearbeitungshistorie_bauvorhaben_id_index", columnList = "bauvorhaben_id"),
+            }
     )
     @OrderBy("zeitpunkt asc")
     private List<Bearbeitungshistorie> bearbeitungshistorie = new ArrayList<>();
 
     /**
-     * Virtuelles Feld für Hibernate Search mit den Emailadressen aller Personen aus der Bearbeitungshistorie.
+     * Virtuelles Feld für Hibernate Search mit den Emailadressen aller Personen aus der
+     * Bearbeitungshistorie.
      *
      * @return die Emailadressen in Kleinbuchstaben.
      */
@@ -159,8 +162,8 @@ public class Bauvorhaben extends BaseEntity {
     @KeywordField(name = "name_sort", sortable = Sortable.YES, normalizer = "lowercase")
     @FullTextField(analyzer = "isi_text_analyzer")
     @NonStandardField(
-        name = "nameVorhaben" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
+            name = "nameVorhaben" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
     )
     @Column(nullable = false)
     private String nameVorhaben;
@@ -171,8 +174,8 @@ public class Bauvorhaben extends BaseEntity {
 
     @FullTextField(valueBridge = @ValueBridgeRef(type = VerfahrensstandValueBridge.class))
     @NonStandardField(
-        name = "verfahrensstand" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = VerfahrensstandSuggestionBinder.class)
+            name = "verfahrensstand" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = VerfahrensstandSuggestionBinder.class)
     )
     @GenericField(name = "verfahrensstand_filter")
     @Enumerated(EnumType.STRING)
@@ -184,8 +187,8 @@ public class Bauvorhaben extends BaseEntity {
 
     @FullTextField(analyzer = "isi_text_analyzer")
     @NonStandardField(
-        name = "bauvorhabenNummer" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
+            name = "bauvorhabenNummer" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
     )
     @Column
     private String bauvorhabenNummer;
@@ -211,10 +214,10 @@ public class Bauvorhaben extends BaseEntity {
      */
     @Transient
     @KeywordField(
-        name = "adresseJson",
-        projectable = Projectable.YES,
-        searchable = Searchable.NO,
-        valueBridge = @ValueBridgeRef(type = AdresseValueBridge.class)
+            name = "adresseJson",
+            projectable = Projectable.YES,
+            searchable = Searchable.NO,
+            valueBridge = @ValueBridgeRef(type = AdresseValueBridge.class)
     )
     @IndexingDependency(derivedFrom = { @ObjectPath(@PropertyValue(propertyName = "adresse")) })
     public Adresse getAdresseJson() {
@@ -243,10 +246,10 @@ public class Bauvorhaben extends BaseEntity {
      */
     @Transient
     @KeywordField(
-        name = "verortungJson",
-        projectable = Projectable.YES,
-        searchable = Searchable.NO,
-        valueBridge = @ValueBridgeRef(type = VerortungMultiPolygonValueBridge.class)
+            name = "verortungJson",
+            projectable = Projectable.YES,
+            searchable = Searchable.NO,
+            valueBridge = @ValueBridgeRef(type = VerortungMultiPolygonValueBridge.class)
     )
     @IndexingDependency(derivedFrom = { @ObjectPath(@PropertyValue(propertyName = "verortung")) })
     public VerortungMultiPolygon getVerortungJson() {
@@ -255,8 +258,8 @@ public class Bauvorhaben extends BaseEntity {
 
     @FullTextField(analyzer = "isi_text_analyzer")
     @NonStandardField(
-        name = "bebauungsplannummer" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
+            name = "bebauungsplannummer" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
     )
     @Column
     private String bebauungsplannummer;

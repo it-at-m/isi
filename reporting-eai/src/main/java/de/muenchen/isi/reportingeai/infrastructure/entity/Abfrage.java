@@ -29,10 +29,10 @@ import org.hibernate.type.SqlTypes;
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 @Table(
-    indexes = { @Index(name = "index_abfrage_id_art_abfrage", columnList = "abfrageId, artAbfrage") },
-    uniqueConstraints = {
-        @UniqueConstraint(name = "constraint_abfrage_id_art_abfrage", columnNames = { "abfrageId", "artAbfrage" }),
-    }
+        indexes = { @Index(name = "index_abfrage_id_art_abfrage", columnList = "abfrageId, artAbfrage") },
+        uniqueConstraints = {
+                @UniqueConstraint(name = "constraint_abfrage_id_art_abfrage", columnNames = { "abfrageId", "artAbfrage" }),
+        }
 )
 public class Abfrage extends BaseEntity {
 

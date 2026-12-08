@@ -12,8 +12,7 @@ import org.junit.jupiter.api.Test;
 
 class RealisierungVonDistributionBaugenehmigungsverfahrenValidatorTest {
 
-    private final RealisierungVonDistributionBaugenehmigungsverfahrenValidator realisierungVonDistributionValidator =
-        new RealisierungVonDistributionBaugenehmigungsverfahrenValidator();
+    private final RealisierungVonDistributionBaugenehmigungsverfahrenValidator realisierungVonDistributionValidator = new RealisierungVonDistributionBaugenehmigungsverfahrenValidator();
 
     @Test
     void isValidForBaugebiete() {

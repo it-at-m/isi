@@ -12,7 +12,5 @@ public class ViertelDto {
 
     private BigDecimal flaecheQm;
 
-    @Valid
-    @NotNull
-    private MultiPolygonGeometryDto multiPolygon;
+    @Valid @NotNull private MultiPolygonGeometryDto multiPolygon;
 }

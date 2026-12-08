@@ -41,14 +41,14 @@ import org.hibernate.search.mapper.pojo.mapping.definition.annotation.NonStandar
 @Entity(name = "abfrgvar_baugnhmgsverfhrn")
 @DiscriminatorValue(ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN)
 @Table(
-    name = "abfrgvar_baugnhmgsverfhrn",
-    indexes = {
-        @Index(name = "abfrgvar_baugnhmgsverfhrn_id_index", columnList = "abfrgvar_baugnhmgsverfhrn_id"),
-        @Index(
-            name = "abfrgvar_schbrbtng_baugnhmgsverfhrn_id_index",
-            columnList = "abfrgvar_schbrbtng_baugnhmgsverfhrn_id"
-        ),
-    }
+        name = "abfrgvar_baugnhmgsverfhrn",
+        indexes = {
+                @Index(name = "abfrgvar_baugnhmgsverfhrn_id_index", columnList = "abfrgvar_baugnhmgsverfhrn_id"),
+                @Index(
+                        name = "abfrgvar_schbrbtng_baugnhmgsverfhrn_id_index",
+                        columnList = "abfrgvar_schbrbtng_baugnhmgsverfhrn_id"
+                ),
+        }
 )
 @Data
 @ToString(callSuper = true)
@@ -67,8 +67,8 @@ public class AbfragevarianteBaugenehmigungsverfahren extends Abfragevariante {
 
     @KeywordField(valueBridge = @ValueBridgeRef(type = IntegerToStringValueBridge.class))
     @NonStandardField(
-        name = "realisierungVon" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = IntegerSuggestionBinder.class)
+            name = "realisierungVon" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = IntegerSuggestionBinder.class)
     )
     @Column(nullable = false)
     private Integer realisierungVon;

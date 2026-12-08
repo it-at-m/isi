@@ -41,17 +41,17 @@ public class MasterAdresseController {
     @PostMapping("search")
     @Operation(summary = "Holt die Adressen bei denen die Suchkriterien übereinstimmen.")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "Adressen erfolgreich abgefragt."),
-            @ApiResponse(
-                responseCode = "555",
-                description = "CUSTOM INTERNAL SERVER ERROR -> Bei der Ausführung des MAstER-Requests ist ein serverseitiger Fehler aufgetreten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "Adressen erfolgreich abgefragt."),
+                    @ApiResponse(
+                            responseCode = "555",
+                            description = "CUSTOM INTERNAL SERVER ERROR -> Bei der Ausführung des MAstER-Requests ist ein serverseitiger Fehler aufgetreten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<MuenchenAdressenDto> getAdressen(@RequestBody @NotNull @Valid final AdressSucheDto adresse)
-        throws MasterClientRequestException {
+            throws MasterClientRequestException {
         final var adresseModel = this.requestApiMapper.dto2Model(adresse);
         final var model = this.masterAdresseService.getAdressen(adresseModel);
         final var dto = this.responseApiMapper.model2Dto(model);

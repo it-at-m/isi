@@ -121,13 +121,13 @@ public abstract class Infrastruktureinrichtung extends BaseEntity {
      */
     @Transient
     @GenericField(
-        name = "resultType",
-        projectable = Projectable.YES,
-        valueBridge = @ValueBridgeRef(type = ResultTypeValueBridge.class)
+            name = "resultType",
+            projectable = Projectable.YES,
+            valueBridge = @ValueBridgeRef(type = ResultTypeValueBridge.class)
     )
     @IndexingDependency(
-        reindexOnUpdate = ReindexOnUpdate.NO,
-        extraction = @ContainerExtraction(extract = ContainerExtract.NO)
+            reindexOnUpdate = ReindexOnUpdate.NO,
+            extraction = @ContainerExtraction(extract = ContainerExtract.NO)
     )
     public ResultType getResultType() {
         return ResultType.INFRASTRUKTUREINRICHTUNG;
@@ -141,30 +141,33 @@ public abstract class Infrastruktureinrichtung extends BaseEntity {
     }
 
     @Embedded
-    @AttributeOverrides({
-        @AttributeOverride(name = "name", column = @Column(name = "bearbeitende_person_name")),
-        @AttributeOverride(name = "email", column = @Column(name = "bearbeitende_person_email")),
-        @AttributeOverride(
-            name = "organisationseinheit",
-            column = @Column(name = "bearbeitende_person_organisationseinheit")
-        ),
-    })
+    @AttributeOverrides(
+        {
+                @AttributeOverride(name = "name", column = @Column(name = "bearbeitende_person_name")),
+                @AttributeOverride(name = "email", column = @Column(name = "bearbeitende_person_email")),
+                @AttributeOverride(
+                        name = "organisationseinheit",
+                        column = @Column(name = "bearbeitende_person_organisationseinheit")
+                ),
+        }
+    )
     private BearbeitendePerson bearbeitendePerson;
 
     @ElementCollection
     @CollectionTable(
-        indexes = {
-            @Index(
-                name = "infrastruktureinrichtung_bearbeitungshistorie_id_index",
-                columnList = "infrastruktureinrichtung_id"
-            ),
-        }
+            indexes = {
+                    @Index(
+                            name = "infrastruktureinrichtung_bearbeitungshistorie_id_index",
+                            columnList = "infrastruktureinrichtung_id"
+                    ),
+            }
     )
     @OrderBy("zeitpunkt asc")
     private List<Bearbeitungshistorie> bearbeitungshistorie = new ArrayList<>();
 
     /**
-     * Virtuelles Feld für Hibernate Search mit den Emailadressen aller Personen aus der Bearbeitungshistorie.
+     * Virtuelles Feld für Hibernate Search mit den Emailadressen aller Personen aus der
+     * Bearbeitungshistorie.
      *
      * @return die Emailadressen in Kleinbuchstaben.
      */
@@ -183,20 +186,20 @@ public abstract class Infrastruktureinrichtung extends BaseEntity {
      */
     @Transient
     @KeywordField(
-        name = "infrastruktureinrichtungTyp",
-        projectable = Projectable.YES,
-        searchable = Searchable.NO,
-        valueBridge = @ValueBridgeRef(type = InfrastruktureinrichtungTypValueBridge.class)
+            name = "infrastruktureinrichtungTyp",
+            projectable = Projectable.YES,
+            searchable = Searchable.NO,
+            valueBridge = @ValueBridgeRef(type = InfrastruktureinrichtungTypValueBridge.class)
     )
     @IndexingDependency(
-        reindexOnUpdate = ReindexOnUpdate.NO,
-        extraction = @ContainerExtraction(extract = ContainerExtract.NO)
+            reindexOnUpdate = ReindexOnUpdate.NO,
+            extraction = @ContainerExtraction(extract = ContainerExtract.NO)
     )
     public InfrastruktureinrichtungTyp getInfrastruktureinrichtungTyp() {
         final var discriminatorValue = this.getClass().getAnnotation(DiscriminatorValue.class);
         return ObjectUtils.isEmpty(discriminatorValue)
-            ? null
-            : EnumUtils.getEnum(InfrastruktureinrichtungTyp.class, discriminatorValue.value());
+                ? null
+                : EnumUtils.getEnum(InfrastruktureinrichtungTyp.class, discriminatorValue.value());
     }
 
     @Generated(event = EventType.INSERT)
@@ -227,10 +230,10 @@ public abstract class Infrastruktureinrichtung extends BaseEntity {
      */
     @Transient
     @KeywordField(
-        name = "adresseJson",
-        projectable = Projectable.YES,
-        searchable = Searchable.NO,
-        valueBridge = @ValueBridgeRef(type = AdresseValueBridge.class)
+            name = "adresseJson",
+            projectable = Projectable.YES,
+            searchable = Searchable.NO,
+            valueBridge = @ValueBridgeRef(type = AdresseValueBridge.class)
     )
     @IndexingDependency(derivedFrom = { @ObjectPath(@PropertyValue(propertyName = "adresse")) })
     public Adresse getAdresseJson() {
@@ -259,10 +262,10 @@ public abstract class Infrastruktureinrichtung extends BaseEntity {
      */
     @Transient
     @KeywordField(
-        name = "verortungPointJson",
-        projectable = Projectable.YES,
-        searchable = Searchable.NO,
-        valueBridge = @ValueBridgeRef(type = VerortungPointValueBridge.class)
+            name = "verortungPointJson",
+            projectable = Projectable.YES,
+            searchable = Searchable.NO,
+            valueBridge = @ValueBridgeRef(type = VerortungPointValueBridge.class)
     )
     @IndexingDependency(derivedFrom = { @ObjectPath(@PropertyValue(propertyName = "verortung")) })
     public VerortungPoint getVerortungPointJson() {
@@ -276,8 +279,8 @@ public abstract class Infrastruktureinrichtung extends BaseEntity {
     @KeywordField(name = "name_sort", sortable = Sortable.YES, normalizer = "lowercase")
     @FullTextField(analyzer = "isi_text_analyzer")
     @NonStandardField(
-        name = "nameEinrichtung" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
+            name = "nameEinrichtung" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = StringSuggestionBinder.class)
     )
     @Column(nullable = false)
     private String nameEinrichtung;
@@ -287,8 +290,8 @@ public abstract class Infrastruktureinrichtung extends BaseEntity {
 
     @FullTextField(valueBridge = @ValueBridgeRef(type = StatusInfrastruktureinrichtungValueBridge.class))
     @NonStandardField(
-        name = "status" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = StatusInfrastruktureinrichtungSuggestionBinder.class)
+            name = "status" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = StatusInfrastruktureinrichtungSuggestionBinder.class)
     )
     @GenericField(name = "status_infrastruktureinrichtung_filter")
     @Enumerated(EnumType.STRING)
@@ -306,8 +309,8 @@ public abstract class Infrastruktureinrichtung extends BaseEntity {
 
     @FullTextField(valueBridge = @ValueBridgeRef(type = AnlassPlanungValueBridge.class))
     @NonStandardField(
-        name = "anlassPlanung" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
-        valueBinder = @ValueBinderRef(type = AnlassPlanungSuggestionBinder.class)
+            name = "anlassPlanung" + SearchwordSuggesterRepository.ATTRIBUTE_SUFFIX_SEARCHWORD_SUGGESTION,
+            valueBinder = @ValueBinderRef(type = AnlassPlanungSuggestionBinder.class)
     )
     @GenericField(name = "anlass_planung_filter")
     @Enumerated(EnumType.STRING)

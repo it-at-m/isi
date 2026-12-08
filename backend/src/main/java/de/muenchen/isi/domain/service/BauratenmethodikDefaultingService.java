@@ -15,7 +15,7 @@ public class BauratenmethodikDefaultingService {
      * manuell ausgewählt werden muss.
      *
      * @param start42Verfahren Das Datum des Start des 4.2-Verfahrens.
-     * @param datumUnbekannt   Ob das Datum als unbekannt/nicht zutreffend markiert wurde.
+     * @param datumUnbekannt Ob das Datum als unbekannt/nicht zutreffend markiert wurde.
      * @return Die Vorbelegung für Bauratenmethodik oder {@code null}.
      */
     public Bauratenmethodik determineDefault(final LocalDate start42Verfahren, final boolean datumUnbekannt) {
@@ -23,7 +23,7 @@ public class BauratenmethodikDefaultingService {
             return null;
         }
         return start42Verfahren.isBefore(STICHTAG_NEUE_BAURATENMETHODIK)
-            ? Bauratenmethodik.ALTE_BAURATENMETHODIK
-            : Bauratenmethodik.NEUE_BAURATENMETHODIK;
+                ? Bauratenmethodik.ALTE_BAURATENMETHODIK
+                : Bauratenmethodik.NEUE_BAURATENMETHODIK;
     }
 }

@@ -10,10 +10,15 @@ import de.muenchen.isi.infrastructure.entity.enums.lookup.StatusInfrastrukturein
  */
 public interface InfrastruktureinrichtungProjection extends BaseProjection {
     VerortungPoint verortungPoint();
+
     InfrastruktureinrichtungTyp infrastruktureinrichtungTyp();
+
     String nameEinrichtung();
+
     StatusInfrastruktureinrichtung status();
+
     AnlassPlanung anlassPlanung();
+
     String bauvorhabenName();
 
     default VerortungPoint getVerortungPoint() {

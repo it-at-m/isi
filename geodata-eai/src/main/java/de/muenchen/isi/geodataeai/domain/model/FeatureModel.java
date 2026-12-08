@@ -6,7 +6,8 @@ import lombok.Data;
 
 /**
  *
- * @param <TYPE_WITH_ATTRIBUTES> repräsentiert die Klassen welche die Attribute des jeweiligen Feature-Response beinhalten.
+ * @param <TYPE_WITH_ATTRIBUTES> repräsentiert die Klassen welche die Attribute des jeweiligen
+ *            Feature-Response beinhalten.
  */
 @Data
 public class FeatureModel<TYPE_WITH_ATTRIBUTES extends FeaturePropertiesModel> {

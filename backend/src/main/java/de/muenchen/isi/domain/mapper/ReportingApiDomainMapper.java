@@ -21,10 +21,6 @@ import de.muenchen.isi.reporting.client.model.BauleitplanverfahrenDto;
 import de.muenchen.isi.reporting.client.model.LangfristigerBedarfDto;
 import de.muenchen.isi.reporting.client.model.LangfristigerSobonBedarfDto;
 import de.muenchen.isi.reporting.client.model.WeiteresVerfahrenDto;
-import java.time.LocalDateTime;
-import java.time.OffsetDateTime;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -33,8 +29,8 @@ import org.mapstruct.NullValueMappingStrategy;
 import org.mapstruct.SubclassMapping;
 
 @Mapper(
-    config = MapstructConfiguration.class,
-    nullValueIterableMappingStrategy = NullValueMappingStrategy.RETURN_DEFAULT
+        config = MapstructConfiguration.class,
+        nullValueIterableMappingStrategy = NullValueMappingStrategy.RETURN_DEFAULT
 )
 public interface ReportingApiDomainMapper {
     @Mapping(target = "createdDateTime", ignore = true)
@@ -56,8 +52,7 @@ public interface ReportingApiDomainMapper {
     @Mapping(target = "langfristigerPlanungsursaechlicherBedarf", ignore = true)
     @Mapping(target = "langfristigerSobonursaechlicherBedarf", ignore = true)
     AbfragevarianteBaugenehmigungsverfahrenDto model2ReportingDto(
-        final AbfragevarianteBaugenehmigungsverfahrenModel model
-    );
+            final AbfragevarianteBaugenehmigungsverfahrenModel model);
 
     @Mapping(target = "createdDateTime", ignore = true)
     @Mapping(target = "lastModifiedDateTime", ignore = true)
@@ -69,25 +64,22 @@ public interface ReportingApiDomainMapper {
     @Mapping(target = "langfristigerPlanungsursaechlicherBedarf", ignore = false)
     @Mapping(target = "langfristigerSobonursaechlicherBedarf", ignore = false)
     AbfragevarianteBauleitplanverfahrenDto reportingDtoAndBedarfe2ReportingDto(
-        @MappingTarget final AbfragevarianteBauleitplanverfahrenDto dto,
-        final BedarfeForAbfragevarianteModel bedarfeForAbfragevariante
-    );
+            @MappingTarget final AbfragevarianteBauleitplanverfahrenDto dto,
+            final BedarfeForAbfragevarianteModel bedarfeForAbfragevariante);
 
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "langfristigerPlanungsursaechlicherBedarf", ignore = false)
     @Mapping(target = "langfristigerSobonursaechlicherBedarf", ignore = false)
     AbfragevarianteBaugenehmigungsverfahrenDto reportingDtoAndBedarfe2ReportingDto(
-        @MappingTarget final AbfragevarianteBaugenehmigungsverfahrenDto dto,
-        final BedarfeForAbfragevarianteModel bedarfeForAbfragevariante
-    );
+            @MappingTarget final AbfragevarianteBaugenehmigungsverfahrenDto dto,
+            final BedarfeForAbfragevarianteModel bedarfeForAbfragevariante);
 
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "langfristigerPlanungsursaechlicherBedarf", ignore = false)
     @Mapping(target = "langfristigerSobonursaechlicherBedarf", ignore = false)
     AbfragevarianteWeiteresVerfahrenDto reportingDtoAndBedarfe2ReportingDto(
-        @MappingTarget final AbfragevarianteWeiteresVerfahrenDto dto,
-        final BedarfeForAbfragevarianteModel bedarfeForAbfragevariante
-    );
+            @MappingTarget final AbfragevarianteWeiteresVerfahrenDto dto,
+            final BedarfeForAbfragevarianteModel bedarfeForAbfragevariante);
 
     LangfristigerBedarfDto model2ReportingDto(final LangfristigerBedarfModel model);
 

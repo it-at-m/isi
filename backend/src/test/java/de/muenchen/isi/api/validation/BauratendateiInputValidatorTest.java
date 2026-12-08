@@ -30,9 +30,8 @@ class BauratendateiInputValidatorTest {
     @BeforeEach
     public void beforeEach() {
         bauratendateiInputValidator = new BauratendateiInputValidator(
-            bauratendateiInputService,
-            new BauratendateiApiMapperImpl()
-        );
+                bauratendateiInputService,
+                new BauratendateiApiMapperImpl());
         Mockito.reset(bauratendateiInputService);
     }
 
@@ -74,16 +73,14 @@ class BauratendateiInputValidatorTest {
         abfragevariante.setBauratendateiInput(List.of(new BauratendateiInputDto()));
 
         Mockito.when(
-            bauratendateiInputService.equals(new BauratendateiInputModel(), List.of(new BauratendateiInputModel()))
-        ).thenReturn(false);
+                bauratendateiInputService.equals(new BauratendateiInputModel(), List.of(new BauratendateiInputModel()))).thenReturn(false);
 
         var result = bauratendateiInputValidator.isValid(abfragevariante, null);
         assertThat(result, is(false));
 
         Mockito.verify(bauratendateiInputService, Mockito.times(1)).equals(
-            new BauratendateiInputModel(),
-            List.of(new BauratendateiInputModel())
-        );
+                new BauratendateiInputModel(),
+                List.of(new BauratendateiInputModel()));
     }
 
     @Test
@@ -94,15 +91,13 @@ class BauratendateiInputValidatorTest {
         abfragevariante.setBauratendateiInput(List.of(new BauratendateiInputDto()));
 
         Mockito.when(
-            bauratendateiInputService.equals(new BauratendateiInputModel(), List.of(new BauratendateiInputModel()))
-        ).thenReturn(true);
+                bauratendateiInputService.equals(new BauratendateiInputModel(), List.of(new BauratendateiInputModel()))).thenReturn(true);
 
         var result = bauratendateiInputValidator.isValid(abfragevariante, null);
         assertThat(result, is(true));
 
         Mockito.verify(bauratendateiInputService, Mockito.times(1)).equals(
-            new BauratendateiInputModel(),
-            List.of(new BauratendateiInputModel())
-        );
+                new BauratendateiInputModel(),
+                List.of(new BauratendateiInputModel()));
     }
 }

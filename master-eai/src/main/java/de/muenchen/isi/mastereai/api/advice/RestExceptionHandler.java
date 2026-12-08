@@ -29,36 +29,30 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(MasterClientRequestException.class)
     public ResponseEntity<Object> handleMasterClientRequestException(final MasterClientRequestException ex) {
         final var httpStatus = HttpStatus.INTERNAL_SERVER_ERROR;
-        final var errorResponseDto =
-            this.createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionNameAndStatusAndMessage(
+        final var errorResponseDto = this.createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionNameAndStatusAndMessage(
                 ex,
                 httpStatus.value(),
-                List.of(ex.getMessage())
-            );
+                List.of(ex.getMessage()));
         return ResponseEntity.status(httpStatus).body(errorResponseDto);
     }
 
     /**
      * @param httpStatus Falls es sich um den Status 500 wird dieser durch den
-     *                   Status {@link RestExceptionHandler#CUSTOM_INTERNAL_SERVER_ERROR} ersetzt.
+     *            Status {@link RestExceptionHandler#CUSTOM_INTERNAL_SERVER_ERROR} ersetzt.
      */
     protected InformationResponseDto createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionNameAndStatusAndMessage(
-        final Exception ex,
-        final int httpStatus,
-        final List<String> messages
-    ) {
-        final var errorResponseDto =
-            this.createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionName(ex);
+            final Exception ex,
+            final int httpStatus,
+            final List<String> messages) {
+        final var errorResponseDto = this.createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionName(ex);
         errorResponseDto.setHttpStatus(
-            httpStatus == HttpStatus.INTERNAL_SERVER_ERROR.value() ? CUSTOM_INTERNAL_SERVER_ERROR : httpStatus
-        );
+                httpStatus == HttpStatus.INTERNAL_SERVER_ERROR.value() ? CUSTOM_INTERNAL_SERVER_ERROR : httpStatus);
         errorResponseDto.setMessages(messages);
         return errorResponseDto;
     }
 
     protected InformationResponseDto createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionName(
-        final Exception ex
-    ) {
+            final Exception ex) {
         final var span = this.tracer.currentSpan();
         final var errorResponseDto = new InformationResponseDto();
         errorResponseDto.setType(InformationResponseType.ERROR);

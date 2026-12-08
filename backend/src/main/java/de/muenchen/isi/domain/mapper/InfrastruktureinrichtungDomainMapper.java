@@ -34,8 +34,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 @Slf4j
 @Mapper(
-    config = MapstructConfiguration.class,
-    uses = { BauvorhabenDomainMapper.class, VerortungDomainMapper.class, AdresseDomainMapper.class }
+        config = MapstructConfiguration.class,
+        uses = { BauvorhabenDomainMapper.class, VerortungDomainMapper.class, AdresseDomainMapper.class }
 )
 public abstract class InfrastruktureinrichtungDomainMapper {
 
@@ -62,13 +62,12 @@ public abstract class InfrastruktureinrichtungDomainMapper {
     @SubclassMapping(source = MittelschuleModel.class, target = Mittelschule.class)
     @SubclassMapping(source = NachbarschaftstreffModel.class, target = Nachbarschaftstreff.class)
     public abstract Infrastruktureinrichtung model2Entity(final InfrastruktureinrichtungModel model)
-        throws EntityNotFoundException;
+            throws EntityNotFoundException;
 
     @AfterMapping
     void model2EntityAfterMapping(
-        final InfrastruktureinrichtungModel model,
-        @MappingTarget final Infrastruktureinrichtung entity
-    ) throws EntityNotFoundException {
+            final InfrastruktureinrichtungModel model,
+            @MappingTarget final Infrastruktureinrichtung entity) throws EntityNotFoundException {
         if (ObjectUtils.isNotEmpty(model.getBauvorhaben())) {
             // Es wird nur eine Referenz gesetzt, um nicht den gesamten Objektgraphen der referenzierten Entität zu laden.
             if (!bauvorhabenRepository.existsById(model.getBauvorhaben())) {

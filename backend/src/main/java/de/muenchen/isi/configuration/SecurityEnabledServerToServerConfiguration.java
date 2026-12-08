@@ -15,18 +15,15 @@ public class SecurityEnabledServerToServerConfiguration {
 
     @Bean
     public AuthorizedClientServiceOAuth2AuthorizedClientManager authorizedClientServiceAndManager(
-        final ClientRegistrationRepository clientRegistrationRepository,
-        final OAuth2AuthorizedClientService authorizedClientService
-    ) {
+            final ClientRegistrationRepository clientRegistrationRepository,
+            final OAuth2AuthorizedClientService authorizedClientService) {
         final OAuth2AuthorizedClientProvider authorizedClientProvider = OAuth2AuthorizedClientProviderBuilder.builder()
-            .clientCredentials()
-            .build();
+                .clientCredentials()
+                .build();
 
-        final AuthorizedClientServiceOAuth2AuthorizedClientManager authorizedClientManager =
-            new AuthorizedClientServiceOAuth2AuthorizedClientManager(
+        final AuthorizedClientServiceOAuth2AuthorizedClientManager authorizedClientManager = new AuthorizedClientServiceOAuth2AuthorizedClientManager(
                 clientRegistrationRepository,
-                authorizedClientService
-            );
+                authorizedClientService);
         authorizedClientManager.setAuthorizedClientProvider(authorizedClientProvider);
 
         return authorizedClientManager;

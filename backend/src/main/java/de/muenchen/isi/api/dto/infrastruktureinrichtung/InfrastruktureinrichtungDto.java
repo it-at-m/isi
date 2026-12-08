@@ -39,47 +39,49 @@ import lombok.ToString;
 @FertigstellungsjahrValid
 @EinrichtungstraegerValid
 @JsonTypeInfo(
-    use = JsonTypeInfo.Id.NAME,
-    include = JsonTypeInfo.As.EXISTING_PROPERTY,
-    property = "infrastruktureinrichtungTyp",
-    visible = true
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.EXISTING_PROPERTY,
+        property = "infrastruktureinrichtungTyp",
+        visible = true
 )
-@JsonSubTypes({
-    @JsonSubTypes.Type(value = GrundschuleDto.class, name = InfrastruktureinrichtungTyp.Values.GRUNDSCHULE),
-    @JsonSubTypes.Type(
-        value = GsNachmittagBetreuungDto.class,
-        name = InfrastruktureinrichtungTyp.Values.GS_NACHMITTAG_BETREUUNG
-    ),
-    @JsonSubTypes.Type(value = HausFuerKinderDto.class, name = InfrastruktureinrichtungTyp.Values.HAUS_FUER_KINDER),
-    @JsonSubTypes.Type(value = KindergartenDto.class, name = InfrastruktureinrichtungTyp.Values.KINDERGARTEN),
-    @JsonSubTypes.Type(value = KinderkrippeDto.class, name = InfrastruktureinrichtungTyp.Values.KINDERKRIPPE),
-    @JsonSubTypes.Type(value = MittelschuleDto.class, name = InfrastruktureinrichtungTyp.Values.MITTELSCHULE),
-    @JsonSubTypes.Type(
-        value = NachbarschaftstreffDto.class,
-        name = InfrastruktureinrichtungTyp.Values.NACHBARSCHAFTSTREFF
-    ),
-})
-@Schema(
-    description = "InfrastruktureinrichtungDto",
-    discriminatorProperty = "infrastruktureinrichtungTyp",
-    discriminatorMapping = {
-        @DiscriminatorMapping(value = InfrastruktureinrichtungTyp.Values.GRUNDSCHULE, schema = GrundschuleDto.class),
-        @DiscriminatorMapping(
-            value = InfrastruktureinrichtungTyp.Values.GS_NACHMITTAG_BETREUUNG,
-            schema = GsNachmittagBetreuungDto.class
-        ),
-        @DiscriminatorMapping(
-            value = InfrastruktureinrichtungTyp.Values.HAUS_FUER_KINDER,
-            schema = HausFuerKinderDto.class
-        ),
-        @DiscriminatorMapping(value = InfrastruktureinrichtungTyp.Values.KINDERGARTEN, schema = KindergartenDto.class),
-        @DiscriminatorMapping(value = InfrastruktureinrichtungTyp.Values.KINDERKRIPPE, schema = KinderkrippeDto.class),
-        @DiscriminatorMapping(value = InfrastruktureinrichtungTyp.Values.MITTELSCHULE, schema = MittelschuleDto.class),
-        @DiscriminatorMapping(
-            value = InfrastruktureinrichtungTyp.Values.NACHBARSCHAFTSTREFF,
-            schema = NachbarschaftstreffDto.class
-        ),
+@JsonSubTypes(
+    {
+            @JsonSubTypes.Type(value = GrundschuleDto.class, name = InfrastruktureinrichtungTyp.Values.GRUNDSCHULE),
+            @JsonSubTypes.Type(
+                    value = GsNachmittagBetreuungDto.class,
+                    name = InfrastruktureinrichtungTyp.Values.GS_NACHMITTAG_BETREUUNG
+            ),
+            @JsonSubTypes.Type(value = HausFuerKinderDto.class, name = InfrastruktureinrichtungTyp.Values.HAUS_FUER_KINDER),
+            @JsonSubTypes.Type(value = KindergartenDto.class, name = InfrastruktureinrichtungTyp.Values.KINDERGARTEN),
+            @JsonSubTypes.Type(value = KinderkrippeDto.class, name = InfrastruktureinrichtungTyp.Values.KINDERKRIPPE),
+            @JsonSubTypes.Type(value = MittelschuleDto.class, name = InfrastruktureinrichtungTyp.Values.MITTELSCHULE),
+            @JsonSubTypes.Type(
+                    value = NachbarschaftstreffDto.class,
+                    name = InfrastruktureinrichtungTyp.Values.NACHBARSCHAFTSTREFF
+            ),
     }
+)
+@Schema(
+        description = "InfrastruktureinrichtungDto",
+        discriminatorProperty = "infrastruktureinrichtungTyp",
+        discriminatorMapping = {
+                @DiscriminatorMapping(value = InfrastruktureinrichtungTyp.Values.GRUNDSCHULE, schema = GrundschuleDto.class),
+                @DiscriminatorMapping(
+                        value = InfrastruktureinrichtungTyp.Values.GS_NACHMITTAG_BETREUUNG,
+                        schema = GsNachmittagBetreuungDto.class
+                ),
+                @DiscriminatorMapping(
+                        value = InfrastruktureinrichtungTyp.Values.HAUS_FUER_KINDER,
+                        schema = HausFuerKinderDto.class
+                ),
+                @DiscriminatorMapping(value = InfrastruktureinrichtungTyp.Values.KINDERGARTEN, schema = KindergartenDto.class),
+                @DiscriminatorMapping(value = InfrastruktureinrichtungTyp.Values.KINDERKRIPPE, schema = KinderkrippeDto.class),
+                @DiscriminatorMapping(value = InfrastruktureinrichtungTyp.Values.MITTELSCHULE, schema = MittelschuleDto.class),
+                @DiscriminatorMapping(
+                        value = InfrastruktureinrichtungTyp.Values.NACHBARSCHAFTSTREFF,
+                        schema = NachbarschaftstreffDto.class
+                ),
+        }
 )
 public abstract class InfrastruktureinrichtungDto extends BaseEntityDto {
 
@@ -93,22 +95,15 @@ public abstract class InfrastruktureinrichtungDto extends BaseEntityDto {
 
     private UUID bauvorhaben;
 
-    @Valid
-    private AdresseDto adresse;
+    @Valid private AdresseDto adresse;
 
-    @Valid
-    private VerortungPointDto verortung;
+    @Valid private VerortungPointDto verortung;
 
-    @NotBlank
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String nameEinrichtung;
+    @NotBlank @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String nameEinrichtung;
 
-    @Min(1900)
-    @Max(2100)
-    private Integer fertigstellungsjahr; // JJJJ
+    @Min(1900) @Max(2100) private Integer fertigstellungsjahr; // JJJJ
 
-    @NotNull
-    @NotUnspecified
+    @NotNull @NotUnspecified
     private StatusInfrastruktureinrichtung status;
 
     private BigDecimal flaecheGesamtgrundstueck;
@@ -117,6 +112,5 @@ public abstract class InfrastruktureinrichtungDto extends BaseEntityDto {
 
     private String idKibigWeb;
 
-    @NotNull
-    private AnlassPlanung anlassPlanung;
+    @NotNull private AnlassPlanung anlassPlanung;
 }

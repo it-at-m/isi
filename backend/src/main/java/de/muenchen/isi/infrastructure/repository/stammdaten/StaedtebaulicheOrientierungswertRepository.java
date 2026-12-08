@@ -7,18 +7,18 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface StaedtebaulicheOrientierungswertRepository
-    extends JpaRepository<StaedtebaulicheOrientierungswert, UUID>
-{
+        extends JpaRepository<StaedtebaulicheOrientierungswert, UUID> {
     /**
-     * Findet den Eintrag mit einer bestimmten Förderart-Bezeichnung, bei dem das Gültigkeitsdatum vor oder am
+     * Findet den Eintrag mit einer bestimmten Förderart-Bezeichnung, bei dem das Gültigkeitsdatum vor
+     * oder am
      * angegebenen Datum liegt, und sortiert die Ergebnisse nach dem Gültigkeitsdatum absteigend.
      *
      * @param foerderartBezeichnung Die Bezeichnung der Förderart, nach der gesucht werden soll.
-     * @param gueltigAb             Das Gültigkeitsdatum, vor oder am dem gesucht werden soll (einschließlich).
-     * @return Ein {@link Optional} mit dem gefundenen Eintrag, oder ein leeres {@link Optional}, falls kein Eintrag gefunden wurde.
+     * @param gueltigAb Das Gültigkeitsdatum, vor oder am dem gesucht werden soll (einschließlich).
+     * @return Ein {@link Optional} mit dem gefundenen Eintrag, oder ein leeres {@link Optional}, falls
+     *         kein Eintrag gefunden wurde.
      */
     Optional<StaedtebaulicheOrientierungswert> findFirstByFoerderartBezeichnungAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-        String foerderartBezeichnung,
-        LocalDate gueltigAb
-    );
+            String foerderartBezeichnung,
+            LocalDate gueltigAb);
 }

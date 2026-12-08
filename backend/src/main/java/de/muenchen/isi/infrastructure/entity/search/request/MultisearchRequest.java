@@ -18,10 +18,10 @@ public class MultisearchRequest {
         final var multisearchRequestBody = new StringBuffer();
         for (final var indexAndCompletionSuggestionPair : multisearchIndexAndCompleteSuggestionPair.entrySet()) {
             multisearchRequestBody
-                .append(indexAndCompletionSuggestionPair.getKey().toJson())
-                .append("\n")
-                .append(indexAndCompletionSuggestionPair.getValue().toJson())
-                .append("\n");
+                    .append(indexAndCompletionSuggestionPair.getKey().toJson())
+                    .append("\n")
+                    .append(indexAndCompletionSuggestionPair.getValue().toJson())
+                    .append("\n");
         }
         return multisearchRequestBody.toString();
     }

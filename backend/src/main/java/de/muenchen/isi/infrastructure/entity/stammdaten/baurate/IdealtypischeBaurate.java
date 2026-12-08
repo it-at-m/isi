@@ -2,7 +2,6 @@ package de.muenchen.isi.infrastructure.entity.stammdaten.baurate;
 
 import de.muenchen.isi.infrastructure.entity.BaseEntity;
 import de.muenchen.isi.infrastructure.entity.enums.IdealtypischeBaurateTyp;
-import de.muenchen.isi.infrastructure.repository.stammdaten.IdealtypischeBaurateRepository;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -20,12 +19,12 @@ import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(
-    /**
-     * Zur Beschleunigung der DB-Queries ausgeführt durch
-     * {@link IdealtypischeBaurateRepository#findByTypAndVonLessThanEqualAndBisExklusivGreaterThan}.
-     */
-    indexes = { @Index(name = "idealtypische_baurate_range_index", columnList = "typ ASC, von ASC, bisExklusiv ASC") },
-    uniqueConstraints = { @UniqueConstraint(columnNames = { "von", "bisExklusiv", "typ" }) }
+        /**
+         * Zur Beschleunigung der DB-Queries ausgeführt durch
+         * {@link IdealtypischeBaurateRepository#findByTypAndVonLessThanEqualAndBisExklusivGreaterThan}.
+         */
+        indexes = { @Index(name = "idealtypische_baurate_range_index", columnList = "typ ASC, von ASC, bisExklusiv ASC") },
+        uniqueConstraints = { @UniqueConstraint(columnNames = { "von", "bisExklusiv", "typ" }) }
 )
 @Data
 @ToString(callSuper = true)

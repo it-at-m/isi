@@ -31,8 +31,8 @@ public interface SearchApiMapper {
     SearchResultsDto model2Dto(final SearchResultsModel model);
 
     @SubclassMapping(
-        source = InfrastruktureinrichtungSearchResultModel.class,
-        target = InfrastruktureinrichtungSearchResultDto.class
+            source = InfrastruktureinrichtungSearchResultModel.class,
+            target = InfrastruktureinrichtungSearchResultDto.class
     )
     @SubclassMapping(source = BauvorhabenSearchResultModel.class, target = BauvorhabenSearchResultDto.class)
     @SubclassMapping(source = AbfrageSearchResultModel.class, target = AbfrageSearchResultDto.class)

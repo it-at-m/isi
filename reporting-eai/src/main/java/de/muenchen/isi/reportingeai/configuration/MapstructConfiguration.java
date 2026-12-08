@@ -8,11 +8,12 @@ import org.mapstruct.ReportingPolicy;
 import org.mapstruct.SubclassExhaustiveStrategy;
 
 @MapperConfig(
-    unmappedTargetPolicy = ReportingPolicy.ERROR,
-    injectionStrategy = InjectionStrategy.CONSTRUCTOR,
-    subclassExhaustiveStrategy = SubclassExhaustiveStrategy.RUNTIME_EXCEPTION,
-    nullValueIterableMappingStrategy = NullValueMappingStrategy.RETURN_DEFAULT,
-    // Für Generierung der Spring-relevanten Bestandteile in MapperImpl
-    componentModel = MappingConstants.ComponentModel.SPRING
+        unmappedTargetPolicy = ReportingPolicy.ERROR,
+        injectionStrategy = InjectionStrategy.CONSTRUCTOR,
+        subclassExhaustiveStrategy = SubclassExhaustiveStrategy.RUNTIME_EXCEPTION,
+        nullValueIterableMappingStrategy = NullValueMappingStrategy.RETURN_DEFAULT,
+        // Für Generierung der Spring-relevanten Bestandteile in MapperImpl
+        componentModel = MappingConstants.ComponentModel.SPRING
 )
-public class MapstructConfiguration {}
+public class MapstructConfiguration {
+}

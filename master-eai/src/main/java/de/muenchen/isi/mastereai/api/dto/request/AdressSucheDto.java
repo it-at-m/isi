@@ -15,8 +15,7 @@ import org.springframework.validation.annotation.Validated;
 public class AdressSucheDto {
 
     @Schema(description = "Suchtext mit Adressteilen.")
-    @NotBlank
-    private String query;
+    @NotBlank private String query;
 
     @Schema(description = "Seitennummer (optional, default = 0)")
     private Integer page;

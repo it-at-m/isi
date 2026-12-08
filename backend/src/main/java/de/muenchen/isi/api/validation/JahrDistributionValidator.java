@@ -27,10 +27,10 @@ public class JahrDistributionValidator implements ConstraintValidator<JahrDistri
 
         if (BooleanUtils.isNotTrue(value.getTechnical())) {
             final Optional<Integer> minJahrBauraten = CollectionUtils.emptyIfNull(value.getBauraten())
-                .stream()
-                .map(BaurateDto::getJahr)
-                .filter(Objects::nonNull)
-                .min(Integer::compareTo);
+                    .stream()
+                    .map(BaurateDto::getJahr)
+                    .filter(Objects::nonNull)
+                    .min(Integer::compareTo);
 
             isValid = minJahrBauraten.isEmpty() || value.getRealisierungVon().compareTo(minJahrBauraten.get()) <= 0;
         }

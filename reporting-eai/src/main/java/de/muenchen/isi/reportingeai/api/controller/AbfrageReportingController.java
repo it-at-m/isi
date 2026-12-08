@@ -31,8 +31,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/abfrage")
 @Tag(
-    name = "AbfrageReportingEai",
-    description = "API zum Speichern von Abfragen mit reportingrelevanten Informationen."
+        name = "AbfrageReportingEai",
+        description = "API zum Speichern von Abfragen mit reportingrelevanten Informationen."
 )
 @Validated
 public class AbfrageReportingController {
@@ -45,7 +45,7 @@ public class AbfrageReportingController {
     @Operation(summary = "Speichert Abfragen mit reportingrelevanten Informationen.")
     @ApiResponses(value = { @ApiResponse(responseCode = "200", description = "OK -> Abfrage gespeichert.") })
     @io.swagger.v3.oas.annotations.parameters.RequestBody(
-        content = @Content(schema = @Schema(implementation = AbfrageDto.class))
+            content = @Content(schema = @Schema(implementation = AbfrageDto.class))
     )
     @Transactional
     public ResponseEntity<Void> save(@RequestBody @NotNull @Valid final AbfrageDto abfrage) {
@@ -59,9 +59,8 @@ public class AbfrageReportingController {
     @ApiResponses(value = { @ApiResponse(responseCode = "204", description = "NO CONTENT") })
     @Transactional
     public ResponseEntity<Void> delete(
-        @PathVariable(value = "id") @NotNull final UUID id,
-        @RequestParam(name = "art-abfrage") @NotNull final ArtAbfrage artAbfrage
-    ) {
+            @PathVariable(value = "id") @NotNull final UUID id,
+            @RequestParam(name = "art-abfrage") @NotNull final ArtAbfrage artAbfrage) {
         this.abfrageReportingService.deleteById(id, artAbfrage);
         return ResponseEntity.noContent().build();
     }

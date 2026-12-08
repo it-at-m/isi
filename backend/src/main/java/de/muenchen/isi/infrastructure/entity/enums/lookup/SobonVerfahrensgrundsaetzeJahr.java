@@ -26,10 +26,8 @@ public enum SobonVerfahrensgrundsaetzeJahr implements ILookup {
 
     public static Optional<SobonVerfahrensgrundsaetzeJahr> findByBezeichnung(final String bezeichnung) {
         return EnumUtils.getEnumList(SobonVerfahrensgrundsaetzeJahr.class)
-            .stream()
-            .filter(sobonVerfahrensgrundsaetzeJahr ->
-                StringUtils.equals(sobonVerfahrensgrundsaetzeJahr.getBezeichnung(), bezeichnung)
-            )
-            .findFirst();
+                .stream()
+                .filter(sobonVerfahrensgrundsaetzeJahr -> StringUtils.equals(sobonVerfahrensgrundsaetzeJahr.getBezeichnung(), bezeichnung))
+                .findFirst();
     }
 }

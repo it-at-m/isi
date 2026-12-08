@@ -9,15 +9,13 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface IdealtypischeBaurateRepository extends JpaRepository<IdealtypischeBaurate, UUID> {
     default Optional<IdealtypischeBaurate> findByTypAndVonLessThanEqualAndBisExklusivGreaterThan(
-        final IdealtypischeBaurateTyp typ,
-        final BigDecimal wert
-    ) {
+            final IdealtypischeBaurateTyp typ,
+            final BigDecimal wert) {
         return findByTypAndVonLessThanEqualAndBisExklusivGreaterThan(typ, wert, wert);
     }
 
     Optional<IdealtypischeBaurate> findByTypAndVonLessThanEqualAndBisExklusivGreaterThan(
-        final IdealtypischeBaurateTyp typ,
-        final BigDecimal von,
-        final BigDecimal bisExklusiv
-    );
+            final IdealtypischeBaurateTyp typ,
+            final BigDecimal von,
+            final BigDecimal bisExklusiv);
 }

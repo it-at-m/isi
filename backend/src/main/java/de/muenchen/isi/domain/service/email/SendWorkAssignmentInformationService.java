@@ -47,14 +47,13 @@ public class SendWorkAssignmentInformationService {
     private final String isiEnvironmentUrl;
 
     public SendWorkAssignmentInformationService(
-        @Value("${spring.mail.receiver.sachbearbeitung:}") final String receiverSachbearbeitung,
-        @Value("${spring.mail.receiver.rbs:}") final String receiverRbs,
-        @Value("${spring.mail.receiver.soz:}") final String receiverSoz,
-        @Value("${spring.mail.receiver.sobon:}") final String receiverSobon,
-        @Value("${isi.environment.url:}") final String isiEnvironmentUrl,
-        final MailSenderRepository mailSenderRepository,
-        final Environment environment
-    ) {
+            @Value("${spring.mail.receiver.sachbearbeitung:}") final String receiverSachbearbeitung,
+            @Value("${spring.mail.receiver.rbs:}") final String receiverRbs,
+            @Value("${spring.mail.receiver.soz:}") final String receiverSoz,
+            @Value("${spring.mail.receiver.sobon:}") final String receiverSobon,
+            @Value("${isi.environment.url:}") final String isiEnvironmentUrl,
+            final MailSenderRepository mailSenderRepository,
+            final Environment environment) {
         this.receiverSachbearbeitung = receiverSachbearbeitung;
         this.receiverRbs = receiverRbs;
         this.receiverSoz = receiverSoz;
@@ -65,16 +64,16 @@ public class SendWorkAssignmentInformationService {
     }
 
     /**
-     * Asynchrone Ausführung der Methode {@link SendWorkAssignmentInformationService#sendWorkAssignmentInformation}.
+     * Asynchrone Ausführung der Methode
+     * {@link SendWorkAssignmentInformationService#sendWorkAssignmentInformation}.
      *
      * @param abfrage
      * @param stateMachineEvent als Statusübergangsinformation.
      */
     @Async
     public void sendWorkAssignmentInformationAsync(
-        final AbfrageModel abfrage,
-        final StatusAbfrageEvents stateMachineEvent
-    ) {
+            final AbfrageModel abfrage,
+            final StatusAbfrageEvents stateMachineEvent) {
         this.sendWorkAssignmentInformation(abfrage, stateMachineEvent);
     }
 
@@ -93,6 +92,7 @@ public class SendWorkAssignmentInformationService {
 
     /**
      * Erstellt den Stadtbezirktext.
+     *
      * @param verortung
      * @return Stadtbezirktext zusammengesetzt aus Nummer und Name
      */
@@ -101,16 +101,17 @@ public class SendWorkAssignmentInformationService {
             return StringUtils.EMPTY;
         }
         return CollectionUtils.emptyIfNull(verortung.getStadtbezirke())
-            .stream()
-            .map(stadtbezirk -> stadtbezirk.getNummer() + "/" + stadtbezirk.getName())
-            .collect(Collectors.joining(", "));
+                .stream()
+                .map(stadtbezirk -> stadtbezirk.getNummer() + "/" + stadtbezirk.getName())
+                .collect(Collectors.joining(", "));
     }
 
     /**
      * Ermittelt die Stadtbezirke auf Basis der jeweiligen Abfrage.
      *
      * @param abfrage
-     * @return der Stadtbezirknummer und -name auf Basis der Abfrage oder leerer String falls keine Verortung angegeben worden ist.
+     * @return der Stadtbezirknummer und -name auf Basis der Abfrage oder leerer String falls keine
+     *         Verortung angegeben worden ist.
      */
     public String getStadtbezirke(AbfrageModel abfrage) {
         String stadtbezirke = "\n\nStadtbezirke: ";
@@ -167,7 +168,8 @@ public class SendWorkAssignmentInformationService {
     /**
      * Versendet die Email zur Bearbeitungsinformation.
      *
-     * Anhand der gegebenen Statusübergangsinformation wird entweder eine Email versendet oder ein Emailversand unterlassen.
+     * Anhand der gegebenen Statusübergangsinformation wird entweder eine Email versendet oder ein
+     * Emailversand unterlassen.
      *
      * Der Emailtext ergibt sich aus den in den Parametern gegebenen Informationen.
      *
@@ -179,10 +181,10 @@ public class SendWorkAssignmentInformationService {
         if (CollectionUtils.isNotEmpty(receiverEmailAddresses)) {
             final var subject = getSubject(abfrage.getName(), stateMachineEvent);
             var text = getText(abfrage.getName(), stateMachineEvent)
-                .concat(getAbfrageart(abfrage))
-                .concat(StringUtils.defaultIfEmpty(getStadtbezirke(abfrage), StringUtils.EMPTY))
-                .concat(getBearbeitungsfrist(abfrage))
-                .concat(getLinkToAbfrage(abfrage));
+                    .concat(getAbfrageart(abfrage))
+                    .concat(StringUtils.defaultIfEmpty(getStadtbezirke(abfrage), StringUtils.EMPTY))
+                    .concat(getBearbeitungsfrist(abfrage))
+                    .concat(getLinkToAbfrage(abfrage));
             mailSenderRepository.sendMail(receiverEmailAddresses, subject, text);
         }
     }
@@ -192,38 +194,31 @@ public class SendWorkAssignmentInformationService {
      *
      * @param abfrage
      * @param stateMachineEvent als Statusübergangsinformation.
-     * @return der Emailempfäger auf Basis der Statusübergangsinformation oder null falls für den gegebenen Statusübergang kein Emailversand vorgesehen ist.
+     * @return der Emailempfäger auf Basis der Statusübergangsinformation oder null falls für den
+     *         gegebenen Statusübergang kein Emailversand vorgesehen ist.
      */
     protected List<String> getReceiver(final AbfrageModel abfrage, final StatusAbfrageEvents stateMachineEvent) {
         var isSobon = false;
         if (abfrage.getArtAbfrage() == ArtAbfrage.BAULEITPLANVERFAHREN) {
             final var abfragevarianten = Objects.requireNonNullElse(
-                ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenBauleitplanverfahren(),
-                new ArrayList<AbfragevarianteBauleitplanverfahrenModel>()
-            );
+                    ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenBauleitplanverfahren(),
+                    new ArrayList<AbfragevarianteBauleitplanverfahrenModel>());
             final var abfragevariantenSachbearbeitung = Objects.requireNonNullElse(
-                ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenSachbearbeitungBauleitplanverfahren(),
-                new ArrayList<AbfragevarianteBauleitplanverfahrenModel>()
-            );
+                    ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenSachbearbeitungBauleitplanverfahren(),
+                    new ArrayList<AbfragevarianteBauleitplanverfahrenModel>());
             isSobon = Stream.concat(abfragevarianten.stream(), abfragevariantenSachbearbeitung.stream()).anyMatch(
-                a ->
-                    a.getSobonBerechnung() != null &&
-                    BooleanUtils.toBoolean(a.getSobonBerechnung().getIsASobonBerechnung())
-            );
+                    a -> a.getSobonBerechnung() != null &&
+                            BooleanUtils.toBoolean(a.getSobonBerechnung().getIsASobonBerechnung()));
         } else if (abfrage.getArtAbfrage() == ArtAbfrage.WEITERES_VERFAHREN) {
             final var abfragevarianten = Objects.requireNonNullElse(
-                ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenWeiteresVerfahren(),
-                new ArrayList<AbfragevarianteWeiteresVerfahrenModel>()
-            );
+                    ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenWeiteresVerfahren(),
+                    new ArrayList<AbfragevarianteWeiteresVerfahrenModel>());
             final var abfragevariantenSachbearbeitung = Objects.requireNonNullElse(
-                ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenSachbearbeitungWeiteresVerfahren(),
-                new ArrayList<AbfragevarianteWeiteresVerfahrenModel>()
-            );
+                    ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenSachbearbeitungWeiteresVerfahren(),
+                    new ArrayList<AbfragevarianteWeiteresVerfahrenModel>());
             isSobon = Stream.concat(abfragevarianten.stream(), abfragevariantenSachbearbeitung.stream()).anyMatch(
-                a ->
-                    a.getSobonBerechnung() != null &&
-                    BooleanUtils.toBoolean(a.getSobonBerechnung().getIsASobonBerechnung())
-            );
+                    a -> a.getSobonBerechnung() != null &&
+                            BooleanUtils.toBoolean(a.getSobonBerechnung().getIsASobonBerechnung()));
         }
 
         if (StatusAbfrageEvents.FREIGABE.equals(stateMachineEvent)) {
@@ -239,30 +234,30 @@ public class SendWorkAssignmentInformationService {
         } else if (StatusAbfrageEvents.SPEICHERN_VON_SOZIALINFRASTRUKTUR_VERSORGUNG.equals(stateMachineEvent)) {
             // Erledigt durch Fachreferat
             return isSobon
-                ? List.of(receiverSachbearbeitung, receiverRbs, receiverSobon)
-                : List.of(receiverSachbearbeitung, receiverRbs);
+                    ? List.of(receiverSachbearbeitung, receiverRbs, receiverSobon)
+                    : List.of(receiverSachbearbeitung, receiverRbs);
         }
         return null;
     }
 
     /**
-     * Ermittelt die Emailadresse der {@link BearbeitendePersonModel} welche die Abfrage initial erstellt hat.
+     * Ermittelt die Emailadresse der {@link BearbeitendePersonModel} welche die Abfrage initial
+     * erstellt hat.
      *
      * @param bearbeitungshistorie zur Ermittlung der Emailadresse.
      * @return die Emailadresse oder null falls keine Adresse ermittelt werden kann.
      */
     protected String getEmailAddressOfPersonWhichInitiallyCreatedTheAbfrage(
-        final List<BearbeitungshistorieModel> bearbeitungshistorie
-    ) {
+            final List<BearbeitungshistorieModel> bearbeitungshistorie) {
         return CollectionUtils.emptyIfNull(bearbeitungshistorie)
-            .stream()
-            .filter(b -> StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG.equals(b.getZielStatus()))
-            .map(BearbeitungshistorieModel::getBearbeitendePerson)
-            .filter(ObjectUtils::isNotEmpty)
-            .map(BearbeitendePersonModel::getEmail)
-            .filter(StringUtils::isNotEmpty)
-            .findFirst()
-            .orElse(null);
+                .stream()
+                .filter(b -> StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG.equals(b.getZielStatus()))
+                .map(BearbeitungshistorieModel::getBearbeitendePerson)
+                .filter(ObjectUtils::isNotEmpty)
+                .map(BearbeitendePersonModel::getEmail)
+                .filter(StringUtils::isNotEmpty)
+                .findFirst()
+                .orElse(null);
     }
 
     /**
@@ -270,7 +265,9 @@ public class SendWorkAssignmentInformationService {
      *
      * @param nameAbfrage
      * @param stateMachineEvent als Statusübergangsinformation.
-     * @return der Emailtext zusammengesetzt aus dem {@link StatusAbfrageEvents#getPropertyWorkAssignmentInformationText()} und dem Namen der Abfrage.
+     * @return der Emailtext zusammengesetzt aus dem
+     *         {@link StatusAbfrageEvents#getPropertyWorkAssignmentInformationText()} und dem Namen der
+     *         Abfrage.
      */
     protected String getText(final String nameAbfrage, final StatusAbfrageEvents stateMachineEvent) {
         return getText(stateMachineEvent).concat(StringUtils.defaultIfEmpty(nameAbfrage, StringUtils.EMPTY));
@@ -281,7 +278,9 @@ public class SendWorkAssignmentInformationService {
      *
      * @param nameAbfrage
      * @param stateMachineEvent als Statusübergangsinformation.
-     * @return der Betreff zusammengesetzt aus der {@link StatusAbfrageEvents#getPropertyWorkAssignmentInformationSubject()} und dem Namen der Abfrage.
+     * @return der Betreff zusammengesetzt aus der
+     *         {@link StatusAbfrageEvents#getPropertyWorkAssignmentInformationSubject()} und dem Namen
+     *         der Abfrage.
      */
     protected String getSubject(final String nameAbfrage, final StatusAbfrageEvents stateMachineEvent) {
         return getSubject(stateMachineEvent).concat(StringUtils.defaultIfEmpty(nameAbfrage, StringUtils.EMPTY));
@@ -293,8 +292,7 @@ public class SendWorkAssignmentInformationService {
 
     private String getSubject(final StatusAbfrageEvents stateMachineEvent) {
         return environment.getProperty(
-            stateMachineEvent.getPropertyWorkAssignmentInformationSubject(),
-            StringUtils.EMPTY
-        );
+                stateMachineEvent.getPropertyWorkAssignmentInformationSubject(),
+                StringUtils.EMPTY);
     }
 }

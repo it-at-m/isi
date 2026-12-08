@@ -29,8 +29,7 @@ import org.mockito.quality.Strictness;
 class VerortungDomainMapperTest {
 
     private final VerortungDomainMapper verortungDomainMapper = new VerortungDomainMapperImpl(
-        new KoordinatenDomainMapperImpl()
-    );
+            new KoordinatenDomainMapperImpl());
 
     @BeforeEach
     public void beforeEach() throws NoSuchFieldException, IllegalAccessException {
@@ -45,16 +44,13 @@ class VerortungDomainMapperTest {
     @Test
     void model2EntityVerortungMultiPolygon() {
         final var polygon = List.of(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.valueOf(11.5404768497824), BigDecimal.valueOf(48.11000528512523)),
-                    List.of(BigDecimal.valueOf(11.54322343181365), BigDecimal.valueOf(48.110148558353664)),
-                    List.of(BigDecimal.valueOf(11.543523839223319), BigDecimal.valueOf(48.10668123409517)),
-                    List.of(BigDecimal.valueOf(11.54090600322478), BigDecimal.valueOf(48.10648063793053)),
-                    List.of(BigDecimal.valueOf(11.5404768497824), BigDecimal.valueOf(48.11000528512523))
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.valueOf(11.5404768497824), BigDecimal.valueOf(48.11000528512523)),
+                                List.of(BigDecimal.valueOf(11.54322343181365), BigDecimal.valueOf(48.110148558353664)),
+                                List.of(BigDecimal.valueOf(11.543523839223319), BigDecimal.valueOf(48.10668123409517)),
+                                List.of(BigDecimal.valueOf(11.54090600322478), BigDecimal.valueOf(48.10648063793053)),
+                                List.of(BigDecimal.valueOf(11.5404768497824), BigDecimal.valueOf(48.11000528512523)))));
         final var multiPolygonGeometryModel = new MultiPolygonGeometryModel();
         multiPolygonGeometryModel.setType("MultiPolygon");
         multiPolygonGeometryModel.setCoordinates(polygon);
@@ -73,8 +69,7 @@ class VerortungDomainMapperTest {
         final var centroidPointGeometry = new PointGeometry();
         centroidPointGeometry.setType("Point");
         centroidPointGeometry.setCoordinates(
-            List.of(BigDecimal.valueOf(11.542026984158708), BigDecimal.valueOf(48.108341907595324))
-        );
+                List.of(BigDecimal.valueOf(11.542026984158708), BigDecimal.valueOf(48.108341907595324)));
         expected.setCentroid(centroidPointGeometry);
 
         final var utm = new Utm();
@@ -102,8 +97,7 @@ class VerortungDomainMapperTest {
         final var centroidModel = new PointGeometryModel();
         centroidModel.setType("Point");
         centroidModel.setCoordinates(
-            List.of(BigDecimal.valueOf(11.542026984158708), BigDecimal.valueOf(48.108341907595324))
-        );
+                List.of(BigDecimal.valueOf(11.542026984158708), BigDecimal.valueOf(48.108341907595324)));
         final var centroidUtmModel = new UtmModel();
         centroidUtmModel.setZone("32U");
         centroidUtmModel.setEast(689219.7547272056);
@@ -123,16 +117,13 @@ class VerortungDomainMapperTest {
     @Test
     void model2EntityVerortungMultiPolygonException() {
         final var polygon = List.of(
-            List.of(
                 List.of(
-                    List.of(BigDecimal.valueOf(999999999), BigDecimal.valueOf(999999999)),
-                    List.of(BigDecimal.valueOf(11.54322343181365), BigDecimal.valueOf(48.110148558353664)),
-                    List.of(BigDecimal.valueOf(11.543523839223319), BigDecimal.valueOf(48.10668123409517)),
-                    List.of(BigDecimal.valueOf(11.54090600322478), BigDecimal.valueOf(48.10648063793053)),
-                    List.of(BigDecimal.valueOf(11.5404768497824), BigDecimal.valueOf(48.11000528512523))
-                )
-            )
-        );
+                        List.of(
+                                List.of(BigDecimal.valueOf(999999999), BigDecimal.valueOf(999999999)),
+                                List.of(BigDecimal.valueOf(11.54322343181365), BigDecimal.valueOf(48.110148558353664)),
+                                List.of(BigDecimal.valueOf(11.543523839223319), BigDecimal.valueOf(48.10668123409517)),
+                                List.of(BigDecimal.valueOf(11.54090600322478), BigDecimal.valueOf(48.10648063793053)),
+                                List.of(BigDecimal.valueOf(11.5404768497824), BigDecimal.valueOf(48.11000528512523)))));
         final var multiPolygonGeometryModel = new MultiPolygonGeometryModel();
         multiPolygonGeometryModel.setType("MultiPolygon");
         multiPolygonGeometryModel.setCoordinates(polygon);
@@ -157,8 +148,7 @@ class VerortungDomainMapperTest {
         final var pointGeometryModel = new PointGeometryModel();
         pointGeometryModel.setType("Point");
         pointGeometryModel.setCoordinates(
-            List.of(BigDecimal.valueOf(11.542026984158708), BigDecimal.valueOf(48.108341907595324))
-        );
+                List.of(BigDecimal.valueOf(11.542026984158708), BigDecimal.valueOf(48.108341907595324)));
         model.setPoint(pointGeometryModel);
 
         final var result = verortungDomainMapper.model2Entity(model);
@@ -168,8 +158,7 @@ class VerortungDomainMapperTest {
         final var pointGeometry = new PointGeometry();
         pointGeometry.setType("Point");
         pointGeometry.setCoordinates(
-            List.of(BigDecimal.valueOf(11.542026984158708), BigDecimal.valueOf(48.108341907595324))
-        );
+                List.of(BigDecimal.valueOf(11.542026984158708), BigDecimal.valueOf(48.108341907595324)));
         expected.setPoint(pointGeometry);
 
         final var utm = new Utm();

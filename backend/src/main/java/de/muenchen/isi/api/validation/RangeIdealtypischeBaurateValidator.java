@@ -10,11 +10,11 @@ import org.springframework.util.ObjectUtils;
 @Component
 @NoArgsConstructor
 public class RangeIdealtypischeBaurateValidator
-    implements ConstraintValidator<RangeIdealtypischeBaurateValid, IdealtypischeBaurateDto>
-{
+        implements ConstraintValidator<RangeIdealtypischeBaurateValid, IdealtypischeBaurateDto> {
 
     /**
-     * Prüft ob die Attribute {@link IdealtypischeBaurateDto#von} und {@link IdealtypischeBaurateDto#bisExklusiv}
+     * Prüft ob die Attribute {@link IdealtypischeBaurateDto#von} und
+     * {@link IdealtypischeBaurateDto#bisExklusiv}
      * definiert sind und ob der Attributwert für {@link IdealtypischeBaurateDto#von}
      * kleiner als der Attributwert für {@link IdealtypischeBaurateDto#bisExklusiv} ist.
      *
@@ -22,8 +22,8 @@ public class RangeIdealtypischeBaurateValidator
      * @param context in welchem die Validierung stattfindet
      *
      * @return true falls der Attributwert für {@link IdealtypischeBaurateDto#von}
-     * kleiner als der Attributwert für {@link IdealtypischeBaurateDto#bisExklusiv} ist.
-     * Andernfalls wird false zurückgegeben.
+     *         kleiner als der Attributwert für {@link IdealtypischeBaurateDto#bisExklusiv} ist.
+     *         Andernfalls wird false zurückgegeben.
      */
     @Override
     public boolean isValid(final IdealtypischeBaurateDto value, final ConstraintValidatorContext context) {

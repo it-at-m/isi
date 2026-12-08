@@ -30,11 +30,9 @@ public enum SobonOrientierungswertJahr implements ILookup {
 
     public static Optional<SobonOrientierungswertJahr> findByBezeichnung(final String bezeichnung) {
         return EnumUtils.getEnumList(SobonOrientierungswertJahr.class)
-            .stream()
-            .filter(sobonOrientierungswertJahr ->
-                StringUtils.equals(sobonOrientierungswertJahr.getBezeichnung(), bezeichnung)
-            )
-            .findFirst();
+                .stream()
+                .filter(sobonOrientierungswertJahr -> StringUtils.equals(sobonOrientierungswertJahr.getBezeichnung(), bezeichnung))
+                .findFirst();
     }
 
     public static List<SobonOrientierungswertJahr> getSobonOrientierungswertJahrWithoutStandortabfrage() {

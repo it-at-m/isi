@@ -6,13 +6,13 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Verfahrensstand;
 import java.util.Arrays;
-import java.util.Objects;
 import org.hibernate.search.mapper.pojo.bridge.ValueBridge;
 import org.hibernate.search.mapper.pojo.bridge.binding.ValueBindingContext;
 import org.hibernate.search.mapper.pojo.bridge.runtime.ValueBridgeToIndexedValueContext;
 
 /**
- * Binder um Entitätsattribute vom Typ {@link Verfahrensstand} für eine Completion-Suggestion indizieren zu können.
+ * Binder um Entitätsattribute vom Typ {@link Verfahrensstand} für eine Completion-Suggestion
+ * indizieren zu können.
  * Die Suchwortvorschläge werden aus {@link Verfahrensstand#getSuggestions} extrahiert.
  */
 public class VerfahrensstandSuggestionBinder implements CompletionSuggestionBinder {

@@ -19,9 +19,9 @@ import tools.jackson.databind.json.JsonMapper;
  *
  * Diese Bridge:
  * - wandelt eine {@link VerortungMultiPolygon} beim Indizieren in einen JSON-String um
- *   ({@code toIndexedValue}),
+ * ({@code toIndexedValue}),
  * - liest den JSON-String bei Projektionen wieder zurück in eine {@link VerortungMultiPolygon}
- *   ({@code fromIndexedValue}).
+ * ({@code fromIndexedValue}).
  *
  * Damit können {@link VerortungMultiPolygon}-Felder auch in Hibernate Search Projections
  * (z. B. @ProjectionConstructor-Records) korrekt befüllt werden.
@@ -38,9 +38,8 @@ public class VerortungMultiPolygonValueBridge implements ValueBridge<VerortungMu
 
     @Override
     public VerortungMultiPolygon fromIndexedValue(
-        final String indexedValue,
-        final ValueBridgeFromIndexedValueContext context
-    ) {
+            final String indexedValue,
+            final ValueBridgeFromIndexedValueContext context) {
         return fromJson(indexedValue);
     }
 

@@ -8,15 +8,16 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UmlegungFoerderartenRepository extends JpaRepository<UmlegungFoerderarten, UUID> {
     /**
-     * Findet den ersten Eintrag mit einer bestimmten Bezeichnung, bei dem das Gültigkeitsdatum vor oder am
+     * Findet den ersten Eintrag mit einer bestimmten Bezeichnung, bei dem das Gültigkeitsdatum vor oder
+     * am
      * angegebenen Datum liegt, und sortiert die Ergebnisse nach dem Gültigkeitsdatum absteigend.
      *
      * @param bezeichnung Die Bezeichnung, nach der gesucht werden soll.
-     * @param datum       Das Datum, bis zu dem das Gültigkeitsdatum liegen soll (einschließlich).
-     * @return Ein {@link Optional} mit dem gefundenen Eintrag, oder ein leeres {@link Optional}, falls kein Eintrag gefunden wurde.
+     * @param datum Das Datum, bis zu dem das Gültigkeitsdatum liegen soll (einschließlich).
+     * @return Ein {@link Optional} mit dem gefundenen Eintrag, oder ein leeres {@link Optional}, falls
+     *         kein Eintrag gefunden wurde.
      */
     Optional<UmlegungFoerderarten> findFirstByBezeichnungAndGueltigAbIsLessThanEqualOrderByGueltigAbDesc(
-        final String bezeichnung,
-        final LocalDate datum
-    );
+            final String bezeichnung,
+            final LocalDate datum);
 }

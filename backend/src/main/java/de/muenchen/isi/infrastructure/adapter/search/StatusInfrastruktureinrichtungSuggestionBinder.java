@@ -12,29 +12,28 @@ import org.hibernate.search.mapper.pojo.bridge.binding.ValueBindingContext;
 import org.hibernate.search.mapper.pojo.bridge.runtime.ValueBridgeToIndexedValueContext;
 
 /**
- * Binder um Entitätsattribute vom Typ {@link StatusInfrastruktureinrichtung} für eine Completion-Suggestion indizieren zu können.
- * Die Suchwortvorschläge werden aus {@link StatusInfrastruktureinrichtung#getBezeichnung} ermittelt.
+ * Binder um Entitätsattribute vom Typ {@link StatusInfrastruktureinrichtung} für eine
+ * Completion-Suggestion indizieren zu können.
+ * Die Suchwortvorschläge werden aus {@link StatusInfrastruktureinrichtung#getBezeichnung}
+ * ermittelt.
  */
 public class StatusInfrastruktureinrichtungSuggestionBinder implements CompletionSuggestionBinder {
 
     @Override
     public void bind(final ValueBindingContext<?> context) {
         this.bind(
-            StatusInfrastruktureinrichtung.class,
-            new StatusInfrastruktureinrichtungValueCompletionBridge(),
-            context
-        );
+                StatusInfrastruktureinrichtung.class,
+                new StatusInfrastruktureinrichtungValueCompletionBridge(),
+                context);
     }
 
     private static class StatusInfrastruktureinrichtungValueCompletionBridge
-        implements ValueBridge<StatusInfrastruktureinrichtung, JsonElement>
-    {
+            implements ValueBridge<StatusInfrastruktureinrichtung, JsonElement> {
 
         @Override
         public JsonElement toIndexedValue(
-            final StatusInfrastruktureinrichtung value,
-            final ValueBridgeToIndexedValueContext context
-        ) {
+                final StatusInfrastruktureinrichtung value,
+                final ValueBridgeToIndexedValueContext context) {
             final var jsonObject = new JsonObject();
             final var jsonArray = new JsonArray();
             if (!Objects.equals(StatusInfrastruktureinrichtung.UNSPECIFIED, value)) {

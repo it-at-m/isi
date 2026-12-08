@@ -17,18 +17,18 @@ import org.hibernate.search.mapper.pojo.mapping.definition.annotation.Projection
 // Record für Abfrage
 @ProjectionConstructor
 public record AbfrageRecord(
-    // BaseEntity-Attribute
-    @IdProjection UUID id,
-    ResultType resultType,
-    LocalDateTime createdDateTime,
-    LocalDateTime lastModifiedDateTime,
-    // Abfrage Attribute
-    @FieldProjection(path = "adresseJson") Adresse adresse,
-    @FieldProjection(path = "verortungJson") VerortungMultiPolygon verortung,
-    Verfahrensstand verfahrensstand,
-    ArtAbfrage artAbfrage,
-    String name,
-    StatusAbfrage statusAbfrage,
-    UUID bauvorhabenId,
-    LocalDate fristBearbeitung
-) implements AbfrageProjection {}
+        // BaseEntity-Attribute
+        @IdProjection UUID id,
+        ResultType resultType,
+        LocalDateTime createdDateTime,
+        LocalDateTime lastModifiedDateTime,
+        // Abfrage Attribute
+        @FieldProjection(path = "adresseJson") Adresse adresse,
+        @FieldProjection(path = "verortungJson") VerortungMultiPolygon verortung,
+        Verfahrensstand verfahrensstand,
+        ArtAbfrage artAbfrage,
+        String name,
+        StatusAbfrage statusAbfrage,
+        UUID bauvorhabenId,
+        LocalDate fristBearbeitung) implements AbfrageProjection {
+}

@@ -1,6 +1,5 @@
 package de.muenchen.isi.mastereai.domain.model.response;
 
-import java.math.BigDecimal;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 

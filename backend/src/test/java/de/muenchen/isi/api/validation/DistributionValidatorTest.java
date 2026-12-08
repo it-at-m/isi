@@ -45,9 +45,8 @@ class DistributionValidatorTest {
         bauabschnitt1.setBaugebiete(List.of(baugebiet1, baugebiet2, baugebiet3));
 
         assertThat(
-            this.distributionValidator.getNonTechnicalBaugebiete(List.of(bauabschnitt1)),
-            is(List.of(baugebiet1, baugebiet3))
-        );
+                this.distributionValidator.getNonTechnicalBaugebiete(List.of(bauabschnitt1)),
+                is(List.of(baugebiet1, baugebiet3)));
     }
 
     @Test
@@ -59,9 +58,8 @@ class DistributionValidatorTest {
         var bauabschnitt1 = new BauabschnittDto();
 
         assertThat(
-            this.distributionValidator.getBauratenFromAllTechnicalBaugebiete(List.of(bauabschnitt1)),
-            is(List.of())
-        );
+                this.distributionValidator.getBauratenFromAllTechnicalBaugebiete(List.of(bauabschnitt1)),
+                is(List.of()));
 
         // --
 
@@ -79,9 +77,8 @@ class DistributionValidatorTest {
         bauabschnitt1.setBaugebiete(List.of(baugebiet1, baugebiet2, baugebiet3));
 
         assertThat(
-            this.distributionValidator.getBauratenFromAllTechnicalBaugebiete(List.of(bauabschnitt1)),
-            is(List.of())
-        );
+                this.distributionValidator.getBauratenFromAllTechnicalBaugebiete(List.of(bauabschnitt1)),
+                is(List.of()));
 
         // --
 
@@ -110,8 +107,7 @@ class DistributionValidatorTest {
         bauabschnitt1.setBaugebiete(List.of(baugebiet1, baugebiet2, baugebiet3, baugebiet4));
 
         assertThat(
-            this.distributionValidator.getBauratenFromAllTechnicalBaugebiete(List.of(bauabschnitt1)),
-            is(List.of(baurate11, baurate12, baurate21, baurate31))
-        );
+                this.distributionValidator.getBauratenFromAllTechnicalBaugebiete(List.of(bauabschnitt1)),
+                is(List.of(baurate11, baurate12, baurate21, baurate31)));
     }
 }

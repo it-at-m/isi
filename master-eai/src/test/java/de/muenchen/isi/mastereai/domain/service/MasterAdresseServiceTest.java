@@ -64,7 +64,21 @@ class MasterAdresseServiceTest {
         response.getContent().add(adresse);
 
         Mockito.when(
-            this.adressenMnchenApi.searchAdressen1(
+                this.adressenMnchenApi.searchAdressen1(
+                        adresseModel.getQuery(),
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        adresseModel.getPage(),
+                        adresseModel.getPagesize()))
+                .thenReturn(Mono.just(response));
+
+        final var result = this.masterAdresseService.getAdressen(adresseModel);
+
+        Mockito.verify(this.adressenMnchenApi, Mockito.times(1)).searchAdressen1(
                 adresseModel.getQuery(),
                 null,
                 null,
@@ -73,35 +87,18 @@ class MasterAdresseServiceTest {
                 null,
                 null,
                 adresseModel.getPage(),
-                adresseModel.getPagesize()
-            )
-        ).thenReturn(Mono.just(response));
-
-        final var result = this.masterAdresseService.getAdressen(adresseModel);
-
-        Mockito.verify(this.adressenMnchenApi, Mockito.times(1)).searchAdressen1(
-            adresseModel.getQuery(),
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            adresseModel.getPage(),
-            adresseModel.getPagesize()
-        );
+                adresseModel.getPagesize());
 
         final List<MuenchenAdresseModel> expected = new ArrayList<>();
         final var muenchenAdresseModel = new MuenchenAdresseModel(
-            "81927 Johanneskirchner Str. 132",
-            "R2D2",
-            132L,
-            "a",
-            "Johanneskirchen",
-            "Johanneskirchner Str. 132",
-            null,
-            new MuenchenAdresseGeoZuordnungModel("81927")
-        );
+                "81927 Johanneskirchner Str. 132",
+                "R2D2",
+                132L,
+                "a",
+                "Johanneskirchen",
+                "Johanneskirchner Str. 132",
+                null,
+                new MuenchenAdresseGeoZuordnungModel("81927"));
         expected.add(muenchenAdresseModel);
         assertFalse(result.getAdressen().isEmpty());
         assertTrue(result.getAdressen().size() == 1);
@@ -116,7 +113,21 @@ class MasterAdresseServiceTest {
         response.setContent(new ArrayList<>());
 
         Mockito.when(
-            this.adressenMnchenApi.searchAdressen1(
+                this.adressenMnchenApi.searchAdressen1(
+                        adresseModel.getQuery(),
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        adresseModel.getPage(),
+                        adresseModel.getPagesize()))
+                .thenReturn(Mono.just(response));
+
+        final var result = this.masterAdresseService.getAdressen(adresseModel);
+
+        Mockito.verify(this.adressenMnchenApi, Mockito.times(1)).searchAdressen1(
                 adresseModel.getQuery(),
                 null,
                 null,
@@ -125,23 +136,7 @@ class MasterAdresseServiceTest {
                 null,
                 null,
                 adresseModel.getPage(),
-                adresseModel.getPagesize()
-            )
-        ).thenReturn(Mono.just(response));
-
-        final var result = this.masterAdresseService.getAdressen(adresseModel);
-
-        Mockito.verify(this.adressenMnchenApi, Mockito.times(1)).searchAdressen1(
-            adresseModel.getQuery(),
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            adresseModel.getPage(),
-            adresseModel.getPagesize()
-        );
+                adresseModel.getPagesize());
 
         assertTrue(result.getAdressen().isEmpty());
     }

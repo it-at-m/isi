@@ -19,9 +19,9 @@ import tools.jackson.databind.json.JsonMapper;
  *
  * Diese Bridge:
  * - wandelt eine {@link ResultType} beim Indizieren in einen JSON-String um
- *   ({@code toIndexedValue}),
+ * ({@code toIndexedValue}),
  * - liest den JSON-String bei Projektionen wieder zurück in eine {@link ResultType}
- *   ({@code fromIndexedValue}).
+ * ({@code fromIndexedValue}).
  *
  * Damit können {@link ResultType}-Felder auch in Hibernate Search Projections
  * (z. B. @ProjectionConstructor-Records) korrekt befüllt werden.

@@ -25,15 +25,13 @@ class BearbeitungshistorieTest {
     @Test
     void getEmailsEntferntDuplikateUndVereinheitlichtSchreibweise() {
         final var historie = List.of(
-            eintrag("Ersteller@Muenchen.de"),
-            eintrag("bearbeiter@muenchen.de"),
-            eintrag("ersteller@muenchen.de")
-        );
+                eintrag("Ersteller@Muenchen.de"),
+                eintrag("bearbeiter@muenchen.de"),
+                eintrag("ersteller@muenchen.de"));
 
         assertThat(
-            Bearbeitungshistorie.getEmails(historie),
-            contains("ersteller@muenchen.de", "bearbeiter@muenchen.de")
-        );
+                Bearbeitungshistorie.getEmails(historie),
+                contains("ersteller@muenchen.de", "bearbeiter@muenchen.de"));
     }
 
     @Test
@@ -41,9 +39,8 @@ class BearbeitungshistorieTest {
         final var ohnePerson = new Bearbeitungshistorie();
 
         assertThat(
-            Bearbeitungshistorie.getEmails(Arrays.asList(ohnePerson, eintrag(null), eintrag("  "))),
-            is(empty())
-        );
+                Bearbeitungshistorie.getEmails(Arrays.asList(ohnePerson, eintrag(null), eintrag("  "))),
+                is(empty()));
     }
 
     @Test

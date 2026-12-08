@@ -13,7 +13,8 @@ import org.hibernate.search.mapper.pojo.bridge.binding.ValueBindingContext;
 import org.hibernate.search.mapper.pojo.bridge.runtime.ValueBridgeToIndexedValueContext;
 
 /**
- * Binder um Entitätsattribute vom Typ {@link StatusAbfrage} für eine Completion-Suggestion indizieren zu können.
+ * Binder um Entitätsattribute vom Typ {@link StatusAbfrage} für eine Completion-Suggestion
+ * indizieren zu können.
  * Die Suchwortvorschläge werden aus {@link StatusAbfrage#getBezeichnung} ermittelt.
  */
 public class StatusAbfrageSuggestionBinder implements CompletionSuggestionBinder {
@@ -31,8 +32,8 @@ public class StatusAbfrageSuggestionBinder implements CompletionSuggestionBinder
             final var jsonArray = new JsonArray();
             if (ObjectUtils.isNotEmpty(value)) {
                 Arrays.stream(StringUtils.split(value.getBezeichnung()))
-                    .map(JsonPrimitive::new)
-                    .forEach(jsonArray::add);
+                        .map(JsonPrimitive::new)
+                        .forEach(jsonArray::add);
             }
             jsonObject.add("input", jsonArray);
             return jsonObject;

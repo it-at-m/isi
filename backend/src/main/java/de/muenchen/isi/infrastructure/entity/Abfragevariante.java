@@ -32,8 +32,8 @@ public abstract class Abfragevariante extends BaseEntity {
     public ArtAbfrage getArtAbfragevariante() {
         final var discriminatorValue = this.getClass().getAnnotation(DiscriminatorValue.class);
         return ObjectUtils.isEmpty(discriminatorValue)
-            ? null
-            : EnumUtils.getEnum(ArtAbfrage.class, discriminatorValue.value());
+                ? null
+                : EnumUtils.getEnum(ArtAbfrage.class, discriminatorValue.value());
     }
 
     @Column(nullable = false)

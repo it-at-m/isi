@@ -37,10 +37,10 @@ public class VersorgungsquoteController {
     )
     public ResponseEntity<List<VersorgungsquoteSobonHortDto>> getVersorgungsquoteSobonHort() {
         final List<VersorgungsquoteSobonHortDto> versorgungsquoteSobonHortDtoList = this.versorgungsquoteService
-            .getVersorgungsquoteHortSobon()
-            .stream()
-            .map(this.stammdatenApiMapper::model2Dto)
-            .collect(Collectors.toList());
+                .getVersorgungsquoteHortSobon()
+                .stream()
+                .map(this.stammdatenApiMapper::model2Dto)
+                .collect(Collectors.toList());
         return new ResponseEntity<>(versorgungsquoteSobonHortDtoList, HttpStatus.OK);
     }
 }

@@ -30,19 +30,17 @@ import org.mockito.quality.Strictness;
 @MockitoSettings(strictness = Strictness.LENIENT)
 public class AbfrageConverterDomainMapperTest {
 
-    private final AbfragevarianteConverterDomainMapper abfragevarianteConverterDomainMapper =
-        new AbfragevarianteConverterDomainMapperImpl();
+    private final AbfragevarianteConverterDomainMapper abfragevarianteConverterDomainMapper = new AbfragevarianteConverterDomainMapperImpl();
 
     private final AbfrageConverterDomainMapper abfrageConverterDomainMapper = new AbfrageConverterDomainMapperImpl(
-        new AbfrageConverterCommonMapperImpl()
-    );
+            new AbfrageConverterCommonMapperImpl());
 
     @BeforeEach
     public void beforeEach() throws NoSuchFieldException, IllegalAccessException {
         Field field = abfrageConverterDomainMapper
-            .getClass()
-            .getSuperclass()
-            .getDeclaredField("abfragevarianteConverterDomainMapper");
+                .getClass()
+                .getSuperclass()
+                .getDeclaredField("abfragevarianteConverterDomainMapper");
         field.setAccessible(true);
         field.set(abfrageConverterDomainMapper, abfragevarianteConverterDomainMapper);
     }
@@ -57,15 +55,13 @@ public class AbfrageConverterDomainMapperTest {
         wvModel.setArtAbfrage(ArtAbfrage.WEITERES_VERFAHREN);
         wvModel.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
 
-        AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel1 =
-            new AbfragevarianteWeiteresVerfahrenModel();
+        AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel1 = new AbfragevarianteWeiteresVerfahrenModel();
         abfragevarianteWeiteresVerfahrenModel1.setName("Abfragevariante 1");
         abfragevarianteWeiteresVerfahrenModel1.setArtAbfragevariante(ArtAbfrage.WEITERES_VERFAHREN);
         abfragevarianteWeiteresVerfahrenModel1.setId(UUID.randomUUID());
         abfragevarianteWeiteresVerfahrenModel1.setVersion(1L);
 
-        AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel2 =
-            new AbfragevarianteWeiteresVerfahrenModel();
+        AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel2 = new AbfragevarianteWeiteresVerfahrenModel();
         abfragevarianteWeiteresVerfahrenModel2.setName("Abfragevariante 2");
         abfragevarianteWeiteresVerfahrenModel2.setArtAbfragevariante(ArtAbfrage.WEITERES_VERFAHREN);
         abfragevarianteWeiteresVerfahrenModel2.setId(UUID.randomUUID());
@@ -86,28 +82,23 @@ public class AbfrageConverterDomainMapperTest {
         assertThat(blvModel.getArtAbfrage(), is(ArtAbfrage.BAULEITPLANVERFAHREN));
         assertThat(blvModel.getName(), is(wvModel.getName()));
         assertThat(
-            blvModel.getAbfragevariantenBauleitplanverfahren().get(0).getName(),
-            is(wvModel.getAbfragevariantenWeiteresVerfahren().get(0).getName())
-        );
+                blvModel.getAbfragevariantenBauleitplanverfahren().get(0).getName(),
+                is(wvModel.getAbfragevariantenWeiteresVerfahren().get(0).getName()));
         assertThat(
-            blvModel.getAbfragevariantenBauleitplanverfahren().get(0).getArtAbfragevariante(),
-            is(ArtAbfrage.BAULEITPLANVERFAHREN)
-        );
+                blvModel.getAbfragevariantenBauleitplanverfahren().get(0).getArtAbfragevariante(),
+                is(ArtAbfrage.BAULEITPLANVERFAHREN));
         assertThat(blvModel.getAbfragevariantenBauleitplanverfahren().get(0).getId(), is(nullValue()));
         assertThat(blvModel.getAbfragevariantenBauleitplanverfahren().get(0).getVersion(), is(nullValue()));
         assertThat(
-            blvModel.getAbfragevariantenSachbearbeitungBauleitplanverfahren().get(0).getName(),
-            is(wvModel.getAbfragevariantenSachbearbeitungWeiteresVerfahren().get(0).getName())
-        );
+                blvModel.getAbfragevariantenSachbearbeitungBauleitplanverfahren().get(0).getName(),
+                is(wvModel.getAbfragevariantenSachbearbeitungWeiteresVerfahren().get(0).getName()));
         assertThat(
-            blvModel.getAbfragevariantenSachbearbeitungBauleitplanverfahren().get(0).getArtAbfragevariante(),
-            is(ArtAbfrage.BAULEITPLANVERFAHREN)
-        );
+                blvModel.getAbfragevariantenSachbearbeitungBauleitplanverfahren().get(0).getArtAbfragevariante(),
+                is(ArtAbfrage.BAULEITPLANVERFAHREN));
         assertThat(blvModel.getAbfragevariantenSachbearbeitungBauleitplanverfahren().get(0).getId(), is(nullValue()));
         assertThat(
-            blvModel.getAbfragevariantenSachbearbeitungBauleitplanverfahren().get(0).getVersion(),
-            is(nullValue())
-        );
+                blvModel.getAbfragevariantenSachbearbeitungBauleitplanverfahren().get(0).getVersion(),
+                is(nullValue()));
     }
 
     @Test
@@ -120,15 +111,13 @@ public class AbfrageConverterDomainMapperTest {
         wvModel.setArtAbfrage(ArtAbfrage.WEITERES_VERFAHREN);
         wvModel.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
 
-        AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel1 =
-            new AbfragevarianteWeiteresVerfahrenModel();
+        AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel1 = new AbfragevarianteWeiteresVerfahrenModel();
         abfragevarianteWeiteresVerfahrenModel1.setName("Abfragevariante 1");
         abfragevarianteWeiteresVerfahrenModel1.setArtAbfragevariante(ArtAbfrage.WEITERES_VERFAHREN);
         abfragevarianteWeiteresVerfahrenModel1.setId(UUID.randomUUID());
         abfragevarianteWeiteresVerfahrenModel1.setVersion(1L);
 
-        AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel2 =
-            new AbfragevarianteWeiteresVerfahrenModel();
+        AbfragevarianteWeiteresVerfahrenModel abfragevarianteWeiteresVerfahrenModel2 = new AbfragevarianteWeiteresVerfahrenModel();
         abfragevarianteWeiteresVerfahrenModel2.setName("Abfragevariante 2");
         abfragevarianteWeiteresVerfahrenModel2.setArtAbfragevariante(ArtAbfrage.WEITERES_VERFAHREN);
         abfragevarianteWeiteresVerfahrenModel2.setId(UUID.randomUUID());
@@ -149,31 +138,25 @@ public class AbfrageConverterDomainMapperTest {
         assertThat(bgvModel.getArtAbfrage(), is(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN));
         assertThat(bgvModel.getName(), is(wvModel.getName()));
         assertThat(
-            bgvModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getName(),
-            is(wvModel.getAbfragevariantenWeiteresVerfahren().get(0).getName())
-        );
+                bgvModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getName(),
+                is(wvModel.getAbfragevariantenWeiteresVerfahren().get(0).getName()));
         assertThat(
-            bgvModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getArtAbfragevariante(),
-            is(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN)
-        );
+                bgvModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getArtAbfragevariante(),
+                is(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN));
         assertThat(bgvModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getId(), is(nullValue()));
         assertThat(bgvModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getVersion(), is(nullValue()));
         assertThat(
-            bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getName(),
-            is(wvModel.getAbfragevariantenSachbearbeitungWeiteresVerfahren().get(0).getName())
-        );
+                bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getName(),
+                is(wvModel.getAbfragevariantenSachbearbeitungWeiteresVerfahren().get(0).getName()));
         assertThat(
-            bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getArtAbfragevariante(),
-            is(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN)
-        );
+                bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getArtAbfragevariante(),
+                is(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN));
         assertThat(
-            bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getId(),
-            is(nullValue())
-        );
+                bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getId(),
+                is(nullValue()));
         assertThat(
-            bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getVersion(),
-            is(nullValue())
-        );
+                bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getVersion(),
+                is(nullValue()));
     }
 
     @Test
@@ -186,15 +169,13 @@ public class AbfrageConverterDomainMapperTest {
         blvModel.setArtAbfrage(ArtAbfrage.BAULEITPLANVERFAHREN);
         blvModel.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
 
-        AbfragevarianteBauleitplanverfahrenModel abfragevarianteBauleitplanverfahrenModel1 =
-            new AbfragevarianteBauleitplanverfahrenModel();
+        AbfragevarianteBauleitplanverfahrenModel abfragevarianteBauleitplanverfahrenModel1 = new AbfragevarianteBauleitplanverfahrenModel();
         abfragevarianteBauleitplanverfahrenModel1.setName("Abfragevariante 1");
         abfragevarianteBauleitplanverfahrenModel1.setArtAbfragevariante(ArtAbfrage.BAULEITPLANVERFAHREN);
         abfragevarianteBauleitplanverfahrenModel1.setId(UUID.randomUUID());
         abfragevarianteBauleitplanverfahrenModel1.setVersion(1L);
 
-        AbfragevarianteBauleitplanverfahrenModel abfragevarianteBauleitplanverfahrenModel2 =
-            new AbfragevarianteBauleitplanverfahrenModel();
+        AbfragevarianteBauleitplanverfahrenModel abfragevarianteBauleitplanverfahrenModel2 = new AbfragevarianteBauleitplanverfahrenModel();
         abfragevarianteBauleitplanverfahrenModel2.setName("Abfragevariante 2");
         abfragevarianteBauleitplanverfahrenModel2.setArtAbfragevariante(ArtAbfrage.BAULEITPLANVERFAHREN);
         abfragevarianteBauleitplanverfahrenModel2.setId(UUID.randomUUID());
@@ -215,30 +196,24 @@ public class AbfrageConverterDomainMapperTest {
         assertThat(bgvModel.getArtAbfrage(), is(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN));
         assertThat(bgvModel.getName(), is(blvModel.getName()));
         assertThat(
-            bgvModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getName(),
-            is(blvModel.getAbfragevariantenBauleitplanverfahren().get(0).getName())
-        );
+                bgvModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getName(),
+                is(blvModel.getAbfragevariantenBauleitplanverfahren().get(0).getName()));
         assertThat(
-            bgvModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getArtAbfragevariante(),
-            is(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN)
-        );
+                bgvModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getArtAbfragevariante(),
+                is(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN));
         assertThat(bgvModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getId(), is(nullValue()));
         assertThat(bgvModel.getAbfragevariantenBaugenehmigungsverfahren().get(0).getVersion(), is(nullValue()));
         assertThat(
-            bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getName(),
-            is(blvModel.getAbfragevariantenSachbearbeitungBauleitplanverfahren().get(0).getName())
-        );
+                bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getName(),
+                is(blvModel.getAbfragevariantenSachbearbeitungBauleitplanverfahren().get(0).getName()));
         assertThat(
-            bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getArtAbfragevariante(),
-            is(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN)
-        );
+                bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getArtAbfragevariante(),
+                is(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN));
         assertThat(
-            bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getId(),
-            is(nullValue())
-        );
+                bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getId(),
+                is(nullValue()));
         assertThat(
-            bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getVersion(),
-            is(nullValue())
-        );
+                bgvModel.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren().get(0).getVersion(),
+                is(nullValue()));
     }
 }

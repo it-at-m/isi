@@ -24,11 +24,10 @@ public class SendKommentarBauvorhabenNotificationService {
     private final String isiEnvironmentUrl;
 
     public SendKommentarBauvorhabenNotificationService(
-        @Value("${spring.mail.receiver.kommentar-bauvorhaben:}") final String receiverKommentarBauvorhaben,
-        @Value("${isi.environment.url:}") final String isiEnvironmentUrl,
-        final MailSenderRepository mailSenderRepository,
-        final AbfrageRepository abfrageRepository
-    ) {
+            @Value("${spring.mail.receiver.kommentar-bauvorhaben:}") final String receiverKommentarBauvorhaben,
+            @Value("${isi.environment.url:}") final String isiEnvironmentUrl,
+            final MailSenderRepository mailSenderRepository,
+            final AbfrageRepository abfrageRepository) {
         this.receiverKommentarBauvorhaben = receiverKommentarBauvorhaben;
         this.isiEnvironmentUrl = isiEnvironmentUrl;
         this.mailSenderRepository = mailSenderRepository;
@@ -38,54 +37,49 @@ public class SendKommentarBauvorhabenNotificationService {
     @Async
     @Transactional(readOnly = true)
     public void sendKommentarBauvorhabenNotificationAsync(
-        final UUID bauvorhabenId,
-        final String bauvorhabenName,
-        final String kommentarText,
-        final LocalDate kommentarDatum,
-        final boolean isNew
-    ) {
+            final UUID bauvorhabenId,
+            final String bauvorhabenName,
+            final String kommentarText,
+            final LocalDate kommentarDatum,
+            final boolean isNew) {
         sendKommentarBauvorhabenNotification(bauvorhabenId, bauvorhabenName, kommentarText, kommentarDatum, isNew);
     }
 
     public void sendKommentarBauvorhabenNotification(
-        final UUID bauvorhabenId,
-        final String bauvorhabenName,
-        final String kommentarText,
-        final LocalDate kommentarDatum,
-        final boolean isNew
-    ) {
+            final UUID bauvorhabenId,
+            final String bauvorhabenName,
+            final String kommentarText,
+            final LocalDate kommentarDatum,
+            final boolean isNew) {
         if (StringUtils.isEmpty(receiverKommentarBauvorhaben)) {
             return;
         }
         final var subjectAction = isNew ? "Neuer" : "Aktualisierter";
-        final var subject =
-            "ISI - " + subjectAction + " Kommentar zum Bauvorhaben: " + StringUtils.defaultIfEmpty(bauvorhabenName, "");
+        final var subject = "ISI - " + subjectAction + " Kommentar zum Bauvorhaben: " + StringUtils.defaultIfEmpty(bauvorhabenName, "");
         final var text = buildEmailText(
-            bauvorhabenId,
-            bauvorhabenName,
-            kommentarText,
-            kommentarDatum != null ? kommentarDatum.format(DateTimeFormatter.ofPattern("dd.MM.yyyy")) : null,
-            isNew
-        );
+                bauvorhabenId,
+                bauvorhabenName,
+                kommentarText,
+                kommentarDatum != null ? kommentarDatum.format(DateTimeFormatter.ofPattern("dd.MM.yyyy")) : null,
+                isNew);
         mailSenderRepository.sendMail(List.of(receiverKommentarBauvorhaben), subject, text);
     }
 
     protected String buildEmailText(
-        final UUID bauvorhabenId,
-        final String bauvorhabenName,
-        final String kommentarText,
-        final String kommentarDatum,
-        final boolean isNew
-    ) {
+            final UUID bauvorhabenId,
+            final String bauvorhabenName,
+            final String kommentarText,
+            final String kommentarDatum,
+            final boolean isNew) {
         final var sb = new StringBuilder();
         final var bodyAction = isNew ? "gespeichert" : "aktualisiert";
         sb.append("Im Bauvorhaben wurde ein Kommentar ").append(bodyAction).append(".");
         sb.append("\n\nBauvorhaben: ").append(StringUtils.defaultIfEmpty(bauvorhabenName, ""));
         if (StringUtils.isNotEmpty(isiEnvironmentUrl) && bauvorhabenId != null) {
             sb.append("\nLink zum Bauvorhaben: ")
-                .append(isiEnvironmentUrl)
-                .append("/#/bauvorhaben/")
-                .append(bauvorhabenId);
+                    .append(isiEnvironmentUrl)
+                    .append("/#/bauvorhaben/")
+                    .append(bauvorhabenId);
         }
         sb.append(buildAbfragenText(bauvorhabenId));
         sb.append("\n\nDatum des Kommentars: ").append(StringUtils.defaultIfEmpty(kommentarDatum, ""));
@@ -98,8 +92,7 @@ public class SendKommentarBauvorhabenNotificationService {
             return StringUtils.EMPTY;
         }
         final List<AbfrageRepository.AbfrageIdAndName> abfragen = abfrageRepository.findIdsAndNamesByBauvorhabenId(
-            bauvorhabenId
-        );
+                bauvorhabenId);
         if (abfragen.isEmpty()) {
             return StringUtils.EMPTY;
         }

@@ -46,11 +46,10 @@ class DokumentServiceTest {
     @BeforeEach
     public void beforeEach() {
         this.dokumentService = new DokumentService(
-            s3OutPort,
-            this.dokumentRepository,
-            new DokumentDomainMapperImpl(),
-            BUCKET
-        );
+                s3OutPort,
+                this.dokumentRepository,
+                new DokumentDomainMapperImpl(),
+                BUCKET);
         Mockito.reset(this.dokumentRepository, s3OutPort);
     }
 
@@ -84,7 +83,7 @@ class DokumentServiceTest {
 
     @Test
     void deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe()
-        throws S3Exception, FileHandlingFailedException {
+            throws S3Exception, FileHandlingFailedException {
         final var originalDokument1 = new DokumentModel();
         originalDokument1.setFilePath(new FilepathModel("test/file1.txt"));
         originalDokument1.setId(UUID.randomUUID());
@@ -98,11 +97,10 @@ class DokumentServiceTest {
         originalDokument4.setFilePath(new FilepathModel("test/file4.txt"));
         originalDokument4.setId(UUID.randomUUID());
         final List<DokumentModel> originalDokumentModels = List.of(
-            originalDokument1,
-            originalDokument2,
-            originalDokument3,
-            originalDokument4
-        );
+                originalDokument1,
+                originalDokument2,
+                originalDokument3,
+                originalDokument4);
 
         final var adaptedDokument1 = new DokumentModel();
         adaptedDokument1.setFilePath(new FilepathModel("test/file1.txt"));
@@ -116,24 +114,20 @@ class DokumentServiceTest {
         final List<DokumentModel> adaptedDokumentModels = List.of(adaptedDokument1, adaptedDokument2, adaptedDokument3);
 
         dokumentService.deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
-            adaptedDokumentModels,
-            originalDokumentModels
-        );
+                adaptedDokumentModels,
+                originalDokumentModels);
 
         Mockito.verify(this.s3OutPort, Mockito.times(1)).deleteFile(
-            new FileReference(BUCKET, originalDokument2.getFilePath().getPathToFile())
-        );
+                new FileReference(BUCKET, originalDokument2.getFilePath().getPathToFile()));
         Mockito.verify(this.s3OutPort, Mockito.times(1)).deleteFile(
-            new FileReference(BUCKET, originalDokument4.getFilePath().getPathToFile())
-        );
+                new FileReference(BUCKET, originalDokument4.getFilePath().getPathToFile()));
         Mockito.verify(this.s3OutPort, Mockito.times(2)).deleteFile(Mockito.any());
 
         Mockito.reset(this.dokumentRepository, s3OutPort);
 
         dokumentService.deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
-            null,
-            null
-        );
+                null,
+                null);
         Mockito.verify(this.s3OutPort, Mockito.times(0)).deleteFile(new FileReference(BUCKET, Mockito.anyString()));
     }
 
@@ -152,11 +146,10 @@ class DokumentServiceTest {
         originalDokument4.setFilePath(new FilepathModel("test/file4.txt"));
         originalDokument4.setId(UUID.randomUUID());
         final List<DokumentModel> originalDokumentModels = List.of(
-            originalDokument1,
-            originalDokument2,
-            originalDokument3,
-            originalDokument4
-        );
+                originalDokument1,
+                originalDokument2,
+                originalDokument3,
+                originalDokument4);
 
         final var adaptedDokument1 = new DokumentModel();
         adaptedDokument1.setFilePath(new FilepathModel("test/file1.txt"));
@@ -169,38 +162,33 @@ class DokumentServiceTest {
         adaptedDokument3.setId(null);
         final List<DokumentModel> adaptedDokumentModels = List.of(adaptedDokument1, adaptedDokument2, adaptedDokument3);
 
-        List<DokumentModel> result =
-            dokumentService.getDokumenteInOriginalDokumentenListWhichAreMissingInAdaptedDokumentenListe(
+        List<DokumentModel> result = dokumentService.getDokumenteInOriginalDokumentenListWhichAreMissingInAdaptedDokumentenListe(
                 adaptedDokumentModels,
-                originalDokumentModels
-            );
+                originalDokumentModels);
 
         List<DokumentModel> expected = List.of(originalDokument4, originalDokument2);
 
         assertThat(result, is(expected));
 
         result = dokumentService.getDokumenteInOriginalDokumentenListWhichAreMissingInAdaptedDokumentenListe(
-            new ArrayList<>(),
-            originalDokumentModels
-        );
+                new ArrayList<>(),
+                originalDokumentModels);
 
         expected = List.of(originalDokument4, originalDokument2, originalDokument1, originalDokument3);
 
         assertThat(result, is(expected));
 
         result = dokumentService.getDokumenteInOriginalDokumentenListWhichAreMissingInAdaptedDokumentenListe(
-            adaptedDokumentModels,
-            new ArrayList<>()
-        );
+                adaptedDokumentModels,
+                new ArrayList<>());
 
         expected = List.of();
 
         assertThat(result, is(expected));
 
         result = dokumentService.getDokumenteInOriginalDokumentenListWhichAreMissingInAdaptedDokumentenListe(
-            new ArrayList<>(),
-            new ArrayList<>()
-        );
+                new ArrayList<>(),
+                new ArrayList<>());
 
         expected = List.of();
 

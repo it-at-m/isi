@@ -9,8 +9,7 @@ public interface KommentarRepository extends JpaRepository<Kommentar, UUID> {
     Stream<Kommentar> findAllByBauvorhabenIdOrderByCreatedDateTimeDesc(final UUID bauvorhaben);
 
     Stream<Kommentar> findAllByInfrastruktureinrichtungIdOrderByCreatedDateTimeDesc(
-        final UUID infrastruktureinrichtung
-    );
+            final UUID infrastruktureinrichtung);
 
     void deleteAllByBauvorhabenId(final UUID bauvorhaben);
 

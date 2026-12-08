@@ -19,15 +19,13 @@ import org.mockito.quality.Strictness;
 @MockitoSettings(strictness = Strictness.LENIENT)
 class WeGfDistributionWeiteresVerfahrenValidatorTest {
 
-    private final WeGfDistributionWeiteresVerfahrenValidator weGfDistributionValidator =
-        new WeGfDistributionWeiteresVerfahrenValidator();
+    private final WeGfDistributionWeiteresVerfahrenValidator weGfDistributionValidator = new WeGfDistributionWeiteresVerfahrenValidator();
 
     @Test
     void isValidNonTechnicalBaugebiet() {
         assertThat(
-            this.weGfDistributionValidator.isValid(new AbfragevarianteWeiteresVerfahrenAngelegtDto(), null),
-            is(true)
-        );
+                this.weGfDistributionValidator.isValid(new AbfragevarianteWeiteresVerfahrenAngelegtDto(), null),
+                is(true));
 
         // --
 
@@ -396,9 +394,8 @@ class WeGfDistributionWeiteresVerfahrenValidatorTest {
     @Test
     void isValidTechnicalBaugebiet() {
         assertThat(
-            this.weGfDistributionValidator.isValid(new AbfragevarianteWeiteresVerfahrenAngelegtDto(), null),
-            is(true)
-        );
+                this.weGfDistributionValidator.isValid(new AbfragevarianteWeiteresVerfahrenAngelegtDto(), null),
+                is(true));
 
         // --
 

@@ -12,11 +12,9 @@ public class FoerdermixNotEmptyValidator implements ConstraintValidator<Foerderm
 
     @Override
     public boolean isValid(FoerdermixDto foerdermixDto, ConstraintValidatorContext constraintValidatorContext) {
-        return (
-            foerdermixDto.getBezeichnung() != null &&
-            !foerdermixDto.getBezeichnung().isEmpty() &&
-            foerdermixDto.getBezeichnungJahr() != null &&
-            !foerdermixDto.getBezeichnungJahr().isEmpty()
-        );
+        return (foerdermixDto.getBezeichnung() != null &&
+                !foerdermixDto.getBezeichnung().isEmpty() &&
+                foerdermixDto.getBezeichnungJahr() != null &&
+                !foerdermixDto.getBezeichnungJahr().isEmpty());
     }
 }

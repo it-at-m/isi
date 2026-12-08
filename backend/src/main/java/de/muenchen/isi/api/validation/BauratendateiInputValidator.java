@@ -12,8 +12,7 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class BauratendateiInputValidator
-    implements ConstraintValidator<BauratendateiInputValid, WithBauratendateiInputDto>
-{
+        implements ConstraintValidator<BauratendateiInputValid, WithBauratendateiInputDto> {
 
     private final BauratendateiInputService bauratendateiInputService;
 
@@ -21,15 +20,11 @@ public class BauratendateiInputValidator
 
     @Override
     public boolean isValid(
-        final WithBauratendateiInputDto value,
-        final ConstraintValidatorContext constraintValidatorContext
-    ) {
-        return (
-            BooleanUtils.isNotTrue(value.getHasBauratendateiInput()) ||
-            bauratendateiInputService.equals(
-                bauratendateiApiMapper.dto2Model(value.getBauratendateiInputBasis()),
-                bauratendateiApiMapper.dto2Model(value.getBauratendateiInput())
-            )
-        );
+            final WithBauratendateiInputDto value,
+            final ConstraintValidatorContext constraintValidatorContext) {
+        return (BooleanUtils.isNotTrue(value.getHasBauratendateiInput()) ||
+                bauratendateiInputService.equals(
+                        bauratendateiApiMapper.dto2Model(value.getBauratendateiInputBasis()),
+                        bauratendateiApiMapper.dto2Model(value.getBauratendateiInput())));
     }
 }

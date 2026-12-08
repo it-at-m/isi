@@ -12,11 +12,9 @@ import org.hibernate.validator.constraints.UniqueElements;
 @Data
 public class FoerdermixDto {
 
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String bezeichnungJahr;
+    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String bezeichnungJahr;
 
-    @Size(max = 80, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String bezeichnung;
+    @Size(max = 80, message = "Es sind maximal {max} Zeichen erlaubt") private String bezeichnung;
 
     @UniqueElements(message = "Die Förderart existiert bereits.")
     private List<FoerderartDto> foerderarten;

@@ -45,13 +45,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 @Slf4j
 @Mapper(
-    config = MapstructConfiguration.class,
-    uses = {
-        AbfrageDomainMapper.class,
-        InfrastruktureinrichtungDomainMapper.class,
-        BauvorhabenDomainMapper.class,
-        KoordinatenDomainMapper.class,
-    }
+        config = MapstructConfiguration.class,
+        uses = {
+                AbfrageDomainMapper.class,
+                InfrastruktureinrichtungDomainMapper.class,
+                BauvorhabenDomainMapper.class,
+                KoordinatenDomainMapper.class,
+        }
 )
 public abstract class SearchDomainMapper {
 
@@ -70,91 +70,93 @@ public abstract class SearchDomainMapper {
     @SubclassMapping(source = WeiteresVerfahren.class, target = AbfrageSearchResultModel.class)
     public abstract SearchResultModel entity2SearchResultModel(final BaseEntity entity);
 
-    @Mappings({
-        @Mapping(target = "type", constant = SearchResultType.Values.BAUVORHABEN),
-        @Mapping(source = "verortung.stadtbezirke", target = "stadtbezirke"),
-        @Mapping(target = "coordinate", ignore = true),
-        @Mapping(target = "umgriff", ignore = true),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "type", constant = SearchResultType.Values.BAUVORHABEN),
+                @Mapping(source = "verortung.stadtbezirke", target = "stadtbezirke"),
+                @Mapping(target = "coordinate", ignore = true),
+                @Mapping(target = "umgriff", ignore = true),
+        }
+    )
     public abstract BauvorhabenSearchResultModel entity2SearchResultModel(final Bauvorhaben entity);
 
     @AfterMapping
     public void afterMappingEntity2SearchResultModel(
-        final Bauvorhaben entity,
-        @MappingTarget final BauvorhabenSearchResultModel model
-    ) {
+            final Bauvorhaben entity,
+            @MappingTarget final BauvorhabenSearchResultModel model) {
         model.setCoordinate(this.getCoordinateFromAdresseOrVerortung(entity.getAdresse(), entity.getVerortung()));
         model.setUmgriff(this.getUmgriffFromVerortung(entity.getVerortung()));
     }
 
-    @Mappings({
-        @Mapping(target = "type", constant = SearchResultType.Values.ABFRAGE),
-        @Mapping(source = "verortung.stadtbezirke", target = "stadtbezirke"),
-        @Mapping(target = "coordinate", ignore = true),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "type", constant = SearchResultType.Values.ABFRAGE),
+                @Mapping(source = "verortung.stadtbezirke", target = "stadtbezirke"),
+                @Mapping(target = "coordinate", ignore = true),
+        }
+    )
     public abstract AbfrageSearchResultModel entity2SearchResultModel(final Bauleitplanverfahren entity);
 
     @AfterMapping
     public void afterMappingEntity2SearchResultModel(
-        final Bauleitplanverfahren entity,
-        @MappingTarget final AbfrageSearchResultModel model
-    ) {
+            final Bauleitplanverfahren entity,
+            @MappingTarget final AbfrageSearchResultModel model) {
         model.setCoordinate(this.getCoordinateFromAdresseOrVerortung(entity.getAdresse(), entity.getVerortung()));
     }
 
-    @Mappings({
-        @Mapping(target = "type", constant = SearchResultType.Values.ABFRAGE),
-        @Mapping(source = "verortung.stadtbezirke", target = "stadtbezirke"),
-        @Mapping(target = "coordinate", ignore = true),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "type", constant = SearchResultType.Values.ABFRAGE),
+                @Mapping(source = "verortung.stadtbezirke", target = "stadtbezirke"),
+                @Mapping(target = "coordinate", ignore = true),
+        }
+    )
     public abstract AbfrageSearchResultModel entity2SearchResultModel(final Baugenehmigungsverfahren entity);
 
     @AfterMapping
     public void afterMappingEntity2SearchResultModel(
-        final Baugenehmigungsverfahren entity,
-        @MappingTarget final AbfrageSearchResultModel model
-    ) {
+            final Baugenehmigungsverfahren entity,
+            @MappingTarget final AbfrageSearchResultModel model) {
         model.setCoordinate(this.getCoordinateFromAdresseOrVerortung(entity.getAdresse(), entity.getVerortung()));
     }
 
-    @Mappings({
-        @Mapping(target = "type", constant = SearchResultType.Values.ABFRAGE),
-        @Mapping(source = "verortung.stadtbezirke", target = "stadtbezirke"),
-        @Mapping(target = "coordinate", ignore = true),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "type", constant = SearchResultType.Values.ABFRAGE),
+                @Mapping(source = "verortung.stadtbezirke", target = "stadtbezirke"),
+                @Mapping(target = "coordinate", ignore = true),
+        }
+    )
     public abstract AbfrageSearchResultModel entity2SearchResultModel(final WeiteresVerfahren entity);
 
     @AfterMapping
     public void afterMappingEntity2SearchResultModel(
-        final WeiteresVerfahren entity,
-        @MappingTarget final AbfrageSearchResultModel model
-    ) {
+            final WeiteresVerfahren entity,
+            @MappingTarget final AbfrageSearchResultModel model) {
         model.setCoordinate(this.getCoordinateFromAdresseOrVerortung(entity.getAdresse(), entity.getVerortung()));
     }
 
-    @Mappings({
-        @Mapping(target = "type", constant = SearchResultType.Values.INFRASTRUKTUREINRICHTUNG),
-        @Mapping(source = "verortung.stadtbezirke", target = "stadtbezirke"),
-        @Mapping(target = "coordinate", ignore = true),
-        @Mapping(target = "zugehoerigesBauvorhaben", ignore = true),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "type", constant = SearchResultType.Values.INFRASTRUKTUREINRICHTUNG),
+                @Mapping(source = "verortung.stadtbezirke", target = "stadtbezirke"),
+                @Mapping(target = "coordinate", ignore = true),
+                @Mapping(target = "zugehoerigesBauvorhaben", ignore = true),
+        }
+    )
     public abstract InfrastruktureinrichtungSearchResultModel entity2SearchResultModel(
-        final Infrastruktureinrichtung entity
-    );
+            final Infrastruktureinrichtung entity);
 
     @AfterMapping
     public void afterMappingEntity2SearchResultModel(
-        final Infrastruktureinrichtung entity,
-        @MappingTarget final InfrastruktureinrichtungSearchResultModel model
-    ) {
+            final Infrastruktureinrichtung entity,
+            @MappingTarget final InfrastruktureinrichtungSearchResultModel model) {
         if (entity.getBauvorhaben() != null) {
             model.setZugehoerigesBauvorhaben(entity.getBauvorhaben().getNameVorhaben());
         }
         if (hasAdressCoordinate(entity.getAdresse())) {
             model.setCoordinate(koordinatenDomainMapper.entity2Model(entity.getAdresse().getCoordinate()));
-        } else if (
-            ObjectUtils.isNotEmpty(entity.getVerortung()) && ObjectUtils.isNotEmpty(entity.getVerortung().getPoint())
-        ) {
+        } else if (ObjectUtils.isNotEmpty(entity.getVerortung()) && ObjectUtils.isNotEmpty(entity.getVerortung().getPoint())) {
             final var wgs84Model = new Wgs84Model();
             wgs84Model.setLongitude(entity.getVerortung().getPoint().getCoordinates().get(0).doubleValue());
             wgs84Model.setLatitude(entity.getVerortung().getPoint().getCoordinates().get(1).doubleValue());
@@ -189,20 +191,20 @@ public abstract class SearchDomainMapper {
     }
 
     /**
-     * Überprüft, ob für die übergebene Verortung ein Mehrfachpolygon und ein zugehöriger Schwerpunkt mit Längen- und
+     * Überprüft, ob für die übergebene Verortung ein Mehrfachpolygon und ein zugehöriger Schwerpunkt
+     * mit Längen- und
      * Breitengrad gespeichert sind.
      *
      * @param verortung Die Verortung, deren gespeicherter Schwerpunkt überprüft werden soll.
-     * @return {@code true}, wenn ein Mehrfachpolygon und ein Schwerpunkt mit zwei Koordinaten vorhanden sind,
-     * ansonsten {@code false}.
+     * @return {@code true}, wenn ein Mehrfachpolygon und ein Schwerpunkt mit zwei Koordinaten vorhanden
+     *         sind,
+     *         ansonsten {@code false}.
      */
     public boolean hasVerortungCentroid(final VerortungMultiPolygon verortung) {
-        return (
-            hasVerortungCoordinate(verortung) &&
-            ObjectUtils.isNotEmpty(verortung.getCentroid()) &&
-            ObjectUtils.isNotEmpty(verortung.getCentroid().getCoordinates()) &&
-            verortung.getCentroid().getCoordinates().size() >= 2
-        );
+        return (hasVerortungCoordinate(verortung) &&
+                ObjectUtils.isNotEmpty(verortung.getCentroid()) &&
+                ObjectUtils.isNotEmpty(verortung.getCentroid().getCoordinates()) &&
+                verortung.getCentroid().getCoordinates().size() >= 2);
     }
 
     /**
@@ -212,27 +214,27 @@ public abstract class SearchDomainMapper {
      * <p>
      * Die Methode geht wie folgt vor:
      * <ul>
-     *   <li>Falls die Adresse gültige Koordinaten enthält, werden diese zurückgegeben.</li>
-     *   <li>Falls die Adresse keine Koordinaten hat, aber für die Verortung ein Schwerpunkt gespeichert ist,
-     *       wird dieser zurückgegeben.</li>
-     *   <li>Falls kein Schwerpunkt gespeichert ist, aber die Verortung ein Mehrfachpolygon
-     *       mit Koordinaten enthält, wird der geometrische Schwerpunkt des Polygons berechnet
-     *       und zurückgegeben.</li>
-     *   <li>Falls keine Koordinaten ermittelt werden können oder die Schwerpunktberechnung
-     *       fehlschlägt, wird {@code null} zurückgegeben.</li>
+     * <li>Falls die Adresse gültige Koordinaten enthält, werden diese zurückgegeben.</li>
+     * <li>Falls die Adresse keine Koordinaten hat, aber für die Verortung ein Schwerpunkt gespeichert
+     * ist,
+     * wird dieser zurückgegeben.</li>
+     * <li>Falls kein Schwerpunkt gespeichert ist, aber die Verortung ein Mehrfachpolygon
+     * mit Koordinaten enthält, wird der geometrische Schwerpunkt des Polygons berechnet
+     * und zurückgegeben.</li>
+     * <li>Falls keine Koordinaten ermittelt werden können oder die Schwerpunktberechnung
+     * fehlschlägt, wird {@code null} zurückgegeben.</li>
      * </ul>
      * </p>
      *
      * @param adresse Die Adresse, deren Koordinaten bevorzugt zurückgegeben werden sollen.
      * @param verortungMultiPolygon Die Verortung, deren Polygon-Schwerpunkt verwendet wird,
-     *                              falls die Adresse keine Koordinaten hat.
+     *            falls die Adresse keine Koordinaten hat.
      * @return Ein {@link Wgs84Model} mit den ermittelten Koordinaten oder {@code null},
      *         wenn keine Koordinaten bestimmt werden können.
      */
     public Wgs84Model getCoordinateFromAdresseOrVerortung(
-        final Adresse adresse,
-        final VerortungMultiPolygon verortungMultiPolygon
-    ) {
+            final Adresse adresse,
+            final VerortungMultiPolygon verortungMultiPolygon) {
         if (hasAdressCoordinate(adresse)) {
             return this.koordinatenDomainMapper.entity2Model(adresse.getCoordinate());
         } else if (hasVerortungCentroid(verortungMultiPolygon)) {
@@ -245,8 +247,7 @@ public abstract class SearchDomainMapper {
         } else if (hasVerortungCoordinate(verortungMultiPolygon)) {
             try {
                 final var centroid = koordinatenService.getMultiPolygonCentroid(
-                    verortungMultiPolygon.getMultiPolygon()
-                );
+                        verortungMultiPolygon.getMultiPolygon());
                 return koordinatenDomainMapper.entity2Model(centroid);
             } catch (GeometryOperationFailedException exception) {
                 var message = "Ermitteln des Schwerpunktes ist fehlgeschlagen.";
@@ -260,12 +261,13 @@ public abstract class SearchDomainMapper {
      * Gibt den Umgriff der im Parameter gegebenen Verortung zurück.
      *
      * @param verortungMultiPolygon als Umgriff der Verortung.
-     * @return den Umgriff als {@link VerortungMultiPolygon#getMultiPolygon()} oder null falls kein Umgriff existiert bzw. die Verortung im Parameter null ist.
+     * @return den Umgriff als {@link VerortungMultiPolygon#getMultiPolygon()} oder null falls kein
+     *         Umgriff existiert bzw. die Verortung im Parameter null ist.
      */
     public MultiPolygonGeometryModel getUmgriffFromVerortung(final VerortungMultiPolygon verortungMultiPolygon) {
         return ObjectUtils.isNotEmpty(verortungMultiPolygon)
-            ? this.entity2Model(verortungMultiPolygon.getMultiPolygon())
-            : null;
+                ? this.entity2Model(verortungMultiPolygon.getMultiPolygon())
+                : null;
     }
 
     public abstract MultiPolygonGeometryModel entity2Model(final MultiPolygonGeometry entity);
@@ -292,61 +294,53 @@ public abstract class SearchDomainMapper {
      */
     public SearchResultModel mapProjectionRecordToSearchResultModel(Object projection) {
         return switch (projection) {
-            case AllObjectsRecord allObjectsRecord -> switch (allObjectsRecord.resultType()) {
-                case ResultType.BAUVORHABEN -> toBauvorhabenModel(allObjectsRecord);
-                case ResultType.ABFRAGE -> toAbfrageModel(allObjectsRecord);
-                case ResultType.INFRASTRUKTUREINRICHTUNG -> toInfrastrukturModel(allObjectsRecord);
-                default -> throw new IllegalArgumentException(
-                    "Unbekannter resultType in AllObjectsRecord: " + allObjectsRecord.resultType()
-                );
-            };
-            case AbfrageInfrastruktureinrichtungRecord abfrageInfrastruktureinrichtungRecord -> switch (
-                abfrageInfrastruktureinrichtungRecord.resultType()
-            ) {
-                case ResultType.ABFRAGE -> toAbfrageModel(abfrageInfrastruktureinrichtungRecord);
-                case ResultType.INFRASTRUKTUREINRICHTUNG -> toInfrastrukturModel(abfrageInfrastruktureinrichtungRecord);
-                default -> throw new IllegalArgumentException(
-                    "Unbekannter resultType in AbfrageInfrastruktureinrichtungRecord: " +
-                        abfrageInfrastruktureinrichtungRecord.resultType()
-                );
-            };
-            case BauvorhabenInfrastruktureinrichtungRecord bauvorhabenInfrastruktureinrichtungRecord -> switch (
-                bauvorhabenInfrastruktureinrichtungRecord.resultType()
-            ) {
-                case ResultType.BAUVORHABEN -> toBauvorhabenModel(bauvorhabenInfrastruktureinrichtungRecord);
-                case ResultType.INFRASTRUKTUREINRICHTUNG -> toInfrastrukturModel(
-                    bauvorhabenInfrastruktureinrichtungRecord
-                );
-                default -> throw new IllegalArgumentException(
-                    "Unbekannter resultType in BauvorhabenInfrastruktureinrichtungRecord: " +
-                        bauvorhabenInfrastruktureinrichtungRecord.resultType()
-                );
-            };
-            case BauvorhabenAbfrageRecord bauvorhabenAbfrageRecord -> switch (bauvorhabenAbfrageRecord.resultType()) {
-                case ResultType.BAUVORHABEN -> toBauvorhabenModel(bauvorhabenAbfrageRecord);
-                case ResultType.ABFRAGE -> toAbfrageModel(bauvorhabenAbfrageRecord);
-                default -> throw new IllegalArgumentException(
-                    "Unbekannter resultType in BauvorhabenInfrastruktureinrichtungRecord: " +
-                        bauvorhabenAbfrageRecord.resultType()
-                );
-            };
-            case AbfrageProjection abfrageProjection -> toAbfrageModel(abfrageProjection);
-            case BauvorhabenProjection bauvorhabenProjection -> toBauvorhabenModel(bauvorhabenProjection);
-            case InfrastruktureinrichtungProjection infrastruktureinrichtungProjection -> toInfrastrukturModel(
-                infrastruktureinrichtungProjection
-            );
+        case AllObjectsRecord allObjectsRecord -> switch (allObjectsRecord.resultType()) {
+        case ResultType.BAUVORHABEN -> toBauvorhabenModel(allObjectsRecord);
+        case ResultType.ABFRAGE -> toAbfrageModel(allObjectsRecord);
+        case ResultType.INFRASTRUKTUREINRICHTUNG -> toInfrastrukturModel(allObjectsRecord);
+        default -> throw new IllegalArgumentException(
+                "Unbekannter resultType in AllObjectsRecord: " + allObjectsRecord.resultType());
+        };
+        case AbfrageInfrastruktureinrichtungRecord abfrageInfrastruktureinrichtungRecord -> switch (abfrageInfrastruktureinrichtungRecord.resultType()) {
+        case ResultType.ABFRAGE -> toAbfrageModel(abfrageInfrastruktureinrichtungRecord);
+        case ResultType.INFRASTRUKTUREINRICHTUNG -> toInfrastrukturModel(abfrageInfrastruktureinrichtungRecord);
+        default -> throw new IllegalArgumentException(
+                "Unbekannter resultType in AbfrageInfrastruktureinrichtungRecord: " +
+                        abfrageInfrastruktureinrichtungRecord.resultType());
+        };
+        case BauvorhabenInfrastruktureinrichtungRecord bauvorhabenInfrastruktureinrichtungRecord ->
+            switch (bauvorhabenInfrastruktureinrichtungRecord.resultType()) {
+            case ResultType.BAUVORHABEN -> toBauvorhabenModel(bauvorhabenInfrastruktureinrichtungRecord);
+            case ResultType.INFRASTRUKTUREINRICHTUNG -> toInfrastrukturModel(
+                    bauvorhabenInfrastruktureinrichtungRecord);
             default -> throw new IllegalArgumentException(
-                "Projection type: " + projection.getClass().getName() + " nicht unterstützt"
-            );
+                    "Unbekannter resultType in BauvorhabenInfrastruktureinrichtungRecord: " +
+                            bauvorhabenInfrastruktureinrichtungRecord.resultType());
+            };
+        case BauvorhabenAbfrageRecord bauvorhabenAbfrageRecord -> switch (bauvorhabenAbfrageRecord.resultType()) {
+        case ResultType.BAUVORHABEN -> toBauvorhabenModel(bauvorhabenAbfrageRecord);
+        case ResultType.ABFRAGE -> toAbfrageModel(bauvorhabenAbfrageRecord);
+        default -> throw new IllegalArgumentException(
+                "Unbekannter resultType in BauvorhabenInfrastruktureinrichtungRecord: " +
+                        bauvorhabenAbfrageRecord.resultType());
+        };
+        case AbfrageProjection abfrageProjection -> toAbfrageModel(abfrageProjection);
+        case BauvorhabenProjection bauvorhabenProjection -> toBauvorhabenModel(bauvorhabenProjection);
+        case InfrastruktureinrichtungProjection infrastruktureinrichtungProjection -> toInfrastrukturModel(
+                infrastruktureinrichtungProjection);
+        default -> throw new IllegalArgumentException(
+                "Projection type: " + projection.getClass().getName() + " nicht unterstützt");
         };
     }
 
-    @Mappings({
-        @Mapping(target = "type", constant = SearchResultType.Values.ABFRAGE),
-        @Mapping(target = "coordinate", ignore = true),
-        @Mapping(target = "stadtbezirke", ignore = true),
-        @Mapping(target = "bauvorhaben", source = "bauvorhabenId"),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "type", constant = SearchResultType.Values.ABFRAGE),
+                @Mapping(target = "coordinate", ignore = true),
+                @Mapping(target = "stadtbezirke", ignore = true),
+                @Mapping(target = "bauvorhaben", source = "bauvorhabenId"),
+        }
+    )
     public abstract AbfrageSearchResultModel toAbfrageModel(AbfrageProjection projection);
 
     @AfterMapping
@@ -355,60 +349,61 @@ public abstract class SearchDomainMapper {
         if (projection.getVerortung() != null) {
             Set<StadtbezirkModel> stadtbezirke = new HashSet<>();
             projection
-                .getVerortung()
-                .getStadtbezirke()
-                .forEach(stadtbezirk -> {
-                    stadtbezirke.add(entity2Model(stadtbezirk));
-                });
+                    .getVerortung()
+                    .getStadtbezirke()
+                    .forEach(stadtbezirk -> {
+                        stadtbezirke.add(entity2Model(stadtbezirk));
+                    });
             model.setStadtbezirke(stadtbezirke);
         }
     }
 
     // -------- BAUVORHABEN --------
-    @Mappings({
-        @Mapping(target = "type", constant = SearchResultType.Values.BAUVORHABEN),
-        @Mapping(target = "coordinate", ignore = true),
-        @Mapping(target = "stadtbezirke", ignore = true),
-        @Mapping(target = "umgriff", ignore = true),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "type", constant = SearchResultType.Values.BAUVORHABEN),
+                @Mapping(target = "coordinate", ignore = true),
+                @Mapping(target = "stadtbezirke", ignore = true),
+                @Mapping(target = "umgriff", ignore = true),
+        }
+    )
     public abstract BauvorhabenSearchResultModel toBauvorhabenModel(BauvorhabenProjection projection);
 
     @AfterMapping
     protected void setBauvorhabenExtras(
-        BauvorhabenProjection projection,
-        @MappingTarget BauvorhabenSearchResultModel model
-    ) {
+            BauvorhabenProjection projection,
+            @MappingTarget BauvorhabenSearchResultModel model) {
         model.setCoordinate(getCoordinateFromAdresseOrVerortung(projection.getAdresse(), projection.getVerortung()));
 
         if (projection.getVerortung() != null) {
             Set<StadtbezirkModel> stadtbezirke = new HashSet<>();
             projection
-                .getVerortung()
-                .getStadtbezirke()
-                .forEach(stadtbezirk -> {
-                    stadtbezirke.add(entity2Model(stadtbezirk));
-                });
+                    .getVerortung()
+                    .getStadtbezirke()
+                    .forEach(stadtbezirk -> {
+                        stadtbezirke.add(entity2Model(stadtbezirk));
+                    });
             model.setStadtbezirke(stadtbezirke);
             model.setUmgriff(entity2Model(projection.getVerortung().getMultiPolygon()));
         }
     }
 
     // -------- INFRASTRUKTUR --------
-    @Mappings({
-        @Mapping(target = "type", constant = SearchResultType.Values.INFRASTRUKTUREINRICHTUNG),
-        @Mapping(target = "coordinate", ignore = true),
-        @Mapping(target = "stadtbezirke", ignore = true),
-        @Mapping(target = "zugehoerigesBauvorhaben", source = "bauvorhabenName"),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "type", constant = SearchResultType.Values.INFRASTRUKTUREINRICHTUNG),
+                @Mapping(target = "coordinate", ignore = true),
+                @Mapping(target = "stadtbezirke", ignore = true),
+                @Mapping(target = "zugehoerigesBauvorhaben", source = "bauvorhabenName"),
+        }
+    )
     public abstract InfrastruktureinrichtungSearchResultModel toInfrastrukturModel(
-        InfrastruktureinrichtungProjection projection
-    );
+            InfrastruktureinrichtungProjection projection);
 
     @AfterMapping
     protected void setInfrastrukturCoordinate(
-        InfrastruktureinrichtungProjection projection,
-        @MappingTarget InfrastruktureinrichtungSearchResultModel model
-    ) {
+            InfrastruktureinrichtungProjection projection,
+            @MappingTarget InfrastruktureinrichtungSearchResultModel model) {
         if (hasAdressCoordinate(projection.getAdresse())) {
             model.setCoordinate(koordinatenDomainMapper.entity2Model(projection.getAdresse().getCoordinate()));
         } else if (ObjectUtils.isNotEmpty(projection.getVerortungPoint())) {
@@ -423,9 +418,9 @@ public abstract class SearchDomainMapper {
         if (projection.getVerortungPoint() != null && projection.getVerortungPoint().getStadtbezirke() != null) {
             final Set<StadtbezirkModel> stadtbezirke = new HashSet<>();
             projection
-                .getVerortungPoint()
-                .getStadtbezirke()
-                .forEach(stadtbezirk -> stadtbezirke.add(entity2Model(stadtbezirk)));
+                    .getVerortungPoint()
+                    .getStadtbezirke()
+                    .forEach(stadtbezirk -> stadtbezirke.add(entity2Model(stadtbezirk)));
             model.setStadtbezirke(stadtbezirke);
         }
     }

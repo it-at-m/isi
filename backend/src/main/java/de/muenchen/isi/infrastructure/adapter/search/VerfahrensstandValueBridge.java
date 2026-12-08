@@ -1,6 +1,5 @@
 package de.muenchen.isi.infrastructure.adapter.search;
 
-import de.muenchen.isi.infrastructure.entity.enums.lookup.StatusAbfrage;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Verfahrensstand;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.search.mapper.pojo.bridge.ValueBridge;
@@ -11,10 +10,14 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * ValueBridge um Entitätsattribute vom Typ {@link Verfahrensstand} für eine Volltextsuche indizieren zu können.
- * Die zu indizierenden Werte werden durch vollständige JSON-Serialisierung des {@link Verfahrensstand}-Enum-Objekts
- * mittels {@code objectMapper.writeValueAsString(Verfahrensstand)} erzeugt, da {@link Verfahrensstand#getBezeichnung()}
- * nicht mit {@code @JsonValue} annotiert ist. Dadurch werden alle Felder des Enums (u.a. {@code bezeichnung} und
+ * ValueBridge um Entitätsattribute vom Typ {@link Verfahrensstand} für eine Volltextsuche
+ * indizieren zu können.
+ * Die zu indizierenden Werte werden durch vollständige JSON-Serialisierung des
+ * {@link Verfahrensstand}-Enum-Objekts
+ * mittels {@code objectMapper.writeValueAsString(Verfahrensstand)} erzeugt, da
+ * {@link Verfahrensstand#getBezeichnung()}
+ * nicht mit {@code @JsonValue} annotiert ist. Dadurch werden alle Felder des Enums (u.a.
+ * {@code bezeichnung} und
  * {@code suggestions}) indiziert.
  */
 @Slf4j
@@ -29,9 +32,8 @@ public class VerfahrensstandValueBridge implements ValueBridge<Verfahrensstand, 
 
     @Override
     public Verfahrensstand fromIndexedValue(
-        final String indexedValue,
-        final ValueBridgeFromIndexedValueContext context
-    ) {
+            final String indexedValue,
+            final ValueBridgeFromIndexedValueContext context) {
         return fromJson(indexedValue);
     }
 

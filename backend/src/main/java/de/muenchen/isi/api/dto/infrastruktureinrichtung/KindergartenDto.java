@@ -17,11 +17,9 @@ import lombok.ToString;
 @WohnungsnahePlaetzeValid
 public class KindergartenDto extends InfrastruktureinrichtungDto {
 
-    @NotNull
-    private Integer anzahlKindergartenPlaetze;
+    @NotNull private Integer anzahlKindergartenPlaetze;
 
-    @NotNull
-    private Integer anzahlKindergartenGruppen;
+    @NotNull private Integer anzahlKindergartenGruppen;
 
     private Integer wohnungsnaheKindergartenPlaetze;
 

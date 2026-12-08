@@ -41,10 +41,9 @@ public class MimeTypeService {
     private final Set<String> allowedMimeTypes;
 
     public MimeTypeService(
-        @Value("${refarch.s3.bucket-name}") final String bucket,
-        final S3OutPort s3OutPort,
-        @Value("#{'${file.mimetypes.allowed}'.split(',')}") final List<String> allowedMimeTypes
-    ) {
+            @Value("${refarch.s3.bucket-name}") final String bucket,
+            final S3OutPort s3OutPort,
+            @Value("#{'${file.mimetypes.allowed}'.split(',')}") final List<String> allowedMimeTypes) {
         this.bucket = bucket;
         this.s3OutPort = s3OutPort;
         this.allowedMimeTypes = new HashSet<>(allowedMimeTypes);
@@ -52,8 +51,10 @@ public class MimeTypeService {
 
     /**
      * Ermittelt das {@link MimeTypeInformationModel} für die im S3-Storage referenzierte Datei.
-     * Handelt es sich um einen zulässigen Dateitypen, so wird mit dem {@link MimeTypeInformationModel} geantwortet.
-     * Handelt es sich um einen NICHT zulässigen Dateitypen, so wird eine {@link MimeTypeNotAllowedException} geworfen.
+     * Handelt es sich um einen zulässigen Dateitypen, so wird mit dem {@link MimeTypeInformationModel}
+     * geantwortet.
+     * Handelt es sich um einen NICHT zulässigen Dateitypen, so wird eine
+     * {@link MimeTypeNotAllowedException} geworfen.
      * <p>
      * !!!Eine NICHT zulässige Datei wird durch diese Methode aus dem S3-Storage GELÖSCHT!!!
      *
@@ -61,25 +62,23 @@ public class MimeTypeService {
      * @return {@link MimeTypeInformationModel}
      * @throws FileHandlingFailedException
      * @throws MimeTypeExtractionFailedException falls die Mime-Type-Ermittlung fehlgeschlagen ist
-     * @throws MimeTypeNotAllowedException       falls der Mime-Type der referenzierten Datei nicht zulässig ist
+     * @throws MimeTypeNotAllowedException falls der Mime-Type der referenzierten Datei nicht zulässig
+     *             ist
      */
     public MimeTypeInformationModel extractMediaTypeInformationForAllowedMediaType(final FilepathModel filepath)
-        throws FileHandlingFailedException, MimeTypeExtractionFailedException, MimeTypeNotAllowedException {
+            throws FileHandlingFailedException, MimeTypeExtractionFailedException, MimeTypeNotAllowedException {
         final MimeTypeInformationModel mimeTypeInformationModel = this.extractMediaTypeInformation(filepath);
         if (!this.allowedMimeTypes.contains(mimeTypeInformationModel.getType())) {
             this.deleteFile(filepath);
             final var fileName = StringUtils.substringAfterLast(
-                filepath.getPathToFile(),
-                IsFilepathWithoutLeadingPathdividerValidator.PATH_SEPARATOR
-            );
+                    filepath.getPathToFile(),
+                    IsFilepathWithoutLeadingPathdividerValidator.PATH_SEPARATOR);
             final String type = this.getAcronymOrDescriptionWhenAcronymEmptyOrTypeWhenDescriptionEmpty(
-                mimeTypeInformationModel
-            );
+                    mimeTypeInformationModel);
             final var message = String.format(
-                "Das Hochladen der Datei %s des Typs %s ist nicht erlaubt.",
-                fileName,
-                type
-            );
+                    "Das Hochladen der Datei %s des Typs %s ist nicht erlaubt.",
+                    fileName,
+                    type);
             throw new MimeTypeNotAllowedException(message);
         }
         return mimeTypeInformationModel;
@@ -94,7 +93,7 @@ public class MimeTypeService {
      * @throws MimeTypeExtractionFailedException falls die Mime-Type-Ermittlung fehlgeschlagen ist
      */
     protected MimeTypeInformationModel extractMediaTypeInformation(final FilepathModel filepath)
-        throws FileHandlingFailedException, MimeTypeExtractionFailedException {
+            throws FileHandlingFailedException, MimeTypeExtractionFailedException {
         final var fileInputStream = this.getInputStream(filepath);
         return this.extractMediaTypeInformationOfFileAndCloseStream(fileInputStream);
     }
@@ -104,8 +103,7 @@ public class MimeTypeService {
             final FileReference fileReference = new FileReference(this.bucket, filepath.getPathToFile());
             return this.s3OutPort.getFileContent(fileReference);
         } catch (final S3Exception exception) {
-            final var message =
-                "Beim Herunterladen zur Dateiprüfung vom ISI-Dokumentenverwaltungssystem ist ein Fehler aufgetreten.";
+            final var message = "Beim Herunterladen zur Dateiprüfung vom ISI-Dokumentenverwaltungssystem ist ein Fehler aufgetreten.";
             throw new FileHandlingFailedException(message, exception);
         }
     }
@@ -115,18 +113,16 @@ public class MimeTypeService {
             final FileReference fileReference = new FileReference(this.bucket, filepath.getPathToFile());
             this.s3OutPort.deleteFile(fileReference);
         } catch (final S3Exception exception) {
-            final var message =
-                "Beim Herunterladen zur Dateiprüfung vom ISI-Dokumentenverwaltungssystem ist ein Fehler aufgetreten.";
+            final var message = "Beim Herunterladen zur Dateiprüfung vom ISI-Dokumentenverwaltungssystem ist ein Fehler aufgetreten.";
             throw new FileHandlingFailedException(message, exception);
         }
     }
 
     protected MimeTypeInformationModel extractMediaTypeInformationOfFileAndCloseStream(final InputStream file)
-        throws MimeTypeExtractionFailedException {
+            throws MimeTypeExtractionFailedException {
         try (
-            final InputStream fileInputStream = file;
-            final TikaInputStream tikaInputStream = TikaInputStream.get(fileInputStream)
-        ) {
+                final InputStream fileInputStream = file;
+                final TikaInputStream tikaInputStream = TikaInputStream.get(fileInputStream)) {
             final MediaType mediaType = DETECTOR.detect(tikaInputStream, new Metadata());
             final MimeType mimeType = TIKA_CONFIG.getMimeRepository().forName(mediaType.toString());
             final var mimeTypeInformation = new MimeTypeInformationModel();
@@ -142,8 +138,7 @@ public class MimeTypeService {
     }
 
     protected String getAcronymOrDescriptionWhenAcronymEmptyOrTypeWhenDescriptionEmpty(
-        final MimeTypeInformationModel mimeTypeInformation
-    ) {
+            final MimeTypeInformationModel mimeTypeInformation) {
         final String type;
         if (StringUtils.isEmpty(mimeTypeInformation.getAcronym())) {
             if (StringUtils.isEmpty(mimeTypeInformation.getDescription())) {

@@ -7,4 +7,5 @@ import lombok.Data;
 @Data
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes({ @JsonSubTypes.Type(ArcgisPoint.class), @JsonSubTypes.Type(ArcgisRings.class) })
-public abstract class ArcgisGeometry {}
+public abstract class ArcgisGeometry {
+}

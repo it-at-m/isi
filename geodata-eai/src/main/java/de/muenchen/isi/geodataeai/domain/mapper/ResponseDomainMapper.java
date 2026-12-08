@@ -75,22 +75,19 @@ public abstract class ResponseDomainMapper {
     @Mapping(target = "type", ignore = true)
     @Mapping(source = "attributes", target = "properties")
     public abstract FeatureModel<GrundschulsprengelModel> grundschulsprengelEntity2Model(
-        final Feature<Grundschulsprengel> entity
-    );
+            final Feature<Grundschulsprengel> entity);
 
     @Mapping(target = "geometry", ignore = true)
     @Mapping(target = "type", ignore = true)
     @Mapping(source = "attributes", target = "properties")
     public abstract FeatureModel<MittelschulsprengelModel> mittelschulsprengelEntity2Model(
-        final Feature<Mittelschulsprengel> entity
-    );
+            final Feature<Mittelschulsprengel> entity);
 
     @Mapping(target = "geometry", ignore = true)
     @Mapping(target = "type", ignore = true)
     @Mapping(source = "attributes", target = "properties")
     public abstract FeatureModel<KitaplanungsbereichModel> kitaplanungsbereichEntity2Model(
-        final Feature<Kitaplanungsbereich> entity
-    );
+            final Feature<Kitaplanungsbereich> entity);
 
     @Mapping(target = "geometry", ignore = true)
     @Mapping(target = "type", ignore = true)
@@ -106,8 +103,7 @@ public abstract class ResponseDomainMapper {
     @Mapping(target = "type", ignore = true)
     @Mapping(source = "attributes", target = "properties")
     public abstract FeatureModel<BebauungsplanUmgriffModel> bebauungsplanUmgriffEntity2Model(
-        final Feature<BebauungsplanUmgriff> entity
-    );
+            final Feature<BebauungsplanUmgriff> entity);
 
     @SneakyThrows
     @AfterMapping

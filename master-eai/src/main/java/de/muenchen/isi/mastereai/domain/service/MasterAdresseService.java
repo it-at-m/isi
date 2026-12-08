@@ -33,30 +33,27 @@ public class MasterAdresseService {
     public MuenchenAdressenModel getAdressen(final AdressSucheModel adressSuche) throws MasterClientRequestException {
         try {
             return new MuenchenAdressenModel(
-                this.adressenMnchenApi
-                    .searchAdressen1(
-                        adressSuche.getQuery(),
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        adressSuche.getPage(),
-                        adressSuche.getPagesize()
-                    )
-                    .block()
-                    .getContent()
-                    .stream()
-                    .map(MuenchenAdresseResponseItem::getAdresse)
-                    .map(this.responseDomainMapper::master2Model)
-                    .collect(Collectors.toList())
-            );
+                    this.adressenMnchenApi
+                            .searchAdressen1(
+                                    adressSuche.getQuery(),
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    adressSuche.getPage(),
+                                    adressSuche.getPagesize())
+                            .block()
+                            .getContent()
+                            .stream()
+                            .map(MuenchenAdresseResponseItem::getAdresse)
+                            .map(this.responseDomainMapper::master2Model)
+                            .collect(Collectors.toList()));
         } catch (final WebClientResponseException | WebClientRequestException exception) {
             throw new MasterClientRequestException(
-                "Es ist ein schwerwiegender Fehler beim Aufruf des MAstER Adress-Service aufgetreten",
-                exception
-            );
+                    "Es ist ein schwerwiegender Fehler beim Aufruf des MAstER Adress-Service aufgetreten",
+                    exception);
         }
     }
 }

@@ -14,10 +14,10 @@ import lombok.ToString;
 
 @Entity
 @Table(
-    uniqueConstraints = { @UniqueConstraint(columnNames = { "gueltigAb", "foerderartBezeichnung" }) },
-    indexes = {
-        @Index(name = "staedtebau_orientwrt_gltgAb_frdrtBzchng_index", columnList = "gueltigAb, foerderartBezeichnung"),
-    }
+        uniqueConstraints = { @UniqueConstraint(columnNames = { "gueltigAb", "foerderartBezeichnung" }) },
+        indexes = {
+                @Index(name = "staedtebau_orientwrt_gltgAb_frdrtBzchng_index", columnList = "gueltigAb, foerderartBezeichnung"),
+        }
 )
 @Data
 @ToString(callSuper = true)

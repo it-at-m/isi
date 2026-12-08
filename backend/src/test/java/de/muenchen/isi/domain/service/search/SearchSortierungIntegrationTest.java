@@ -26,8 +26,10 @@ import org.testcontainers.utility.DockerImageName;
 /**
  * Prüft die Sortierung der Suche gegen ein echtes Elasticsearch.
  * <p>
- * Das Indexfeld {@code fristBearbeitung} existiert nur in den Indizes der Abfragen. Eine Suche über Abfragen,
- * Vorhaben und Infrastruktureinrichtungen muss trotzdem nach der Bearbeitungsfrist sortieren können.
+ * Das Indexfeld {@code fristBearbeitung} existiert nur in den Indizes der Abfragen. Eine Suche über
+ * Abfragen,
+ * Vorhaben und Infrastruktureinrichtungen muss trotzdem nach der Bearbeitungsfrist sortieren
+ * können.
  */
 @EnabledIf(expression = "#{environment.getProperty('run.local.integration.test') == 'true'}")
 @SpringBootTest(classes = { IsiBackendApplication.class })
@@ -36,12 +38,10 @@ class SearchSortierungIntegrationTest {
 
     // Gleiches Image wie im lokalen Stack und in SearchAnalyzerIntegrationTest.
     private static final ElasticsearchContainer ELASTICSEARCH = new ElasticsearchContainer(
-        DockerImageName.parse("docker.io/library/elasticsearch:8.11.4").asCompatibleSubstituteFor(
-            "docker.elastic.co/elasticsearch/elasticsearch"
-        )
-    )
-        .withEnv("xpack.security.enabled", "false")
-        .withEnv("ES_JAVA_OPTS", "-Xms512m -Xmx512m");
+            DockerImageName.parse("docker.io/library/elasticsearch:8.11.4").asCompatibleSubstituteFor(
+                    "docker.elastic.co/elasticsearch/elasticsearch"))
+            .withEnv("xpack.security.enabled", "false")
+            .withEnv("ES_JAVA_OPTS", "-Xms512m -Xmx512m");
 
     static {
         ELASTICSEARCH.start();
@@ -60,7 +60,7 @@ class SearchSortierungIntegrationTest {
     @Transactional
     @EnumSource(SortOrder.class)
     void sortiertAbfragenVorhabenUndInfrastruktureinrichtungenNachBearbeitungsfrist(final SortOrder sortOrder)
-        throws Exception {
+            throws Exception {
         final var query = new SearchQueryAndSortingModel();
         query.setSelectBauleitplanverfahren(true);
         query.setSelectBaugenehmigungsverfahren(true);
@@ -82,7 +82,8 @@ class SearchSortierungIntegrationTest {
     }
 
     /**
-     * Der Stadtbezirksfilter muss auch für Infrastruktureinrichtungen allein funktionieren. Fehlt das Indexfeld in
+     * Der Stadtbezirksfilter muss auch für Infrastruktureinrichtungen allein funktionieren. Fehlt das
+     * Indexfeld in
      * allen durchsuchten Indizes, bricht Hibernate Search die Suche ab.
      */
     @Test

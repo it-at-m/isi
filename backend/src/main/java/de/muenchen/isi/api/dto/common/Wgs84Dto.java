@@ -8,9 +8,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class Wgs84Dto {
 
-    @NotNull
-    private Double latitude;
+    @NotNull private Double latitude;
 
-    @NotNull
-    private Double longitude;
+    @NotNull private Double longitude;
 }

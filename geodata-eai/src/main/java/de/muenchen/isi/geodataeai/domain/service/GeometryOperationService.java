@@ -46,23 +46,23 @@ public class GeometryOperationService {
     private static final int NUMBER_GEO_JSON_DECIMALS = 25;
 
     /**
-     * Vereinigt die im Multipolygon gegebenen Polygone und gibt die Vereinigungsmenge wiederum als Multipolygon zurück.
+     * Vereinigt die im Multipolygon gegebenen Polygone und gibt die Vereinigungsmenge wiederum als
+     * Multipolygon zurück.
      *
      * @param multiPolygonGeometry welches vereinigt werden soll
      * @return die Vereinigungsmenge des im Parameter gegebenen Multipolygons
      * @throws GeometryOperationFailedException
      */
     public MultiPolygonGeometryModel unify(final MultiPolygonGeometryModel multiPolygonGeometry)
-        throws GeometryOperationFailedException {
+            throws GeometryOperationFailedException {
         final MultiPolygon multiPolygon = this.createMultiPolygon(multiPolygonGeometry);
         final Geometry unifiedGeometry = multiPolygon.union();
 
         final MultiPolygonGeometryModel unifiedMultiPolygonGeometry;
         if (unifiedGeometry.getClass().equals(Polygon.class)) {
             final MultiPolygon unifiedMultipolygon = new MultiPolygon(
-                new Polygon[] { (Polygon) unifiedGeometry },
-                JTSFactoryFinder.getGeometryFactory()
-            );
+                    new Polygon[] { (Polygon) unifiedGeometry },
+                    JTSFactoryFinder.getGeometryFactory());
             unifiedMultiPolygonGeometry = this.createMultiPolygonGeometryModel(unifiedMultipolygon);
         } else if (unifiedGeometry.getClass().equals(MultiPolygon.class)) {
             unifiedMultiPolygonGeometry = this.createMultiPolygonGeometryModel((MultiPolygon) unifiedGeometry);
@@ -77,7 +77,8 @@ public class GeometryOperationService {
     /**
      * Ermittelt die Fläche des Polygons in der Einheit {@link SI#SQUARE_METRE}.
      * <p>
-     * Da es sich bei den in der EAI verwendeten Polygon-Koordinaten im Format WGS84 um "nicht projizierte" Koordinaten handelt,
+     * Da es sich bei den in der EAI verwendeten Polygon-Koordinaten im Format WGS84 um "nicht
+     * projizierte" Koordinaten handelt,
      * wird in dieser Methode das Polygon auf eine Rektangularprojektion transformiert.
      * Das transformierte Polygon wird zur Flächenberechnung verwendet.
      *
@@ -86,7 +87,7 @@ public class GeometryOperationService {
      * @throws GeometryOperationFailedException falls die Berechnung nicht durchgeführt werden kann.
      */
     public Measure calculateMultiPolygonArea(final MultiPolygonGeometryModel multiPolygonGeometry)
-        throws GeometryOperationFailedException {
+            throws GeometryOperationFailedException {
         final var multipolygon = this.createMultiPolygon(multiPolygonGeometry);
         final var centroid = multipolygon.getCentroid();
         // Equirectangular (AUTO:42004) da Koordinate in WGS84
@@ -95,9 +96,8 @@ public class GeometryOperationService {
         try {
             final CoordinateReferenceSystem coordinateReferenceSystem = CRS.decode(code);
             final MathTransform transform = CRS.findMathTransform(
-                DefaultGeographicCRS.WGS84,
-                coordinateReferenceSystem
-            );
+                    DefaultGeographicCRS.WGS84,
+                    coordinateReferenceSystem);
             final MultiPolygon projectedMultiPolygon = (MultiPolygon) JTS.transform(multipolygon, transform);
             return new Measure(projectedMultiPolygon.getArea(), SI.SQUARE_METRE);
         } catch (final FactoryException | TransformException exception) {
@@ -121,7 +121,7 @@ public class GeometryOperationService {
      * @throws GeometryOperationFailedException
      */
     public MultiPolygonGeometryModel ringsToUnifiedMultipolygonGeometry(final ArcgisRings rings)
-        throws GeometryOperationFailedException {
+            throws GeometryOperationFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final List<Polygon> polygons = new ArrayList<>();
         final List<LinearRing> holes = new ArrayList<>();
@@ -152,24 +152,23 @@ public class GeometryOperationService {
         // Suchen des zum Loch passenden Polygons und anfügen an Polygon.
         for (final var hole : holes) {
             final var smallestPolygonWhichContainsHole = polygons
-                .stream()
-                // Filtern nach Polygone welche den Linearen Ring des Polygonlochs beinhalten.
-                .filter(polygon -> polygon.contains(hole))
-                // Ermitteln des kleinsten Polygons welches den Linearen Ring des Polygonlochs beinhalten
-                .reduce((polygon1, polygon2) -> polygon1.contains(polygon2) ? polygon2 : polygon1)
-                .orElseThrow(() -> {
-                    final var message = "Es existiert kein Polygon, welches ein vorhandenes Loch im Polygon besitzt.";
-                    log.error(message);
-                    return new GeometryOperationFailedException(message);
-                });
+                    .stream()
+                    // Filtern nach Polygone welche den Linearen Ring des Polygonlochs beinhalten.
+                    .filter(polygon -> polygon.contains(hole))
+                    // Ermitteln des kleinsten Polygons welches den Linearen Ring des Polygonlochs beinhalten
+                    .reduce((polygon1, polygon2) -> polygon1.contains(polygon2) ? polygon2 : polygon1)
+                    .orElseThrow(() -> {
+                        final var message = "Es existiert kein Polygon, welches ein vorhandenes Loch im Polygon besitzt.";
+                        log.error(message);
+                        return new GeometryOperationFailedException(message);
+                    });
 
             // Kopieren des gefundenen Polygons und anfügen des Polygonlochs, da Polygone nicht manipulierbar.
             var holesInPolygon = getHoles(smallestPolygonWhichContainsHole);
             holesInPolygon = ArrayUtils.add(holesInPolygon, hole);
             final var newPolygonFromSmallestPolygonWhichContainsHole = geometryFactory.createPolygon(
-                smallestPolygonWhichContainsHole.getExteriorRing(),
-                holesInPolygon
-            );
+                    smallestPolygonWhichContainsHole.getExteriorRing(),
+                    holesInPolygon);
 
             // Ersetzen des gefundenen Polygons durch kopiertes Polygon, da Polygone nicht manipulierbar.
             for (int index = 0; index < polygons.size(); index++) {
@@ -187,7 +186,7 @@ public class GeometryOperationService {
     }
 
     public MultiPolygon createMultiPolygon(final MultiPolygonGeometryModel multiPolygonGeometry)
-        throws GeometryOperationFailedException {
+            throws GeometryOperationFailedException {
         final GeometryJSON jsonGeometry = new GeometryJSON(NUMBER_GEO_JSON_DECIMALS);
         final ObjectWriter objectWriter = new ObjectMapper().writer().withDefaultPrettyPrinter();
         try {
@@ -211,20 +210,20 @@ public class GeometryOperationService {
      *
      * @param arcgisGeometry als {@link ArcgisPoint} oder {@link ArcgisRings}
      * @return die Geometry
-     * @throws GeometryOperationFailedException falls es sich bei der Geometry im Parameter nicht um einen {@link ArcgisPoint} oder einen {@link ArcgisRings} handelt.
+     * @throws GeometryOperationFailedException falls es sich bei der Geometry im Parameter nicht um
+     *             einen {@link ArcgisPoint} oder einen {@link ArcgisRings} handelt.
      */
     public GeometryModel createGeometryModel(final ArcgisGeometry arcgisGeometry)
-        throws GeometryOperationFailedException {
+            throws GeometryOperationFailedException {
         final GeometryModel geometryModel;
         if (ArcgisRings.class.equals(arcgisGeometry.getClass())) {
             geometryModel = this.ringsToUnifiedMultipolygonGeometry((ArcgisRings) arcgisGeometry);
         } else if (ArcgisPoint.class.equals(arcgisGeometry.getClass())) {
             geometryModel = this.createPointGeometryModel((ArcgisPoint) arcgisGeometry);
         } else {
-            final var message =
-                "Die Geometry " +
-                arcgisGeometry.getClass().getCanonicalName() +
-                " der Feature-Response ist nicht in der EAI definiert.";
+            final var message = "Die Geometry " +
+                    arcgisGeometry.getClass().getCanonicalName() +
+                    " der Feature-Response ist nicht in der EAI definiert.";
             final var exceptionToThrow = new GeometryOperationFailedException(message);
             log.error(message, exceptionToThrow);
             throw exceptionToThrow;
@@ -233,7 +232,7 @@ public class GeometryOperationService {
     }
 
     public PointGeometryModel createPointGeometryModel(final ArcgisPoint point)
-        throws GeometryOperationFailedException {
+            throws GeometryOperationFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var coordinate = new Coordinate(point.getX().doubleValue(), point.getY().doubleValue());
         final var pointCoordiante = geometryFactory.createPoint(coordinate);
@@ -251,9 +250,9 @@ public class GeometryOperationService {
 
     public LinearRing createLinearRing(final List<List<BigDecimal>> linearRing) {
         final var coordinatesLinearRing = linearRing
-            .stream()
-            .map(this::createCoordinate)
-            .toArray(Coordinate[]::new);
+                .stream()
+                .map(this::createCoordinate)
+                .toArray(Coordinate[]::new);
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         return geometryFactory.createLinearRing(coordinatesLinearRing);
     }
@@ -271,7 +270,7 @@ public class GeometryOperationService {
     }
 
     public MultiPolygonGeometryModel createMultiPolygonGeometryModel(final MultiPolygon multiPolygon)
-        throws GeometryOperationFailedException {
+            throws GeometryOperationFailedException {
         final GeometryJSON jsonGeometry = new GeometryJSON(NUMBER_GEO_JSON_DECIMALS);
         final ObjectMapper objectMapper = new ObjectMapper();
         try (final ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
@@ -285,17 +284,17 @@ public class GeometryOperationService {
     }
 
     public List<Polygon> getPolygonsFromMultiPolygonGeometryModel(final MultiPolygonGeometryModel multiPolygonGeometry)
-        throws GeometryOperationFailedException {
+            throws GeometryOperationFailedException {
         final var multiPolygon = this.createMultiPolygon(multiPolygonGeometry);
         return this.getPolygonsFromMultipolygon(multiPolygon);
     }
 
     public List<Polygon> getPolygonsFromMultipolygon(final MultiPolygon multiPolygon) {
         return IntStream.range(0, multiPolygon.getNumGeometries())
-            .mapToObj(multiPolygon::getGeometryN)
-            .filter(Polygon.class::isInstance)
-            .map(Polygon.class::cast)
-            .collect(Collectors.toList());
+                .mapToObj(multiPolygon::getGeometryN)
+                .filter(Polygon.class::isInstance)
+                .map(Polygon.class::cast)
+                .collect(Collectors.toList());
     }
 
     public LinearRing[] getHoles(final Polygon polygon) {

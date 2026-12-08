@@ -21,9 +21,8 @@ import lombok.ToString;
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 public class AbfragevarianteBaugenehmigungsverfahrenDto
-    extends AbfragevarianteDto
-    implements WithBauratendateiInputDto
-{
+        extends AbfragevarianteDto
+        implements WithBauratendateiInputDto {
 
     private List<WesentlicheRechtsgrundlage> wesentlicheRechtsgrundlage;
 

@@ -44,8 +44,10 @@ import org.testcontainers.elasticsearch.ElasticsearchContainer;
 import org.testcontainers.utility.DockerImageName;
 
 /**
- * Prüft gegen ein echtes Elasticsearch, dass Nutzer mit ausschließlich der Rolle Anwender in den Suchergebnissen nur
- * erledigte Abfragen erhalten, Vorhaben und Infrastruktureinrichtungen aber weiterhin gefunden werden.
+ * Prüft gegen ein echtes Elasticsearch, dass Nutzer mit ausschließlich der Rolle Anwender in den
+ * Suchergebnissen nur
+ * erledigte Abfragen erhalten, Vorhaben und Infrastruktureinrichtungen aber weiterhin gefunden
+ * werden.
  */
 @EnabledIf(expression = "#{environment.getProperty('run.local.integration.test') == 'true'}")
 @SpringBootTest(classes = { IsiBackendApplication.class })
@@ -54,12 +56,10 @@ class SearchAnwenderIntegrationTest {
 
     // Gleiches Image und gleiche Einstellungen wie im SearchAnalyzerIntegrationTest.
     private static final ElasticsearchContainer ELASTICSEARCH = new ElasticsearchContainer(
-        DockerImageName.parse("docker.io/library/elasticsearch:8.11.4").asCompatibleSubstituteFor(
-            "docker.elastic.co/elasticsearch/elasticsearch"
-        )
-    )
-        .withEnv("xpack.security.enabled", "false")
-        .withEnv("ES_JAVA_OPTS", "-Xms512m -Xmx512m");
+            DockerImageName.parse("docker.io/library/elasticsearch:8.11.4").asCompatibleSubstituteFor(
+                    "docker.elastic.co/elasticsearch/elasticsearch"))
+            .withEnv("xpack.security.enabled", "false")
+            .withEnv("ES_JAVA_OPTS", "-Xms512m -Xmx512m");
 
     static {
         ELASTICSEARCH.start();
@@ -113,9 +113,8 @@ class SearchAnwenderIntegrationTest {
         Mockito.doReturn(true).when(authenticationUtils).isOnlyRoleAnwender();
 
         assertThat(
-            sucheAlleVorgaenge(),
-            containsInAnyOrder("Abfrage erledigt mit", "Abfrage erledigt ohne", "Vorhaben", "Kinderkrippe")
-        );
+                sucheAlleVorgaenge(),
+                containsInAnyOrder("Abfrage erledigt mit", "Abfrage erledigt ohne", "Vorhaben", "Kinderkrippe"));
     }
 
     @Test
@@ -123,16 +122,14 @@ class SearchAnwenderIntegrationTest {
         Mockito.doReturn(false).when(authenticationUtils).isOnlyRoleAnwender();
 
         assertThat(
-            sucheAlleVorgaenge(),
-            containsInAnyOrder(
-                "Abfrage angelegt",
-                "Abfrage in Bearbeitung",
-                "Abfrage erledigt mit",
-                "Abfrage erledigt ohne",
-                "Vorhaben",
-                "Kinderkrippe"
-            )
-        );
+                sucheAlleVorgaenge(),
+                containsInAnyOrder(
+                        "Abfrage angelegt",
+                        "Abfrage in Bearbeitung",
+                        "Abfrage erledigt mit",
+                        "Abfrage erledigt ohne",
+                        "Vorhaben",
+                        "Kinderkrippe"));
     }
 
     @Test
@@ -147,7 +144,8 @@ class SearchAnwenderIntegrationTest {
     }
 
     /**
-     * Ohne Abfragen im Suchscope existiert das Indexfeld des Abfragestatus in keinem Index. Die Suche darf dann
+     * Ohne Abfragen im Suchscope existiert das Indexfeld des Abfragestatus in keinem Index. Die Suche
+     * darf dann
      * nicht mit HSEARCH000610 abbrechen.
      */
     @Test
@@ -171,7 +169,8 @@ class SearchAnwenderIntegrationTest {
     }
 
     /**
-     * Führt die Suche wie im Produktivbetrieb innerhalb einer Transaktion aus und liefert die Namen der Treffer.
+     * Führt die Suche wie im Produktivbetrieb innerhalb einer Transaktion aus und liefert die Namen der
+     * Treffer.
      */
     private List<String> suche(final SearchQueryAndSortingModel suche) {
         return new TransactionTemplate(transactionManager).execute(status -> {
@@ -204,17 +203,15 @@ class SearchAnwenderIntegrationTest {
 
     private static List<String> getNamen(final List<SearchResultModel> suchergebnisse) {
         return suchergebnisse
-            .stream()
-            .map(
-                suchergebnis ->
-                    switch (suchergebnis) {
+                .stream()
+                .map(
+                        suchergebnis -> switch (suchergebnis) {
                         case AbfrageSearchResultModel abfrage -> abfrage.getName();
                         case BauvorhabenSearchResultModel bauvorhaben -> bauvorhaben.getNameVorhaben();
                         case InfrastruktureinrichtungSearchResultModel einrichtung -> einrichtung.getNameEinrichtung();
                         default -> throw new IllegalStateException("Unerwartetes Suchergebnis " + suchergebnis);
-                    }
-            )
-            .toList();
+                        })
+                .toList();
     }
 
     private static WeiteresVerfahren createAbfrage(final String name, final StatusAbfrage statusAbfrage) {

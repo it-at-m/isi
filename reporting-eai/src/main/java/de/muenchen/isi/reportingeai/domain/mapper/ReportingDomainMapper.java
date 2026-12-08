@@ -60,143 +60,151 @@ public interface ReportingDomainMapper {
 
     Bearbeitungshistorie model2Entity(final BearbeitungshistorieModel model);
 
-    @Mappings({
-        @Mapping(target = "id", ignore = true),
-        @Mapping(target = "createdDateTime", ignore = true),
-        @Mapping(target = "lastModifiedDateTime", ignore = true),
-        @Mapping(source = "id", target = "abfrageId", ignore = false),
-        @Mapping(target = "aktenzeichenProLbk", ignore = true),
-        @Mapping(target = "abfragevarianten", ignore = true),
-        @Mapping(source = "bearbeitungshistorie", target = "bearbeitungshistorie"),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "id", ignore = true),
+                @Mapping(target = "createdDateTime", ignore = true),
+                @Mapping(target = "lastModifiedDateTime", ignore = true),
+                @Mapping(source = "id", target = "abfrageId", ignore = false),
+                @Mapping(target = "aktenzeichenProLbk", ignore = true),
+                @Mapping(target = "abfragevarianten", ignore = true),
+                @Mapping(source = "bearbeitungshistorie", target = "bearbeitungshistorie"),
+        }
+    )
     Abfrage model2Entity(final BauleitplanverfahrenModel model);
 
-    @Mappings({
-        @Mapping(target = "id", ignore = true),
-        @Mapping(target = "createdDateTime", ignore = true),
-        @Mapping(target = "lastModifiedDateTime", ignore = true),
-        @Mapping(source = "id", target = "abfrageId", ignore = false),
-        @Mapping(target = "abfragevarianten", ignore = true),
-        @Mapping(source = "bearbeitungshistorie", target = "bearbeitungshistorie"),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "id", ignore = true),
+                @Mapping(target = "createdDateTime", ignore = true),
+                @Mapping(target = "lastModifiedDateTime", ignore = true),
+                @Mapping(source = "id", target = "abfrageId", ignore = false),
+                @Mapping(target = "abfragevarianten", ignore = true),
+                @Mapping(source = "bearbeitungshistorie", target = "bearbeitungshistorie"),
+        }
+    )
     Abfrage model2Entity(final WeiteresVerfahrenModel model);
 
-    @Mappings({
-        @Mapping(target = "id", ignore = true),
-        @Mapping(target = "createdDateTime", ignore = true),
-        @Mapping(target = "lastModifiedDateTime", ignore = true),
-        @Mapping(source = "id", target = "abfrageId", ignore = false),
-        @Mapping(target = "sobonRelevant", ignore = true),
-        @Mapping(target = "sobonJahr", ignore = true),
-        @Mapping(target = "mitzeichnungBeschlussentwurf", ignore = true),
-        @Mapping(target = "abfragevarianten", ignore = true),
-        @Mapping(source = "bearbeitungshistorie", target = "bearbeitungshistorie"),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "id", ignore = true),
+                @Mapping(target = "createdDateTime", ignore = true),
+                @Mapping(target = "lastModifiedDateTime", ignore = true),
+                @Mapping(source = "id", target = "abfrageId", ignore = false),
+                @Mapping(target = "sobonRelevant", ignore = true),
+                @Mapping(target = "sobonJahr", ignore = true),
+                @Mapping(target = "mitzeichnungBeschlussentwurf", ignore = true),
+                @Mapping(target = "abfragevarianten", ignore = true),
+                @Mapping(source = "bearbeitungshistorie", target = "bearbeitungshistorie"),
+        }
+    )
     Abfrage model2Entity(final BaugenehmigungsverfahrenModel model);
 
     @AfterMapping
     default void afterMappingModelToEntity(final BauleitplanverfahrenModel model, @MappingTarget final Abfrage entity) {
         final var abfragevarianten = Stream.concat(
-            ListUtils.defaultIfNull(model.getAbfragevariantenBauleitplanverfahren(), List.of()).stream(),
-            ListUtils.defaultIfNull(model.getAbfragevariantenSachbearbeitungBauleitplanverfahren(), List.of()).stream()
-        )
-            .map(this::model2Entity)
-            .collect(Collectors.toList());
+                ListUtils.defaultIfNull(model.getAbfragevariantenBauleitplanverfahren(), List.of()).stream(),
+                ListUtils.defaultIfNull(model.getAbfragevariantenSachbearbeitungBauleitplanverfahren(), List.of()).stream())
+                .map(this::model2Entity)
+                .collect(Collectors.toList());
         entity.setAbfragevarianten(abfragevarianten);
     }
 
     @AfterMapping
     default void afterMappingModelToEntity(
-        final BaugenehmigungsverfahrenModel model,
-        @MappingTarget final Abfrage entity
-    ) {
+            final BaugenehmigungsverfahrenModel model,
+            @MappingTarget final Abfrage entity) {
         final var abfragevarianten = Stream.concat(
-            ListUtils.defaultIfNull(model.getAbfragevariantenBaugenehmigungsverfahren(), List.of()).stream(),
-            ListUtils.defaultIfNull(
-                model.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(),
-                List.of()
-            ).stream()
-        )
-            .map(this::model2Entity)
-            .collect(Collectors.toList());
+                ListUtils.defaultIfNull(model.getAbfragevariantenBaugenehmigungsverfahren(), List.of()).stream(),
+                ListUtils.defaultIfNull(
+                        model.getAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(),
+                        List.of()).stream())
+                .map(this::model2Entity)
+                .collect(Collectors.toList());
         entity.setAbfragevarianten(abfragevarianten);
     }
 
     @AfterMapping
     default void afterMappingModelToEntity(final WeiteresVerfahrenModel model, @MappingTarget final Abfrage entity) {
         final var abfragevarianten = Stream.concat(
-            ListUtils.defaultIfNull(model.getAbfragevariantenWeiteresVerfahren(), List.of()).stream(),
-            ListUtils.defaultIfNull(model.getAbfragevariantenSachbearbeitungWeiteresVerfahren(), List.of()).stream()
-        )
-            .map(this::model2Entity)
-            .collect(Collectors.toList());
+                ListUtils.defaultIfNull(model.getAbfragevariantenWeiteresVerfahren(), List.of()).stream(),
+                ListUtils.defaultIfNull(model.getAbfragevariantenSachbearbeitungWeiteresVerfahren(), List.of()).stream())
+                .map(this::model2Entity)
+                .collect(Collectors.toList());
         entity.setAbfragevarianten(abfragevarianten);
     }
 
-    @Mappings({
-        @Mapping(target = "id", ignore = true),
-        @Mapping(target = "createdDateTime", ignore = true),
-        @Mapping(target = "lastModifiedDateTime", ignore = true),
-        @Mapping(source = "id", target = "abfragevarianteId", ignore = false),
-        @Mapping(target = "gfWohnenBaurechtlichGenehmigt", ignore = true),
-        @Mapping(target = "gfWohnenBaurechtlichFestgesetzt", ignore = true),
-        @Mapping(target = "weBaurechtlichGenehmigt", ignore = true),
-        @Mapping(target = "weBaurechtlichFestgesetzt", ignore = true),
-        @Mapping(target = "wohneinheiten", ignore = true),
-        @Mapping(target = "bedarfe", ignore = true),
-        @Mapping(target = "wesentlicheRechtsgrundlage", ignore = true),
-        @Mapping(target = "wesentlicheRechtsgrundlageFreieEingabe", ignore = true),
-        @Mapping(target = "wesentlicheRechtsgrundlageAngabenZurBefreiung", ignore = true),
-        @Mapping(target = "planart", ignore = false),
-        @Mapping(target = "planartFreieEingabe", ignore = false),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "id", ignore = true),
+                @Mapping(target = "createdDateTime", ignore = true),
+                @Mapping(target = "lastModifiedDateTime", ignore = true),
+                @Mapping(source = "id", target = "abfragevarianteId", ignore = false),
+                @Mapping(target = "gfWohnenBaurechtlichGenehmigt", ignore = true),
+                @Mapping(target = "gfWohnenBaurechtlichFestgesetzt", ignore = true),
+                @Mapping(target = "weBaurechtlichGenehmigt", ignore = true),
+                @Mapping(target = "weBaurechtlichFestgesetzt", ignore = true),
+                @Mapping(target = "wohneinheiten", ignore = true),
+                @Mapping(target = "bedarfe", ignore = true),
+                @Mapping(target = "wesentlicheRechtsgrundlage", ignore = true),
+                @Mapping(target = "wesentlicheRechtsgrundlageFreieEingabe", ignore = true),
+                @Mapping(target = "wesentlicheRechtsgrundlageAngabenZurBefreiung", ignore = true),
+                @Mapping(target = "planart", ignore = false),
+                @Mapping(target = "planartFreieEingabe", ignore = false),
+        }
+    )
     Abfragevariante model2Entity(final AbfragevarianteBauleitplanverfahrenModel model);
 
-    @Mappings({
-        @Mapping(target = "id", ignore = true),
-        @Mapping(target = "createdDateTime", ignore = true),
-        @Mapping(target = "lastModifiedDateTime", ignore = true),
-        @Mapping(source = "id", target = "abfragevarianteId", ignore = false),
-        @Mapping(target = "satzungsbeschluss", ignore = true),
-        @Mapping(target = "gfWohnenSobonUrsaechlich", ignore = true),
-        @Mapping(target = "sobonBerechnung", ignore = true),
-        @Mapping(target = "wohneinheiten", ignore = true),
-        @Mapping(target = "bedarfe", ignore = true),
-        @Mapping(target = "planart", ignore = true),
-        @Mapping(target = "planartFreieEingabe", ignore = true),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "id", ignore = true),
+                @Mapping(target = "createdDateTime", ignore = true),
+                @Mapping(target = "lastModifiedDateTime", ignore = true),
+                @Mapping(source = "id", target = "abfragevarianteId", ignore = false),
+                @Mapping(target = "satzungsbeschluss", ignore = true),
+                @Mapping(target = "gfWohnenSobonUrsaechlich", ignore = true),
+                @Mapping(target = "sobonBerechnung", ignore = true),
+                @Mapping(target = "wohneinheiten", ignore = true),
+                @Mapping(target = "bedarfe", ignore = true),
+                @Mapping(target = "planart", ignore = true),
+                @Mapping(target = "planartFreieEingabe", ignore = true),
+        }
+    )
     Abfragevariante model2Entity(final AbfragevarianteBaugenehmigungsverfahrenModel model);
 
-    @Mappings({
-        @Mapping(target = "id", ignore = true),
-        @Mapping(target = "createdDateTime", ignore = true),
-        @Mapping(target = "lastModifiedDateTime", ignore = true),
-        @Mapping(source = "id", target = "abfragevarianteId", ignore = false),
-        @Mapping(target = "wohneinheiten", ignore = true),
-        @Mapping(target = "bedarfe", ignore = true),
-        @Mapping(target = "planart", ignore = true),
-        @Mapping(target = "planartFreieEingabe", ignore = true),
-        @Mapping(target = "wesentlicheRechtsgrundlageAngabenZurBefreiung", ignore = true),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "id", ignore = true),
+                @Mapping(target = "createdDateTime", ignore = true),
+                @Mapping(target = "lastModifiedDateTime", ignore = true),
+                @Mapping(source = "id", target = "abfragevarianteId", ignore = false),
+                @Mapping(target = "wohneinheiten", ignore = true),
+                @Mapping(target = "bedarfe", ignore = true),
+                @Mapping(target = "planart", ignore = true),
+                @Mapping(target = "planartFreieEingabe", ignore = true),
+                @Mapping(target = "wesentlicheRechtsgrundlageAngabenZurBefreiung", ignore = true),
+        }
+    )
     Abfragevariante model2Entity(final AbfragevarianteWeiteresVerfahrenModel model);
 
     @Mappings({ @Mapping(target = "wohneinheiten", qualifiedByName = "pureWohneinheitenModel2Entity") })
     BauratendateiInput model2Entity(final BauratendateiInputModel model);
 
-    @Mappings({
-        @Mapping(target = "id", ignore = true),
-        @Mapping(target = "createdDateTime", ignore = true),
-        @Mapping(target = "lastModifiedDateTime", ignore = true),
-        @Mapping(target = "ursaechlichkeit", ignore = true),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "id", ignore = true),
+                @Mapping(target = "createdDateTime", ignore = true),
+                @Mapping(target = "lastModifiedDateTime", ignore = true),
+                @Mapping(target = "ursaechlichkeit", ignore = true),
+        }
+    )
     @Named("pureWohneinheitenModel2Entity")
     WohneinheitenProFoerderartProJahr pureModel2Entity(final WohneinheitenProFoerderartProJahrModel model);
 
     @BeforeMapping
     default void beforeMappingModel2Entity(
-        final AbfragevarianteModel model,
-        @MappingTarget final Abfragevariante entity
-    ) {
+            final AbfragevarianteModel model,
+            @MappingTarget final Abfragevariante entity) {
         if (model.getLangfristigerPlanungsursaechlicherBedarf() == null) {
             model.setLangfristigerPlanungsursaechlicherBedarf(new LangfristigerBedarfModel());
         }
@@ -207,70 +215,59 @@ public interface ReportingDomainMapper {
 
     @AfterMapping
     default void afterMappingModel2Entity(
-        final AbfragevarianteModel model,
-        @MappingTarget final Abfragevariante entity
-    ) {
+            final AbfragevarianteModel model,
+            @MappingTarget final Abfragevariante entity) {
         // Wohneinheiten
         final var wohneinheitenPlanung = model2Entity(
-            model.getLangfristigerPlanungsursaechlicherBedarf().getWohneinheiten(),
-            Ursaechlichkeit.PLANUNGSURSAECHLICH
-        );
+                model.getLangfristigerPlanungsursaechlicherBedarf().getWohneinheiten(),
+                Ursaechlichkeit.PLANUNGSURSAECHLICH);
         final var wohneinheitenSobon = model2Entity(
-            model.getLangfristigerSobonursaechlicherBedarf().getWohneinheiten(),
-            Ursaechlichkeit.SOBONURSAECHLICH
-        );
+                model.getLangfristigerSobonursaechlicherBedarf().getWohneinheiten(),
+                Ursaechlichkeit.SOBONURSAECHLICH);
         final var wohneinheiten = ListUtils.union(wohneinheitenPlanung, wohneinheitenSobon);
         entity.setWohneinheiten(wohneinheiten);
 
         // Bedarfe Kinderkrippe
         final var bedarfKinderkrippePlanung = infrastrukturbedarfProJahrModel2Entity(
-            model.getLangfristigerPlanungsursaechlicherBedarf().getBedarfKinderkrippe(),
-            Ursaechlichkeit.PLANUNGSURSAECHLICH,
-            ArtBedarf.KINDERKRIPPE
-        );
+                model.getLangfristigerPlanungsursaechlicherBedarf().getBedarfKinderkrippe(),
+                Ursaechlichkeit.PLANUNGSURSAECHLICH,
+                ArtBedarf.KINDERKRIPPE);
         final var bedarfKinderkrippeSobon = infrastrukturbedarfProJahrModel2Entity(
-            model.getLangfristigerSobonursaechlicherBedarf().getBedarfKinderkrippe(),
-            Ursaechlichkeit.SOBONURSAECHLICH,
-            ArtBedarf.KINDERKRIPPE
-        );
+                model.getLangfristigerSobonursaechlicherBedarf().getBedarfKinderkrippe(),
+                Ursaechlichkeit.SOBONURSAECHLICH,
+                ArtBedarf.KINDERKRIPPE);
 
         // Bedarfe Kindergarten
         final var bedarfKindergartenPlanung = infrastrukturbedarfProJahrModel2Entity(
-            model.getLangfristigerPlanungsursaechlicherBedarf().getBedarfKindergarten(),
-            Ursaechlichkeit.PLANUNGSURSAECHLICH,
-            ArtBedarf.KINDERGARTEN
-        );
+                model.getLangfristigerPlanungsursaechlicherBedarf().getBedarfKindergarten(),
+                Ursaechlichkeit.PLANUNGSURSAECHLICH,
+                ArtBedarf.KINDERGARTEN);
         final var bedarfKindergartenSobon = infrastrukturbedarfProJahrModel2Entity(
-            model.getLangfristigerSobonursaechlicherBedarf().getBedarfKindergarten(),
-            Ursaechlichkeit.SOBONURSAECHLICH,
-            ArtBedarf.KINDERGARTEN
-        );
+                model.getLangfristigerSobonursaechlicherBedarf().getBedarfKindergarten(),
+                Ursaechlichkeit.SOBONURSAECHLICH,
+                ArtBedarf.KINDERGARTEN);
 
         // Bedarfe GS-Nachmittagsbetreuung
         final var bedarfGsNachmittagBetreuung = infrastrukturbedarfProJahrModel2Entity(
-            model.getLangfristigerSobonursaechlicherBedarf().getBedarfGsNachmittagBetreuung(),
-            Ursaechlichkeit.SOBONURSAECHLICH,
-            ArtBedarf.GS_NACHMITTAG_BETREUUNG
-        );
+                model.getLangfristigerSobonursaechlicherBedarf().getBedarfGsNachmittagBetreuung(),
+                Ursaechlichkeit.SOBONURSAECHLICH,
+                ArtBedarf.GS_NACHMITTAG_BETREUUNG);
 
         // Bedarfe Grundschule
         final var bedarfGrundschule = infrastrukturbedarfProJahrModel2Entity(
-            model.getLangfristigerSobonursaechlicherBedarf().getBedarfGrundschule(),
-            Ursaechlichkeit.SOBONURSAECHLICH,
-            ArtBedarf.GRUNDSCHULE
-        );
+                model.getLangfristigerSobonursaechlicherBedarf().getBedarfGrundschule(),
+                Ursaechlichkeit.SOBONURSAECHLICH,
+                ArtBedarf.GRUNDSCHULE);
 
         // Alle Einwohner
         final var alleEinwohnerPlanung = personenProJahrModel2Entity(
-            model.getLangfristigerPlanungsursaechlicherBedarf().getAlleEinwohner(),
-            Ursaechlichkeit.PLANUNGSURSAECHLICH,
-            ArtBedarf.ALLE_EINWOHNER
-        );
+                model.getLangfristigerPlanungsursaechlicherBedarf().getAlleEinwohner(),
+                Ursaechlichkeit.PLANUNGSURSAECHLICH,
+                ArtBedarf.ALLE_EINWOHNER);
         final var alleEinwohnerSobon = personenProJahrModel2Entity(
-            model.getLangfristigerSobonursaechlicherBedarf().getAlleEinwohner(),
-            Ursaechlichkeit.SOBONURSAECHLICH,
-            ArtBedarf.ALLE_EINWOHNER
-        );
+                model.getLangfristigerSobonursaechlicherBedarf().getAlleEinwohner(),
+                Ursaechlichkeit.SOBONURSAECHLICH,
+                ArtBedarf.ALLE_EINWOHNER);
 
         // Vereinigung Bedarfe
         final var bedarfe = new LinkedList<BedarfProJahr>();
@@ -286,71 +283,74 @@ public interface ReportingDomainMapper {
     }
 
     List<WohneinheitenProFoerderartProJahr> model2Entity(
-        final List<WohneinheitenProFoerderartProJahrModel> models,
-        @Context final Ursaechlichkeit ursaechlichkeit
-    );
+            final List<WohneinheitenProFoerderartProJahrModel> models,
+            @Context final Ursaechlichkeit ursaechlichkeit);
 
-    @Mappings({
-        @Mapping(target = "id", ignore = true),
-        @Mapping(target = "createdDateTime", ignore = true),
-        @Mapping(target = "lastModifiedDateTime", ignore = true),
-        @Mapping(target = "ursaechlichkeit", expression = "java(ursaechlichkeit)"),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "id", ignore = true),
+                @Mapping(target = "createdDateTime", ignore = true),
+                @Mapping(target = "lastModifiedDateTime", ignore = true),
+                @Mapping(target = "ursaechlichkeit", expression = "java(ursaechlichkeit)"),
+        }
+    )
     WohneinheitenProFoerderartProJahr model2Entity(
-        final WohneinheitenProFoerderartProJahrModel model,
-        @Context Ursaechlichkeit ursaechlichkeit
-    );
+            final WohneinheitenProFoerderartProJahrModel model,
+            @Context Ursaechlichkeit ursaechlichkeit);
 
     List<BedarfProJahr> personenProJahrModel2Entity(
-        final List<PersonenProJahrModel> models,
-        @Context Ursaechlichkeit ursaechlichkeit,
-        @Context ArtBedarf artBedarf
-    );
+            final List<PersonenProJahrModel> models,
+            @Context Ursaechlichkeit ursaechlichkeit,
+            @Context ArtBedarf artBedarf);
 
-    @Mappings({
-        @Mapping(target = "id", ignore = true),
-        @Mapping(target = "createdDateTime", ignore = true),
-        @Mapping(target = "lastModifiedDateTime", ignore = true),
-        @Mapping(target = "ursaechlichkeit", expression = "java(ursaechlichkeit)"),
-        @Mapping(target = "artBedarf", expression = "java(artBedarf)"),
-        @Mapping(target = "anzahlPersonenZuVersorgen", ignore = true),
-        @Mapping(target = "anzahlGruppen", ignore = true),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "id", ignore = true),
+                @Mapping(target = "createdDateTime", ignore = true),
+                @Mapping(target = "lastModifiedDateTime", ignore = true),
+                @Mapping(target = "ursaechlichkeit", expression = "java(ursaechlichkeit)"),
+                @Mapping(target = "artBedarf", expression = "java(artBedarf)"),
+                @Mapping(target = "anzahlPersonenZuVersorgen", ignore = true),
+                @Mapping(target = "anzahlGruppen", ignore = true),
+        }
+    )
     BedarfProJahr personenProJahrModel2Entity(
-        final PersonenProJahrModel model,
-        @Context Ursaechlichkeit ursaechlichkeit,
-        @Context ArtBedarf artBedarf
-    );
+            final PersonenProJahrModel model,
+            @Context Ursaechlichkeit ursaechlichkeit,
+            @Context ArtBedarf artBedarf);
 
     List<BedarfProJahr> infrastrukturbedarfProJahrModel2Entity(
-        final List<InfrastrukturbedarfProJahrModel> models,
-        @Context Ursaechlichkeit ursaechlichkeit,
-        @Context ArtBedarf artBedarf
-    );
+            final List<InfrastrukturbedarfProJahrModel> models,
+            @Context Ursaechlichkeit ursaechlichkeit,
+            @Context ArtBedarf artBedarf);
 
-    @Mappings({
-        @Mapping(target = "id", ignore = true),
-        @Mapping(target = "createdDateTime", ignore = true),
-        @Mapping(target = "lastModifiedDateTime", ignore = true),
-        @Mapping(target = "ursaechlichkeit", expression = "java(ursaechlichkeit)"),
-        @Mapping(target = "artBedarf", expression = "java(artBedarf)"),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "id", ignore = true),
+                @Mapping(target = "createdDateTime", ignore = true),
+                @Mapping(target = "lastModifiedDateTime", ignore = true),
+                @Mapping(target = "ursaechlichkeit", expression = "java(ursaechlichkeit)"),
+                @Mapping(target = "artBedarf", expression = "java(artBedarf)"),
+        }
+    )
     BedarfProJahr infrastrukturbedarfProJahrModel2Entity(
-        final InfrastrukturbedarfProJahrModel model,
-        @Context Ursaechlichkeit ursaechlichkeit,
-        @Context ArtBedarf artBedarf
-    );
+            final InfrastrukturbedarfProJahrModel model,
+            @Context Ursaechlichkeit ursaechlichkeit,
+            @Context ArtBedarf artBedarf);
 
-    @Mappings({
-        @Mapping(target = "id", ignore = true),
-        @Mapping(target = "createdDateTime", ignore = true),
-        @Mapping(target = "lastModifiedDateTime", ignore = true),
-        @Mapping(target = "abfragevarianten", ignore = true),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "id", ignore = true),
+                @Mapping(target = "createdDateTime", ignore = true),
+                @Mapping(target = "lastModifiedDateTime", ignore = true),
+                @Mapping(target = "abfragevarianten", ignore = true),
+        }
+    )
     Abfrage entity2TargetEntity(final Abfrage source, @MappingTarget final Abfrage target);
 
     /**
-     * Gleicht die Abfragevarianten der bereits gespeicherten Abfrage mit denen der übergebenen Abfrage ab.
+     * Gleicht die Abfragevarianten der bereits gespeicherten Abfrage mit denen der übergebenen Abfrage
+     * ab.
      * <p>
      * Bestehende Abfragevarianten, Wohneinheiten und Bedarfe werden anhand ihres fachlichen Schlüssels
      * aktualisiert statt gelöscht und neu angelegt. Nicht mehr vorhandene Einträge werden entfernt und
@@ -363,22 +363,22 @@ public interface ReportingDomainMapper {
             target.setAbfragevarianten(source.getAbfragevarianten());
         } else {
             mergeList(
-                target.getAbfragevarianten(),
-                source.getAbfragevarianten(),
-                abfragevariante ->
-                    Arrays.asList(abfragevariante.getAbfragevarianteId(), abfragevariante.getArtAbfragevariante()),
-                this::mergeAbfragevariante
-            );
+                    target.getAbfragevarianten(),
+                    source.getAbfragevarianten(),
+                    abfragevariante -> Arrays.asList(abfragevariante.getAbfragevarianteId(), abfragevariante.getArtAbfragevariante()),
+                    this::mergeAbfragevariante);
         }
     }
 
-    @Mappings({
-        @Mapping(target = "id", ignore = true),
-        @Mapping(target = "createdDateTime", ignore = true),
-        @Mapping(target = "lastModifiedDateTime", ignore = true),
-        @Mapping(target = "wohneinheiten", ignore = true),
-        @Mapping(target = "bedarfe", ignore = true),
-    })
+    @Mappings(
+        {
+                @Mapping(target = "id", ignore = true),
+                @Mapping(target = "createdDateTime", ignore = true),
+                @Mapping(target = "lastModifiedDateTime", ignore = true),
+                @Mapping(target = "wohneinheiten", ignore = true),
+                @Mapping(target = "bedarfe", ignore = true),
+        }
+    )
     void entity2TargetEntity(final Abfragevariante source, @MappingTarget final Abfragevariante target);
 
     default void mergeAbfragevariante(final Abfragevariante source, final Abfragevariante target) {
@@ -387,37 +387,34 @@ public interface ReportingDomainMapper {
             target.setWohneinheiten(source.getWohneinheiten());
         } else {
             mergeList(
-                target.getWohneinheiten(),
-                source.getWohneinheiten(),
-                wohneinheiten ->
-                    Arrays.asList(
-                        wohneinheiten.getUrsaechlichkeit(),
-                        wohneinheiten.getJahr(),
-                        wohneinheiten.getFoerderart()
-                    ),
-                (sourceWohneinheiten, targetWohneinheiten) ->
-                    targetWohneinheiten.setWohneinheiten(sourceWohneinheiten.getWohneinheiten())
-            );
+                    target.getWohneinheiten(),
+                    source.getWohneinheiten(),
+                    wohneinheiten -> Arrays.asList(
+                            wohneinheiten.getUrsaechlichkeit(),
+                            wohneinheiten.getJahr(),
+                            wohneinheiten.getFoerderart()),
+                    (sourceWohneinheiten, targetWohneinheiten) -> targetWohneinheiten.setWohneinheiten(sourceWohneinheiten.getWohneinheiten()));
         }
         if (target.getBedarfe() == null) {
             target.setBedarfe(source.getBedarfe());
         } else {
             mergeList(
-                target.getBedarfe(),
-                source.getBedarfe(),
-                bedarf -> Arrays.asList(bedarf.getUrsaechlichkeit(), bedarf.getArtBedarf(), bedarf.getJahr()),
-                (sourceBedarf, targetBedarf) -> {
-                    targetBedarf.setAnzahlPersonenGesamt(sourceBedarf.getAnzahlPersonenGesamt());
-                    targetBedarf.setAnzahlPersonenZuVersorgen(sourceBedarf.getAnzahlPersonenZuVersorgen());
-                    targetBedarf.setAnzahlGruppen(sourceBedarf.getAnzahlGruppen());
-                }
-            );
+                    target.getBedarfe(),
+                    source.getBedarfe(),
+                    bedarf -> Arrays.asList(bedarf.getUrsaechlichkeit(), bedarf.getArtBedarf(), bedarf.getJahr()),
+                    (sourceBedarf, targetBedarf) -> {
+                        targetBedarf.setAnzahlPersonenGesamt(sourceBedarf.getAnzahlPersonenGesamt());
+                        targetBedarf.setAnzahlPersonenZuVersorgen(sourceBedarf.getAnzahlPersonenZuVersorgen());
+                        targetBedarf.setAnzahlGruppen(sourceBedarf.getAnzahlGruppen());
+                    });
         }
     }
 
     /**
-     * Gleicht die Zielliste anhand eines fachlichen Schlüssels mit der Quellliste ab: Einträge ohne Gegenstück
-     * in der Quellliste werden entfernt, vorhandene Einträge mit den Werten aus der Quellliste aktualisiert
+     * Gleicht die Zielliste anhand eines fachlichen Schlüssels mit der Quellliste ab: Einträge ohne
+     * Gegenstück
+     * in der Quellliste werden entfernt, vorhandene Einträge mit den Werten aus der Quellliste
+     * aktualisiert
      * und neue Einträge hinzugefügt. Die Zielliste wird dabei in-place verändert.
      *
      * @param target zu aktualisierende Liste.
@@ -426,11 +423,10 @@ public interface ReportingDomainMapper {
      * @param update überträgt die Werte eines Quell-Eintrags auf den zugehörigen Ziel-Eintrag.
      */
     default <T> void mergeList(
-        final List<T> target,
-        final List<T> source,
-        final Function<T, List<?>> keyExtractor,
-        final BiConsumer<T, T> update
-    ) {
+            final List<T> target,
+            final List<T> source,
+            final Function<T, List<?>> keyExtractor,
+            final BiConsumer<T, T> update) {
         final Map<List<?>, T> sourceByKey = new LinkedHashMap<>();
         ListUtils.emptyIfNull(source).forEach(element -> sourceByKey.put(keyExtractor.apply(element), element));
 

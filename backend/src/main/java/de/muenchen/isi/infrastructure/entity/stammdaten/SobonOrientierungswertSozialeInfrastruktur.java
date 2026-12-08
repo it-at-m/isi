@@ -18,17 +18,17 @@ import lombok.ToString;
 
 @Entity
 @Table(
-    uniqueConstraints = {
-        @UniqueConstraint(
-            columnNames = { "gueltigAb", "jahrBezeichnung", "einrichtungstyp", "altersklasse", "foerderartBezeichnung" }
-        ),
-    },
-    indexes = {
-        @Index(
-            name = "sobon_orientwrt_soz_infra_jahr_einr_typ_altkl_frdrtBzchng_index",
-            columnList = "gueltigAb, jahrBezeichnung, einrichtungstyp, altersklasse, foerderartBezeichnung"
-        ),
-    }
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        columnNames = { "gueltigAb", "jahrBezeichnung", "einrichtungstyp", "altersklasse", "foerderartBezeichnung" }
+                ),
+        },
+        indexes = {
+                @Index(
+                        name = "sobon_orientwrt_soz_infra_jahr_einr_typ_altkl_frdrtBzchng_index",
+                        columnList = "gueltigAb, jahrBezeichnung, einrichtungstyp, altersklasse, foerderartBezeichnung"
+                ),
+        }
 )
 @Data
 @ToString(callSuper = true)

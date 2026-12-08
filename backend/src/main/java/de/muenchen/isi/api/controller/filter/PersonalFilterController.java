@@ -49,14 +49,14 @@ public class PersonalFilterController {
     @GetMapping
     @Operation(summary = "Lesen aller persönlichen Filter.")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK"),
-            @ApiResponse(
-                responseCode = "403",
-                description = "FORBIDDEN -> Keine Berechtigung, um alle persönlichen Filter anzusehen.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK"),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "FORBIDDEN -> Keine Berechtigung, um alle persönlichen Filter anzusehen.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public List<PersonalFilterResponseDto> getPersonalFilters() throws UserRoleNotAllowedException {
         var modles = personalFilterService.getPersonalFilters();
@@ -66,60 +66,60 @@ public class PersonalFilterController {
     @GetMapping("/{filterId}")
     @Operation(summary = "Lesen eines persönlichen Filters.")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK"),
-            @ApiResponse(
-                responseCode = "403",
-                description = "FORBIDDEN -> Keine Berechtigung, um diesen persönlichen Filter anzusehen.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT FOUND -> Persönlicher Filter mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK"),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "FORBIDDEN -> Keine Berechtigung, um diesen persönlichen Filter anzusehen.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT FOUND -> Persönlicher Filter mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public PersonalFilterResponseDto getByFilterID(@PathVariable @NotNull UUID filterId)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, UserRoleNotAllowedException {
         var responseModel = personalFilterService.getByFilterID(filterId);
         return personalFilterApiMapper.model2Dto(responseModel);
     }
 
     @Operation(summary = "Aktualisierung eines persönlichen Filters.")
     @ApiResponses(
-        value = {
-            @ApiResponse(
-                responseCode = "200",
-                description = "OK -> Persönlicher Filter wurde erfolgreich aktualisiert."
-            ),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Persönlicher Filter konnte nicht aktualisiert werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "403",
-                description = "FORBIDDEN -> Keine Berechtigung, um diesen persönlicher Filter zu bearbeiten.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT FOUND -> Persönlicher Filter mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "OK -> Persönlicher Filter wurde erfolgreich aktualisiert."
+                    ),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Persönlicher Filter konnte nicht aktualisiert werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "FORBIDDEN -> Keine Berechtigung, um diesen persönlicher Filter zu bearbeiten.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT FOUND -> Persönlicher Filter mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @PutMapping("/edit")
     public PersonalFilterResponseDto editFilter(
-        @RequestBody @Valid @NotNull PersonalFilterRequestDto personalFilterRequestDto
-    ) throws OptimisticLockingException, EntityNotFoundException, UserRoleNotAllowedException {
+            @RequestBody @Valid @NotNull PersonalFilterRequestDto personalFilterRequestDto)
+            throws OptimisticLockingException, EntityNotFoundException, UserRoleNotAllowedException {
         var requestModel = personalFilterApiMapper.dto2Model(personalFilterRequestDto);
         var responseModel = personalFilterService.update(requestModel);
         return personalFilterApiMapper.model2Dto(responseModel);
@@ -129,31 +129,31 @@ public class PersonalFilterController {
     @PostMapping("/create")
     @Operation(summary = "Anlegen eines neuen persönlichen Filters")
     @ApiResponses(
-        value = {
-            @ApiResponse(
-                responseCode = "201",
-                description = "CREATED -> Persönlicher Filter wurde erfolgreich erstellt."
-            ),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Persönlicher Filter konnte nicht erstellt werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "409",
-                description = "CONFLICT -> Maximale Anzahl persönlicher Filter bereits vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(
+                            responseCode = "201",
+                            description = "CREATED -> Persönlicher Filter wurde erfolgreich erstellt."
+                    ),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Persönlicher Filter konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "409",
+                            description = "CONFLICT -> Maximale Anzahl persönlicher Filter bereits vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     public ResponseEntity<PersonalFilterResponseDto> createFilter(
-        @RequestBody @Valid @NotNull PersonalFilterRequestDto personalFilterRequestDto
-    ) throws OptimisticLockingException, UserRoleNotAllowedException, MaxCreationsReachedException {
+            @RequestBody @Valid @NotNull PersonalFilterRequestDto personalFilterRequestDto)
+            throws OptimisticLockingException, UserRoleNotAllowedException, MaxCreationsReachedException {
         var requestModel = personalFilterApiMapper.dto2Model(personalFilterRequestDto);
         var responseModel = personalFilterService.save(requestModel);
         var dto = personalFilterApiMapper.model2Dto(responseModel);
@@ -162,29 +162,29 @@ public class PersonalFilterController {
 
     @Operation(summary = "Löschen eines persönlichen Filters")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "204", description = "NO CONTENT"),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT FOUND -> Persönlicher Filter mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "403",
-                description = "FORBIDDEN -> Keine Berechtigung, um diesen persönlichen Filter zu löschen.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "204", description = "NO CONTENT"),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT FOUND -> Persönlicher Filter mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "FORBIDDEN -> Keine Berechtigung, um diesen persönlichen Filter zu löschen.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @DeleteMapping("/delete/{filterId}")
     public void deleteFilter(@PathVariable UUID filterId)
-        throws EntityNotFoundException, UserRoleNotAllowedException, OptimisticLockingException {
+            throws EntityNotFoundException, UserRoleNotAllowedException, OptimisticLockingException {
         personalFilterService.delete(filterId);
     }
 }

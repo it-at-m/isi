@@ -22,9 +22,8 @@ public class ServerToServerApiConfiguration {
     @Bean
     @Profile("!no-security")
     public EtlInterfaceEaiApi securedEtlInterfaceEaiApi(
-        final ClientRegistrationRepository clientRegistrationRepository,
-        final OAuth2AuthorizedClientService authorizedClientService
-    ) {
+            final ClientRegistrationRepository clientRegistrationRepository,
+            final OAuth2AuthorizedClientService authorizedClientService) {
         final var webClient = webClient(clientRegistrationRepository, authorizedClientService);
         final var apiClient = new ApiClient(webClient);
         apiClient.setBasePath(isiReportingUrl);
@@ -34,9 +33,8 @@ public class ServerToServerApiConfiguration {
     @Bean
     @Profile("!no-security")
     public AbfrageReportingEaiApi securedAbfrageReportingEaiApi(
-        final ClientRegistrationRepository clientRegistrationRepository,
-        final OAuth2AuthorizedClientService authorizedClientService
-    ) {
+            final ClientRegistrationRepository clientRegistrationRepository,
+            final OAuth2AuthorizedClientService authorizedClientService) {
         final var webClient = webClient(clientRegistrationRepository, authorizedClientService);
         final var apiClient = new ApiClient(webClient);
         apiClient.setBasePath(isiReportingUrl);
@@ -62,15 +60,12 @@ public class ServerToServerApiConfiguration {
     }
 
     private WebClient webClient(
-        final ClientRegistrationRepository clientRegistrationRepository,
-        final OAuth2AuthorizedClientService authorizedClientService
-    ) {
+            final ClientRegistrationRepository clientRegistrationRepository,
+            final OAuth2AuthorizedClientService authorizedClientService) {
         final var oauth = new ServletOAuth2AuthorizedClientExchangeFilterFunction(
-            new AuthorizedClientServiceOAuth2AuthorizedClientManager(
-                clientRegistrationRepository,
-                authorizedClientService
-            )
-        );
+                new AuthorizedClientServiceOAuth2AuthorizedClientManager(
+                        clientRegistrationRepository,
+                        authorizedClientService));
         oauth.setDefaultClientRegistrationId("server-to-server");
         return WebClient.builder().apply(oauth.oauth2Configuration()).build();
     }

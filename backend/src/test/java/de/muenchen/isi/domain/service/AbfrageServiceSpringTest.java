@@ -82,7 +82,8 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser(roles = { "anwender" })
     void getAbfrageInStatusErledigtMitFachreferateRoleAnwender()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, UserRoleNotAllowedException, CalculationException, ReportingException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, UserRoleNotAllowedException, CalculationException,
+            ReportingException {
         AbfrageModel abfrageModel = TestData.createBauleitplanverfahrenModel();
         abfrageModel = this.abfrageService.save(abfrageModel);
         abfrageModel.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
@@ -97,7 +98,8 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser(roles = { "anwender" })
     void getAbfrageInStatusErledigtOhneFachreferateRoleAnwender()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, UserRoleNotAllowedException, CalculationException, ReportingException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, UserRoleNotAllowedException, CalculationException,
+            ReportingException {
         AbfrageModel abfrageModel = TestData.createBauleitplanverfahrenModel();
         abfrageModel = this.abfrageService.save(abfrageModel);
         abfrageModel.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
@@ -112,7 +114,8 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser(roles = { "anwender", "admin" })
     void getAbfrageInStatusAngelegtRoleAnwenderAndAdmin()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, UserRoleNotAllowedException, CalculationException, ReportingException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, UserRoleNotAllowedException, CalculationException,
+            ReportingException {
         AbfrageModel abfrageModel = TestData.createBauleitplanverfahrenModel();
         abfrageModel = this.abfrageService.save(abfrageModel);
 
@@ -125,7 +128,7 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser(roles = { "anwender" })
     void throwUserRoleNotAllowedExceptionWhenStatusIsNotErledigt()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
         AbfrageModel abfrageModel = TestData.createBauleitplanverfahrenModel();
         abfrageModel = this.abfrageService.save(abfrageModel);
 
@@ -157,22 +160,23 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void getByAbfragevarianteId()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, UserRoleNotAllowedException, CalculationException, ReportingException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, UserRoleNotAllowedException, CalculationException,
+            ReportingException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         UUID abfragevarianteId = ((BauleitplanverfahrenModel) abfrage)
-            .getAbfragevariantenBauleitplanverfahren()
-            .get(0)
-            .getId();
+                .getAbfragevariantenBauleitplanverfahren()
+                .get(0)
+                .getId();
         AbfrageModel foundAbfrage = abfrageService.getByAbfragevarianteId(abfragevarianteId);
         assertThat(foundAbfrage, is(abfrage));
 
         abfrage = TestData.createBaugenehmigungsverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfragevarianteId = ((BaugenehmigungsverfahrenModel) abfrage)
-            .getAbfragevariantenBaugenehmigungsverfahren()
-            .get(0)
-            .getId();
+                .getAbfragevariantenBaugenehmigungsverfahren()
+                .get(0)
+                .getId();
         foundAbfrage = abfrageService.getByAbfragevarianteId(abfragevarianteId);
         assertThat(foundAbfrage, is(abfrage));
 
@@ -189,13 +193,11 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void getByAbfragevarianteIdEntityNotFoundException()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         this.abfrageService.save(abfrage);
 
-        Assertions.assertThrows(EntityNotFoundException.class, () ->
-            this.abfrageService.getByAbfragevarianteId(UUID.randomUUID())
-        );
+        Assertions.assertThrows(EntityNotFoundException.class, () -> this.abfrageService.getByAbfragevarianteId(UUID.randomUUID()));
         abfrageRepository.deleteAll();
     }
 
@@ -203,7 +205,8 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchAngelegtBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, FileHandlingFailedException, AbfrageStatusNotAllowedException, UserRoleNotAllowedException, CalculationException, ReportingException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, FileHandlingFailedException, AbfrageStatusNotAllowedException,
+            UserRoleNotAllowedException, CalculationException, ReportingException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
 
         abfrage = this.abfrageService.save(abfrage);
@@ -214,9 +217,8 @@ class AbfrageServiceSpringTest {
         abfrage = this.abfrageService.patchAngelegt(abfrageAngelegt, abfrage.getId());
         assertThat(abfrage.getName(), is("Neubausiedlung in Musterort 2"));
         assertThat(
-            ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenBauleitplanverfahren().get(0).getName(),
-            is("Name Abfragevariante 102")
-        );
+                ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenBauleitplanverfahren().get(0).getName(),
+                is("Name Abfragevariante 102"));
 
         abfrageRepository.deleteAll();
     }
@@ -225,7 +227,8 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchAngelegtBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, FileHandlingFailedException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, FileHandlingFailedException, AbfrageStatusNotAllowedException,
+            CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBaugenehmigungsverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
 
@@ -235,9 +238,8 @@ class AbfrageServiceSpringTest {
         abfrage = this.abfrageService.patchAngelegt(abfrageAngelegt, abfrage.getId());
         assertThat(abfrage.getName(), is("Altbausiedlung in Musterort 2"));
         assertThat(
-            ((BaugenehmigungsverfahrenModel) abfrage).getAbfragevariantenBaugenehmigungsverfahren().get(0).getName(),
-            is("Name Abfragevariante 112")
-        );
+                ((BaugenehmigungsverfahrenModel) abfrage).getAbfragevariantenBaugenehmigungsverfahren().get(0).getName(),
+                is("Name Abfragevariante 112"));
 
         abfrageRepository.deleteAll();
     }
@@ -246,7 +248,8 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchAngelegtWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, FileHandlingFailedException, AbfrageStatusNotAllowedException, UserRoleNotAllowedException, CalculationException, ReportingException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, FileHandlingFailedException, AbfrageStatusNotAllowedException,
+            UserRoleNotAllowedException, CalculationException, ReportingException {
         AbfrageModel abfrage = TestData.createWeiteresVerfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
 
@@ -256,9 +259,8 @@ class AbfrageServiceSpringTest {
         abfrage = this.abfrageService.patchAngelegt(abfrageAngelegt, abfrage.getId());
         assertThat(abfrage.getName(), is("Überbausiedlung in Musterort 2"));
         assertThat(
-            ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenWeiteresVerfahren().get(0).getName(),
-            is("Name Abfragevariante 92")
-        );
+                ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenWeiteresVerfahren().get(0).getName(),
+                is("Name Abfragevariante 92"));
 
         abfrageRepository.deleteAll();
     }
@@ -267,7 +269,8 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchStartBearbeitungBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
@@ -283,11 +286,9 @@ class AbfrageServiceSpringTest {
         abfragePatch.setAbfragevariantenSachbearbeitungBauleitplanverfahren(List.of());
         final var abfragevariantePatch = new AbfragevarianteBauleitplanverfahrenSachbearbeitungStartBearbeitungModel();
         abfragevariantePatch.setId(
-            ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenBauleitplanverfahren().get(0).getId()
-        );
+                ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenBauleitplanverfahren().get(0).getId());
         abfragevariantePatch.setVersion(
-            ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenBauleitplanverfahren().get(0).getVersion()
-        );
+                ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenBauleitplanverfahren().get(0).getVersion());
         abfragevariantePatch.setArtAbfragevariante(ArtAbfrage.BAULEITPLANVERFAHREN);
         abfragevariantePatch.setSobonOrientierungswertJahrPlanungsursaechlich(SobonOrientierungswertJahr.JAHR_2017);
         abfragevariantePatch.setSobonBerechnung(sobonBerechnung);
@@ -296,9 +297,8 @@ class AbfrageServiceSpringTest {
 
         abfrage = this.abfrageService.patchStartBearbeitung(abfragePatch, abfrage.getId());
         assertThat(
-            ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenBauleitplanverfahren().get(0).getAnmerkung(),
-            is("Die Anmerkung Bauleitplanverfahren Patch Sachbearbeitung")
-        );
+                ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenBauleitplanverfahren().get(0).getAnmerkung(),
+                is("Die Anmerkung Bauleitplanverfahren Patch Sachbearbeitung"));
 
         abfrageRepository.deleteAll();
     }
@@ -307,7 +307,8 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchStartBearbeitungBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBaugenehmigungsverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
@@ -318,14 +319,11 @@ class AbfrageServiceSpringTest {
         abfragePatch.setVersion(abfrage.getVersion());
         abfragePatch.setVerortung(((BaugenehmigungsverfahrenModel) abfrage).getVerortung());
         abfragePatch.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(List.of());
-        final var abfragevariantePatch =
-            new AbfragevarianteBaugenehmigungsverfahrenSachbearbeitungStartBearbeitungModel();
+        final var abfragevariantePatch = new AbfragevarianteBaugenehmigungsverfahrenSachbearbeitungStartBearbeitungModel();
         abfragevariantePatch.setId(
-            ((BaugenehmigungsverfahrenModel) abfrage).getAbfragevariantenBaugenehmigungsverfahren().get(0).getId()
-        );
+                ((BaugenehmigungsverfahrenModel) abfrage).getAbfragevariantenBaugenehmigungsverfahren().get(0).getId());
         abfragevariantePatch.setVersion(
-            ((BaugenehmigungsverfahrenModel) abfrage).getAbfragevariantenBaugenehmigungsverfahren().get(0).getVersion()
-        );
+                ((BaugenehmigungsverfahrenModel) abfrage).getAbfragevariantenBaugenehmigungsverfahren().get(0).getVersion());
         abfragevariantePatch.setArtAbfragevariante(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
         abfragevariantePatch.setSobonOrientierungswertJahrPlanungsursaechlich(SobonOrientierungswertJahr.JAHR_2017);
         abfragevariantePatch.setAnmerkung("Die Anmerkung Baugenehmigungsverfahren Patch Sachbearbeitung");
@@ -333,12 +331,11 @@ class AbfrageServiceSpringTest {
 
         abfrage = this.abfrageService.patchStartBearbeitung(abfragePatch, abfrage.getId());
         assertThat(
-            ((BaugenehmigungsverfahrenModel) abfrage)
-                .getAbfragevariantenBaugenehmigungsverfahren()
-                .get(0)
-                .getAnmerkung(),
-            is("Die Anmerkung Baugenehmigungsverfahren Patch Sachbearbeitung")
-        );
+                ((BaugenehmigungsverfahrenModel) abfrage)
+                        .getAbfragevariantenBaugenehmigungsverfahren()
+                        .get(0)
+                        .getAnmerkung(),
+                is("Die Anmerkung Baugenehmigungsverfahren Patch Sachbearbeitung"));
 
         abfrageRepository.deleteAll();
     }
@@ -347,7 +344,8 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchStartBearbeitungWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createWeiteresVerfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
@@ -364,11 +362,9 @@ class AbfrageServiceSpringTest {
         abfragePatch.setAbfragevariantenSachbearbeitungWeiteresVerfahren(List.of());
         final var abfragevariantePatch = new AbfragevarianteWeiteresVerfahrenSachbearbeitungStartBearbeitungModel();
         abfragevariantePatch.setId(
-            ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenWeiteresVerfahren().get(0).getId()
-        );
+                ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenWeiteresVerfahren().get(0).getId());
         abfragevariantePatch.setVersion(
-            ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenWeiteresVerfahren().get(0).getVersion()
-        );
+                ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenWeiteresVerfahren().get(0).getVersion());
         abfragevariantePatch.setArtAbfragevariante(ArtAbfrage.WEITERES_VERFAHREN);
         abfragevariantePatch.setSobonOrientierungswertJahrPlanungsursaechlich(SobonOrientierungswertJahr.JAHR_2017);
         abfragevariantePatch.setSobonBerechnung(sobonBerechnung);
@@ -377,9 +373,8 @@ class AbfrageServiceSpringTest {
 
         abfrage = this.abfrageService.patchStartBearbeitung(abfragePatch, abfrage.getId());
         assertThat(
-            ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenWeiteresVerfahren().get(0).getAnmerkung(),
-            is("Die Anmerkung WeiteresVerfahren Patch Sachbearbeitung")
-        );
+                ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenWeiteresVerfahren().get(0).getAnmerkung(),
+                is("Die Anmerkung WeiteresVerfahren Patch Sachbearbeitung"));
 
         abfrageRepository.deleteAll();
     }
@@ -388,7 +383,8 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchEinpflegenBedarfsmeldungBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
@@ -400,11 +396,9 @@ class AbfrageServiceSpringTest {
         abfragePatch.setAbfragevariantenSachbearbeitungBauleitplanverfahren(List.of());
         final var abfragevariantePatch = new AbfragevarianteBauleitplanverfahrenEinpflegenBedarfsmeldungModel();
         abfragevariantePatch.setId(
-            ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenBauleitplanverfahren().get(0).getId()
-        );
+                ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenBauleitplanverfahren().get(0).getId());
         abfragevariantePatch.setVersion(
-            ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenBauleitplanverfahren().get(0).getVersion()
-        );
+                ((BauleitplanverfahrenModel) abfrage).getAbfragevariantenBauleitplanverfahren().get(0).getVersion());
         abfragevariantePatch.setArtAbfragevariante(ArtAbfrage.BAULEITPLANVERFAHREN);
         final var bedarfmeldungFachreferate = new BedarfsmeldungModel();
         bedarfmeldungFachreferate.setAnzahlEinrichtungen(3);
@@ -414,23 +408,21 @@ class AbfrageServiceSpringTest {
 
         abfrage = this.abfrageService.patchEinpflegenBedarfsmeldung(abfragePatch, abfrage.getId());
         assertThat(
-            ((BauleitplanverfahrenModel) abfrage)
-                .getAbfragevariantenBauleitplanverfahren()
-                .get(0)
-                .getBedarfsmeldungFachreferate()
-                .get(0)
-                .getAnzahlEinrichtungen(),
-            is(3)
-        );
+                ((BauleitplanverfahrenModel) abfrage)
+                        .getAbfragevariantenBauleitplanverfahren()
+                        .get(0)
+                        .getBedarfsmeldungFachreferate()
+                        .get(0)
+                        .getAnzahlEinrichtungen(),
+                is(3));
         assertThat(
-            ((BauleitplanverfahrenModel) abfrage)
-                .getAbfragevariantenBauleitplanverfahren()
-                .get(0)
-                .getBedarfsmeldungFachreferate()
-                .get(0)
-                .getInfrastruktureinrichtungTyp(),
-            is(InfrastruktureinrichtungTyp.KINDERGARTEN)
-        );
+                ((BauleitplanverfahrenModel) abfrage)
+                        .getAbfragevariantenBauleitplanverfahren()
+                        .get(0)
+                        .getBedarfsmeldungFachreferate()
+                        .get(0)
+                        .getInfrastruktureinrichtungTyp(),
+                is(InfrastruktureinrichtungTyp.KINDERGARTEN));
 
         abfrageRepository.deleteAll();
     }
@@ -439,7 +431,8 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchEinpflegenBedarfsmeldungBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBaugenehmigungsverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
@@ -451,11 +444,9 @@ class AbfrageServiceSpringTest {
         abfragePatch.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(List.of());
         final var abfragevariantePatch = new AbfragevarianteBaugenehmigungsverfahrenEinpflegenBedarfsmeldungModel();
         abfragevariantePatch.setId(
-            ((BaugenehmigungsverfahrenModel) abfrage).getAbfragevariantenBaugenehmigungsverfahren().get(0).getId()
-        );
+                ((BaugenehmigungsverfahrenModel) abfrage).getAbfragevariantenBaugenehmigungsverfahren().get(0).getId());
         abfragevariantePatch.setVersion(
-            ((BaugenehmigungsverfahrenModel) abfrage).getAbfragevariantenBaugenehmigungsverfahren().get(0).getVersion()
-        );
+                ((BaugenehmigungsverfahrenModel) abfrage).getAbfragevariantenBaugenehmigungsverfahren().get(0).getVersion());
         abfragevariantePatch.setArtAbfragevariante(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
         final var bedarfmeldungFachreferate = new BedarfsmeldungModel();
         bedarfmeldungFachreferate.setAnzahlEinrichtungen(2);
@@ -465,23 +456,21 @@ class AbfrageServiceSpringTest {
 
         abfrage = this.abfrageService.patchEinpflegenBedarfsmeldung(abfragePatch, abfrage.getId());
         assertThat(
-            ((BaugenehmigungsverfahrenModel) abfrage)
-                .getAbfragevariantenBaugenehmigungsverfahren()
-                .get(0)
-                .getBedarfsmeldungFachreferate()
-                .get(0)
-                .getAnzahlEinrichtungen(),
-            is(2)
-        );
+                ((BaugenehmigungsverfahrenModel) abfrage)
+                        .getAbfragevariantenBaugenehmigungsverfahren()
+                        .get(0)
+                        .getBedarfsmeldungFachreferate()
+                        .get(0)
+                        .getAnzahlEinrichtungen(),
+                is(2));
         assertThat(
-            ((BaugenehmigungsverfahrenModel) abfrage)
-                .getAbfragevariantenBaugenehmigungsverfahren()
-                .get(0)
-                .getBedarfsmeldungFachreferate()
-                .get(0)
-                .getInfrastruktureinrichtungTyp(),
-            is(InfrastruktureinrichtungTyp.KINDERKRIPPE)
-        );
+                ((BaugenehmigungsverfahrenModel) abfrage)
+                        .getAbfragevariantenBaugenehmigungsverfahren()
+                        .get(0)
+                        .getBedarfsmeldungFachreferate()
+                        .get(0)
+                        .getInfrastruktureinrichtungTyp(),
+                is(InfrastruktureinrichtungTyp.KINDERKRIPPE));
 
         abfrageRepository.deleteAll();
     }
@@ -490,7 +479,8 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchEinpflegenBedarfsmeldungWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
+            ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createWeiteresVerfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
@@ -502,11 +492,9 @@ class AbfrageServiceSpringTest {
         abfragePatch.setAbfragevariantenSachbearbeitungWeiteresVerfahren(List.of());
         final var abfragevariantePatch = new AbfragevarianteWeiteresVerfahrenEinpflegenBedarfsmeldungModel();
         abfragevariantePatch.setId(
-            ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenWeiteresVerfahren().get(0).getId()
-        );
+                ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenWeiteresVerfahren().get(0).getId());
         abfragevariantePatch.setVersion(
-            ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenWeiteresVerfahren().get(0).getVersion()
-        );
+                ((WeiteresVerfahrenModel) abfrage).getAbfragevariantenWeiteresVerfahren().get(0).getVersion());
         abfragevariantePatch.setArtAbfragevariante(ArtAbfrage.WEITERES_VERFAHREN);
         final var bedarfmeldungFachreferate = new BedarfsmeldungModel();
         bedarfmeldungFachreferate.setAnzahlEinrichtungen(2);
@@ -516,23 +504,21 @@ class AbfrageServiceSpringTest {
 
         abfrage = this.abfrageService.patchEinpflegenBedarfsmeldung(abfragePatch, abfrage.getId());
         assertThat(
-            ((WeiteresVerfahrenModel) abfrage)
-                .getAbfragevariantenWeiteresVerfahren()
-                .get(0)
-                .getBedarfsmeldungFachreferate()
-                .get(0)
-                .getAnzahlEinrichtungen(),
-            is(2)
-        );
+                ((WeiteresVerfahrenModel) abfrage)
+                        .getAbfragevariantenWeiteresVerfahren()
+                        .get(0)
+                        .getBedarfsmeldungFachreferate()
+                        .get(0)
+                        .getAnzahlEinrichtungen(),
+                is(2));
         assertThat(
-            ((WeiteresVerfahrenModel) abfrage)
-                .getAbfragevariantenWeiteresVerfahren()
-                .get(0)
-                .getBedarfsmeldungFachreferate()
-                .get(0)
-                .getInfrastruktureinrichtungTyp(),
-            is(InfrastruktureinrichtungTyp.KINDERKRIPPE)
-        );
+                ((WeiteresVerfahrenModel) abfrage)
+                        .getAbfragevariantenWeiteresVerfahren()
+                        .get(0)
+                        .getBedarfsmeldungFachreferate()
+                        .get(0)
+                        .getInfrastruktureinrichtungTyp(),
+                is(InfrastruktureinrichtungTyp.KINDERKRIPPE));
 
         abfrageRepository.deleteAll();
     }

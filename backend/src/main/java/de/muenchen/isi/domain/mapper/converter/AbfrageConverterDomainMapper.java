@@ -4,18 +4,26 @@
  */
 package de.muenchen.isi.domain.mapper.converter;
 
-import de.muenchen.isi.domain.model.*;
+import de.muenchen.isi.domain.model.AbfragevarianteBaugenehmigungsverfahrenModel;
+import de.muenchen.isi.domain.model.AbfragevarianteBauleitplanverfahrenModel;
+import de.muenchen.isi.domain.model.BaugenehmigungsverfahrenModel;
+import de.muenchen.isi.domain.model.BauleitplanverfahrenModel;
+import de.muenchen.isi.domain.model.WeiteresVerfahrenModel;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.ArtAbfrage;
 import java.util.ArrayList;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
-import org.mapstruct.*;
+import org.mapstruct.AfterMapping;
+import org.mapstruct.InheritConfiguration;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 import org.springframework.beans.factory.annotation.Autowired;
 
 @Slf4j
 @Mapper(
-    config = AbfrageConverterMapperConfig.class,
-    uses = { AbfrageConverterCommonMapper.class, AbfragevarianteConverterDomainMapper.class }
+        config = AbfrageConverterMapperConfig.class,
+        uses = { AbfrageConverterCommonMapper.class, AbfragevarianteConverterDomainMapper.class }
 )
 public abstract class AbfrageConverterDomainMapper {
 
@@ -23,7 +31,9 @@ public abstract class AbfrageConverterDomainMapper {
     private AbfragevarianteConverterDomainMapper abfragevarianteConverterDomainMapper;
 
     /**
-     * Die Methode führt die Konvertierung einer {@link WeiteresVerfahrenModel} Abfrage in eine {@link BauleitplanverfahrenModel} Abfrage durch
+     * Die Methode führt die Konvertierung einer {@link WeiteresVerfahrenModel} Abfrage in eine
+     * {@link BauleitplanverfahrenModel} Abfrage durch
+     *
      * @param weiteresVerfahrenModel {link WeiteresVerfahrenModel}
      * @return {link BauleitplanverfahrenModel}
      */
@@ -40,50 +50,47 @@ public abstract class AbfrageConverterDomainMapper {
     public abstract BauleitplanverfahrenModel convertWv2BlvModel(final WeiteresVerfahrenModel weiteresVerfahrenModel);
 
     /**
-     * Die Methode führt weiterführende Mapping Aktionen nach dem Standard-Mapping von convertWv2BlvModel durch
+     * Die Methode führt weiterführende Mapping Aktionen nach dem Standard-Mapping von
+     * convertWv2BlvModel durch
      *
      * @param weiteresVerfahrenModel {@link WeiteresVerfahrenModel}.
      * @param bauleitplanverfahrenModel {@link BauleitplanverfahrenModel}.
      */
     @AfterMapping
     public void afterMapping(
-        final WeiteresVerfahrenModel weiteresVerfahrenModel,
-        @MappingTarget final BauleitplanverfahrenModel bauleitplanverfahrenModel
-    ) {
+            final WeiteresVerfahrenModel weiteresVerfahrenModel,
+            @MappingTarget final BauleitplanverfahrenModel bauleitplanverfahrenModel) {
         bauleitplanverfahrenModel.setArtAbfrage(ArtAbfrage.BAULEITPLANVERFAHREN);
         bauleitplanverfahrenModel.setStart42VerfahrenDatumUnbekannt(false);
 
         // Abfragevarianten
         final var abfragevarianten = new ArrayList<AbfragevarianteBauleitplanverfahrenModel>();
         CollectionUtils.emptyIfNull(weiteresVerfahrenModel.getAbfragevariantenWeiteresVerfahren()).forEach(
-            abfragevariante -> {
-                final var mappedBauleitplanverfahrenVarianteModel =
-                    abfragevarianteConverterDomainMapper.convertAbfragevarianteWeiteresVerfahrenModel2AbfragevarianteBauleitplanverfahrenModel(
-                        abfragevariante
-                    );
-                abfragevarianten.add(mappedBauleitplanverfahrenVarianteModel);
-            }
-        );
+                abfragevariante -> {
+                    final var mappedBauleitplanverfahrenVarianteModel = abfragevarianteConverterDomainMapper
+                            .convertAbfragevarianteWeiteresVerfahrenModel2AbfragevarianteBauleitplanverfahrenModel(
+                                    abfragevariante);
+                    abfragevarianten.add(mappedBauleitplanverfahrenVarianteModel);
+                });
         bauleitplanverfahrenModel.setAbfragevariantenBauleitplanverfahren(abfragevarianten);
 
         // Abfragevarianten Sachbearbeitung
         final var abfragevariantenSachbearbeitung = new ArrayList<AbfragevarianteBauleitplanverfahrenModel>();
         CollectionUtils.emptyIfNull(
-            weiteresVerfahrenModel.getAbfragevariantenSachbearbeitungWeiteresVerfahren()
-        ).forEach(abfragevariante -> {
-            final var mappedBauleitplanverfahrenVarianteModel =
-                abfragevarianteConverterDomainMapper.convertAbfragevarianteWeiteresVerfahrenModel2AbfragevarianteBauleitplanverfahrenModel(
-                    abfragevariante
-                );
-            abfragevariantenSachbearbeitung.add(mappedBauleitplanverfahrenVarianteModel);
-        });
+                weiteresVerfahrenModel.getAbfragevariantenSachbearbeitungWeiteresVerfahren()).forEach(abfragevariante -> {
+                    final var mappedBauleitplanverfahrenVarianteModel = abfragevarianteConverterDomainMapper
+                            .convertAbfragevarianteWeiteresVerfahrenModel2AbfragevarianteBauleitplanverfahrenModel(
+                                    abfragevariante);
+                    abfragevariantenSachbearbeitung.add(mappedBauleitplanverfahrenVarianteModel);
+                });
         bauleitplanverfahrenModel.setAbfragevariantenSachbearbeitungBauleitplanverfahren(
-            abfragevariantenSachbearbeitung
-        );
+                abfragevariantenSachbearbeitung);
     }
 
     /**
-     * Die Methode führt die Konvertierung einer {@link WeiteresVerfahrenModel} Abfrage in eine {@link BaugenehmigungsverfahrenModel} Abfrage durch
+     * Die Methode führt die Konvertierung einer {@link WeiteresVerfahrenModel} Abfrage in eine
+     * {@link BaugenehmigungsverfahrenModel} Abfrage durch
+     *
      * @param weiteresVerfahrenModel {link WeiteresVerfahrenModel}
      * @return {link BaugenehmigungsverfahrenModel}
      */
@@ -95,53 +102,49 @@ public abstract class AbfrageConverterDomainMapper {
     @Mapping(target = "abfragevariantenSachbearbeitungBaugenehmigungsverfahren", ignore = true)
     @InheritConfiguration(name = "ignoreCommonFields") // MapStruct generiert keinen Code für die AbfrageDto Attribute in diesem Mapper
     public abstract BaugenehmigungsverfahrenModel convertWv2BgvModel(
-        final WeiteresVerfahrenModel weiteresVerfahrenModel
-    );
+            final WeiteresVerfahrenModel weiteresVerfahrenModel);
 
     /**
-     * Die Methode führt weiterführende Mapping Aktionen nach dem Standard-Mapping von convertWv2BgvModel durch
+     * Die Methode führt weiterführende Mapping Aktionen nach dem Standard-Mapping von
+     * convertWv2BgvModel durch
      *
      * @param weiteresVerfahrenModel {@link WeiteresVerfahrenModel}.
      * @param baugenehmigungsverfahrenModel {@link BaugenehmigungsverfahrenModel}.
      */
     @AfterMapping
     public void afterMapping(
-        final WeiteresVerfahrenModel weiteresVerfahrenModel,
-        @MappingTarget final BaugenehmigungsverfahrenModel baugenehmigungsverfahrenModel
-    ) {
+            final WeiteresVerfahrenModel weiteresVerfahrenModel,
+            @MappingTarget final BaugenehmigungsverfahrenModel baugenehmigungsverfahrenModel) {
         baugenehmigungsverfahrenModel.setArtAbfrage(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
 
         // Abfragevarianten
         final var abfragevarianten = new ArrayList<AbfragevarianteBaugenehmigungsverfahrenModel>();
         CollectionUtils.emptyIfNull(weiteresVerfahrenModel.getAbfragevariantenWeiteresVerfahren()).forEach(
-            abfragevariante -> {
-                final var mappedBaugenehmigungsverfahrenVarianteModel =
-                    abfragevarianteConverterDomainMapper.convertAbfragevarianteWeiteresVerfahrenModel2AbfragevarianteBaugenehmigungsverfahrenModel(
-                        abfragevariante
-                    );
-                abfragevarianten.add(mappedBaugenehmigungsverfahrenVarianteModel);
-            }
-        );
+                abfragevariante -> {
+                    final var mappedBaugenehmigungsverfahrenVarianteModel = abfragevarianteConverterDomainMapper
+                            .convertAbfragevarianteWeiteresVerfahrenModel2AbfragevarianteBaugenehmigungsverfahrenModel(
+                                    abfragevariante);
+                    abfragevarianten.add(mappedBaugenehmigungsverfahrenVarianteModel);
+                });
         baugenehmigungsverfahrenModel.setAbfragevariantenBaugenehmigungsverfahren(abfragevarianten);
 
         // Abfragevarianten Sachbearbeitung
         final var abfragevariantenSachbearbeitung = new ArrayList<AbfragevarianteBaugenehmigungsverfahrenModel>();
         CollectionUtils.emptyIfNull(
-            weiteresVerfahrenModel.getAbfragevariantenSachbearbeitungWeiteresVerfahren()
-        ).forEach(abfragevariante -> {
-            final var mappedBaugenehmigungsverfahrenVarianteModel =
-                abfragevarianteConverterDomainMapper.convertAbfragevarianteWeiteresVerfahrenModel2AbfragevarianteBaugenehmigungsverfahrenModel(
-                    abfragevariante
-                );
-            abfragevariantenSachbearbeitung.add(mappedBaugenehmigungsverfahrenVarianteModel);
-        });
+                weiteresVerfahrenModel.getAbfragevariantenSachbearbeitungWeiteresVerfahren()).forEach(abfragevariante -> {
+                    final var mappedBaugenehmigungsverfahrenVarianteModel = abfragevarianteConverterDomainMapper
+                            .convertAbfragevarianteWeiteresVerfahrenModel2AbfragevarianteBaugenehmigungsverfahrenModel(
+                                    abfragevariante);
+                    abfragevariantenSachbearbeitung.add(mappedBaugenehmigungsverfahrenVarianteModel);
+                });
         baugenehmigungsverfahrenModel.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            abfragevariantenSachbearbeitung
-        );
+                abfragevariantenSachbearbeitung);
     }
 
     /**
-     * Die Methode führt die Konvertierung einer {@link BauleitplanverfahrenModel} Abfrage in eine {@link BaugenehmigungsverfahrenModel} Abfrage durch
+     * Die Methode führt die Konvertierung einer {@link BauleitplanverfahrenModel} Abfrage in eine
+     * {@link BaugenehmigungsverfahrenModel} Abfrage durch
+     *
      * @param bauleitplanverfahrenModel {link BauleitplanverfahrenModel}
      * @return {link BaugenehmigungsverfahrenModel}
      */
@@ -154,48 +157,42 @@ public abstract class AbfrageConverterDomainMapper {
     @Mapping(target = "abfragevariantenSachbearbeitungBaugenehmigungsverfahren", ignore = true)
     @InheritConfiguration(name = "ignoreCommonFields") // MapStruct generiert keinen Code für die AbfrageDto Attribute in diesem Mapper
     public abstract BaugenehmigungsverfahrenModel convertBlv2BgvModel(
-        final BauleitplanverfahrenModel bauleitplanverfahrenModel
-    );
+            final BauleitplanverfahrenModel bauleitplanverfahrenModel);
 
     /**
-     * Die Methode führt weiterführende Mapping Aktionen nach dem Standard-Mapping von convertBlv2BgvModel durch
+     * Die Methode führt weiterführende Mapping Aktionen nach dem Standard-Mapping von
+     * convertBlv2BgvModel durch
      *
      * @param bauleitplanverfahrenModel {@link BauleitplanverfahrenModel}.
      * @param baugenehmigungsverfahrenModel {@link BaugenehmigungsverfahrenModel}.
      */
     @AfterMapping
     public void afterMapping(
-        final BauleitplanverfahrenModel bauleitplanverfahrenModel,
-        @MappingTarget final BaugenehmigungsverfahrenModel baugenehmigungsverfahrenModel
-    ) {
+            final BauleitplanverfahrenModel bauleitplanverfahrenModel,
+            @MappingTarget final BaugenehmigungsverfahrenModel baugenehmigungsverfahrenModel) {
         baugenehmigungsverfahrenModel.setArtAbfrage(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
 
         // Abfragevarianten
         final var abfragevarianten = new ArrayList<AbfragevarianteBaugenehmigungsverfahrenModel>();
         CollectionUtils.emptyIfNull(bauleitplanverfahrenModel.getAbfragevariantenBauleitplanverfahren()).forEach(
-            abfragevariante -> {
-                final var mappedBaugenehmigungsverfahrenVarianteModel =
-                    abfragevarianteConverterDomainMapper.convertAbfragevarianteBauleitplanverfahrenModel2AbfragevarianteBaugenehmigungsverfahrenModel(
-                        abfragevariante
-                    );
-                abfragevarianten.add(mappedBaugenehmigungsverfahrenVarianteModel);
-            }
-        );
+                abfragevariante -> {
+                    final var mappedBaugenehmigungsverfahrenVarianteModel = abfragevarianteConverterDomainMapper
+                            .convertAbfragevarianteBauleitplanverfahrenModel2AbfragevarianteBaugenehmigungsverfahrenModel(
+                                    abfragevariante);
+                    abfragevarianten.add(mappedBaugenehmigungsverfahrenVarianteModel);
+                });
         baugenehmigungsverfahrenModel.setAbfragevariantenBaugenehmigungsverfahren(abfragevarianten);
 
         // Abfragevarianten Sachbearbeitung
         final var abfragevariantenSachbearbeitung = new ArrayList<AbfragevarianteBaugenehmigungsverfahrenModel>();
         CollectionUtils.emptyIfNull(
-            bauleitplanverfahrenModel.getAbfragevariantenSachbearbeitungBauleitplanverfahren()
-        ).forEach(abfragevariante -> {
-            final var mappedBaugenehmigungsverfahrenVarianteModel =
-                abfragevarianteConverterDomainMapper.convertAbfragevarianteBauleitplanverfahrenModel2AbfragevarianteBaugenehmigungsverfahrenModel(
-                    abfragevariante
-                );
-            abfragevariantenSachbearbeitung.add(mappedBaugenehmigungsverfahrenVarianteModel);
-        });
+                bauleitplanverfahrenModel.getAbfragevariantenSachbearbeitungBauleitplanverfahren()).forEach(abfragevariante -> {
+                    final var mappedBaugenehmigungsverfahrenVarianteModel = abfragevarianteConverterDomainMapper
+                            .convertAbfragevarianteBauleitplanverfahrenModel2AbfragevarianteBaugenehmigungsverfahrenModel(
+                                    abfragevariante);
+                    abfragevariantenSachbearbeitung.add(mappedBaugenehmigungsverfahrenVarianteModel);
+                });
         baugenehmigungsverfahrenModel.setAbfragevariantenSachbearbeitungBaugenehmigungsverfahren(
-            abfragevariantenSachbearbeitung
-        );
+                abfragevariantenSachbearbeitung);
     }
 }

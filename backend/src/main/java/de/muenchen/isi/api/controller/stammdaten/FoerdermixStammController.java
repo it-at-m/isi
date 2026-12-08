@@ -48,8 +48,8 @@ public class FoerdermixStammController {
     @Transactional(readOnly = true)
     @GetMapping("stammdaten/foerdermix")
     @Operation(
-        summary = "Lade alle Fördermix Stammdaten",
-        description = "Das Ergebnis wird nach der Bezeichnung aufsteigend sortiert"
+            summary = "Lade alle Fördermix Stammdaten",
+            description = "Das Ergebnis wird nach der Bezeichnung aufsteigend sortiert"
     )
     @ApiResponses(value = { @ApiResponse(responseCode = "200", description = "OK") })
     @PreAuthorize(
@@ -57,10 +57,10 @@ public class FoerdermixStammController {
     )
     public ResponseEntity<List<FoerdermixStammDto>> getFoerdermixStaemme() {
         final List<FoerdermixStammDto> foerdermixStammList = this.foerdermixStammService
-            .getFoerdermixStaemme()
-            .stream()
-            .map(this.stammdatenApiMapper::model2Dto)
-            .collect(Collectors.toList());
+                .getFoerdermixStaemme()
+                .stream()
+                .map(this.stammdatenApiMapper::model2Dto)
+                .collect(Collectors.toList());
         return new ResponseEntity<>(foerdermixStammList, HttpStatus.OK);
     }
 
@@ -68,20 +68,20 @@ public class FoerdermixStammController {
     @Transactional(readOnly = true)
     @Operation(summary = "Lesen eines FoerdermixStamm")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK"),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT FOUND -> FoerdermixStamm mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK"),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT FOUND -> FoerdermixStamm mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_READ_STAMMDATEN_FOERDERMIX.name())"
     )
     public ResponseEntity<FoerdermixStammDto> getFoerdermixStammById(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException {
+            throws EntityNotFoundException {
         final var model = this.foerdermixStammService.getFoerdermixStammById(id);
         final var dto = this.stammdatenApiMapper.model2Dto(model);
         return ResponseEntity.ok(dto);
@@ -91,26 +91,25 @@ public class FoerdermixStammController {
     @Transactional
     @Operation(summary = "Anlegen eines FoerdermixStamm")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "201", description = "CREATED -> FoerdermixStamm wurde erfolgreich erstellt."),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> FoerdermixStamm konnte nicht erstellt werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "201", description = "CREATED -> FoerdermixStamm wurde erfolgreich erstellt."),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> FoerdermixStamm konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_STAMMDATEN_FOERDERMIX.name())"
     )
     public ResponseEntity<FoerdermixStammDto> saveFoerdermixStamm(
-        @RequestBody @Valid @NotNull final FoerdermixStammDto foerdermixStammDto
-    ) throws OptimisticLockingException {
+            @RequestBody @Valid @NotNull final FoerdermixStammDto foerdermixStammDto) throws OptimisticLockingException {
         var model = this.stammdatenApiMapper.dto2Model(foerdermixStammDto);
         model = this.foerdermixStammService.saveFoerdermixStamm(model);
         final var saved = this.stammdatenApiMapper.model2Dto(model);
@@ -121,26 +120,25 @@ public class FoerdermixStammController {
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(summary = "Aktualisierung eines FoerdermixStamm")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK -> FoerdermixStamm wurde erfolgreich aktualisiert."),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT_FOUND -> Es gibt keine FoerdermixStamm mit der ID.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK -> FoerdermixStamm wurde erfolgreich aktualisiert."),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT_FOUND -> Es gibt keine FoerdermixStamm mit der ID.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_STAMMDATEN_FOERDERMIX.name())"
     )
     public ResponseEntity<FoerdermixStammDto> updateFoerdermixStamm(
-        @RequestBody @Valid @NotNull final FoerdermixStammDto foerdermixStammDto
-    ) throws EntityNotFoundException, OptimisticLockingException {
+            @RequestBody @Valid @NotNull final FoerdermixStammDto foerdermixStammDto) throws EntityNotFoundException, OptimisticLockingException {
         var model = this.stammdatenApiMapper.dto2Model(foerdermixStammDto);
         model = this.foerdermixStammService.updateFoerdermixStamm(model);
         final var saved = this.stammdatenApiMapper.model2Dto(model);
@@ -150,21 +148,21 @@ public class FoerdermixStammController {
     @DeleteMapping("stammdaten/foerdermix/{id}")
     @Operation(summary = "Löschen eines FoerdermixStamm")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "204", description = "NO CONTENT"),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT FOUND -> FoerdermixStamm mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "204", description = "NO CONTENT"),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT FOUND -> FoerdermixStamm mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_STAMMDATEN_FOERDERMIX.name())"
     )
     @Transactional
     public ResponseEntity<Void> deleteFoerdermixStammById(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException {
+            throws EntityNotFoundException {
         this.foerdermixStammService.deleteFoerdermixStammById(id);
         return ResponseEntity.noContent().build();
     }

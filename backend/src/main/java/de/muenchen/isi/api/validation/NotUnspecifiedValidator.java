@@ -11,8 +11,10 @@ import org.springframework.stereotype.Component;
 public class NotUnspecifiedValidator implements ConstraintValidator<NotUnspecified, ILookup> {
 
     /**
-     * Prüft, ob ein Objekt mit {@link ILookup#getBezeichnung()} NICHT den invaliden Wert {@link ILookup#UNSPECIFIED} zurückgibt.
-     * Wenn das Objekt null ist oder der Aufruf von {@link ILookup#getBezeichnung()} ein null zurückgibt, gilt das ebenfalls als invalide.
+     * Prüft, ob ein Objekt mit {@link ILookup#getBezeichnung()} NICHT den invaliden Wert
+     * {@link ILookup#UNSPECIFIED} zurückgibt.
+     * Wenn das Objekt null ist oder der Aufruf von {@link ILookup#getBezeichnung()} ein null
+     * zurückgibt, gilt das ebenfalls als invalide.
      *
      * @param value Ein Objekt, welches {@link ILookup} implementiert.
      * @param context Kontext, in welchem die Validierung stattfindet.

@@ -84,10 +84,9 @@ import org.mockito.quality.Strictness;
 public class BauvorhabenServiceTest {
 
     private final BauvorhabenDomainMapper bauvorhabenDomainMapper = new BauvorhabenDomainMapperImpl(
-        new DokumentDomainMapperImpl(),
-        new VerortungDomainMapperImpl(new KoordinatenDomainMapperImpl()),
-        new AdresseDomainMapperImpl(new KoordinatenDomainMapperImpl())
-    );
+            new DokumentDomainMapperImpl(),
+            new VerortungDomainMapperImpl(new KoordinatenDomainMapperImpl()),
+            new AdresseDomainMapperImpl(new KoordinatenDomainMapperImpl()));
 
     private final SearchDomainMapper searchDomainMapper = new SearchDomainMapperImpl();
 
@@ -129,37 +128,35 @@ public class BauvorhabenServiceTest {
         field.setAccessible(true);
         field.set(bauvorhabenDomainMapper, abfragevarianteRepository);
         this.bauvorhabenService = new BauvorhabenService(
-            this.bauvorhabenDomainMapper,
-            this.searchDomainMapper,
-            this.bauvorhabenRepository,
-            this.abfrageRepository,
-            this.abfragevarianteRepository,
-            this.infrastruktureinrichtungRepository,
-            this.globalCounterRepository,
-            this.abfrageService,
-            this.dokumentService,
-            this.kommentarRepository,
-            this.etlInterfaceService,
-            this.bearbeitungshistorieService
-        );
+                this.bauvorhabenDomainMapper,
+                this.searchDomainMapper,
+                this.bauvorhabenRepository,
+                this.abfrageRepository,
+                this.abfragevarianteRepository,
+                this.infrastruktureinrichtungRepository,
+                this.globalCounterRepository,
+                this.abfrageService,
+                this.dokumentService,
+                this.kommentarRepository,
+                this.etlInterfaceService,
+                this.bearbeitungshistorieService);
 
         Mockito.reset(
-            this.bauvorhabenRepository,
-            this.abfrageRepository,
-            this.infrastruktureinrichtungRepository,
-            this.abfragevarianteRepository,
-            this.globalCounterRepository,
-            this.dokumentService,
-            this.abfrageService,
-            this.kommentarRepository,
-            this.etlInterfaceService,
-            this.bearbeitungshistorieService
-        );
+                this.bauvorhabenRepository,
+                this.abfrageRepository,
+                this.infrastruktureinrichtungRepository,
+                this.abfragevarianteRepository,
+                this.globalCounterRepository,
+                this.dokumentService,
+                this.abfrageService,
+                this.kommentarRepository,
+                this.etlInterfaceService,
+                this.bearbeitungshistorieService);
     }
 
     @Test
     void saveBauvorhabenUebernimmtFortgeschriebeneBearbeitungshistorie()
-        throws OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+            throws OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
         final BauvorhabenModel bauvorhaben = new BauvorhabenModel();
         bauvorhaben.setId(UUID.randomUUID());
         bauvorhaben.setBauvorhabenNummer("1");
@@ -168,11 +165,8 @@ public class BauvorhabenServiceTest {
         final Bearbeitungshistorie eintrag = new Bearbeitungshistorie();
         eintrag.setArt(BearbeitungsArt.AKTUALISIERT);
         Mockito.when(
-            this.bearbeitungshistorieService.fortschreiben(Mockito.eq(bauvorhaben.getId()), Mockito.any())
-        ).thenReturn(List.of(eintrag));
-        Mockito.when(this.bauvorhabenRepository.saveAndFlush(Mockito.any(Bauvorhaben.class))).thenAnswer(invocation ->
-            invocation.getArgument(0)
-        );
+                this.bearbeitungshistorieService.fortschreiben(Mockito.eq(bauvorhaben.getId()), Mockito.any())).thenReturn(List.of(eintrag));
+        Mockito.when(this.bauvorhabenRepository.saveAndFlush(Mockito.any(Bauvorhaben.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         final BauvorhabenModel result = this.bauvorhabenService.saveBauvorhaben(bauvorhaben, null);
 
@@ -251,16 +245,14 @@ public class BauvorhabenServiceTest {
         expectedAbfrageList.add(abfrageListElementModel3);
 
         Mockito.when(this.abfrageRepository.findAllByBauvorhabenIdOrderByCreatedDateTimeDesc(bauvorhabenId)).thenReturn(
-            listAbfrage
-        );
+                listAbfrage);
 
         List<AbfrageSearchResultModel> abfrageResult = this.bauvorhabenService.getReferencedAbfrage(bauvorhabenId);
 
         assertThat(expectedAbfrageList, is(abfrageResult));
 
         Mockito.verify(this.abfrageRepository, Mockito.times(1)).findAllByBauvorhabenIdOrderByCreatedDateTimeDesc(
-            bauvorhabenId
-        );
+                bauvorhabenId);
     }
 
     @Test
@@ -304,11 +296,10 @@ public class BauvorhabenServiceTest {
         kindergarten2.setBauvorhaben(bauvorhaben);
 
         final Stream<Infrastruktureinrichtung> listInfrastruktureinrichtung = Stream.of(
-            kinderkrippe1,
-            kinderkrippe2,
-            kindergarten1,
-            kindergarten2
-        );
+                kinderkrippe1,
+                kinderkrippe2,
+                kindergarten1,
+                kindergarten2);
 
         final List<AbfrageSearchResultModel> expectedAbfrageList = new ArrayList<>();
 
@@ -351,11 +342,9 @@ public class BauvorhabenServiceTest {
         expectedInfrastruktureinrichtungList.add(kindergartenListElementModel2);
 
         Mockito.when(this.infrastruktureinrichtungRepository.findAllByBauvorhabenId(bauvorhabenId)).thenReturn(
-            listInfrastruktureinrichtung
-        );
+                listInfrastruktureinrichtung);
 
-        List<InfrastruktureinrichtungSearchResultModel> infraResult =
-            this.bauvorhabenService.getReferencedInfrastruktureinrichtungen(bauvorhabenId);
+        List<InfrastruktureinrichtungSearchResultModel> infraResult = this.bauvorhabenService.getReferencedInfrastruktureinrichtungen(bauvorhabenId);
 
         assertThat(expectedInfrastruktureinrichtungList, is(infraResult));
 
@@ -380,7 +369,8 @@ public class BauvorhabenServiceTest {
 
     @Test
     void saveBauvorhabenTest()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException,
+            ReportingException {
         final BauvorhabenModel bauvorhaben = new BauvorhabenModel();
         bauvorhaben.setId(null);
 
@@ -406,7 +396,8 @@ public class BauvorhabenServiceTest {
 
     @Test
     void saveBauvorhabenBauvorhabennummerTest()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException,
+            ReportingException {
         // BauvorhabenModel
         final BauvorhabenModel bauvorhaben = new BauvorhabenModel();
         bauvorhaben.setId(null);
@@ -438,8 +429,7 @@ public class BauvorhabenServiceTest {
 
         final VerortungMultiPolygon bauvorhabenEntityVerortung = new VerortungMultiPolygon();
         bauvorhabenEntityVerortung.setStadtbezirke(
-            Stream.of(bauvorhabenEntity_sb_20, bauvorhabenEntity_sb_08).collect(Collectors.toSet())
-        );
+                Stream.of(bauvorhabenEntity_sb_20, bauvorhabenEntity_sb_08).collect(Collectors.toSet()));
         bauvorhabenEntity.setVerortung(bauvorhabenEntityVerortung);
         bauvorhabenEntity.setBauvorhabenNummer("08_0001");
 
@@ -461,8 +451,7 @@ public class BauvorhabenServiceTest {
         saveResult.setBauvorhabenNummer("08_0001");
 
         Mockito.when(this.globalCounterRepository.findByCounterType(CounterType.NUMMER_BAUVORHABEN)).thenReturn(
-            Optional.empty()
-        );
+                Optional.empty());
         final GlobalCounter bauvorhabennummerEntity = new GlobalCounter();
         bauvorhabennummerEntity.setCounterType(CounterType.NUMMER_BAUVORHABEN);
         bauvorhabennummerEntity.setCounter(1);
@@ -473,8 +462,7 @@ public class BauvorhabenServiceTest {
         saveBauvorhabennummer.setCounter(1);
 
         Mockito.when(this.globalCounterRepository.saveAndFlush(bauvorhabennummerEntity)).thenReturn(
-            saveBauvorhabennummer
-        );
+                saveBauvorhabennummer);
 
         Mockito.when(this.bauvorhabenRepository.saveAndFlush(bauvorhabenEntity)).thenReturn(saveResult);
 
@@ -504,7 +492,8 @@ public class BauvorhabenServiceTest {
 
     @Test
     void saveBauvorhabenReferencedByAbfrage()
-        throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, EntityIsReferencedException, UserRoleNotAllowedException, CalculationException, ReportingException {
+            throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, EntityIsReferencedException, UserRoleNotAllowedException,
+            CalculationException, ReportingException {
         final UUID abfrageId = UUID.randomUUID();
         final BauvorhabenModel bauvorhaben = new BauvorhabenModel();
         bauvorhaben.setId(null);
@@ -549,7 +538,7 @@ public class BauvorhabenServiceTest {
 
     @Test
     void throwEntityNotFoundExceptionSaveBauvorhabenReferencedByAbfrage()
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, UserRoleNotAllowedException {
         final UUID abfrageId = UUID.randomUUID();
         final BauvorhabenModel bauvorhaben = new BauvorhabenModel();
         bauvorhaben.setId(null);
@@ -566,12 +555,9 @@ public class BauvorhabenServiceTest {
         abfrage.setId(abfrageId);
 
         Mockito.when(this.abfrageService.getById(abfrage.getId())).thenThrow(
-            new EntityNotFoundException("Abfrage nicht gefunden")
-        );
+                new EntityNotFoundException("Abfrage nicht gefunden"));
 
-        Assertions.assertThrows(EntityNotFoundException.class, () ->
-            this.bauvorhabenService.saveBauvorhaben(bauvorhaben, abfrageId)
-        );
+        Assertions.assertThrows(EntityNotFoundException.class, () -> this.bauvorhabenService.saveBauvorhaben(bauvorhaben, abfrageId));
 
         Mockito.verify(this.bauvorhabenRepository, Mockito.times(1)).saveAndFlush(bauvorhabenEntity);
         Mockito.verify(this.abfrageService, Mockito.times(1)).getById(abfrageId);
@@ -579,7 +565,7 @@ public class BauvorhabenServiceTest {
 
     @Test
     void throwEntityIsReferencedExceptionSaveBauvorhabenReferencedByAbfrage()
-        throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, EntityIsReferencedException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, EntityIsReferencedException, UserRoleNotAllowedException {
         final UUID abfrageId = UUID.randomUUID();
         final BauvorhabenModel bauvorhaben = new BauvorhabenModel();
         bauvorhaben.setId(null);
@@ -601,9 +587,7 @@ public class BauvorhabenServiceTest {
 
         Mockito.when(this.abfrageService.getById(abfrageId)).thenReturn(abfrage);
 
-        Assertions.assertThrows(EntityIsReferencedException.class, () ->
-            this.bauvorhabenService.saveBauvorhaben(bauvorhaben, abfrageId)
-        );
+        Assertions.assertThrows(EntityIsReferencedException.class, () -> this.bauvorhabenService.saveBauvorhaben(bauvorhaben, abfrageId));
 
         Mockito.verify(this.bauvorhabenRepository, Mockito.times(1)).saveAndFlush(bauvorhabenEntity);
         Mockito.verify(this.abfrageService, Mockito.times(1)).getById(abfrageId);
@@ -611,7 +595,8 @@ public class BauvorhabenServiceTest {
 
     @Test
     void updateBauvorhabenTest()
-        throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, FileHandlingFailedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+            throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, FileHandlingFailedException, EntityIsReferencedException,
+            UserRoleNotAllowedException, ReportingException {
         final BauvorhabenModel bauvorhabenModel = new BauvorhabenModel();
         bauvorhabenModel.setId(UUID.randomUUID());
         bauvorhabenModel.setNameVorhaben("BauvorhabenTest");
@@ -633,12 +618,10 @@ public class BauvorhabenServiceTest {
         Mockito.verify(this.bauvorhabenRepository, Mockito.times(1)).findById(entity.getId());
         Mockito.verify(this.bauvorhabenRepository, Mockito.times(1)).saveAndFlush(entity);
         Mockito.verify(
-            this.dokumentService,
-            Mockito.times(1)
-        ).deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
-            Mockito.isNull(),
-            Mockito.isNull()
-        );
+                this.dokumentService,
+                Mockito.times(1)).deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
+                        Mockito.isNull(),
+                        Mockito.isNull());
     }
 
     @Test
@@ -673,8 +656,7 @@ public class BauvorhabenServiceTest {
         Mockito.when(this.bauvorhabenRepository.existsById(entity.getId())).thenReturn(true);
         Mockito.when(this.bauvorhabenRepository.getReferenceById(entity.getId())).thenReturn(entity);
         Mockito.when(this.abfrageRepository.findNamesByBauvorhabenId(entity.getId())).thenReturn(
-            List.of(abfrage.getName())
-        );
+                List.of(abfrage.getName()));
 
         assertThrows(EntityIsReferencedException.class, () -> this.bauvorhabenService.deleteBauvorhaben(id));
 
@@ -696,8 +678,8 @@ public class BauvorhabenServiceTest {
         Mockito.when(this.bauvorhabenRepository.existsById(entity.getId())).thenReturn(true);
         Mockito.when(this.bauvorhabenRepository.getReferenceById(entity.getId())).thenReturn(entity);
         Mockito.when(
-            this.infrastruktureinrichtungRepository.findNamesEinrichtungByBauvorhabenId(entity.getId())
-        ).thenReturn(List.of(kinderkrippe.getNameEinrichtung()));
+                this.infrastruktureinrichtungRepository.findNamesEinrichtungByBauvorhabenId(entity.getId()))
+                .thenReturn(List.of(kinderkrippe.getNameEinrichtung()));
 
         assertThrows(EntityIsReferencedException.class, () -> this.bauvorhabenService.deleteBauvorhaben(id));
 
@@ -707,13 +689,13 @@ public class BauvorhabenServiceTest {
 
     @Test
     void changeRelevanteAbfragevarianteSetNewRelevanteAbfragevarianteTest()
-        throws AbfrageStatusNotAllowedException, EntityNotFoundException, BauvorhabenNotReferencedException, UniqueViolationException, OptimisticLockingException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+            throws AbfrageStatusNotAllowedException, EntityNotFoundException, BauvorhabenNotReferencedException, UniqueViolationException,
+            OptimisticLockingException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
         final Bauvorhaben bauvorhabenEntity = new Bauvorhaben();
         final Bauvorhaben bauvorhabenSaved = new Bauvorhaben();
         bauvorhabenEntity.setId(UUID.randomUUID());
         bauvorhabenSaved.setId(bauvorhabenEntity.getId());
-        final AbfragevarianteBauleitplanverfahren abfragevarianteBauleitplanverfahren =
-            new AbfragevarianteBauleitplanverfahren();
+        final AbfragevarianteBauleitplanverfahren abfragevarianteBauleitplanverfahren = new AbfragevarianteBauleitplanverfahren();
         abfragevarianteBauleitplanverfahren.setId(UUID.randomUUID());
 
         final AbfrageModel abfrageModel = new BauleitplanverfahrenModel();
@@ -723,30 +705,24 @@ public class BauvorhabenServiceTest {
         abfrageModel.setBauvorhaben(bauvorhabenEntity.getId());
 
         Mockito.when(
-            this.abfrageService.getByAbfragevarianteId(abfragevarianteBauleitplanverfahren.getId())
-        ).thenReturn(abfrageModel);
+                this.abfrageService.getByAbfragevarianteId(abfragevarianteBauleitplanverfahren.getId())).thenReturn(abfrageModel);
         Mockito.when(bauvorhabenRepository.findById(bauvorhabenEntity.getId())).thenReturn(
-            Optional.of(bauvorhabenEntity)
-        );
+                Optional.of(bauvorhabenEntity));
         Mockito.when(bauvorhabenRepository.existsById(bauvorhabenEntity.getId())).thenReturn(true);
         Mockito.when(bauvorhabenRepository.getReferenceById(bauvorhabenEntity.getId())).thenReturn(bauvorhabenEntity);
 
         Mockito.doCallRealMethod()
-            .when(abfrageService)
-            .throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-                Mockito.any(AbfrageModel.class),
-                Mockito.any(StatusAbfrage.class)
-            );
+                .when(abfrageService)
+                .throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
+                        Mockito.any(AbfrageModel.class),
+                        Mockito.any(StatusAbfrage.class));
 
         Mockito.when(abfragevarianteRepository.findById(abfragevarianteBauleitplanverfahren.getId())).thenReturn(
-            Optional.of(abfragevarianteBauleitplanverfahren)
-        );
+                Optional.of(abfragevarianteBauleitplanverfahren));
         Mockito.when(abfragevarianteRepository.existsById(abfragevarianteBauleitplanverfahren.getId())).thenReturn(
-            true
-        );
+                true);
         Mockito.when(
-            abfragevarianteRepository.getReferenceById(abfragevarianteBauleitplanverfahren.getId())
-        ).thenReturn(abfragevarianteBauleitplanverfahren);
+                abfragevarianteRepository.getReferenceById(abfragevarianteBauleitplanverfahren.getId())).thenReturn(abfragevarianteBauleitplanverfahren);
 
         bauvorhabenSaved.setRelevanteAbfragevariante(abfragevarianteBauleitplanverfahren);
         Mockito.when(this.bauvorhabenRepository.saveAndFlush(bauvorhabenSaved)).thenReturn(bauvorhabenSaved);
@@ -759,26 +735,23 @@ public class BauvorhabenServiceTest {
 
         Mockito.verify(this.bauvorhabenRepository, Mockito.times(1)).saveAndFlush(bauvorhabenToVerify);
         Mockito.verify(this.abfrageService, Mockito.times(1)).getByAbfragevarianteId(
-            abfragevarianteBauleitplanverfahren.getId()
-        );
+                abfragevarianteBauleitplanverfahren.getId());
         Mockito.verify(
-            this.abfrageService,
-            Mockito.times(1)
-        ).throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-            Mockito.any(AbfrageModel.class),
-            Mockito.any(StatusAbfrage.class)
-        );
+                this.abfrageService,
+                Mockito.times(1)).throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
+                        Mockito.any(AbfrageModel.class),
+                        Mockito.any(StatusAbfrage.class));
     }
 
     @Test
     void changeRelevanteAbfragevarianteUnsetRelevanteAbfragevarianteTest()
-        throws AbfrageStatusNotAllowedException, EntityNotFoundException, BauvorhabenNotReferencedException, UniqueViolationException, OptimisticLockingException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+            throws AbfrageStatusNotAllowedException, EntityNotFoundException, BauvorhabenNotReferencedException, UniqueViolationException,
+            OptimisticLockingException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
         final Bauvorhaben bauvorhabenEntity = new Bauvorhaben();
         final Bauvorhaben bauvorhabenSaved = new Bauvorhaben();
         bauvorhabenEntity.setId(UUID.randomUUID());
         bauvorhabenSaved.setId(bauvorhabenEntity.getId());
-        final AbfragevarianteBauleitplanverfahren abfragevarianteBauleitplanverfahren =
-            new AbfragevarianteBauleitplanverfahren();
+        final AbfragevarianteBauleitplanverfahren abfragevarianteBauleitplanverfahren = new AbfragevarianteBauleitplanverfahren();
         abfragevarianteBauleitplanverfahren.setId(UUID.randomUUID());
         bauvorhabenEntity.setRelevanteAbfragevariante(abfragevarianteBauleitplanverfahren);
 
@@ -789,30 +762,24 @@ public class BauvorhabenServiceTest {
         abfrageModel.setBauvorhaben(bauvorhabenEntity.getId());
 
         Mockito.when(
-            this.abfrageService.getByAbfragevarianteId(abfragevarianteBauleitplanverfahren.getId())
-        ).thenReturn(abfrageModel);
+                this.abfrageService.getByAbfragevarianteId(abfragevarianteBauleitplanverfahren.getId())).thenReturn(abfrageModel);
         Mockito.when(bauvorhabenRepository.findById(bauvorhabenEntity.getId())).thenReturn(
-            Optional.of(bauvorhabenEntity)
-        );
+                Optional.of(bauvorhabenEntity));
         Mockito.when(bauvorhabenRepository.existsById(bauvorhabenEntity.getId())).thenReturn(true);
         Mockito.when(bauvorhabenRepository.getReferenceById(bauvorhabenEntity.getId())).thenReturn(bauvorhabenEntity);
 
         Mockito.doCallRealMethod()
-            .when(abfrageService)
-            .throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-                Mockito.any(AbfrageModel.class),
-                Mockito.any(StatusAbfrage.class)
-            );
+                .when(abfrageService)
+                .throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
+                        Mockito.any(AbfrageModel.class),
+                        Mockito.any(StatusAbfrage.class));
 
         Mockito.when(abfragevarianteRepository.findById(abfragevarianteBauleitplanverfahren.getId())).thenReturn(
-            Optional.of(abfragevarianteBauleitplanverfahren)
-        );
+                Optional.of(abfragevarianteBauleitplanverfahren));
         Mockito.when(abfragevarianteRepository.existsById(abfragevarianteBauleitplanverfahren.getId())).thenReturn(
-            true
-        );
+                true);
         Mockito.when(
-            abfragevarianteRepository.getReferenceById(abfragevarianteBauleitplanverfahren.getId())
-        ).thenReturn(abfragevarianteBauleitplanverfahren);
+                abfragevarianteRepository.getReferenceById(abfragevarianteBauleitplanverfahren.getId())).thenReturn(abfragevarianteBauleitplanverfahren);
 
         Mockito.when(this.bauvorhabenRepository.saveAndFlush(bauvorhabenSaved)).thenReturn(bauvorhabenSaved);
 
@@ -824,17 +791,15 @@ public class BauvorhabenServiceTest {
 
         Mockito.verify(this.bauvorhabenRepository, Mockito.times(1)).saveAndFlush(bauvorhabenToVerify);
         Mockito.verify(this.abfrageService, Mockito.times(1)).getByAbfragevarianteId(
-            abfragevarianteBauleitplanverfahren.getId()
-        );
+                abfragevarianteBauleitplanverfahren.getId());
     }
 
     @Test
     void changeRelevanteAbfragevarianteUniqueViolationExceptionTest()
-        throws AbfrageStatusNotAllowedException, EntityNotFoundException, UserRoleNotAllowedException {
+            throws AbfrageStatusNotAllowedException, EntityNotFoundException, UserRoleNotAllowedException {
         final Bauvorhaben bauvorhabenEntity = new Bauvorhaben();
         bauvorhabenEntity.setId(UUID.randomUUID());
-        final AbfragevarianteBauleitplanverfahren abfragevarianteBauleitplanverfahren =
-            new AbfragevarianteBauleitplanverfahren();
+        final AbfragevarianteBauleitplanverfahren abfragevarianteBauleitplanverfahren = new AbfragevarianteBauleitplanverfahren();
         abfragevarianteBauleitplanverfahren.setId(UUID.randomUUID());
 
         bauvorhabenEntity.setRelevanteAbfragevariante(abfragevarianteBauleitplanverfahren);
@@ -848,56 +813,44 @@ public class BauvorhabenServiceTest {
         final UUID otherAbfragevariante = UUID.randomUUID();
         Mockito.when(this.abfrageService.getByAbfragevarianteId(otherAbfragevariante)).thenReturn(abfrageModel);
         Mockito.when(
-            this.abfrageService.getByAbfragevarianteId(abfragevarianteBauleitplanverfahren.getId())
-        ).thenReturn(abfrageModel);
+                this.abfrageService.getByAbfragevarianteId(abfragevarianteBauleitplanverfahren.getId())).thenReturn(abfrageModel);
         Mockito.when(bauvorhabenRepository.findById(bauvorhabenEntity.getId())).thenReturn(
-            Optional.of(bauvorhabenEntity)
-        );
+                Optional.of(bauvorhabenEntity));
         Mockito.when(bauvorhabenRepository.existsById(bauvorhabenEntity.getId())).thenReturn(true);
         Mockito.when(bauvorhabenRepository.getReferenceById(bauvorhabenEntity.getId())).thenReturn(bauvorhabenEntity);
 
         Mockito.doCallRealMethod()
-            .when(abfrageService)
-            .throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-                Mockito.any(AbfrageModel.class),
-                Mockito.any(StatusAbfrage.class)
-            );
+                .when(abfrageService)
+                .throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
+                        Mockito.any(AbfrageModel.class),
+                        Mockito.any(StatusAbfrage.class));
 
         Mockito.when(abfragevarianteRepository.findById(abfragevarianteBauleitplanverfahren.getId())).thenReturn(
-            Optional.of(abfragevarianteBauleitplanverfahren)
-        );
+                Optional.of(abfragevarianteBauleitplanverfahren));
         Mockito.when(abfragevarianteRepository.existsById(abfragevarianteBauleitplanverfahren.getId())).thenReturn(
-            true
-        );
+                true);
         Mockito.when(
-            abfragevarianteRepository.getReferenceById(abfragevarianteBauleitplanverfahren.getId())
-        ).thenReturn(abfragevarianteBauleitplanverfahren);
+                abfragevarianteRepository.getReferenceById(abfragevarianteBauleitplanverfahren.getId())).thenReturn(abfragevarianteBauleitplanverfahren);
 
-        assertThrows(UniqueViolationException.class, () ->
-            this.bauvorhabenService.changeRelevanteAbfragevariante(otherAbfragevariante)
-        );
+        assertThrows(UniqueViolationException.class, () -> this.bauvorhabenService.changeRelevanteAbfragevariante(otherAbfragevariante));
 
         Mockito.verify(this.bauvorhabenRepository, Mockito.times(0)).saveAndFlush(Mockito.any());
         Mockito.verify(this.abfrageService, Mockito.times(1)).getByAbfragevarianteId(otherAbfragevariante);
         Mockito.verify(this.abfrageService, Mockito.times(1)).getByAbfragevarianteId(
-            abfragevarianteBauleitplanverfahren.getId()
-        );
+                abfragevarianteBauleitplanverfahren.getId());
         Mockito.verify(
-            this.abfrageService,
-            Mockito.times(1)
-        ).throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-            Mockito.any(AbfrageModel.class),
-            Mockito.any(StatusAbfrage.class)
-        );
+                this.abfrageService,
+                Mockito.times(1)).throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
+                        Mockito.any(AbfrageModel.class),
+                        Mockito.any(StatusAbfrage.class));
     }
 
     @Test
     void changeRelevanteAbfragevarianteEntityNotFoundExceptionTest()
-        throws AbfrageStatusNotAllowedException, EntityNotFoundException, UserRoleNotAllowedException {
+            throws AbfrageStatusNotAllowedException, EntityNotFoundException, UserRoleNotAllowedException {
         final Bauvorhaben bauvorhabenEntity = new Bauvorhaben();
         bauvorhabenEntity.setId(UUID.randomUUID());
-        final AbfragevarianteBauleitplanverfahren abfragevarianteBauleitplanverfahren =
-            new AbfragevarianteBauleitplanverfahren();
+        final AbfragevarianteBauleitplanverfahren abfragevarianteBauleitplanverfahren = new AbfragevarianteBauleitplanverfahren();
         abfragevarianteBauleitplanverfahren.setId(UUID.randomUUID());
 
         final AbfrageModel abfrageModel = new BauleitplanverfahrenModel();
@@ -907,45 +860,36 @@ public class BauvorhabenServiceTest {
         abfrageModel.setBauvorhaben(bauvorhabenEntity.getId());
 
         Mockito.when(
-            this.abfrageService.getByAbfragevarianteId(abfragevarianteBauleitplanverfahren.getId())
-        ).thenReturn(abfrageModel);
+                this.abfrageService.getByAbfragevarianteId(abfragevarianteBauleitplanverfahren.getId())).thenReturn(abfrageModel);
         Mockito.when(bauvorhabenRepository.findById(bauvorhabenEntity.getId())).thenReturn(
-            Optional.of(bauvorhabenEntity)
-        );
+                Optional.of(bauvorhabenEntity));
         Mockito.when(bauvorhabenRepository.existsById(bauvorhabenEntity.getId())).thenReturn(true);
         Mockito.when(bauvorhabenRepository.getReferenceById(bauvorhabenEntity.getId())).thenReturn(bauvorhabenEntity);
 
         Mockito.doCallRealMethod()
-            .when(abfrageService)
-            .throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-                Mockito.any(AbfrageModel.class),
-                Mockito.any(StatusAbfrage.class)
-            );
+                .when(abfrageService)
+                .throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
+                        Mockito.any(AbfrageModel.class),
+                        Mockito.any(StatusAbfrage.class));
 
         Mockito.when(abfragevarianteRepository.findById(abfragevarianteBauleitplanverfahren.getId())).thenReturn(
-            Optional.empty()
-        );
+                Optional.empty());
 
-        assertThrows(EntityNotFoundException.class, () ->
-            this.bauvorhabenService.changeRelevanteAbfragevariante(abfragevarianteBauleitplanverfahren.getId())
-        );
+        assertThrows(EntityNotFoundException.class, () -> this.bauvorhabenService.changeRelevanteAbfragevariante(abfragevarianteBauleitplanverfahren.getId()));
 
         Mockito.verify(this.bauvorhabenRepository, Mockito.times(0)).saveAndFlush(Mockito.any());
         Mockito.verify(this.abfrageService, Mockito.times(1)).getByAbfragevarianteId(
-            abfragevarianteBauleitplanverfahren.getId()
-        );
+                abfragevarianteBauleitplanverfahren.getId());
         Mockito.verify(
-            this.abfrageService,
-            Mockito.times(1)
-        ).throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-            Mockito.any(AbfrageModel.class),
-            Mockito.any(StatusAbfrage.class)
-        );
+                this.abfrageService,
+                Mockito.times(1)).throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
+                        Mockito.any(AbfrageModel.class),
+                        Mockito.any(StatusAbfrage.class));
     }
 
     @Test
     void changeRelevanteAbfragevarianteBauvorhabenNotReferencedExceptionTest()
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UserRoleNotAllowedException {
         UUID abfragevarianteId = UUID.randomUUID();
 
         final AbfrageModel abfrageModel = new BauleitplanverfahrenModel();
@@ -955,22 +899,19 @@ public class BauvorhabenServiceTest {
 
         Mockito.when(this.abfrageService.getByAbfragevarianteId(abfragevarianteId)).thenReturn(abfrageModel);
         Mockito.doCallRealMethod()
-            .when(abfrageService)
-            .throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-                Mockito.any(AbfrageModel.class),
-                Mockito.any(StatusAbfrage.class)
-            );
+                .when(abfrageService)
+                .throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
+                        Mockito.any(AbfrageModel.class),
+                        Mockito.any(StatusAbfrage.class));
 
-        assertThrows(BauvorhabenNotReferencedException.class, () ->
-            this.bauvorhabenService.changeRelevanteAbfragevariante(abfragevarianteId)
-        );
+        assertThrows(BauvorhabenNotReferencedException.class, () -> this.bauvorhabenService.changeRelevanteAbfragevariante(abfragevarianteId));
 
         Mockito.verify(this.abfrageService, Mockito.times(1)).getByAbfragevarianteId(abfragevarianteId);
     }
 
     @Test
     void changeRelevanteAbfragevarianteAbfrageStatusNotAllowedExceptionTest()
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, UserRoleNotAllowedException {
         UUID abfragevarianteId = UUID.randomUUID();
 
         UUID bauvorhabenId = UUID.randomUUID();
@@ -994,24 +935,19 @@ public class BauvorhabenServiceTest {
         Mockito.when(this.bauvorhabenRepository.getReferenceById(bauvorhabenId)).thenReturn(bauvorhaben);
 
         Mockito.doCallRealMethod()
-            .when(abfrageService)
-            .throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-                Mockito.any(AbfrageModel.class),
-                Mockito.any(StatusAbfrage.class)
-            );
+                .when(abfrageService)
+                .throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
+                        Mockito.any(AbfrageModel.class),
+                        Mockito.any(StatusAbfrage.class));
 
-        assertThrows(AbfrageStatusNotAllowedException.class, () ->
-            this.bauvorhabenService.changeRelevanteAbfragevariante(abfragevarianteId)
-        );
+        assertThrows(AbfrageStatusNotAllowedException.class, () -> this.bauvorhabenService.changeRelevanteAbfragevariante(abfragevarianteId));
 
         Mockito.verify(this.abfrageService, Mockito.times(1)).getByAbfragevarianteId(abfragevarianteId);
         Mockito.verify(
-            this.abfrageService,
-            Mockito.times(1)
-        ).throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-            Mockito.any(AbfrageModel.class),
-            Mockito.any(StatusAbfrage.class)
-        );
+                this.abfrageService,
+                Mockito.times(1)).throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
+                        Mockito.any(AbfrageModel.class),
+                        Mockito.any(StatusAbfrage.class));
     }
 
     @Test
@@ -1027,11 +963,9 @@ public class BauvorhabenServiceTest {
         Mockito.reset(this.abfrageRepository);
 
         Mockito.when(this.abfrageRepository.findNamesByBauvorhabenId(bauvorhaben.getId())).thenReturn(
-            List.of(abfrage.getName())
-        );
-        assertThrows(EntityIsReferencedException.class, () ->
-            this.bauvorhabenService.throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(bauvorhaben)
-        );
+                List.of(abfrage.getName()));
+        assertThrows(EntityIsReferencedException.class,
+                () -> this.bauvorhabenService.throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(bauvorhaben));
         Mockito.reset(this.abfrageRepository);
     }
 
@@ -1044,12 +978,10 @@ public class BauvorhabenServiceTest {
         bauvorhaben.setId(UUID.randomUUID());
 
         Mockito.when(
-            this.infrastruktureinrichtungRepository.findNamesEinrichtungByBauvorhabenId(bauvorhaben.getId())
-        ).thenReturn(List.of(kinderkrippe.getNameEinrichtung()));
-        assertThrows(EntityIsReferencedException.class, () ->
-            this.bauvorhabenService.throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben(
-                bauvorhaben
-            )
-        );
+                this.infrastruktureinrichtungRepository.findNamesEinrichtungByBauvorhabenId(bauvorhaben.getId()))
+                .thenReturn(List.of(kinderkrippe.getNameEinrichtung()));
+        assertThrows(EntityIsReferencedException.class,
+                () -> this.bauvorhabenService.throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben(
+                        bauvorhaben));
     }
 }

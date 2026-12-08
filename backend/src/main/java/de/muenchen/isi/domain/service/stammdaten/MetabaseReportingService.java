@@ -26,23 +26,22 @@ public class MetabaseReportingService {
     private final String reportAndere;
 
     public MetabaseReportingService(
-        @Value("${metabase.reporting.url}") final String url,
-        @Value(
-            "${metabase.reporting.reports.report.ergebnisse.planungsursaechlich}"
-        ) final String reportErgebnissePlanungsursaechlich,
-        @Value(
-            "${metabase.reporting.reports.report.ergebnisse.sobonursaechlich}"
-        ) final String reportErgebnisseSobonUrsaechlich,
-        @Value("${metabase.reporting.reports.report.wohneinheiten}") final String reportWohneinheiten,
-        @Value("${metabase.reporting.reports.report.bauratendatei}") final String reportBauratendatei,
-        @Value(
-            "${metabase.reporting.reports.report.kitaplanungsbereichKrippe}"
-        ) final String reportKitaplanungsbereichKrippe,
-        @Value(
-            "${metabase.reporting.reports.report.kitaplanungsbereichKiga}"
-        ) final String getReportKitaplanungsbereichKiga,
-        @Value("${metabase.reporting.reports.report.andere}") final String reportAndere
-    ) {
+            @Value("${metabase.reporting.url}") final String url,
+            @Value(
+                "${metabase.reporting.reports.report.ergebnisse.planungsursaechlich}"
+            ) final String reportErgebnissePlanungsursaechlich,
+            @Value(
+                "${metabase.reporting.reports.report.ergebnisse.sobonursaechlich}"
+            ) final String reportErgebnisseSobonUrsaechlich,
+            @Value("${metabase.reporting.reports.report.wohneinheiten}") final String reportWohneinheiten,
+            @Value("${metabase.reporting.reports.report.bauratendatei}") final String reportBauratendatei,
+            @Value(
+                "${metabase.reporting.reports.report.kitaplanungsbereichKrippe}"
+            ) final String reportKitaplanungsbereichKrippe,
+            @Value(
+                "${metabase.reporting.reports.report.kitaplanungsbereichKiga}"
+            ) final String getReportKitaplanungsbereichKiga,
+            @Value("${metabase.reporting.reports.report.andere}") final String reportAndere) {
         this.url = url;
         this.reportWohneinheiten = reportWohneinheiten;
         this.reportErgebnissePlanungsursaechlich = reportErgebnissePlanungsursaechlich;

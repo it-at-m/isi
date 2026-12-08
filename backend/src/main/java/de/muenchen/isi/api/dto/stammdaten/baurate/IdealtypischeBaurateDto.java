@@ -20,17 +20,13 @@ import lombok.ToString;
 @RangeIdealtypischeBaurateValid
 public class IdealtypischeBaurateDto extends BaseEntityDto {
 
-    @NotNull
-    private BigDecimal von;
+    @NotNull private BigDecimal von;
 
-    @NotNull
-    private BigDecimal bisExklusiv;
+    @NotNull private BigDecimal bisExklusiv;
 
-    @NotNull
-    private IdealtypischeBaurateTyp typ;
+    @NotNull private IdealtypischeBaurateTyp typ;
 
     @Schema(description = "Die Summe der einzelnen prozentzahligen Raten muss insgesamt den Wert 1 ergeben.")
-    @NotEmpty
-    @JahresratenValid
+    @NotEmpty @JahresratenValid
     private List<@Valid JahresrateDto> jahresraten;
 }

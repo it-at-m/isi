@@ -21,13 +21,15 @@ public interface AbfrageRepository extends JpaRepository<Abfrage, UUID> {
      * Ermittelt ausschließlich den Status einer Abfrage, ohne die Abfrage samt Abhängigkeiten zu laden.
      *
      * @param id der Abfrage
-     * @return den Status der Abfrage oder ein leeres {@link Optional} falls die Abfrage nicht existiert.
+     * @return den Status der Abfrage oder ein leeres {@link Optional} falls die Abfrage nicht
+     *         existiert.
      */
     @Query("SELECT abfrage.statusAbfrage FROM Abfrage abfrage WHERE abfrage.id = :id")
     Optional<StatusAbfrage> findStatusAbfrageById(@Param("id") final UUID id);
 
     /**
-     * Ermittelt ausschließlich die Namen der Abfragen eines Bauvorhabens, ohne die Abfragen samt Abhängigkeiten zu laden.
+     * Ermittelt ausschließlich die Namen der Abfragen eines Bauvorhabens, ohne die Abfragen samt
+     * Abhängigkeiten zu laden.
      *
      * @param bauvorhabenId des Bauvorhabens
      * @return die Namen der Abfragen, welche das Bauvorhaben referenzieren.
@@ -36,7 +38,8 @@ public interface AbfrageRepository extends JpaRepository<Abfrage, UUID> {
     List<String> findNamesByBauvorhabenId(@Param("bauvorhabenId") final UUID bauvorhabenId);
 
     /**
-     * Ermittelt ausschließlich ID und Namen der Abfragen eines Bauvorhabens, ohne die Abfragen samt Abhängigkeiten zu laden.
+     * Ermittelt ausschließlich ID und Namen der Abfragen eines Bauvorhabens, ohne die Abfragen samt
+     * Abhängigkeiten zu laden.
      *
      * @param bauvorhabenId des Bauvorhabens
      * @return ID und Name der Abfragen, welche das Bauvorhaben referenzieren.

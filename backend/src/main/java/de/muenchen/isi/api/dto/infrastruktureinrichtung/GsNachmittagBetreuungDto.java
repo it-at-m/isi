@@ -21,16 +21,11 @@ public class GsNachmittagBetreuungDto extends InfrastruktureinrichtungDto {
 
     private ArtGsNachmittagBetreuung artGsNachmittagBetreuung;
 
-    @NotNull
-    @Min(0)
-    private Integer anzahlHortPlaetze;
+    @NotNull @Min(0) private Integer anzahlHortPlaetze;
 
-    @NotNull
-    @Min(0)
-    private Integer anzahlHortGruppen;
+    @NotNull @Min(0) private Integer anzahlHortGruppen;
 
-    @Min(0)
-    private Integer wohnungsnaheHortPlaetze;
+    @Min(0) private Integer wohnungsnaheHortPlaetze;
 
     private Einrichtungstraeger einrichtungstraeger;
 }

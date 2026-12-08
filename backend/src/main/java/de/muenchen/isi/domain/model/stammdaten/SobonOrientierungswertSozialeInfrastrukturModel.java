@@ -14,8 +14,11 @@ import lombok.ToString;
 /**
  * Die Klasse repräsentiert die SoBon-Orientierungswerte eines Einrichtungstyps für eine Förderart.
  *
- * Die oberen Richtwerte der ersten zehn Jahre werden auf Basis der {@link SobonOrientierungswertSozialeInfrastrukturModel#getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe} ermittelt.
- * Bei den oberen Richtwerten der Jahre elf bis zwanzig findet jährlich eine prozentuale Reduktion des Richtwertes auf Basis des Vorjahres statt.
+ * Die oberen Richtwerte der ersten zehn Jahre werden auf Basis der
+ * {@link SobonOrientierungswertSozialeInfrastrukturModel#getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe}
+ * ermittelt.
+ * Bei den oberen Richtwerten der Jahre elf bis zwanzig findet jährlich eine prozentuale Reduktion
+ * des Richtwertes auf Basis des Vorjahres statt.
  */
 @Data
 @ToString(callSuper = true)
@@ -62,149 +65,149 @@ public class SobonOrientierungswertSozialeInfrastrukturModel extends BaseEntityM
      */
     public BigDecimal getMittelwertEinwohnerNachErsterstellung10Jahre() {
         return einwohnerJahr1nachErsterstellung
-            .add(einwohnerJahr2nachErsterstellung)
-            .add(einwohnerJahr3nachErsterstellung)
-            .add(einwohnerJahr4nachErsterstellung)
-            .add(einwohnerJahr5nachErsterstellung)
-            .add(einwohnerJahr6nachErsterstellung)
-            .add(einwohnerJahr7nachErsterstellung)
-            .add(einwohnerJahr8nachErsterstellung)
-            .add(einwohnerJahr9nachErsterstellung)
-            .add(einwohnerJahr10nachErsterstellung)
-            .divide(BigDecimal.TEN, CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .add(einwohnerJahr2nachErsterstellung)
+                .add(einwohnerJahr3nachErsterstellung)
+                .add(einwohnerJahr4nachErsterstellung)
+                .add(einwohnerJahr5nachErsterstellung)
+                .add(einwohnerJahr6nachErsterstellung)
+                .add(einwohnerJahr7nachErsterstellung)
+                .add(einwohnerJahr8nachErsterstellung)
+                .add(einwohnerJahr9nachErsterstellung)
+                .add(einwohnerJahr10nachErsterstellung)
+                .divide(BigDecimal.TEN, CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     /**
-     * @return das Verhältnis des 10-Jährigen-Mittelwertes zum Attribut Stammwert-Arbeitsgruppe als Faktor zur Ermittlung der oberen Richtwerte.
+     * @return das Verhältnis des 10-Jährigen-Mittelwertes zum Attribut Stammwert-Arbeitsgruppe als
+     *         Faktor zur Ermittlung der oberen Richtwerte.
      */
     public BigDecimal getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe() {
         if (stammwertArbeitsgruppe == null) {
             return BigDecimal.ZERO;
         }
         return stammwertArbeitsgruppe.divide(
-            getMittelwertEinwohnerNachErsterstellung10Jahre(),
-            CalculationService.DIVISION_SCALE,
-            RoundingMode.HALF_UP
-        );
+                getMittelwertEinwohnerNachErsterstellung10Jahre(),
+                CalculationService.DIVISION_SCALE,
+                RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr1NachErsterstellung() {
         return einwohnerJahr1nachErsterstellung
-            .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr2NachErsterstellung() {
         return einwohnerJahr2nachErsterstellung
-            .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr3NachErsterstellung() {
         return einwohnerJahr3nachErsterstellung
-            .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr4NachErsterstellung() {
         return einwohnerJahr4nachErsterstellung
-            .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr5NachErsterstellung() {
         return einwohnerJahr5nachErsterstellung
-            .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr6NachErsterstellung() {
         return einwohnerJahr6nachErsterstellung
-            .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr7NachErsterstellung() {
         return einwohnerJahr7nachErsterstellung
-            .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr8NachErsterstellung() {
         return einwohnerJahr8nachErsterstellung
-            .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr9NachErsterstellung() {
         return einwohnerJahr9nachErsterstellung
-            .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr10NachErsterstellung() {
         return einwohnerJahr10nachErsterstellung
-            .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(this.getRatioOfMittelwertEinwohner10JahreToStammwertArbeitsgruppe())
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr11NachErsterstellung() {
         return getObererRichtwertEinwohnerJahr10NachErsterstellung()
-            .multiply(FAKTOR_JAHR_11_BIS_20)
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(FAKTOR_JAHR_11_BIS_20)
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr12NachErsterstellung() {
         return getObererRichtwertEinwohnerJahr10NachErsterstellung()
-            .multiply(FAKTOR_JAHR_11_BIS_20.pow(2))
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(FAKTOR_JAHR_11_BIS_20.pow(2))
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr13NachErsterstellung() {
         return getObererRichtwertEinwohnerJahr10NachErsterstellung()
-            .multiply(FAKTOR_JAHR_11_BIS_20.pow(3))
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(FAKTOR_JAHR_11_BIS_20.pow(3))
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr14NachErsterstellung() {
         return getObererRichtwertEinwohnerJahr10NachErsterstellung()
-            .multiply(FAKTOR_JAHR_11_BIS_20.pow(4))
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(FAKTOR_JAHR_11_BIS_20.pow(4))
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr15NachErsterstellung() {
         return getObererRichtwertEinwohnerJahr10NachErsterstellung()
-            .multiply(FAKTOR_JAHR_11_BIS_20.pow(5))
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(FAKTOR_JAHR_11_BIS_20.pow(5))
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr16NachErsterstellung() {
         return getObererRichtwertEinwohnerJahr10NachErsterstellung()
-            .multiply(FAKTOR_JAHR_11_BIS_20.pow(6))
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(FAKTOR_JAHR_11_BIS_20.pow(6))
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr17NachErsterstellung() {
         return getObererRichtwertEinwohnerJahr10NachErsterstellung()
-            .multiply(FAKTOR_JAHR_11_BIS_20.pow(7))
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(FAKTOR_JAHR_11_BIS_20.pow(7))
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr18NachErsterstellung() {
         return getObererRichtwertEinwohnerJahr10NachErsterstellung()
-            .multiply(FAKTOR_JAHR_11_BIS_20.pow(8))
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(FAKTOR_JAHR_11_BIS_20.pow(8))
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr19NachErsterstellung() {
         return getObererRichtwertEinwohnerJahr10NachErsterstellung()
-            .multiply(FAKTOR_JAHR_11_BIS_20.pow(9))
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(FAKTOR_JAHR_11_BIS_20.pow(9))
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getObererRichtwertEinwohnerJahr20NachErsterstellung() {
         return getObererRichtwertEinwohnerJahr10NachErsterstellung()
-            .multiply(FAKTOR_JAHR_11_BIS_20.pow(10))
-            .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
+                .multiply(FAKTOR_JAHR_11_BIS_20.pow(10))
+                .setScale(CalculationService.DIVISION_SCALE, RoundingMode.HALF_UP);
     }
 }

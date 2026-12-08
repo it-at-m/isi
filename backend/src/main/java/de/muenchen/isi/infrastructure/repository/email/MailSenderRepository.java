@@ -21,9 +21,8 @@ public class MailSenderRepository {
     private final String fromEmailAddress;
 
     public MailSenderRepository(
-        final JavaMailSender mailSender,
-        @Value("${spring.mail.username:}") final String fromEmailAddress
-    ) {
+            final JavaMailSender mailSender,
+            @Value("${spring.mail.username:}") final String fromEmailAddress) {
         this.mailSender = mailSender;
         this.fromEmailAddress = fromEmailAddress;
     }
@@ -47,8 +46,7 @@ public class MailSenderRepository {
             mailSender.send(mailMessage);
         } catch (final MailSendException exception) {
             final var message = "Die Email konnte nicht versendet werden. Anzahl Empfänger: %d".formatted(
-                receiver.size()
-            );
+                    receiver.size());
             log.error(message, exception);
         } catch (final MailAuthenticationException exception) {
             final var message = "Die Email konnte wegen fehlerhafter Emailcredentials nicht versendet werden.";

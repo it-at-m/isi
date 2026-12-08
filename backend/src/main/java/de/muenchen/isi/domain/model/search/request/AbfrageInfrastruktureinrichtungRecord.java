@@ -21,25 +21,25 @@ import org.hibernate.search.mapper.pojo.mapping.definition.annotation.Projection
 
 @ProjectionConstructor
 public record AbfrageInfrastruktureinrichtungRecord(
-    // BaseEntity-Attribute
-    @IdProjection UUID id,
-    ResultType resultType,
-    LocalDateTime createdDateTime,
-    LocalDateTime lastModifiedDateTime,
-    @FieldProjection(path = "adresseJson") Adresse adresse,
-    @FieldProjection(path = "verortungJson") VerortungMultiPolygon verortung,
-    @FieldProjection(path = "verortungPointJson") VerortungPoint verortungPoint,
-    Verfahrensstand verfahrensstand,
-    // Abfrage-Attribute
-    ArtAbfrage artAbfrage,
-    String name,
-    StatusAbfrage statusAbfrage,
-    UUID bauvorhabenId,
-    LocalDate fristBearbeitung,
-    // Infrastruktureinrichtung-Attribute
-    InfrastruktureinrichtungTyp infrastruktureinrichtungTyp,
-    String nameEinrichtung,
-    StatusInfrastruktureinrichtung status,
-    AnlassPlanung anlassPlanung,
-    String bauvorhabenName
-) implements AbfrageProjection, InfrastruktureinrichtungProjection {}
+        // BaseEntity-Attribute
+        @IdProjection UUID id,
+        ResultType resultType,
+        LocalDateTime createdDateTime,
+        LocalDateTime lastModifiedDateTime,
+        @FieldProjection(path = "adresseJson") Adresse adresse,
+        @FieldProjection(path = "verortungJson") VerortungMultiPolygon verortung,
+        @FieldProjection(path = "verortungPointJson") VerortungPoint verortungPoint,
+        Verfahrensstand verfahrensstand,
+        // Abfrage-Attribute
+        ArtAbfrage artAbfrage,
+        String name,
+        StatusAbfrage statusAbfrage,
+        UUID bauvorhabenId,
+        LocalDate fristBearbeitung,
+        // Infrastruktureinrichtung-Attribute
+        InfrastruktureinrichtungTyp infrastruktureinrichtungTyp,
+        String nameEinrichtung,
+        StatusInfrastruktureinrichtung status,
+        AnlassPlanung anlassPlanung,
+        String bauvorhabenName) implements AbfrageProjection, InfrastruktureinrichtungProjection {
+}

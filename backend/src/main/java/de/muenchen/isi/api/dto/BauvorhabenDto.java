@@ -34,56 +34,41 @@ public class BauvorhabenDto extends BaseEntityDto {
 
     private List<BearbeitungshistorieDto> bearbeitungshistorie = new ArrayList<>();
 
-    @NotEmpty
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String nameVorhaben;
+    @NotEmpty @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String nameVorhaben;
 
     private BigDecimal grundstuecksgroesse;
 
-    @NotNull
-    @NotUnspecified
+    @NotNull @NotUnspecified
     private Verfahrensstand verfahrensstand;
 
-    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String verfahrensstandFreieEingabe;
+    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt") private String verfahrensstandFreieEingabe;
 
     private String bauvorhabenNummer;
 
-    @Valid
-    private AdresseDto adresse;
+    @Valid private AdresseDto adresse;
 
-    @Valid
-    private VerortungMultiPolygonDto verortung;
+    @Valid private VerortungMultiPolygonDto verortung;
 
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String bebauungsplannummer;
+    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String bebauungsplannummer;
 
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String fisNummer;
+    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String fisNummer;
 
-    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String anmerkung;
+    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt") private String anmerkung;
 
-    @NotNull
-    @NotUnspecified
+    @NotNull @NotUnspecified
     private UncertainBoolean sobonRelevant;
 
     private SobonVerfahrensgrundsaetzeJahr sobonJahr;
 
-    @NotEmpty
-    private List<@NotUnspecified @WesentlicheRechtsgrundlageBauvorhabenValid @NotNull WesentlicheRechtsgrundlage> wesentlicheRechtsgrundlage;
+    @NotEmpty private List<@NotUnspecified @WesentlicheRechtsgrundlageBauvorhabenValid @NotNull WesentlicheRechtsgrundlage> wesentlicheRechtsgrundlage;
 
-    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String wesentlicheRechtsgrundlageFreieEingabe;
+    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt") private String wesentlicheRechtsgrundlageFreieEingabe;
 
-    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String wesentlicheRechtsgrundlageAngabenZurBefreiung;
+    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt") private String wesentlicheRechtsgrundlageAngabenZurBefreiung;
 
-    @NotEmpty
-    private List<@NotUnspecified @NotNull ArtBaulicheNutzung> artFnp;
+    @NotEmpty private List<@NotUnspecified @NotNull ArtBaulicheNutzung> artFnp;
 
-    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String artFnpFreieEingabe;
+    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt") private String artFnpFreieEingabe;
 
     @HasAllowedNumberOfDocuments
     private List<@Valid DokumentDto> dokumente;

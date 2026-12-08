@@ -22,33 +22,24 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class BaugenehmigungsverfahrenAngelegtDto extends AbfrageAngelegtDto {
 
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String aktenzeichenProLbk;
+    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String aktenzeichenProLbk;
 
-    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String bebauungsplannummer;
+    @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt") private String bebauungsplannummer;
 
-    @NotNull
-    @NotUnspecified
+    @NotNull @NotUnspecified
     @VerfahrensstandBaugenehmigungsverfahrenValid
     private Verfahrensstand verfahrensstand;
 
-    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt")
-    private String verfahrensstandFreieEingabe;
+    @Size(max = 1000, message = "Es sind maximal {max} Zeichen erlaubt") private String verfahrensstandFreieEingabe;
 
-    @Valid
-    private AdresseDto adresse;
+    @Valid private AdresseDto adresse;
 
-    @Valid
-    private VerortungMultiPolygonDto verortung;
+    @Valid private VerortungMultiPolygonDto verortung;
 
     @HasAllowedNumberOfDocuments
     private List<@Valid DokumentDto> dokumente;
 
-    @NotNull
-    private LocalDate fristBearbeitung;
+    @NotNull private LocalDate fristBearbeitung;
 
-    @NotEmpty
-    @Size(min = 1, max = 5)
-    private List<@Valid @NotNull AbfragevarianteBaugenehmigungsverfahrenAngelegtDto> abfragevariantenBaugenehmigungsverfahren;
+    @NotEmpty @Size(min = 1, max = 5) private List<@Valid @NotNull AbfragevarianteBaugenehmigungsverfahrenAngelegtDto> abfragevariantenBaugenehmigungsverfahren;
 }

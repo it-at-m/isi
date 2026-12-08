@@ -47,10 +47,9 @@ class EntitySearchServiceTest {
     private AuthenticationUtils authenticationUtils;
 
     private final EntitySearchService entitySearchService = new EntitySearchService(
-        searchPreparationService,
-        searchDomainMapper,
-        authenticationUtils
-    );
+            searchPreparationService,
+            searchDomainMapper,
+            authenticationUtils);
 
     @Test
     void prepareFilterGemeinsameAttributeNurEigeneVorgaenge() {
@@ -67,7 +66,8 @@ class EntitySearchServiceTest {
     }
 
     /**
-     * Die Wirkung der Einschränkung für Anwender auf die Suchergebnisse prüft {@link SearchAnwenderIntegrationTest}.
+     * Die Wirkung der Einschränkung für Anwender auf die Suchergebnisse prüft
+     * {@link SearchAnwenderIntegrationTest}.
      */
     @Test
     void createFilterAbfragenFuerAnwenderOhneEinschraenkungFuerAndereRollen() {
@@ -85,9 +85,8 @@ class EntitySearchServiceTest {
     @Test
     void statusAbfrageFuerAnwenderEntsprichtDenErledigtenAbfragen() {
         assertThat(
-            EntitySearchService.STATUS_ABFRAGE_FUER_ANWENDER,
-            is(List.of(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT, StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT))
-        );
+                EntitySearchService.STATUS_ABFRAGE_FUER_ANWENDER,
+                is(List.of(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT, StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT)));
     }
 
     @Test
@@ -127,28 +126,25 @@ class EntitySearchServiceTest {
         var searchQuery = "The 2 QUICK Brown-Foxes jumped over the lazy dog's bone. | and this is a \"test\"";
         var result = entitySearchService.tokenizeAccordingUnicodeAnnex29(searchQuery);
         assertThat(
-            result,
-            is(
-                List.of(
-                    "The",
-                    "2",
-                    "QUICK",
-                    "Brown",
-                    "Foxes",
-                    "jumped",
-                    "over",
-                    "the",
-                    "lazy",
-                    "dog's",
-                    "bone",
-                    "and",
-                    "this",
-                    "is",
-                    "a",
-                    "test"
-                )
-            )
-        );
+                result,
+                is(
+                        List.of(
+                                "The",
+                                "2",
+                                "QUICK",
+                                "Brown",
+                                "Foxes",
+                                "jumped",
+                                "over",
+                                "the",
+                                "lazy",
+                                "dog's",
+                                "bone",
+                                "and",
+                                "this",
+                                "is",
+                                "a",
+                                "test")));
 
         searchQuery = "      ";
         result = entitySearchService.tokenizeAccordingUnicodeAnnex29(searchQuery);
@@ -353,9 +349,8 @@ class EntitySearchServiceTest {
         final var model = new SearchQueryAndSortingModel();
         model.setSortBy(SortAttribute.FRIST_BEARBEITUNG);
         final var result = entitySearchService.determineSortAttribute(
-            model,
-            List.of(Bauleitplanverfahren.class, Baugenehmigungsverfahren.class, WeiteresVerfahren.class)
-        );
+                model,
+                List.of(Bauleitplanverfahren.class, Baugenehmigungsverfahren.class, WeiteresVerfahren.class));
         assertThat(result, is(SortAttribute.FRIST_BEARBEITUNG));
     }
 
@@ -364,9 +359,8 @@ class EntitySearchServiceTest {
         final var model = new SearchQueryAndSortingModel();
         model.setSortBy(SortAttribute.FRIST_BEARBEITUNG);
         final var result = entitySearchService.determineSortAttribute(
-            model,
-            List.of(Bauleitplanverfahren.class, Bauvorhaben.class)
-        );
+                model,
+                List.of(Bauleitplanverfahren.class, Bauvorhaben.class));
         assertThat(result, is(SortAttribute.FRIST_BEARBEITUNG));
     }
 
@@ -375,9 +369,8 @@ class EntitySearchServiceTest {
         final var model = new SearchQueryAndSortingModel();
         model.setSortBy(SortAttribute.FRIST_BEARBEITUNG);
         final var result = entitySearchService.determineSortAttribute(
-            model,
-            List.of(Bauvorhaben.class, Grundschule.class)
-        );
+                model,
+                List.of(Bauvorhaben.class, Grundschule.class));
         assertThat(result, is(SortAttribute.LAST_MODIFIED_DATE_TIME));
     }
 
@@ -386,14 +379,12 @@ class EntitySearchServiceTest {
         final var model = new SearchQueryAndSortingModel();
         model.setSortBy(SortAttribute.NAME);
         assertThat(
-            entitySearchService.determineSortAttribute(model, List.of(Bauvorhaben.class)),
-            is(SortAttribute.NAME)
-        );
+                entitySearchService.determineSortAttribute(model, List.of(Bauvorhaben.class)),
+                is(SortAttribute.NAME));
         model.setSortBy(SortAttribute.CREATED_DATE_TIME);
         assertThat(
-            entitySearchService.determineSortAttribute(model, List.of(Bauleitplanverfahren.class)),
-            is(SortAttribute.CREATED_DATE_TIME)
-        );
+                entitySearchService.determineSortAttribute(model, List.of(Bauleitplanverfahren.class)),
+                is(SortAttribute.CREATED_DATE_TIME));
     }
 
     @Test

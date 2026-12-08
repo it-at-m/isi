@@ -56,8 +56,7 @@ class RestExceptionHandlerTest {
         final ClientRequestException clientRequestException = new ClientRequestException("test");
 
         final ResponseEntity<Object> response = this.restExceptionHandler.handleClientRequestException(
-            clientRequestException
-        );
+                clientRequestException);
 
         assertThat(response.getStatusCode(), is(HttpStatus.INTERNAL_SERVER_ERROR));
 
@@ -74,8 +73,7 @@ class RestExceptionHandlerTest {
         final ClientNonRequestException clientNonRequestException = new ClientNonRequestException("test");
 
         final ResponseEntity<Object> response = this.restExceptionHandler.handleClientNonRequestException(
-            clientNonRequestException
-        );
+                clientNonRequestException);
 
         assertThat(response.getStatusCode(), is(HttpStatus.INTERNAL_SERVER_ERROR));
 

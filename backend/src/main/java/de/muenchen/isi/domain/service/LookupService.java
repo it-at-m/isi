@@ -49,8 +49,7 @@ public class LookupService {
         model.setStatusAbfrage(this.getStatusAbfrageList());
         model.setPlanart(this.getPlanartList());
         model.setWesentlicheRechtsgrundlageBaugenehmigungsverfahren(
-            this.getWesentlicheRechtsgrundlageBaugenehmigungsverfahrenList()
-        );
+                this.getWesentlicheRechtsgrundlageBaugenehmigungsverfahrenList());
         model.setWesentlicheRechtsgrundlageWeiteresVerfahren(this.getWesentlicheRechtsgrundlageWeiteresVerfahrenList());
         model.setWesentlicheRechtsgrundlageBauvorhaben(this.getWesentlicheRechtsgrundlageBauvorhabenList());
         model.setWesentlicheRechtsgrundlage(this.getWesentlicheRechtsgrundlageList());
@@ -65,8 +64,7 @@ public class LookupService {
         model.setArtGsNachmittagBetreuung(this.getArtGsNachmittagBetreuungList());
         model.setSobonOrientierungswertJahr(this.getSobonOrientierungswertJahr());
         model.setSobonOrientierungswertJahrWithoutStandortabfrage(
-            this.getSobonOrientierungswertJahrWithoutStandortabfrage()
-        );
+                this.getSobonOrientierungswertJahrWithoutStandortabfrage());
         model.setBauratenmethodik(this.getBauratenmethodikList());
         model.setKooperation(this.getKooperationList());
         return model;
@@ -74,97 +72,96 @@ public class LookupService {
 
     private LookupListModel getArtDokumentList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(ArtDokument.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getArtAbfrageList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(ArtAbfrage.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getUncertainBooleanList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(UncertainBoolean.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getSobonVerfahrensgrundsaetzeJahrList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(SobonVerfahrensgrundsaetzeJahr.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getVerfahrensstandBauleitplanverfahrenList() {
         final List<LookupEntryModel> list = Verfahrensstand.getVerfahrensstandForBauleitplanverfahren()
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getVerfahrensstandBaugenehmigungsverfahrenList() {
         final List<LookupEntryModel> list = Verfahrensstand.getVerfahrensstandForBaugenehmigungsverfahren()
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getVerfahrensstandWeiteresVerfahrenList() {
         final List<LookupEntryModel> list = Verfahrensstand.getVerfahrensstandForWeiteresVerfahren()
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getVerfahrensstandList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(Verfahrensstand.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getStatusAbfrageList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(StatusAbfrage.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getPlanartList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(Planart.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getWesentlicheRechtsgrundlageBaugenehmigungsverfahrenList() {
-        final List<LookupEntryModel> list =
-            WesentlicheRechtsgrundlage.getWesentlicheRechtsgrundlageForBaugenehmigungsverfahren()
+        final List<LookupEntryModel> list = WesentlicheRechtsgrundlage.getWesentlicheRechtsgrundlageForBaugenehmigungsverfahren()
                 .stream()
                 .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
                 .collect(Collectors.toList());
@@ -173,8 +170,7 @@ public class LookupService {
     }
 
     private LookupListModel getWesentlicheRechtsgrundlageWeiteresVerfahrenList() {
-        final List<LookupEntryModel> list =
-            WesentlicheRechtsgrundlage.getWesentlicheRechtsgrundlageForWeiteresVerfahren()
+        final List<LookupEntryModel> list = WesentlicheRechtsgrundlage.getWesentlicheRechtsgrundlageForWeiteresVerfahren()
                 .stream()
                 .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
                 .collect(Collectors.toList());
@@ -184,115 +180,114 @@ public class LookupService {
 
     private LookupListModel getWesentlicheRechtsgrundlageBauvorhabenList() {
         final List<LookupEntryModel> list = WesentlicheRechtsgrundlage.getWesentlicheRechtsgrundlageForBauvorhaben()
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getWesentlicheRechtsgrundlageList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(WesentlicheRechtsgrundlage.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getArtBaulicheNutzungList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(ArtBaulicheNutzung.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getArtBaulicheNutzungBauvorhabenList() {
         final List<LookupEntryModel> list = ArtBaulicheNutzung.getArtBaulicheNutzungForBauvorhaben()
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getStatusInfrastruktureinrichtungList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(StatusInfrastruktureinrichtung.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getAnlassPlanung() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(AnlassPlanung.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getEinrichtungstraegerList() {
         final List<LookupEntryModel> list = Einrichtungstraeger.getEinrichtungstraeger()
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getEinrichtungstraegerSchuleList() {
         final List<LookupEntryModel> list = Einrichtungstraeger.getEinrichtungstraegerSchulen()
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getInfrastruktureinrichtungArtList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(InfrastruktureinrichtungArt.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getInfrastruktureinrichtungTypList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(InfrastruktureinrichtungTyp.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getArtGsNachmittagBetreuungList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(ArtGsNachmittagBetreuung.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getSobonOrientierungswertJahr() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(SobonOrientierungswertJahr.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getSobonOrientierungswertJahrWithoutStandortabfrage() {
-        final List<LookupEntryModel> list =
-            SobonOrientierungswertJahr.getSobonOrientierungswertJahrWithoutStandortabfrage()
+        final List<LookupEntryModel> list = SobonOrientierungswertJahr.getSobonOrientierungswertJahrWithoutStandortabfrage()
                 .stream()
                 .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
                 .collect(Collectors.toList());
@@ -302,18 +297,18 @@ public class LookupService {
 
     private LookupListModel getBauratenmethodikList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(Bauratenmethodik.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }
 
     private LookupListModel getKooperationList() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(Kooperation.class)
-            .stream()
-            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+                .collect(Collectors.toList());
 
         return new LookupListModel(list);
     }

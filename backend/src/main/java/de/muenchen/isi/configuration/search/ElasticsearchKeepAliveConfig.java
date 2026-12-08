@@ -17,8 +17,7 @@ public class ElasticsearchKeepAliveConfig implements ElasticsearchHttpClientConf
         var clientBuilder = context.clientBuilder();
         clientBuilder.setKeepAliveStrategy((httpResponse, httpContext) -> {
             HeaderElementIterator it = new BasicHeaderElementIterator(
-                httpResponse.headerIterator(HTTP.CONN_KEEP_ALIVE)
-            );
+                    httpResponse.headerIterator(HTTP.CONN_KEEP_ALIVE));
 
             while (it.hasNext()) {
                 HeaderElement he = it.nextElement();
@@ -28,7 +27,8 @@ public class ElasticsearchKeepAliveConfig implements ElasticsearchHttpClientConf
                     try {
                         var timeoutSeconds = Long.parseLong(value);
                         return timeoutSeconds * SECOND;
-                    } catch (NumberFormatException ignore) {}
+                    } catch (NumberFormatException ignore) {
+                    }
                 }
             }
 

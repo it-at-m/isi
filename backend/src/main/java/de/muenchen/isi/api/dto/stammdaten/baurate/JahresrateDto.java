@@ -11,13 +11,8 @@ import lombok.Data;
 @Data
 public class JahresrateDto {
 
-    @NotNull
-    @Min(1)
-    private Integer jahr;
+    @NotNull @Min(1) private Integer jahr;
 
     @Schema(description = "Die Rate repräsentiert eine Prozentzahl größer den Wert 0 und kleiner gleich 1.")
-    @NotNull
-    @Positive
-    @Max(1)
-    private BigDecimal rate;
+    @NotNull @Positive @Max(1) private BigDecimal rate;
 }

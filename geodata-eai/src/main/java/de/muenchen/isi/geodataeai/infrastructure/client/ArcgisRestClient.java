@@ -25,7 +25,6 @@ import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Polygon;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.util.LinkedMultiValueMap;
@@ -54,10 +53,11 @@ public class ArcgisRestClient {
     /**
      * Die Methode führt den Request an den Arcgis-FeatureServer aus.
      *
-     * @param layer      der Layer im FeatureServer in dem sich das Feature befindet
-     * @param operation  welche auf die Geometry und die gewünschten Feature angewendet wird
-     * @param geometry   mit welcher die in Parameter typeRef gegebenen Feature geschnitten werden sollen
-     * @param typeRef    definiert die Datenstruktur welche von Arcgis erwartet und von dieser Methode zurückgegeben wird
+     * @param layer der Layer im FeatureServer in dem sich das Feature befindet
+     * @param operation welche auf die Geometry und die gewünschten Feature angewendet wird
+     * @param geometry mit welcher die in Parameter typeRef gegebenen Feature geschnitten werden sollen
+     * @param typeRef definiert die Datenstruktur welche von Arcgis erwartet und von dieser Methode
+     *            zurückgegeben wird
      * @param <RESPONSE> als Type definiert in Parameter typeRef
      * @return die gefundenen Feature
      * @throws ArcgisNonRequestException
@@ -65,41 +65,38 @@ public class ArcgisRestClient {
      * @throws ClientNonRequestException
      */
     public <RESPONSE> RESPONSE getFeatureData(
-        final FeatureServerLayer layer,
-        final SpatialRelation operation,
-        final Geometry geometry,
-        final ParameterizedTypeReference<RESPONSE> typeRef
-    ) throws ArcgisNonRequestException, ClientRequestException, ClientNonRequestException {
+            final FeatureServerLayer layer,
+            final SpatialRelation operation,
+            final Geometry geometry,
+            final ParameterizedTypeReference<RESPONSE> typeRef) throws ArcgisNonRequestException, ClientRequestException, ClientNonRequestException {
         final var requestBody = this.createRequestBody(layer, operation, geometry);
         try {
             return this.webClient
-                .post()
-                .uri(URI.create(this.featureServerUri))
-                .contentType(MediaType.APPLICATION_FORM_URLENCODED)
-                .body(BodyInserters.fromFormData(requestBody))
-                .retrieve()
-                .onStatus(
-                    httpStatusCode -> httpStatusCode.is4xxClientError() || httpStatusCode.is5xxServerError(),
-                    clientResponse -> {
-                        final var message = String.format(
-                            "Der FeatureServer hat mit Fehlerstatus %s geantwortet.",
-                            clientResponse.statusCode()
-                        );
+                    .post()
+                    .uri(URI.create(this.featureServerUri))
+                    .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                    .body(BodyInserters.fromFormData(requestBody))
+                    .retrieve()
+                    .onStatus(
+                            httpStatusCode -> httpStatusCode.is4xxClientError() || httpStatusCode.is5xxServerError(),
+                            clientResponse -> {
+                                final var message = String.format(
+                                        "Der FeatureServer hat mit Fehlerstatus %s geantwortet.",
+                                        clientResponse.statusCode());
+                                log.error(message);
+                                return clientResponse.createException().flatMap(webClientResponseException -> {
+                                    log.error(webClientResponseException.getMessage());
+                                    return Mono.error(new ClientRequestException(message, webClientResponseException));
+                                });
+                            })
+                    .bodyToMono(typeRef)
+                    .onErrorMap(Predicate.not(ClientRequestException.class::isInstance), throwable -> {
+                        final var message = "Es ist ein Fehler bei der Durchführung des Requests aufgetreten.";
                         log.error(message);
-                        return clientResponse.createException().flatMap(webClientResponseException -> {
-                            log.error(webClientResponseException.getMessage());
-                            return Mono.error(new ClientRequestException(message, webClientResponseException));
-                        });
-                    }
-                )
-                .bodyToMono(typeRef)
-                .onErrorMap(Predicate.not(ClientRequestException.class::isInstance), throwable -> {
-                    final var message = "Es ist ein Fehler bei der Durchführung des Requests aufgetreten.";
-                    log.error(message);
-                    log.error(throwable.getMessage());
-                    return new ClientNonRequestException(message, throwable);
-                })
-                .block();
+                        log.error(throwable.getMessage());
+                        return new ClientNonRequestException(message, throwable);
+                    })
+                    .block();
         } catch (final Exception exception) {
             final var cause = exception.getCause();
             if (cause.getClass().equals(ClientRequestException.class)) {
@@ -117,26 +114,24 @@ public class ArcgisRestClient {
     /**
      * Erstellt den Request-Body für den Request an den Arcgis-FeatureServer.
      *
-     * @param layer     der Layer im FeatureServer in dem sich das Feature befindet
+     * @param layer der Layer im FeatureServer in dem sich das Feature befindet
      * @param operation welche auf die Geometry und die gewünschten Feature angewendet wird
-     * @param geometry  mit welcher die in Parameter typeRef gegebenen Feature geschnitten werden sollen
+     * @param geometry mit welcher die in Parameter typeRef gegebenen Feature geschnitten werden sollen
      * @return den Body für den Request an den Arcgis-FeatureServer
      * @throws ArcgisNonRequestException
      */
     protected MultiValueMap<String, String> createRequestBody(
-        final FeatureServerLayer layer,
-        final SpatialRelation operation,
-        final Geometry geometry
-    ) throws ArcgisNonRequestException {
+            final FeatureServerLayer layer,
+            final SpatialRelation operation,
+            final Geometry geometry) throws ArcgisNonRequestException {
         try {
             final MultiValueMap<String, String> requestBody = new LinkedMultiValueMap<>();
             requestBody.add("layerDefs", String.valueOf(layer.getId()));
             requestBody.add("geometry", this.createGeometryJson(geometry));
             requestBody.add("spatialRel", operation.getSpatialRel());
             requestBody.add(
-                "geometryType",
-                GeometryType.getGeometryTypeForGeometry(geometry).getGeometryTypeDescription()
-            );
+                    "geometryType",
+                    GeometryType.getGeometryTypeForGeometry(geometry).getGeometryTypeDescription());
             requestBody.add("inSR", SPATIAL_REFERENCE_WGS_84);
             requestBody.add("outSR", SPATIAL_REFERENCE_WGS_84);
             requestBody.add("geometryPrecision", GEOMETRY_PRECISION);
@@ -153,15 +148,16 @@ public class ArcgisRestClient {
     }
 
     /**
-     * Erstellt eine JSON-Representation der im Parameter gegebenen Geomtry für den Request an den Arcgis-FeatureServer.
+     * Erstellt eine JSON-Representation der im Parameter gegebenen Geomtry für den Request an den
+     * Arcgis-FeatureServer.
      *
      * @param geometry
      * @return die JSON-Representation der Geometry.
      * @throws GeometryNotFoundException falls die Geometry nicht unterstüzt wird.
-     * @throws JsonProcessingException   falls keine JSON-Representation erstellt werden konnte.
+     * @throws JsonProcessingException falls keine JSON-Representation erstellt werden konnte.
      */
     protected String createGeometryJson(final Geometry geometry)
-        throws GeometryNotFoundException, JsonProcessingException {
+            throws GeometryNotFoundException, JsonProcessingException {
         final String geometryJson;
         if (Polygon.class.equals(geometry.getClass())) {
             final var arcgisPolygon = this.createArcgisRings((Polygon) geometry);
@@ -171,8 +167,7 @@ public class ArcgisRestClient {
             geometryJson = new ObjectMapper().writeValueAsString(arcgisPoint);
         } else {
             throw new GeometryNotFoundException(
-                "Für die im Request angedachte Geometry konnte kein JSON-Objekt erzeugt werden."
-            );
+                    "Für die im Request angedachte Geometry konnte kein JSON-Objekt erzeugt werden.");
         }
         return geometryJson;
     }
@@ -180,14 +175,14 @@ public class ArcgisRestClient {
     protected ArcgisRings createArcgisRings(final Polygon polygon) {
         final List<List<List<BigDecimal>>> rings = new ArrayList<>();
         final var outerLinearRing = Arrays.stream(polygon.getExteriorRing().getCoordinates())
-            .map(this::createRingCoordinate)
-            .collect(Collectors.toList());
+                .map(this::createRingCoordinate)
+                .collect(Collectors.toList());
         rings.add(outerLinearRing);
         for (int index = 0; index < polygon.getNumInteriorRing(); index++) {
             final var hole = polygon.getInteriorRingN(index);
             final var linearRingHole = Arrays.stream(hole.getCoordinates())
-                .map(this::createRingCoordinate)
-                .collect(Collectors.toList());
+                    .map(this::createRingCoordinate)
+                    .collect(Collectors.toList());
             rings.add(linearRingHole);
         }
         final var arcgisPolygon = new ArcgisRings();

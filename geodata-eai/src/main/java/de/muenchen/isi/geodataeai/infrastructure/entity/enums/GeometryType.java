@@ -23,9 +23,9 @@ public enum GeometryType {
 
     public static GeometryType getGeometryTypeForGeometry(final Geometry geometry) throws GeometryNotFoundException {
         return EnumUtils.getEnumList(GeometryType.class)
-            .stream()
-            .filter(geometryType -> geometryType.geometryClass.equals(geometry.getClass()))
-            .findFirst()
-            .orElseThrow(() -> new GeometryNotFoundException("Der GeometryTyp existiert nicht."));
+                .stream()
+                .filter(geometryType -> geometryType.geometryClass.equals(geometry.getClass()))
+                .findFirst()
+                .orElseThrow(() -> new GeometryNotFoundException("Der GeometryTyp existiert nicht."));
     }
 }

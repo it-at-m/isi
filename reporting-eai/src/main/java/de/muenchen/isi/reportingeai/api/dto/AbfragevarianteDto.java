@@ -13,39 +13,41 @@ import lombok.ToString;
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 @JsonTypeInfo(
-    use = JsonTypeInfo.Id.NAME,
-    include = JsonTypeInfo.As.EXISTING_PROPERTY,
-    property = "artAbfragevariante",
-    visible = true
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.EXISTING_PROPERTY,
+        property = "artAbfragevariante",
+        visible = true
 )
-@JsonSubTypes({
-    @JsonSubTypes.Type(
-        value = AbfragevarianteBauleitplanverfahrenDto.class,
-        name = ArtAbfrage.Values.BAULEITPLANVERFAHREN
-    ),
-    @JsonSubTypes.Type(
-        value = AbfragevarianteBaugenehmigungsverfahrenDto.class,
-        name = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN
-    ),
-    @JsonSubTypes.Type(value = AbfragevarianteWeiteresVerfahrenDto.class, name = ArtAbfrage.Values.WEITERES_VERFAHREN),
-})
-@Schema(
-    description = "AbfragevarianteDto",
-    discriminatorProperty = "artAbfragevariante",
-    discriminatorMapping = {
-        @DiscriminatorMapping(
-            value = ArtAbfrage.Values.BAULEITPLANVERFAHREN,
-            schema = AbfragevarianteBauleitplanverfahrenDto.class
-        ),
-        @DiscriminatorMapping(
-            value = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN,
-            schema = AbfragevarianteBaugenehmigungsverfahrenDto.class
-        ),
-        @DiscriminatorMapping(
-            value = ArtAbfrage.Values.WEITERES_VERFAHREN,
-            schema = AbfragevarianteWeiteresVerfahrenDto.class
-        ),
+@JsonSubTypes(
+    {
+            @JsonSubTypes.Type(
+                    value = AbfragevarianteBauleitplanverfahrenDto.class,
+                    name = ArtAbfrage.Values.BAULEITPLANVERFAHREN
+            ),
+            @JsonSubTypes.Type(
+                    value = AbfragevarianteBaugenehmigungsverfahrenDto.class,
+                    name = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN
+            ),
+            @JsonSubTypes.Type(value = AbfragevarianteWeiteresVerfahrenDto.class, name = ArtAbfrage.Values.WEITERES_VERFAHREN),
     }
+)
+@Schema(
+        description = "AbfragevarianteDto",
+        discriminatorProperty = "artAbfragevariante",
+        discriminatorMapping = {
+                @DiscriminatorMapping(
+                        value = ArtAbfrage.Values.BAULEITPLANVERFAHREN,
+                        schema = AbfragevarianteBauleitplanverfahrenDto.class
+                ),
+                @DiscriminatorMapping(
+                        value = ArtAbfrage.Values.BAUGENEHMIGUNGSVERFAHREN,
+                        schema = AbfragevarianteBaugenehmigungsverfahrenDto.class
+                ),
+                @DiscriminatorMapping(
+                        value = ArtAbfrage.Values.WEITERES_VERFAHREN,
+                        schema = AbfragevarianteWeiteresVerfahrenDto.class
+                ),
+        }
 )
 public abstract class AbfragevarianteDto extends BaseEntityDto {
 

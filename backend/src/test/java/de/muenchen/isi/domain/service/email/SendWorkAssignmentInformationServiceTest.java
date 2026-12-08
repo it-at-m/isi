@@ -48,31 +48,28 @@ class SendWorkAssignmentInformationServiceTest {
     @BeforeEach
     public void beforeEach() throws NoSuchFieldException, IllegalAccessException {
         this.sendWorkAssignmentInformationService = new SendWorkAssignmentInformationService(
-            "mailadress-receiver-sachbearbeitung",
-            "mailadress-receiver-rbs",
-            "mailadress-receiver-soz",
-            "mailadress-receiver-sobon",
-            "https://isi-dev.test.de",
-            mailSenderRepository,
-            environment
-        );
+                "mailadress-receiver-sachbearbeitung",
+                "mailadress-receiver-rbs",
+                "mailadress-receiver-soz",
+                "mailadress-receiver-sobon",
+                "https://isi-dev.test.de",
+                mailSenderRepository,
+                environment);
         Mockito.reset(mailSenderRepository, environment);
     }
 
     @Test
     void sendWorkAssignmentInformationAsync() {
         Mockito.when(
-            environment.getProperty(
-                StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationText(),
-                ""
-            )
-        ).thenReturn("Der Text ");
+                environment.getProperty(
+                        StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationText(),
+                        ""))
+                .thenReturn("Der Text ");
         Mockito.when(
-            environment.getProperty(
-                StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationSubject(),
-                ""
-            )
-        ).thenReturn("Der Betreff ");
+                environment.getProperty(
+                        StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationSubject(),
+                        ""))
+                .thenReturn("Der Betreff ");
 
         final var abfrage = new BauleitplanverfahrenModel();
         abfrage.setName("Name der Abfrage");
@@ -80,31 +77,27 @@ class SendWorkAssignmentInformationServiceTest {
         final var subject = "Der Betreff Name der Abfrage";
         final var text = "Der Text Name der Abfrage\nAbfrageart: Bauleitplanverfahren\n\nStadtbezirke: ";
         sendWorkAssignmentInformationService.sendWorkAssignmentInformationAsync(
-            abfrage,
-            StatusAbfrageEvents.ERNEUTE_BEARBEITUNG
-        );
+                abfrage,
+                StatusAbfrageEvents.ERNEUTE_BEARBEITUNG);
 
         Mockito.verify(mailSenderRepository, Mockito.times(1)).sendMail(
-            List.of("mailadress-receiver-sachbearbeitung"),
-            subject,
-            text
-        );
+                List.of("mailadress-receiver-sachbearbeitung"),
+                subject,
+                text);
     }
 
     @Test
     void sendWorkAssignmentInformation() {
         Mockito.when(
-            environment.getProperty(
-                StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationText(),
-                ""
-            )
-        ).thenReturn("Der Text ");
+                environment.getProperty(
+                        StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationText(),
+                        ""))
+                .thenReturn("Der Text ");
         Mockito.when(
-            environment.getProperty(
-                StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationSubject(),
-                ""
-            )
-        ).thenReturn("Der Betreff ");
+                environment.getProperty(
+                        StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationSubject(),
+                        ""))
+                .thenReturn("Der Betreff ");
 
         final var abfrage = new BauleitplanverfahrenModel();
         abfrage.setName("Name der Abfrage");
@@ -112,31 +105,27 @@ class SendWorkAssignmentInformationServiceTest {
         final var subject = "Der Betreff Name der Abfrage";
         final var text = "Der Text Name der Abfrage\nAbfrageart: Bauleitplanverfahren\n\nStadtbezirke: ";
         sendWorkAssignmentInformationService.sendWorkAssignmentInformation(
-            abfrage,
-            StatusAbfrageEvents.ERNEUTE_BEARBEITUNG
-        );
+                abfrage,
+                StatusAbfrageEvents.ERNEUTE_BEARBEITUNG);
 
         Mockito.verify(mailSenderRepository, Mockito.times(1)).sendMail(
-            List.of("mailadress-receiver-sachbearbeitung"),
-            subject,
-            text
-        );
+                List.of("mailadress-receiver-sachbearbeitung"),
+                subject,
+                text);
     }
 
     @Test
     void sendWorkAssignmentInformationWithStadtbezirk() {
         Mockito.when(
-            environment.getProperty(
-                StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationText(),
-                ""
-            )
-        ).thenReturn("Der Text ");
+                environment.getProperty(
+                        StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationText(),
+                        ""))
+                .thenReturn("Der Text ");
         Mockito.when(
-            environment.getProperty(
-                StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationSubject(),
-                ""
-            )
-        ).thenReturn("Der Betreff ");
+                environment.getProperty(
+                        StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationSubject(),
+                        ""))
+                .thenReturn("Der Betreff ");
 
         final var abfrage = new BauleitplanverfahrenModel();
         abfrage.setName("Name der Abfrage");
@@ -153,18 +142,15 @@ class SendWorkAssignmentInformationServiceTest {
         abfrage.setVerortung(verortung);
 
         final var subject = "Der Betreff Name der Abfrage";
-        final var text =
-            "Der Text Name der Abfrage\nAbfrageart: Bauleitplanverfahren\n\nStadtbezirke: 99/TestStadtbezirk";
+        final var text = "Der Text Name der Abfrage\nAbfrageart: Bauleitplanverfahren\n\nStadtbezirke: 99/TestStadtbezirk";
         sendWorkAssignmentInformationService.sendWorkAssignmentInformation(
-            abfrage,
-            StatusAbfrageEvents.ERNEUTE_BEARBEITUNG
-        );
+                abfrage,
+                StatusAbfrageEvents.ERNEUTE_BEARBEITUNG);
 
         Mockito.verify(mailSenderRepository, Mockito.times(1)).sendMail(
-            List.of("mailadress-receiver-sachbearbeitung"),
-            subject,
-            text
-        );
+                List.of("mailadress-receiver-sachbearbeitung"),
+                subject,
+                text);
     }
 
     @Test
@@ -186,9 +172,8 @@ class SendWorkAssignmentInformationServiceTest {
         // Ohne SoBoN
         final var abfrage = new BauleitplanverfahrenModel();
         var result = sendWorkAssignmentInformationService.getReceiver(
-            abfrage,
-            StatusAbfrageEvents.VERSCHICKEN_DER_STELLUNGNAHME
-        );
+                abfrage,
+                StatusAbfrageEvents.VERSCHICKEN_DER_STELLUNGNAHME);
         assertThat(result, is(List.of("mailadress-receiver-rbs", "mailadress-receiver-soz")));
 
         // Mit SoBoN
@@ -199,13 +184,11 @@ class SendWorkAssignmentInformationServiceTest {
         abfrage.setAbfragevariantenBauleitplanverfahren(List.of(abfragevariante));
         abfrage.setArtAbfrage(ArtAbfrage.BAULEITPLANVERFAHREN);
         result = sendWorkAssignmentInformationService.getReceiver(
-            abfrage,
-            StatusAbfrageEvents.VERSCHICKEN_DER_STELLUNGNAHME
-        );
+                abfrage,
+                StatusAbfrageEvents.VERSCHICKEN_DER_STELLUNGNAHME);
         assertThat(
-            result,
-            is(List.of("mailadress-receiver-rbs", "mailadress-receiver-soz", "mailadress-receiver-sobon"))
-        );
+                result,
+                is(List.of("mailadress-receiver-rbs", "mailadress-receiver-soz", "mailadress-receiver-sobon")));
     }
 
     @Test
@@ -237,9 +220,8 @@ class SendWorkAssignmentInformationServiceTest {
         abfrage.setBearbeitungshistorie(bearbeitungshistorie);
 
         var result = sendWorkAssignmentInformationService.getReceiver(
-            abfrage,
-            StatusAbfrageEvents.BEDARFSMELDUNG_ERFOLGTE
-        );
+                abfrage,
+                StatusAbfrageEvents.BEDARFSMELDUNG_ERFOLGTE);
         assertThat(result, is(List.of("the-email-address-uebermittelt-zur-bearbeitung")));
     }
 
@@ -248,9 +230,8 @@ class SendWorkAssignmentInformationServiceTest {
         // Ohne SoBoN
         final var abfrage = new BauleitplanverfahrenModel();
         var result = sendWorkAssignmentInformationService.getReceiver(
-            abfrage,
-            StatusAbfrageEvents.SPEICHERN_VON_SOZIALINFRASTRUKTUR_VERSORGUNG
-        );
+                abfrage,
+                StatusAbfrageEvents.SPEICHERN_VON_SOZIALINFRASTRUKTUR_VERSORGUNG);
         assertThat(result, is(List.of("mailadress-receiver-sachbearbeitung", "mailadress-receiver-rbs")));
 
         // Mit SoBoN
@@ -261,13 +242,11 @@ class SendWorkAssignmentInformationServiceTest {
         abfrage.setAbfragevariantenBauleitplanverfahren(List.of(abfragevariante));
         abfrage.setArtAbfrage(ArtAbfrage.BAULEITPLANVERFAHREN);
         result = sendWorkAssignmentInformationService.getReceiver(
-            abfrage,
-            StatusAbfrageEvents.SPEICHERN_VON_SOZIALINFRASTRUKTUR_VERSORGUNG
-        );
+                abfrage,
+                StatusAbfrageEvents.SPEICHERN_VON_SOZIALINFRASTRUKTUR_VERSORGUNG);
         assertThat(
-            result,
-            is(List.of("mailadress-receiver-sachbearbeitung", "mailadress-receiver-rbs", "mailadress-receiver-sobon"))
-        );
+                result,
+                is(List.of("mailadress-receiver-sachbearbeitung", "mailadress-receiver-rbs", "mailadress-receiver-sobon")));
     }
 
     @Test
@@ -275,30 +254,26 @@ class SendWorkAssignmentInformationServiceTest {
         final var abfrage = new BauleitplanverfahrenModel();
 
         var result = sendWorkAssignmentInformationService.getReceiver(
-            abfrage,
-            StatusAbfrageEvents.IN_BEARBEITUNG_SETZEN
-        );
+                abfrage,
+                StatusAbfrageEvents.IN_BEARBEITUNG_SETZEN);
         assertThat(result, is(nullValue()));
 
         result = sendWorkAssignmentInformationService.getReceiver(abfrage, StatusAbfrageEvents.ABBRECHEN);
         assertThat(result, is(nullValue()));
 
         result = sendWorkAssignmentInformationService.getReceiver(
-            abfrage,
-            StatusAbfrageEvents.ZURUECK_AN_ABFRAGEERSTELLUNG
-        );
+                abfrage,
+                StatusAbfrageEvents.ZURUECK_AN_ABFRAGEERSTELLUNG);
         assertThat(result, is(nullValue()));
 
         result = sendWorkAssignmentInformationService.getReceiver(
-            abfrage,
-            StatusAbfrageEvents.KEINE_BEARBEITUNG_NOETIG
-        );
+                abfrage,
+                StatusAbfrageEvents.KEINE_BEARBEITUNG_NOETIG);
         assertThat(result, is(nullValue()));
 
         result = sendWorkAssignmentInformationService.getReceiver(
-            abfrage,
-            StatusAbfrageEvents.ZURUECK_AN_SACHBEARBEITUNG
-        );
+                abfrage,
+                StatusAbfrageEvents.ZURUECK_AN_SACHBEARBEITUNG);
         assertThat(result, is(nullValue()));
     }
 
@@ -315,8 +290,7 @@ class SendWorkAssignmentInformationServiceTest {
         historyElement.setZielStatus(StatusAbfrage.ANGELEGT);
         bearbeitungshistorie.add(historyElement);
         result = sendWorkAssignmentInformationService.getEmailAddressOfPersonWhichInitiallyCreatedTheAbfrage(
-            bearbeitungshistorie
-        );
+                bearbeitungshistorie);
         assertThat(result, is(nullValue()));
 
         bearbeitungshistorie = new ArrayList<>();
@@ -324,8 +298,7 @@ class SendWorkAssignmentInformationServiceTest {
         historyElement.setZielStatus(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG);
         bearbeitungshistorie.add(historyElement);
         result = sendWorkAssignmentInformationService.getEmailAddressOfPersonWhichInitiallyCreatedTheAbfrage(
-            bearbeitungshistorie
-        );
+                bearbeitungshistorie);
         assertThat(result, is(nullValue()));
 
         bearbeitungshistorie = new ArrayList<>();
@@ -336,8 +309,7 @@ class SendWorkAssignmentInformationServiceTest {
         historyElement.setZielStatus(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG);
         bearbeitungshistorie.add(historyElement);
         result = sendWorkAssignmentInformationService.getEmailAddressOfPersonWhichInitiallyCreatedTheAbfrage(
-            bearbeitungshistorie
-        );
+                bearbeitungshistorie);
         assertThat(result, is(nullValue()));
 
         bearbeitungshistorie = new ArrayList<>();
@@ -348,8 +320,7 @@ class SendWorkAssignmentInformationServiceTest {
         historyElement.setZielStatus(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG);
         bearbeitungshistorie.add(historyElement);
         result = sendWorkAssignmentInformationService.getEmailAddressOfPersonWhichInitiallyCreatedTheAbfrage(
-            bearbeitungshistorie
-        );
+                bearbeitungshistorie);
         assertThat(result, is("the-email-address-uebermittelt-zur-bearbeitung"));
 
         bearbeitungshistorie = new ArrayList<>();
@@ -375,24 +346,21 @@ class SendWorkAssignmentInformationServiceTest {
         bearbeitungshistorie.add(historyElement);
 
         result = sendWorkAssignmentInformationService.getEmailAddressOfPersonWhichInitiallyCreatedTheAbfrage(
-            bearbeitungshistorie
-        );
+                bearbeitungshistorie);
         assertThat(result, is("the-email-address-uebermittelt-zur-bearbeitung"));
     }
 
     @Test
     void getText() {
         Mockito.when(
-            environment.getProperty(
-                StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationText(),
-                ""
-            )
-        ).thenReturn("Der Text ");
+                environment.getProperty(
+                        StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationText(),
+                        ""))
+                .thenReturn("Der Text ");
 
         var result = sendWorkAssignmentInformationService.getText(
-            "Name der Abfrage",
-            StatusAbfrageEvents.ERNEUTE_BEARBEITUNG
-        );
+                "Name der Abfrage",
+                StatusAbfrageEvents.ERNEUTE_BEARBEITUNG);
         var expected = "Der Text Name der Abfrage";
         assertThat(result, is(expected));
 
@@ -408,16 +376,14 @@ class SendWorkAssignmentInformationServiceTest {
     @Test
     void getSubject() {
         Mockito.when(
-            environment.getProperty(
-                StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationSubject(),
-                ""
-            )
-        ).thenReturn("Der Betreff ");
+                environment.getProperty(
+                        StatusAbfrageEvents.ERNEUTE_BEARBEITUNG.getPropertyWorkAssignmentInformationSubject(),
+                        ""))
+                .thenReturn("Der Betreff ");
 
         var result = sendWorkAssignmentInformationService.getSubject(
-            "Name der Abfrage",
-            StatusAbfrageEvents.ERNEUTE_BEARBEITUNG
-        );
+                "Name der Abfrage",
+                StatusAbfrageEvents.ERNEUTE_BEARBEITUNG);
         var expected = "Der Betreff Name der Abfrage";
         assertThat(result, is(expected));
 
@@ -439,25 +405,22 @@ class SendWorkAssignmentInformationServiceTest {
         // Mit Abfrageart - Bauleitplanverfahren
         abfrage.setArtAbfrage(ArtAbfrage.BAULEITPLANVERFAHREN);
         assertThat(
-            sendWorkAssignmentInformationService.getAbfrageart(abfrage),
-            is("\nAbfrageart: Bauleitplanverfahren")
-        );
+                sendWorkAssignmentInformationService.getAbfrageart(abfrage),
+                is("\nAbfrageart: Bauleitplanverfahren"));
 
         // Mit Abfrageart - Baugenehmigungsverfahren
         final var abfrageBaugenehmigung = new BaugenehmigungsverfahrenModel();
         abfrageBaugenehmigung.setArtAbfrage(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
         assertThat(
-            sendWorkAssignmentInformationService.getAbfrageart(abfrageBaugenehmigung),
-            is("\nAbfrageart: Baugenehmigungsverfahren")
-        );
+                sendWorkAssignmentInformationService.getAbfrageart(abfrageBaugenehmigung),
+                is("\nAbfrageart: Baugenehmigungsverfahren"));
 
         // Mit Abfrageart - WeiteresVerfahren
         final var abfrageWeiteres = new WeiteresVerfahrenModel();
         abfrageWeiteres.setArtAbfrage(ArtAbfrage.WEITERES_VERFAHREN);
         assertThat(
-            sendWorkAssignmentInformationService.getAbfrageart(abfrageWeiteres),
-            is("\nAbfrageart: Weiteres Verfahren")
-        );
+                sendWorkAssignmentInformationService.getAbfrageart(abfrageWeiteres),
+                is("\nAbfrageart: Weiteres Verfahren"));
     }
 
     @Test
@@ -470,27 +433,24 @@ class SendWorkAssignmentInformationServiceTest {
         // Mit Frist - Bauleitplanverfahren
         abfrage.setFristBearbeitung(LocalDate.of(2025, 12, 31));
         assertThat(
-            sendWorkAssignmentInformationService.getBearbeitungsfrist(abfrage),
-            is("\nBearbeitungsfrist: 31.12.2025")
-        );
+                sendWorkAssignmentInformationService.getBearbeitungsfrist(abfrage),
+                is("\nBearbeitungsfrist: 31.12.2025"));
 
         // Mit Frist - Baugenehmigungsverfahren
         final var abfrageBaugenehmigung = new BaugenehmigungsverfahrenModel();
         abfrageBaugenehmigung.setArtAbfrage(ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN);
         abfrageBaugenehmigung.setFristBearbeitung(LocalDate.of(2025, 6, 1));
         assertThat(
-            sendWorkAssignmentInformationService.getBearbeitungsfrist(abfrageBaugenehmigung),
-            is("\nBearbeitungsfrist: 01.06.2025")
-        );
+                sendWorkAssignmentInformationService.getBearbeitungsfrist(abfrageBaugenehmigung),
+                is("\nBearbeitungsfrist: 01.06.2025"));
 
         // Mit Frist - WeiteresVerfahren
         final var abfrageWeiteres = new WeiteresVerfahrenModel();
         abfrageWeiteres.setArtAbfrage(ArtAbfrage.WEITERES_VERFAHREN);
         abfrageWeiteres.setFristBearbeitung(LocalDate.of(2026, 3, 15));
         assertThat(
-            sendWorkAssignmentInformationService.getBearbeitungsfrist(abfrageWeiteres),
-            is("\nBearbeitungsfrist: 15.03.2026")
-        );
+                sendWorkAssignmentInformationService.getBearbeitungsfrist(abfrageWeiteres),
+                is("\nBearbeitungsfrist: 15.03.2026"));
     }
 
     @Test
@@ -504,8 +464,7 @@ class SendWorkAssignmentInformationServiceTest {
         final var id = UUID.randomUUID();
         abfrage.setId(id);
         assertThat(
-            sendWorkAssignmentInformationService.getLinkToAbfrage(abfrage),
-            is("\nLink zur Abfrage: https://isi-dev.test.de/#/abfrage/" + id)
-        );
+                sendWorkAssignmentInformationService.getLinkToAbfrage(abfrage),
+                is("\nLink zur Abfrage: https://isi-dev.test.de/#/abfrage/" + id));
     }
 }

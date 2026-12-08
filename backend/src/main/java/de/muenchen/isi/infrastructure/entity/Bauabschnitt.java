@@ -16,11 +16,11 @@ import lombok.ToString;
 
 @Entity
 @Table(
-    indexes = {
-        @Index(name = "bauabschnitt_abfrgvar_bauleitplnvrfhrn_id_index", columnList = "abfrgvar_bauleitplnvrfhrn_id"),
-        @Index(name = "bauabschnitt_abfrgvar_baugnhmgsverfhrn_id_index", columnList = "abfrgvar_baugnhmgsverfhrn_id"),
-        @Index(name = "bauabschnitt_abfrgvar_weitrs_vrfhrn_id_index", columnList = "abfrgvar_weitrs_vrfhrn_id"),
-    }
+        indexes = {
+                @Index(name = "bauabschnitt_abfrgvar_bauleitplnvrfhrn_id_index", columnList = "abfrgvar_bauleitplnvrfhrn_id"),
+                @Index(name = "bauabschnitt_abfrgvar_baugnhmgsverfhrn_id_index", columnList = "abfrgvar_baugnhmgsverfhrn_id"),
+                @Index(name = "bauabschnitt_abfrgvar_weitrs_vrfhrn_id_index", columnList = "abfrgvar_weitrs_vrfhrn_id"),
+        }
 )
 @Data
 @ToString(callSuper = true)

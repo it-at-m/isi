@@ -33,8 +33,7 @@ public class PersonalFilterService {
 
     private static final int MAX_PERSONAL_FILTERS = 10;
 
-    static final String FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT =
-        "Sie müssen authentifiziert sein, um mit persönlichen Filtern interagieren zu können";
+    static final String FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT = "Sie müssen authentifiziert sein, um mit persönlichen Filtern interagieren zu können";
 
     private final PersonalFilterDomainMapper personalFilterDomainMapper;
 
@@ -49,11 +48,9 @@ public class PersonalFilterService {
     public List<PersonalFilterResponseModel> getPersonalFilters() throws UserRoleNotAllowedException {
         final var filter = new ArrayList<>(this.getPersoenlicheFilter());
         filter.sort(
-            Comparator.comparing(
-                PersoenlicherFilter::getLastModifiedDateTime,
-                Comparator.nullsLast(Comparator.reverseOrder())
-            )
-        );
+                Comparator.comparing(
+                        PersoenlicherFilter::getLastModifiedDateTime,
+                        Comparator.nullsLast(Comparator.reverseOrder())));
         return personalFilterDomainMapper.entities2Models(filter);
     }
 
@@ -66,21 +63,23 @@ public class PersonalFilterService {
      * @throws UserRoleNotAllowedException falls der Nutzer nicht authentifiziert ist
      */
     public PersonalFilterResponseModel getByFilterID(final UUID filterId)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, UserRoleNotAllowedException {
         return personalFilterDomainMapper.entity2Model(this.getFilter(this.getPersoenlicheFilter(), filterId));
     }
 
     /**
      * Aktualisiert einen spezifizierten persönlichen Filter.
      *
-     * @param personalFilterRequestModel entspricht neuen persönlichen Filtereinstellungen, die bestehende Filtereinstellungen überschreiben sollen
+     * @param personalFilterRequestModel entspricht neuen persönlichen Filtereinstellungen, die
+     *            bestehende Filtereinstellungen überschreiben sollen
      * @return den aktualisierten persönlichen Filter
      * @throws EntityNotFoundException falls der Nutzer keinen persönlichen Filter mit dieser ID besitzt
-     * @throws OptimisticLockingException falls es bereits eine neuere Version der Entität in der Datenbank gibt
+     * @throws OptimisticLockingException falls es bereits eine neuere Version der Entität in der
+     *             Datenbank gibt
      * @throws UserRoleNotAllowedException falls der Nutzer nicht authentifiziert ist
      */
     public PersonalFilterResponseModel update(final PersonalFilterRequestModel personalFilterRequestModel)
-        throws EntityNotFoundException, OptimisticLockingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, OptimisticLockingException, UserRoleNotAllowedException {
         final var benutzer = benutzerService.getOrCreateBenutzer(FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT);
         final var filter = this.getFilter(benutzer.getPersoenlicheFilter(), personalFilterRequestModel.getId());
         personalFilterDomainMapper.updateEntityFromModel(personalFilterRequestModel, filter);
@@ -94,20 +93,21 @@ public class PersonalFilterService {
      *
      * @param personalFilterRequestModel entspricht dem persönlichen Filter, der gespeichert werden soll
      * @return das gespeicherte {@link PersonalFilterResponseModel}.
-     * @throws OptimisticLockingException falls es bereits eine neuere Version der Entität in der Datenbank gibt
+     * @throws OptimisticLockingException falls es bereits eine neuere Version der Entität in der
+     *             Datenbank gibt
      * @throws UserRoleNotAllowedException falls der Nutzer nicht authentifiziert ist
-     * @throws MaxCreationsReachedException falls der Nutzer bereits die maximale Anzahl an Filter erstellt hat
+     * @throws MaxCreationsReachedException falls der Nutzer bereits die maximale Anzahl an Filter
+     *             erstellt hat
      */
     public PersonalFilterResponseModel save(final PersonalFilterRequestModel personalFilterRequestModel)
-        throws OptimisticLockingException, UserRoleNotAllowedException, MaxCreationsReachedException {
+            throws OptimisticLockingException, UserRoleNotAllowedException, MaxCreationsReachedException {
         final var benutzer = benutzerService.getOrCreateBenutzer(FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT);
         if (benutzer.getPersoenlicheFilter() == null) {
             benutzer.setPersoenlicheFilter(new ArrayList<>());
         }
         if (benutzer.getPersoenlicheFilter().size() >= MAX_PERSONAL_FILTERS) {
             throw new MaxCreationsReachedException(
-                "Maximale Anzahl an persönlichen Filtern erreicht (" + MAX_PERSONAL_FILTERS + ")."
-            );
+                    "Maximale Anzahl an persönlichen Filtern erreicht (" + MAX_PERSONAL_FILTERS + ").");
         }
         final var filter = personalFilterDomainMapper.model2Entity(personalFilterRequestModel);
         final var jetzt = LocalDateTime.now();
@@ -122,15 +122,17 @@ public class PersonalFilterService {
     /**
      * Löscht einen spezifisch angegebenen Filter.
      * <p>
-     * Ist der Filter in den Startseiteneinstellungen als Standard-Filter hinterlegt, wird diese Referenz entfernt.
+     * Ist der Filter in den Startseiteneinstellungen als Standard-Filter hinterlegt, wird diese
+     * Referenz entfernt.
      *
      * @param filterId des zu löschenden persönlichen Filters
      * @throws EntityNotFoundException falls der Nutzer keinen persönlichen Filter mit dieser ID besitzt
-     * @throws OptimisticLockingException falls es bereits eine neuere Version der Entität in der Datenbank gibt
+     * @throws OptimisticLockingException falls es bereits eine neuere Version der Entität in der
+     *             Datenbank gibt
      * @throws UserRoleNotAllowedException falls der Nutzer nicht authentifiziert ist
      */
     public void delete(final UUID filterId)
-        throws EntityNotFoundException, OptimisticLockingException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, OptimisticLockingException, UserRoleNotAllowedException {
         final var benutzer = benutzerService.getOrCreateBenutzer(FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT);
         final var filter = this.getFilter(benutzer.getPersoenlicheFilter(), filterId);
         benutzer.getPersoenlicheFilter().remove(filter);
@@ -147,9 +149,9 @@ public class PersonalFilterService {
      */
     private List<PersoenlicherFilter> getPersoenlicheFilter() throws UserRoleNotAllowedException {
         return benutzerService
-            .findBenutzer(FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT)
-            .map(Benutzer::getPersoenlicheFilter)
-            .orElseGet(List::of);
+                .findBenutzer(FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT)
+                .map(Benutzer::getPersoenlicheFilter)
+                .orElseGet(List::of);
     }
 
     /**
@@ -159,7 +161,7 @@ public class PersonalFilterService {
      * @throws EntityNotFoundException falls der Nutzer keinen persönlichen Filter mit dieser ID besitzt
      */
     private PersoenlicherFilter getFilter(final List<PersoenlicherFilter> persoenlicheFilter, final UUID filterId)
-        throws EntityNotFoundException {
+            throws EntityNotFoundException {
         if (persoenlicheFilter != null) {
             for (final var filter : persoenlicheFilter) {
                 if (Objects.equals(filter.getId(), filterId)) {

@@ -54,12 +54,10 @@ class RestExceptionHandlerTest {
     @Test
     void handleGeometryOperationFailedException() {
         final GeometryOperationFailedException geometryOperationFailedException = new GeometryOperationFailedException(
-            "test"
-        );
+                "test");
 
         final ResponseEntity<Object> response = this.restExceptionHandler.handleGeometryOperationFailedException(
-            geometryOperationFailedException
-        );
+                geometryOperationFailedException);
 
         assertThat(response.getStatusCode(), is(HttpStatus.INTERNAL_SERVER_ERROR));
 
@@ -76,8 +74,7 @@ class RestExceptionHandlerTest {
         final FeatureRequestFailedException featureRequestFailedException = new FeatureRequestFailedException("test");
 
         final ResponseEntity<Object> response = this.restExceptionHandler.handleFeatureRequestFailedException(
-            featureRequestFailedException
-        );
+                featureRequestFailedException);
 
         assertThat(response.getStatusCode(), is(HttpStatus.INTERNAL_SERVER_ERROR));
 
@@ -92,13 +89,11 @@ class RestExceptionHandlerTest {
     @Test
     void handleConstraintViolationException() {
         final ConstraintViolationException constraintViolationException = new ConstraintViolationException(
-            "test",
-            null
-        );
+                "test",
+                null);
 
         final ResponseEntity<Object> response = this.restExceptionHandler.handleConstraintViolationException(
-            constraintViolationException
-        );
+                constraintViolationException);
 
         assertThat(response.getStatusCode(), is(HttpStatus.UNPROCESSABLE_ENTITY));
 

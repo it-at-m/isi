@@ -95,7 +95,8 @@ public class AbfrageService {
      *
      * @param id zum Identifizieren des {@link AbfrageModel}.
      * @return {@link AbfrageModel}.
-     * @throws EntityNotFoundException     falls die Abfrage identifiziert durch die {@link AbfrageModel#getId()} nicht gefunden wird.
+     * @throws EntityNotFoundException falls die Abfrage identifiziert durch die
+     *             {@link AbfrageModel#getId()} nicht gefunden wird.
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public AbfrageModel getById(final UUID id) throws EntityNotFoundException, UserRoleNotAllowedException {
@@ -110,16 +111,18 @@ public class AbfrageService {
     }
 
     /**
-     * Die Methode gibt ausschließlich den {@link StatusAbfrage} der Abfrage identifiziert durch die ID zurück.
-     * Im Gegensatz zu {@link #getById(UUID)} wird die Abfrage dabei weder vollständig geladen noch gemappt.
+     * Die Methode gibt ausschließlich den {@link StatusAbfrage} der Abfrage identifiziert durch die ID
+     * zurück.
+     * Im Gegensatz zu {@link #getById(UUID)} wird die Abfrage dabei weder vollständig geladen noch
+     * gemappt.
      *
      * @param id zum Identifizieren der Abfrage.
      * @return {@link StatusAbfrage} der Abfrage.
-     * @throws EntityNotFoundException     falls die Abfrage identifiziert durch die ID nicht gefunden wird.
+     * @throws EntityNotFoundException falls die Abfrage identifiziert durch die ID nicht gefunden wird.
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public StatusAbfrage getStatusAbfrageById(final UUID id)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, UserRoleNotAllowedException {
         final var statusAbfrage = this.abfrageRepository.findStatusAbfrageById(id).orElseThrow(() -> {
             final var message = "Abfrage nicht gefunden.";
             log.error(message);
@@ -131,18 +134,21 @@ public class AbfrageService {
 
     /**
      * Diese Methode speichert ein {@link AbfrageModel}.
-     * Des Weiteren werden je Abfragevariante die planungs- und sobonursächlichen {@link LangfristigerBedarfModel} ermittelt
+     * Des Weiteren werden je Abfragevariante die planungs- und sobonursächlichen
+     * {@link LangfristigerBedarfModel} ermittelt
      * und samt mit der Abfrage an die Reportingschnittstelle übermittelt.
      *
      * @param abfrage zum Speichern
      * @return das gespeicherte {@link AbfrageModel}
-     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität gespeichert ist
-     * @throws EntityNotFoundException    falls das referenzierte Bauvorhaben nicht existiert.
-     * @throws CalculationException       falls bei den Berechnungen ein Fehler auftritt.
-     * @throws ReportingException         falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
+     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität
+     *             gespeichert ist
+     * @throws EntityNotFoundException falls das referenzierte Bauvorhaben nicht existiert.
+     * @throws CalculationException falls bei den Berechnungen ein Fehler auftritt.
+     * @throws ReportingException falls bei der Übermittlung an die Reportingschnittstelle ein Fehler
+     *             auftritt.
      */
     public AbfrageModel save(final AbfrageModel abfrage)
-        throws EntityNotFoundException, OptimisticLockingException, CalculationException, ReportingException {
+            throws EntityNotFoundException, OptimisticLockingException, CalculationException, ReportingException {
         if (abfrage.getId() == null) {
             abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
             abfrage.setSub(authenticationUtils.getUserSub());
@@ -150,8 +156,7 @@ public class AbfrageService {
         }
         // Berechnen der langfristigen planungs- und sobonursächlichen Bedarfe
         final var bedarfeForAbfragevarianten = calculationService.calculateBedarfeForEachAbfragevarianteOfAbfrage(
-            abfrage
-        );
+                abfrage);
         // Befüllen der bauratendateiInputBasis für jede Abfragevariante
         bauratendateiInputService.setBauratendateiInputForEachAbfragevariante(abfrage, bedarfeForAbfragevarianten);
         var entity = this.abfrageDomainMapper.model2Entity(abfrage);
@@ -174,41 +179,44 @@ public class AbfrageService {
 
     /**
      * Diese Methode aktualisiert ein {@link AbfrageAngelegtModel}.
-     * Des Weiteren werden je Abfragevariante die planungs- und sobonursächlichen {@link LangfristigerBedarfModel} ermittelt
+     * Des Weiteren werden je Abfragevariante die planungs- und sobonursächlichen
+     * {@link LangfristigerBedarfModel} ermittelt
      * und samt mit der Abfrage an die Reportingschnittstelle übermittelt.
      *
      * @param abfrage zum Speichern
-     * @param id      der Abfrage
+     * @param id der Abfrage
      * @return das gespeicherte {@link AbfrageModel}
-     * @throws OptimisticLockingException        falls in der Anwendung bereits eine neuere Version der Entität gespeichert ist.
-     * @throws EntityNotFoundException           falls die Abfrage oder das referenzierte Bauvorhaben nicht existiert.
-     * @throws AbfrageStatusNotAllowedException  falls die zu aktualisierende Abfrage sich nicht im Status {@link StatusAbfrage#ANGELEGT} befindet.
-     * @throws FileHandlingFailedException       falls es beim Dateihandling zu einem Fehler gekommen ist.
-     * @throws CalculationException              falls bei den Berechnungen ein Fehler auftritt.
-     * @throws ReportingException                falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
-     * @throws UserRoleNotAllowedException       falls der User keine Berechtigung für die Abfrage hat.
+     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität
+     *             gespeichert ist.
+     * @throws EntityNotFoundException falls die Abfrage oder das referenzierte Bauvorhaben nicht
+     *             existiert.
+     * @throws AbfrageStatusNotAllowedException falls die zu aktualisierende Abfrage sich nicht im
+     *             Status {@link StatusAbfrage#ANGELEGT} befindet.
+     * @throws FileHandlingFailedException falls es beim Dateihandling zu einem Fehler gekommen ist.
+     * @throws CalculationException falls bei den Berechnungen ein Fehler auftritt.
+     * @throws ReportingException falls bei der Übermittlung an die Reportingschnittstelle ein Fehler
+     *             auftritt.
+     * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public AbfrageModel patchAngelegt(final AbfrageAngelegtModel abfrage, final UUID id)
-        throws EntityNotFoundException, OptimisticLockingException, AbfrageStatusNotAllowedException, FileHandlingFailedException, UserRoleNotAllowedException, CalculationException, ReportingException {
+            throws EntityNotFoundException, OptimisticLockingException, AbfrageStatusNotAllowedException, FileHandlingFailedException,
+            UserRoleNotAllowedException, CalculationException, ReportingException {
         final var originalAbfrageDb = this.getById(id);
         this.throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(originalAbfrageDb, StatusAbfrage.ANGELEGT);
         this.changeRelevantAbfragevarianteOnBauvorhabenChangeAbfrageAngelegtModel(abfrage, originalAbfrageDb);
         final AbfrageModel abfrageToSave;
         if (ArtAbfrage.BAULEITPLANVERFAHREN.equals(abfrage.getArtAbfrage())) {
             abfrageToSave = this.patchBauleitplanverfahrenAngelegt(
-                (BauleitplanverfahrenAngelegtModel) abfrage,
-                (BauleitplanverfahrenModel) originalAbfrageDb
-            );
+                    (BauleitplanverfahrenAngelegtModel) abfrage,
+                    (BauleitplanverfahrenModel) originalAbfrageDb);
         } else if (ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN.equals(abfrage.getArtAbfrage())) {
             abfrageToSave = this.patchBaugenehmigungsverfahrenAngelegt(
-                (BaugenehmigungsverfahrenAngelegtModel) abfrage,
-                (BaugenehmigungsverfahrenModel) originalAbfrageDb
-            );
+                    (BaugenehmigungsverfahrenAngelegtModel) abfrage,
+                    (BaugenehmigungsverfahrenModel) originalAbfrageDb);
         } else if (ArtAbfrage.WEITERES_VERFAHREN.equals(abfrage.getArtAbfrage())) {
             abfrageToSave = this.patchWeiteresVerfahrenAngelegt(
-                (WeiteresVerfahrenAngelegtModel) abfrage,
-                (WeiteresVerfahrenModel) originalAbfrageDb
-            );
+                    (WeiteresVerfahrenAngelegtModel) abfrage,
+                    (WeiteresVerfahrenModel) originalAbfrageDb);
         } else {
             final var message = "Die Art der Abfrage wird nicht unterstützt.";
             log.error(message);
@@ -221,100 +229,98 @@ public class AbfrageService {
     /**
      * Diese Methode aktualisiert ein {@link BauleitplanverfahrenAngelegtModel}.
      *
-     * @param abfrage           mit den Attributen zum Speichern
-     * @param originalAbfrageDb welche mit den im Parameter gegebenen abfrage gegebenen Werten aktualisiert und gespeichert wird.
+     * @param abfrage mit den Attributen zum Speichern
+     * @param originalAbfrageDb welche mit den im Parameter gegebenen abfrage gegebenen Werten
+     *            aktualisiert und gespeichert wird.
      * @return das gespeicherte {@link AbfrageModel}
-     * @throws FileHandlingFailedException       falls es beim Dateihandling zu einem Fehler gekommen ist.
+     * @throws FileHandlingFailedException falls es beim Dateihandling zu einem Fehler gekommen ist.
      */
     protected AbfrageModel patchBauleitplanverfahrenAngelegt(
-        BauleitplanverfahrenAngelegtModel abfrage,
-        BauleitplanverfahrenModel originalAbfrageDb
-    ) throws FileHandlingFailedException {
+            BauleitplanverfahrenAngelegtModel abfrage,
+            BauleitplanverfahrenModel originalAbfrageDb) throws FileHandlingFailedException {
         dokumentService.deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
-            abfrage.getDokumente(),
-            originalAbfrageDb.getDokumente()
-        );
+                abfrage.getDokumente(),
+                originalAbfrageDb.getDokumente());
         return this.abfrageDomainMapper.request2Model(abfrage, originalAbfrageDb);
     }
 
     /**
      * Diese Methode aktualisiert ein {@link BaugenehmigungsverfahrenAngelegtModel}.
      *
-     * @param abfrage           mit den Attributen zum Speichern
-     * @param originalAbfrageDb welche mit den im Parameter gegebenen abfrage gegebenen Werten aktualisiert und gespeichert wird.
+     * @param abfrage mit den Attributen zum Speichern
+     * @param originalAbfrageDb welche mit den im Parameter gegebenen abfrage gegebenen Werten
+     *            aktualisiert und gespeichert wird.
      * @return das gespeicherte {@link AbfrageModel}
-     * @throws FileHandlingFailedException       falls es beim Dateihandling zu einem Fehler gekommen ist.
+     * @throws FileHandlingFailedException falls es beim Dateihandling zu einem Fehler gekommen ist.
      */
     protected AbfrageModel patchBaugenehmigungsverfahrenAngelegt(
-        BaugenehmigungsverfahrenAngelegtModel abfrage,
-        BaugenehmigungsverfahrenModel originalAbfrageDb
-    ) throws FileHandlingFailedException {
+            BaugenehmigungsverfahrenAngelegtModel abfrage,
+            BaugenehmigungsverfahrenModel originalAbfrageDb) throws FileHandlingFailedException {
         dokumentService.deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
-            abfrage.getDokumente(),
-            originalAbfrageDb.getDokumente()
-        );
+                abfrage.getDokumente(),
+                originalAbfrageDb.getDokumente());
         return this.abfrageDomainMapper.request2Model(abfrage, originalAbfrageDb);
     }
 
     /**
      * Diese Methode aktualisiert ein {@link WeiteresVerfahrenAngelegtModel}.
      *
-     * @param abfrage           mit den Attributen zum Speichern
-     * @param originalAbfrageDb welche mit den im Parameter gegebenen abfrage gegebenen Werten aktualisiert und gespeichert wird.
+     * @param abfrage mit den Attributen zum Speichern
+     * @param originalAbfrageDb welche mit den im Parameter gegebenen abfrage gegebenen Werten
+     *            aktualisiert und gespeichert wird.
      * @return das gespeicherte {@link AbfrageModel}
-     * @throws FileHandlingFailedException       falls es beim Dateihandling zu einem Fehler gekommen ist.
+     * @throws FileHandlingFailedException falls es beim Dateihandling zu einem Fehler gekommen ist.
      */
     protected AbfrageModel patchWeiteresVerfahrenAngelegt(
-        WeiteresVerfahrenAngelegtModel abfrage,
-        WeiteresVerfahrenModel originalAbfrageDb
-    ) throws FileHandlingFailedException {
+            WeiteresVerfahrenAngelegtModel abfrage,
+            WeiteresVerfahrenModel originalAbfrageDb) throws FileHandlingFailedException {
         dokumentService.deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
-            abfrage.getDokumente(),
-            originalAbfrageDb.getDokumente()
-        );
+                abfrage.getDokumente(),
+                originalAbfrageDb.getDokumente());
         return this.abfrageDomainMapper.request2Model(abfrage, originalAbfrageDb);
     }
 
     /**
      * Diese Methode aktualisiert ein {@link AbfrageStartBearbeitungModel}.
-     * Des Weiteren werden je Abfragevariante die planungs- und sobonursächlichen {@link LangfristigerBedarfModel} ermittelt
+     * Des Weiteren werden je Abfragevariante die planungs- und sobonursächlichen
+     * {@link LangfristigerBedarfModel} ermittelt
      * und samt mit der Abfrage an die Reportingschnittstelle übermittelt.
      *
      * @param abfrage zum Speichern
-     * @param id      der Abfrage
+     * @param id der Abfrage
      * @return das gespeicherte {@link AbfrageModel}
-     * @throws OptimisticLockingException       falls in der Anwendung bereits eine neuere Version der Entität gespeichert ist.
-     * @throws EntityNotFoundException          falls das referenzierte Bauvorhaben nicht existiert.
-     * @throws AbfrageStatusNotAllowedException falls die zu aktualisierende Abfrage sich nicht im Status {@link StatusAbfrage#START_BEARBEITUNG} befindet.
-     * @throws CalculationException             falls bei den Berechnungen ein Fehler auftritt.
-     * @throws ReportingException               falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
-     * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
+     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität
+     *             gespeichert ist.
+     * @throws EntityNotFoundException falls das referenzierte Bauvorhaben nicht existiert.
+     * @throws AbfrageStatusNotAllowedException falls die zu aktualisierende Abfrage sich nicht im
+     *             Status {@link StatusAbfrage#START_BEARBEITUNG} befindet.
+     * @throws CalculationException falls bei den Berechnungen ein Fehler auftritt.
+     * @throws ReportingException falls bei der Übermittlung an die Reportingschnittstelle ein Fehler
+     *             auftritt.
+     * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public AbfrageModel patchStartBearbeitung(final AbfrageStartBearbeitungModel abfrage, final UUID id)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, OptimisticLockingException, UserRoleNotAllowedException, CalculationException, ReportingException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, OptimisticLockingException, UserRoleNotAllowedException, CalculationException,
+            ReportingException {
         final var originalAbfrageDb = this.getById(id);
         this.throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-            originalAbfrageDb,
-            StatusAbfrage.START_BEARBEITUNG
-        );
+                originalAbfrageDb,
+                StatusAbfrage.START_BEARBEITUNG);
 
         this.changeRelevantAbfragevarianteOnBauvorhabenChangeAbfrageStartBearbeitung(abfrage, originalAbfrageDb);
         final AbfrageModel abfrageToSave;
         if (ArtAbfrage.BAULEITPLANVERFAHREN.equals(abfrage.getArtAbfrage())) {
             abfrageToSave = this.abfrageDomainMapper.request2Model(
-                (BauleitplanverfahrenStartBearbeitungModel) abfrage,
-                (BauleitplanverfahrenModel) originalAbfrageDb
-            );
+                    (BauleitplanverfahrenStartBearbeitungModel) abfrage,
+                    (BauleitplanverfahrenModel) originalAbfrageDb);
         } else if (ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN.equals(abfrage.getArtAbfrage())) {
             abfrageToSave = this.abfrageDomainMapper.request2Model(
-                (BaugenehmigungsverfahrenStartBearbeitungModel) abfrage,
-                (BaugenehmigungsverfahrenModel) originalAbfrageDb
-            );
+                    (BaugenehmigungsverfahrenStartBearbeitungModel) abfrage,
+                    (BaugenehmigungsverfahrenModel) originalAbfrageDb);
         } else if (ArtAbfrage.WEITERES_VERFAHREN.equals(abfrage.getArtAbfrage())) {
             abfrageToSave = this.abfrageDomainMapper.request2Model(
-                (WeiteresVerfahrenStartBearbeitungModel) abfrage,
-                (WeiteresVerfahrenModel) originalAbfrageDb
-            );
+                    (WeiteresVerfahrenStartBearbeitungModel) abfrage,
+                    (WeiteresVerfahrenModel) originalAbfrageDb);
         } else {
             final var message = "Die Art der Abfrage wird nicht unterstützt.";
             log.error(message);
@@ -326,43 +332,44 @@ public class AbfrageService {
 
     /**
      * Diese Methode aktualisiert ein {@link AbfrageEinpflegenBedarfsmeldungModel}.
-     * Des Weiteren werden je Abfragevariante die planungs- und sobonursächlichen {@link LangfristigerBedarfModel} ermittelt
+     * Des Weiteren werden je Abfragevariante die planungs- und sobonursächlichen
+     * {@link LangfristigerBedarfModel} ermittelt
      * und samt mit der Abfrage an die Reportingschnittstelle übermittelt.
      *
      * @param abfrage zum Speichern
-     * @param id      der Abfrage
+     * @param id der Abfrage
      * @return das gespeicherte {@link AbfrageModel}
-     * @throws OptimisticLockingException       falls in der Anwendung bereits eine neuere Version der Entität gespeichert ist.
-     * @throws EntityNotFoundException          falls das referenzierte Bauvorhaben nicht existiert.
-     * @throws AbfrageStatusNotAllowedException falls die zu aktualisierende Abfrage sich nicht im Status {@link StatusAbfrage#EINPFLEGEN_BEDARFSMELDUNG} befindet.
-     * @throws CalculationException             falls bei den Berechnungen ein Fehler auftritt.
-     * @throws ReportingException               falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
-     * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
+     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität
+     *             gespeichert ist.
+     * @throws EntityNotFoundException falls das referenzierte Bauvorhaben nicht existiert.
+     * @throws AbfrageStatusNotAllowedException falls die zu aktualisierende Abfrage sich nicht im
+     *             Status {@link StatusAbfrage#EINPFLEGEN_BEDARFSMELDUNG} befindet.
+     * @throws CalculationException falls bei den Berechnungen ein Fehler auftritt.
+     * @throws ReportingException falls bei der Übermittlung an die Reportingschnittstelle ein Fehler
+     *             auftritt.
+     * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public AbfrageModel patchEinpflegenBedarfsmeldung(final AbfrageEinpflegenBedarfsmeldungModel abfrage, final UUID id)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, OptimisticLockingException, UserRoleNotAllowedException, CalculationException, ReportingException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, OptimisticLockingException, UserRoleNotAllowedException, CalculationException,
+            ReportingException {
         final var originalAbfrageDb = this.getById(id);
         this.throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-            originalAbfrageDb,
-            StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG
-        );
+                originalAbfrageDb,
+                StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
 
         final AbfrageModel abfrageToSave;
         if (ArtAbfrage.BAULEITPLANVERFAHREN.equals(abfrage.getArtAbfrage())) {
             abfrageToSave = this.abfrageDomainMapper.request2Model(
-                (BauleitplanverfahrenEinpflegenBedarfsmeldungModel) abfrage,
-                (BauleitplanverfahrenModel) originalAbfrageDb
-            );
+                    (BauleitplanverfahrenEinpflegenBedarfsmeldungModel) abfrage,
+                    (BauleitplanverfahrenModel) originalAbfrageDb);
         } else if (ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN.equals(abfrage.getArtAbfrage())) {
             abfrageToSave = this.abfrageDomainMapper.request2Model(
-                (BaugenehmigungsverfahrenEinpflegenBedarfsmeldungModel) abfrage,
-                (BaugenehmigungsverfahrenModel) originalAbfrageDb
-            );
+                    (BaugenehmigungsverfahrenEinpflegenBedarfsmeldungModel) abfrage,
+                    (BaugenehmigungsverfahrenModel) originalAbfrageDb);
         } else if (ArtAbfrage.WEITERES_VERFAHREN.equals(abfrage.getArtAbfrage())) {
             abfrageToSave = this.abfrageDomainMapper.request2Model(
-                (WeiteresVerfahrenEinpflegenBedarfsmeldungModel) abfrage,
-                (WeiteresVerfahrenModel) originalAbfrageDb
-            );
+                    (WeiteresVerfahrenEinpflegenBedarfsmeldungModel) abfrage,
+                    (WeiteresVerfahrenModel) originalAbfrageDb);
         } else {
             final var message = "Die Art der Abfrage wird nicht unterstützt.";
             log.error(message);
@@ -374,42 +381,43 @@ public class AbfrageService {
 
     /**
      * Diese Methode aktualisiert ein {@link AbfrageEinplanungBedarfeModel}.
-     * Des Weiteren werden je Abfragevariante die planungs- und sobonursächlichen {@link LangfristigerBedarfModel} ermittelt
+     * Des Weiteren werden je Abfragevariante die planungs- und sobonursächlichen
+     * {@link LangfristigerBedarfModel} ermittelt
      * und samt mit der Abfrage an die Reportingschnittstelle übermittelt.
      *
      * @param abfrage zum Speichern
-     * @param id      der Abfrage
+     * @param id der Abfrage
      * @return das gespeicherte {@link AbfrageModel}
-     * @throws OptimisticLockingException       falls in der Anwendung bereits eine neuere Version der Entität gespeichert ist.
-     * @throws EntityNotFoundException          falls das referenzierte Bauvorhaben nicht existiert.
-     * @throws AbfrageStatusNotAllowedException falls die zu aktualisierende Abfrage sich nicht im Status {@link StatusAbfrage#EINPFLEGEN_BEDARFSMELDUNG} befindet.
-     * @throws CalculationException             falls bei den Berechnungen ein Fehler auftritt.
-     * @throws ReportingException               falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
+     * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität
+     *             gespeichert ist.
+     * @throws EntityNotFoundException falls das referenzierte Bauvorhaben nicht existiert.
+     * @throws AbfrageStatusNotAllowedException falls die zu aktualisierende Abfrage sich nicht im
+     *             Status {@link StatusAbfrage#EINPFLEGEN_BEDARFSMELDUNG} befindet.
+     * @throws CalculationException falls bei den Berechnungen ein Fehler auftritt.
+     * @throws ReportingException falls bei der Übermittlung an die Reportingschnittstelle ein Fehler
+     *             auftritt.
      */
     public AbfrageModel patchEinplanungBedarfe(final AbfrageEinplanungBedarfeModel abfrage, final UUID id)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, OptimisticLockingException, UserRoleNotAllowedException, CalculationException, ReportingException {
+            throws EntityNotFoundException, AbfrageStatusNotAllowedException, OptimisticLockingException, UserRoleNotAllowedException, CalculationException,
+            ReportingException {
         final var originalAbfrageDb = this.getById(id);
         this.throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-            originalAbfrageDb,
-            StatusAbfrage.EINPLANUNG_BEDARFE
-        );
+                originalAbfrageDb,
+                StatusAbfrage.EINPLANUNG_BEDARFE);
 
         final AbfrageModel abfrageToSave;
         if (ArtAbfrage.BAULEITPLANVERFAHREN.equals(abfrage.getArtAbfrage())) {
             abfrageToSave = this.abfrageDomainMapper.request2Model(
-                (BauleitplanverfahrenEinplanungBedarfeModel) abfrage,
-                (BauleitplanverfahrenModel) originalAbfrageDb
-            );
+                    (BauleitplanverfahrenEinplanungBedarfeModel) abfrage,
+                    (BauleitplanverfahrenModel) originalAbfrageDb);
         } else if (ArtAbfrage.BAUGENEHMIGUNGSVERFAHREN.equals(abfrage.getArtAbfrage())) {
             abfrageToSave = this.abfrageDomainMapper.request2Model(
-                (BaugenehmigungsverfahrenEinplanungBedarfeModel) abfrage,
-                (BaugenehmigungsverfahrenModel) originalAbfrageDb
-            );
+                    (BaugenehmigungsverfahrenEinplanungBedarfeModel) abfrage,
+                    (BaugenehmigungsverfahrenModel) originalAbfrageDb);
         } else if (ArtAbfrage.WEITERES_VERFAHREN.equals(abfrage.getArtAbfrage())) {
             abfrageToSave = this.abfrageDomainMapper.request2Model(
-                (WeiteresVerfahrenEinplanungBedarfeModel) abfrage,
-                (WeiteresVerfahrenModel) originalAbfrageDb
-            );
+                    (WeiteresVerfahrenEinplanungBedarfeModel) abfrage,
+                    (WeiteresVerfahrenModel) originalAbfrageDb);
         } else {
             final var message = "Die Art der Abfrage wird nicht unterstützt.";
             log.error(message);
@@ -420,19 +428,23 @@ public class AbfrageService {
     }
 
     /**
-     * Diese Methode löscht ein {@link AbfrageModel} aus der Datenbank und über die Reportingschnittstelle.
+     * Diese Methode löscht ein {@link AbfrageModel} aus der Datenbank und über die
+     * Reportingschnittstelle.
      *
      * @param id zum Identifizieren des {@link AbfrageModel}.
-     * @throws EntityNotFoundException          falls die Abfrage identifiziert durch die {@link AbfrageModel#getId()} nicht gefunden wird.
-     * @throws EntityIsReferencedException      falls ein {@link BauvorhabenModel} in der Abfrage referenziert wird.
-     * @throws UserRoleNotAllowedException      falls der Nutzer nicht die richtige Rolle hat.
+     * @throws EntityNotFoundException falls die Abfrage identifiziert durch die
+     *             {@link AbfrageModel#getId()} nicht gefunden wird.
+     * @throws EntityIsReferencedException falls ein {@link BauvorhabenModel} in der Abfrage
+     *             referenziert wird.
+     * @throws UserRoleNotAllowedException falls der Nutzer nicht die richtige Rolle hat.
      * @throws AbfrageStatusNotAllowedException falls die Abfrage den falschen Status hat.
-     * @throws ReportingException               falls beim Löschen über die Reportingschnittstelle ein Fehler auftritt.
-     * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
+     * @throws ReportingException falls beim Löschen über die Reportingschnittstelle ein Fehler
+     *             auftritt.
+     * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      * @throws AbfrageStatusNotAllowedException falls die Abfrage den falschen Status hat.
      */
     public void deleteById(final UUID id)
-        throws EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, AbfrageStatusNotAllowedException, ReportingException {
+            throws EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, AbfrageStatusNotAllowedException, ReportingException {
         final var abfrage = this.getById(id);
         this.throwUserRoleNotAllowedOrAbfrageStatusNotAllowedExceptionWhenNotTheCorrectUserWithTheCorrectRole(abfrage);
         this.throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(abfrage);
@@ -441,34 +453,33 @@ public class AbfrageService {
     }
 
     /**
-     * Diese Methode überprüft ob der Nutzer die richtige Rolle besitzt und die Abfrage sich im richtigen Status befindet.
-     * Dabei wird auch geprüft, ob der die zur Abfrage zugeordneten sub-ID (Subject-ID der Security-Session) mit der sub-ID des Nutzers übereinstimmt.
+     * Diese Methode überprüft ob der Nutzer die richtige Rolle besitzt und die Abfrage sich im
+     * richtigen Status befindet.
+     * Dabei wird auch geprüft, ob der die zur Abfrage zugeordneten sub-ID (Subject-ID der
+     * Security-Session) mit der sub-ID des Nutzers übereinstimmt.
      *
      * @param abfrage zum Identifizieren des Status.
-     * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
-     * @throws AbfrageStatusNotAllowedException falls die Abfrage den falschen Status hat oder der Sub des Nutzers nicht mit dem Sub der Abfrage übereinstimmt.
+     * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
+     * @throws AbfrageStatusNotAllowedException falls die Abfrage den falschen Status hat oder der Sub
+     *             des Nutzers nicht mit dem Sub der Abfrage übereinstimmt.
      */
     protected void throwUserRoleNotAllowedOrAbfrageStatusNotAllowedExceptionWhenNotTheCorrectUserWithTheCorrectRole(
-        final AbfrageModel abfrage
-    ) throws UserRoleNotAllowedException, AbfrageStatusNotAllowedException {
+            final AbfrageModel abfrage) throws UserRoleNotAllowedException, AbfrageStatusNotAllowedException {
         var roles = authenticationUtils.getUserRoles();
         if (!roles.contains(AuthenticationUtils.ROLE_ADMIN)) {
             if (!roles.contains(AuthenticationUtils.ROLE_ABFRAGEERSTELLUNG)) {
                 throw new UserRoleNotAllowedException("Keine Berechtigung zum Löschen der Abfrage.");
             } else if (!abfrage.getSub().equals(authenticationUtils.getUserSub())) {
                 log.error(
-                    "User {} hat versucht, die Abfrage {} von User {} zu löschen.",
-                    authenticationUtils.getUserSub(),
-                    abfrage.getId(),
-                    abfrage.getSub()
-                );
+                        "User {} hat versucht, die Abfrage {} von User {} zu löschen.",
+                        authenticationUtils.getUserSub(),
+                        abfrage.getId(),
+                        abfrage.getSub());
                 throw new UserRoleNotAllowedException(
-                    "Keine Berechtigung zum Löschen der Abfrage, da diese durch einen anderen Nutzer angelegt wurde."
-                );
+                        "Keine Berechtigung zum Löschen der Abfrage, da diese durch einen anderen Nutzer angelegt wurde.");
             } else if (abfrage.getStatusAbfrage() != StatusAbfrage.ANGELEGT) {
                 throw new AbfrageStatusNotAllowedException(
-                    "Die Abfrage kann nur im Status 'angelegt' gelöscht werden."
-                );
+                        "Die Abfrage kann nur im Status 'angelegt' gelöscht werden.");
             }
         }
     }
@@ -478,47 +489,47 @@ public class AbfrageService {
      * wird eine {@link EntityIsReferencedException} geworfen.
      *
      * @param abfrage zum Prüfen.
-     * @throws EntityIsReferencedException falls das {@link AbfrageModel} ein {@link BauvorhabenModel} referenziert.
+     * @throws EntityIsReferencedException falls das {@link AbfrageModel} ein {@link BauvorhabenModel}
+     *             referenziert.
      */
     protected void throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(final AbfrageModel abfrage)
-        throws EntityIsReferencedException {
+            throws EntityIsReferencedException {
         Optional<Bauvorhaben> bauvorhaben = Optional.empty();
         if (ObjectUtils.isNotEmpty(abfrage.getBauvorhaben())) {
             bauvorhaben = bauvorhabenRepository.findById(abfrage.getBauvorhaben());
         }
         if (bauvorhaben.isPresent()) {
-            final var message =
-                "Die Abfrage " +
-                abfrage.getName() +
-                " referenziert das Bauvorhaben " +
-                bauvorhaben.get().getNameVorhaben() +
-                ".";
+            final var message = "Die Abfrage " +
+                    abfrage.getName() +
+                    " referenziert das Bauvorhaben " +
+                    bauvorhaben.get().getNameVorhaben() +
+                    ".";
             log.error(message);
             throw new EntityIsReferencedException(message);
         }
     }
 
     /**
-     * Enthält das im Parameter gegebene {@link AbfrageModel} einen ungültigen Status {@link StatusAbfrage},
+     * Enthält das im Parameter gegebene {@link AbfrageModel} einen ungültigen Status
+     * {@link StatusAbfrage},
      * wird eine {@link AbfrageStatusNotAllowedException} geworfen.
      *
-     * @param abfrage       zum Prüfen.
+     * @param abfrage zum Prüfen.
      * @param statusAbfrage gültiger Status.
-     * @throws AbfrageStatusNotAllowedException falls das {@link AbfrageModel} einen unzulässigen Status hat
+     * @throws AbfrageStatusNotAllowedException falls das {@link AbfrageModel} einen unzulässigen Status
+     *             hat
      */
     public void throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
-        final AbfrageModel abfrage,
-        final StatusAbfrage statusAbfrage
-    ) throws AbfrageStatusNotAllowedException {
+            final AbfrageModel abfrage,
+            final StatusAbfrage statusAbfrage) throws AbfrageStatusNotAllowedException {
         if (abfrage.getStatusAbfrage() != statusAbfrage) {
-            final var message =
-                "Die Abfrage " +
-                abfrage.getName() +
-                " ist im Status " +
-                abfrage.getStatusAbfrage().toString() +
-                ". Der gültige Status wäre " +
-                statusAbfrage.toString() +
-                ".";
+            final var message = "Die Abfrage " +
+                    abfrage.getName() +
+                    " ist im Status " +
+                    abfrage.getStatusAbfrage().toString() +
+                    ". Der gültige Status wäre " +
+                    statusAbfrage.toString() +
+                    ".";
             log.error(message);
             throw new AbfrageStatusNotAllowedException(message);
         }
@@ -529,27 +540,24 @@ public class AbfrageService {
      *
      * @param abfragevarianteId zum ermitteln der Abfrage.
      * @return die gefundene Abfrage.
-     * @throws EntityNotFoundException     falls keine Abfrage auf Basis der Abfragevariante ID eindeutig ermittelt werden konnte.
+     * @throws EntityNotFoundException falls keine Abfrage auf Basis der Abfragevariante ID eindeutig
+     *             ermittelt werden konnte.
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public AbfrageModel getByAbfragevarianteId(final UUID abfragevarianteId)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, UserRoleNotAllowedException {
         final var abfrageIds = Stream.of(
-            abfragevarianteBauleitplanverfahrenRepository.findAbfrageIdForAbfragevarianteById(abfragevarianteId),
-            abfragevarianteBauleitplanverfahrenRepository.findAbfrageIdForAbfragevarianteSachbearbeitungById(
-                abfragevarianteId
-            ),
-            abfragevarianteBaugenehmigungsverfahrenRepository.findAbfrageIdForAbfragevarianteById(abfragevarianteId),
-            abfragevarianteBaugenehmigungsverfahrenRepository.findAbfrageIdForAbfragevarianteSachbearbeitungById(
-                abfragevarianteId
-            ),
-            abfragevarianteWeiteresVerfahrenRepository.findAbfrageIdForAbfragevarianteById(abfragevarianteId),
-            abfragevarianteWeiteresVerfahrenRepository.findAbfrageIdForAbfragevarianteSachbearbeitungById(
-                abfragevarianteId
-            )
-        )
-            .flatMap(Optional::stream)
-            .toList();
+                abfragevarianteBauleitplanverfahrenRepository.findAbfrageIdForAbfragevarianteById(abfragevarianteId),
+                abfragevarianteBauleitplanverfahrenRepository.findAbfrageIdForAbfragevarianteSachbearbeitungById(
+                        abfragevarianteId),
+                abfragevarianteBaugenehmigungsverfahrenRepository.findAbfrageIdForAbfragevarianteById(abfragevarianteId),
+                abfragevarianteBaugenehmigungsverfahrenRepository.findAbfrageIdForAbfragevarianteSachbearbeitungById(
+                        abfragevarianteId),
+                abfragevarianteWeiteresVerfahrenRepository.findAbfrageIdForAbfragevarianteById(abfragevarianteId),
+                abfragevarianteWeiteresVerfahrenRepository.findAbfrageIdForAbfragevarianteSachbearbeitungById(
+                        abfragevarianteId))
+                .flatMap(Optional::stream)
+                .toList();
 
         if (abfrageIds.size() != 1) {
             final var message = "Abfrage auf Basis einer Abfragevariante ID nicht eindeutig auffindbar.";
@@ -562,38 +570,32 @@ public class AbfrageService {
 
     /**
      * Wirft eine {@link UserRoleNotAllowedException} wenn der User die Rolle Anwender hat
-     * und der Status der Abfrage nicht {@link  StatusAbfrage#ERLEDIGT_OHNE_FACHREFERAT} oder
+     * und der Status der Abfrage nicht {@link StatusAbfrage#ERLEDIGT_OHNE_FACHREFERAT} oder
      * {@link StatusAbfrage#ERLEDIGT_MIT_FACHREFERAT} ist.
      *
      * @param abfrage die bearbeitet werden soll.
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public void throwUserRoleNotAllowedExceptionWhenRoleIsAnwenderAndAbfragestatusIsNotErledigt(Abfrage abfrage)
-        throws UserRoleNotAllowedException {
+            throws UserRoleNotAllowedException {
         throwUserRoleNotAllowedExceptionWhenRoleIsAnwenderAndAbfragestatusIsNotErledigt(abfrage.getStatusAbfrage());
     }
 
     private void throwUserRoleNotAllowedExceptionWhenRoleIsAnwenderAndAbfragestatusIsNotErledigt(
-        final StatusAbfrage statusAbfrage
-    ) throws UserRoleNotAllowedException {
+            final StatusAbfrage statusAbfrage) throws UserRoleNotAllowedException {
         if (authenticationUtils.isOnlyRoleAnwender()) {
-            if (
-                statusAbfrage != StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT &&
-                statusAbfrage != StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT
-            ) {
+            if (statusAbfrage != StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT &&
+                    statusAbfrage != StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT) {
                 throw new UserRoleNotAllowedException("Fehlende Berechtigung für die Abfrage");
             }
         }
     }
 
     public void changeRelevantAbfragevarianteOnBauvorhabenChangeAbfrageAngelegtModel(
-        AbfrageAngelegtModel abfrage,
-        AbfrageModel originalAbfrageDb
-    ) {
+            AbfrageAngelegtModel abfrage,
+            AbfrageModel originalAbfrageDb) {
         if (originalAbfrageDb.getBauvorhaben() != null) {
-            if (
-                abfrage.getBauvorhaben() == null || !abfrage.getBauvorhaben().equals(originalAbfrageDb.getBauvorhaben())
-            ) {
+            if (abfrage.getBauvorhaben() == null || !abfrage.getBauvorhaben().equals(originalAbfrageDb.getBauvorhaben())) {
                 var bauvorhaben = this.bauvorhabenRepository.getReferenceById(originalAbfrageDb.getBauvorhaben());
                 bauvorhaben.setRelevanteAbfragevariante(null);
                 this.bauvorhabenRepository.save(bauvorhaben);
@@ -602,13 +604,10 @@ public class AbfrageService {
     }
 
     public void changeRelevantAbfragevarianteOnBauvorhabenChangeAbfrageStartBearbeitung(
-        AbfrageStartBearbeitungModel abfrage,
-        AbfrageModel originalAbfrageDb
-    ) {
+            AbfrageStartBearbeitungModel abfrage,
+            AbfrageModel originalAbfrageDb) {
         if (originalAbfrageDb.getBauvorhaben() != null) {
-            if (
-                abfrage.getBauvorhaben() == null || !abfrage.getBauvorhaben().equals(originalAbfrageDb.getBauvorhaben())
-            ) {
+            if (abfrage.getBauvorhaben() == null || !abfrage.getBauvorhaben().equals(originalAbfrageDb.getBauvorhaben())) {
                 var bauvorhaben = this.bauvorhabenRepository.getReferenceById(originalAbfrageDb.getBauvorhaben());
                 bauvorhaben.setRelevanteAbfragevariante(null);
                 this.bauvorhabenRepository.save(bauvorhaben);
@@ -621,11 +620,12 @@ public class AbfrageService {
      *
      * @param id zum Identifizieren des {@link WeiteresVerfahrenModel}.
      * @return {@link BauleitplanverfahrenModel}.
-     * @throws EntityNotFoundException     falls die Abfrage identifiziert durch die {@link WeiteresVerfahrenModel#getId()} nicht gefunden wird.
+     * @throws EntityNotFoundException falls die Abfrage identifiziert durch die
+     *             {@link WeiteresVerfahrenModel#getId()} nicht gefunden wird.
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public BauleitplanverfahrenModel wvInBlvUebernehmen(final UUID id)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, UserRoleNotAllowedException {
         final var abfrage = this.getById(id);
         if (abfrage.getArtAbfrage() != ArtAbfrage.WEITERES_VERFAHREN) {
             final var message = "Die Art der Abfrage wird nicht unterstützt.";
@@ -633,8 +633,7 @@ public class AbfrageService {
             throw new EntityNotFoundException(message);
         }
         final var bauleitplanverfahrenModel = this.abfrageConverterDomainMapper.convertWv2BlvModel(
-            (WeiteresVerfahrenModel) abfrage
-        );
+                (WeiteresVerfahrenModel) abfrage);
 
         return bauleitplanverfahrenModel;
     }
@@ -644,11 +643,12 @@ public class AbfrageService {
      *
      * @param id zum Identifizieren des {@link WeiteresVerfahrenModel}.
      * @return {@link BaugenehmigungsverfahrenModel}.
-     * @throws EntityNotFoundException     falls die Abfrage identifiziert durch die {@link WeiteresVerfahrenModel#getId()} nicht gefunden wird.
+     * @throws EntityNotFoundException falls die Abfrage identifiziert durch die
+     *             {@link WeiteresVerfahrenModel#getId()} nicht gefunden wird.
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public BaugenehmigungsverfahrenModel wvInBgvUebernehmen(final UUID id)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, UserRoleNotAllowedException {
         final var abfrage = this.getById(id);
         if (abfrage.getArtAbfrage() != ArtAbfrage.WEITERES_VERFAHREN) {
             final var message = "Die Art der Abfrage wird nicht unterstützt.";
@@ -656,8 +656,7 @@ public class AbfrageService {
             throw new EntityNotFoundException(message);
         }
         final var baugenehmigungsverfahrenModel = this.abfrageConverterDomainMapper.convertWv2BgvModel(
-            (WeiteresVerfahrenModel) abfrage
-        );
+                (WeiteresVerfahrenModel) abfrage);
 
         return baugenehmigungsverfahrenModel;
     }
@@ -667,11 +666,12 @@ public class AbfrageService {
      *
      * @param id zum Identifizieren des {@link BauleitplanverfahrenModel}.
      * @return {@link BaugenehmigungsverfahrenModel}.
-     * @throws EntityNotFoundException     falls die Abfrage identifiziert durch die {@link BauleitplanverfahrenModel#getId()} nicht gefunden wird.
+     * @throws EntityNotFoundException falls die Abfrage identifiziert durch die
+     *             {@link BauleitplanverfahrenModel#getId()} nicht gefunden wird.
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public BaugenehmigungsverfahrenModel blvInBgvUebernehmen(final UUID id)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+            throws EntityNotFoundException, UserRoleNotAllowedException {
         final var abfrage = this.getById(id);
         if (abfrage.getArtAbfrage() != ArtAbfrage.BAULEITPLANVERFAHREN) {
             final var message = "Die Art der Abfrage wird nicht unterstützt.";
@@ -679,8 +679,7 @@ public class AbfrageService {
             throw new EntityNotFoundException(message);
         }
         final var baugenehmigungsverfahrenModel = this.abfrageConverterDomainMapper.convertBlv2BgvModel(
-            (BauleitplanverfahrenModel) abfrage
-        );
+                (BauleitplanverfahrenModel) abfrage);
 
         return baugenehmigungsverfahrenModel;
     }

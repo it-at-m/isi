@@ -50,21 +50,20 @@ public class InfrastruktureinrichtungController {
     @Transactional(readOnly = true)
     @Operation(summary = "Lesen einer Infrastruktureinrichtung")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "200", description = "OK"),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT FOUND -> Grundschule mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "200", description = "OK"),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT FOUND -> Grundschule mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_READ_INFRASTRUKTUREINRICHTUNG.name())"
     )
     public ResponseEntity<InfrastruktureinrichtungDto> getInfrastruktureinrichtungById(
-        @PathVariable @NotNull final UUID id
-    ) throws EntityNotFoundException {
+            @PathVariable @NotNull final UUID id) throws EntityNotFoundException {
         final var model = this.infrastruktureinrichtungService.getInfrastruktureinrichtungById(id);
         final var dto = this.infrastruktureinrichtungApiMapper.model2Dto(model);
         return ResponseEntity.ok(dto);
@@ -74,29 +73,29 @@ public class InfrastruktureinrichtungController {
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(summary = "Anlegen einer neuen Infrastruktureinrichtung")
     @ApiResponses(
-        value = {
-            @ApiResponse(
-                responseCode = "201",
-                description = "CREATED -> Infrastruktureinrichtung wurde erfolgreich erstellt."
-            ),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Infrastruktureinrichtung konnte nicht erstellt werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(
+                            responseCode = "201",
+                            description = "CREATED -> Infrastruktureinrichtung wurde erfolgreich erstellt."
+                    ),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Infrastruktureinrichtung konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_INFRASTRUKTUREINRICHTUNG.name())"
     )
     public ResponseEntity<InfrastruktureinrichtungDto> createInfrastruktureinrichtung(
-        @RequestBody @Valid @NotNull final InfrastruktureinrichtungDto infrastruktureinrichtungDto
-    ) throws EntityNotFoundException, OptimisticLockingException, ReportingException {
+            @RequestBody @Valid @NotNull final InfrastruktureinrichtungDto infrastruktureinrichtungDto)
+            throws EntityNotFoundException, OptimisticLockingException, ReportingException {
         var model = this.infrastruktureinrichtungApiMapper.dto2Model(infrastruktureinrichtungDto);
         model = this.infrastruktureinrichtungService.saveInfrastruktureinrichtung(model);
         final var saved = this.infrastruktureinrichtungApiMapper.model2Dto(model);
@@ -107,29 +106,29 @@ public class InfrastruktureinrichtungController {
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(summary = "Anlegen einer neuen Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung")
     @ApiResponses(
-        value = {
-            @ApiResponse(
-                responseCode = "201",
-                description = "CREATED -> Infrastruktureinrichtung wurde erfolgreich erstellt."
-            ),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Infrastruktureinrichtung konnte nicht erstellt werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(
+                            responseCode = "201",
+                            description = "CREATED -> Infrastruktureinrichtung wurde erfolgreich erstellt."
+                    ),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Infrastruktureinrichtung konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_SOZIALPLANUNG.name())"
     )
     public ResponseEntity<InfrastruktureinrichtungDto> createInfrastruktureinrichtungBedarfsmeldungSozialplanung(
-        @RequestBody @Valid @NotNull final InfrastruktureinrichtungDto infrastruktureinrichtungDto
-    ) throws EntityNotFoundException, OptimisticLockingException, ReportingException {
+            @RequestBody @Valid @NotNull final InfrastruktureinrichtungDto infrastruktureinrichtungDto)
+            throws EntityNotFoundException, OptimisticLockingException, ReportingException {
         var model = this.infrastruktureinrichtungApiMapper.dto2Model(infrastruktureinrichtungDto);
         model = this.infrastruktureinrichtungService.saveInfrastruktureinrichtung(model);
         final var saved = this.infrastruktureinrichtungApiMapper.model2Dto(model);
@@ -140,34 +139,34 @@ public class InfrastruktureinrichtungController {
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(summary = "Aktualisierung einer Infrastruktureinrichtung")
     @ApiResponses(
-        value = {
-            @ApiResponse(
-                responseCode = "200",
-                description = "OK -> Infrastruktureinrichtung wurde erfolgreich aktualisiert."
-            ),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Infrastruktureinrichtung konnte nicht aktualisiert werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT_FOUND -> Es gibt keine Infrastruktureinrichtung mit der ID.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "OK -> Infrastruktureinrichtung wurde erfolgreich aktualisiert."
+                    ),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Infrastruktureinrichtung konnte nicht aktualisiert werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT_FOUND -> Es gibt keine Infrastruktureinrichtung mit der ID.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_INFRASTRUKTUREINRICHTUNG.name())"
     )
     public ResponseEntity<InfrastruktureinrichtungDto> updateInfrastruktureinrichtung(
-        @RequestBody @Valid @NotNull final InfrastruktureinrichtungDto infrastruktureinrichtungDto
-    ) throws EntityNotFoundException, OptimisticLockingException, ReportingException {
+            @RequestBody @Valid @NotNull final InfrastruktureinrichtungDto infrastruktureinrichtungDto)
+            throws EntityNotFoundException, OptimisticLockingException, ReportingException {
         var model = this.infrastruktureinrichtungApiMapper.dto2Model(infrastruktureinrichtungDto);
         model = this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(model);
         final var saved = this.infrastruktureinrichtungApiMapper.model2Dto(model);
@@ -178,34 +177,34 @@ public class InfrastruktureinrichtungController {
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(summary = "Aktualisierung einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung")
     @ApiResponses(
-        value = {
-            @ApiResponse(
-                responseCode = "200",
-                description = "OK -> Infrastruktureinrichtung wurde erfolgreich aktualisiert."
-            ),
-            @ApiResponse(
-                responseCode = "400",
-                description = "BAD_REQUEST -> Infrastruktureinrichtung konnte nicht aktualisiert werden, überprüfen sie die Eingabe.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT_FOUND -> Es gibt keine Infrastruktureinrichtung mit der ID.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "412",
-                description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "OK -> Infrastruktureinrichtung wurde erfolgreich aktualisiert."
+                    ),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "BAD_REQUEST -> Infrastruktureinrichtung konnte nicht aktualisiert werden, überprüfen sie die Eingabe.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT_FOUND -> Es gibt keine Infrastruktureinrichtung mit der ID.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "412",
+                            description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_SOZIALPLANUNG.name())"
     )
     public ResponseEntity<InfrastruktureinrichtungDto> updateInfrastruktureinrichtungBedarfsmeldungSozialplanung(
-        @RequestBody @Valid @NotNull final InfrastruktureinrichtungDto infrastruktureinrichtungDto
-    ) throws EntityNotFoundException, OptimisticLockingException, ReportingException {
+            @RequestBody @Valid @NotNull final InfrastruktureinrichtungDto infrastruktureinrichtungDto)
+            throws EntityNotFoundException, OptimisticLockingException, ReportingException {
         var model = this.infrastruktureinrichtungApiMapper.dto2Model(infrastruktureinrichtungDto);
         model = this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(model);
         final var saved = this.infrastruktureinrichtungApiMapper.model2Dto(model);
@@ -216,25 +215,25 @@ public class InfrastruktureinrichtungController {
     @Transactional
     @Operation(summary = "Löschen einer Infrastruktureinrichtung")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "204", description = "NO CONTENT"),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT FOUND -> Infrastruktureinrichtung mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "409",
-                description = "CONFLICT -> Die Infrastruktureinrichtung referenziert ein Bauvorhaben.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "204", description = "NO CONTENT"),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT FOUND -> Infrastruktureinrichtung mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "409",
+                            description = "CONFLICT -> Die Infrastruktureinrichtung referenziert ein Bauvorhaben.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_INFRASTRUKTUREINRICHTUNG.name())"
     )
     public ResponseEntity<Void> deleteInfrastruktureinrichtungById(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException, EntityIsReferencedException {
+            throws EntityNotFoundException, EntityIsReferencedException {
         this.infrastruktureinrichtungService.deleteInfrastruktureinrichtungById(id);
         return ResponseEntity.noContent().build();
     }
@@ -243,26 +242,25 @@ public class InfrastruktureinrichtungController {
     @Transactional
     @Operation(summary = "Löschen einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung")
     @ApiResponses(
-        value = {
-            @ApiResponse(responseCode = "204", description = "NO CONTENT"),
-            @ApiResponse(
-                responseCode = "404",
-                description = "NOT FOUND -> Infrastruktureinrichtung mit dieser ID nicht vorhanden.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-            @ApiResponse(
-                responseCode = "409",
-                description = "CONFLICT -> Die Infrastruktureinrichtung referenziert ein Bauvorhaben.",
-                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
-            ),
-        }
+            value = {
+                    @ApiResponse(responseCode = "204", description = "NO CONTENT"),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "NOT FOUND -> Infrastruktureinrichtung mit dieser ID nicht vorhanden.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+                    @ApiResponse(
+                            responseCode = "409",
+                            description = "CONFLICT -> Die Infrastruktureinrichtung referenziert ein Bauvorhaben.",
+                            content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+                    ),
+            }
     )
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_SOZIALPLANUNG.name())"
     )
     public ResponseEntity<Void> deleteInfrastruktureinrichtungBedarfsmeldungSozialplanungById(
-        @PathVariable @NotNull final UUID id
-    ) throws EntityNotFoundException, EntityIsReferencedException {
+            @PathVariable @NotNull final UUID id) throws EntityNotFoundException, EntityIsReferencedException {
         this.infrastruktureinrichtungService.deleteInfrastruktureinrichtungById(id);
         return ResponseEntity.noContent().build();
     }

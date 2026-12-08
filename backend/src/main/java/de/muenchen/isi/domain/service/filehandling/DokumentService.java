@@ -33,11 +33,10 @@ public class DokumentService {
     private final S3OutPort s3OutPort;
 
     public DokumentService(
-        final S3OutPort s3OutPort,
-        final DokumentRepository dokumentRepository,
-        final DokumentDomainMapper dokumentDomainMapper,
-        @Value("${refarch.s3.bucket-name}") final String bucket
-    ) {
+            final S3OutPort s3OutPort,
+            final DokumentRepository dokumentRepository,
+            final DokumentDomainMapper dokumentDomainMapper,
+            @Value("${refarch.s3.bucket-name}") final String bucket) {
         this.s3OutPort = s3OutPort;
         this.dokumentRepository = dokumentRepository;
         this.dokumentDomainMapper = dokumentDomainMapper;
@@ -48,7 +47,7 @@ public class DokumentService {
      * Die Methode extrahiert seitenweise alle in der Datenbank persistierten Dokumente.
      *
      * @param pageNumber für die Seite die abgerufen werden soll
-     * @param pageSize   für die Anzahl der Dokumente je Seite
+     * @param pageSize für die Anzahl der Dokumente je Seite
      * @return Die Dokumente der gewählten Seite
      */
     public DokumenteModel getDokumente(final Integer pageNumber, final Integer pageSize) {
@@ -66,54 +65,54 @@ public class DokumentService {
     }
 
     /**
-     * Ermittelt und löscht die Dokumente in der originalen Dokumentenliste welche in der adaptierten Dokumentenliste nicht mehr vorhanden sind.
+     * Ermittelt und löscht die Dokumente in der originalen Dokumentenliste welche in der adaptierten
+     * Dokumentenliste nicht mehr vorhanden sind.
      * <p>
      * Bei der Ermittlung werden nicht persistierte Dokumente (id == null) ignoriert.
      *
-     * @param adaptedDokumentenListe  darf auch null sein
+     * @param adaptedDokumentenListe darf auch null sein
      * @param originalDokumentenListe darf auch null sein
      * @throws FileHandlingFailedException
      */
     public void deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
-        final List<DokumentModel> adaptedDokumentenListe,
-        final List<DokumentModel> originalDokumentenListe
-    ) throws FileHandlingFailedException {
-        final List<DokumentModel> dokumenteToDelete =
-            this.getDokumenteInOriginalDokumentenListWhichAreMissingInAdaptedDokumentenListe(
+            final List<DokumentModel> adaptedDokumentenListe,
+            final List<DokumentModel> originalDokumentenListe) throws FileHandlingFailedException {
+        final List<DokumentModel> dokumenteToDelete = this.getDokumenteInOriginalDokumentenListWhichAreMissingInAdaptedDokumentenListe(
                 adaptedDokumentenListe == null ? new ArrayList<>() : adaptedDokumentenListe,
-                originalDokumentenListe == null ? new ArrayList<>() : originalDokumentenListe
-            );
+                originalDokumentenListe == null ? new ArrayList<>() : originalDokumentenListe);
         this.deleteDokumente(dokumenteToDelete);
     }
 
     /**
-     * Ermittelt die Dokumente in der originalen Dokumentenliste welche in der adaptierten Dokumentenliste nicht mehr vorhanden sind.
+     * Ermittelt die Dokumente in der originalen Dokumentenliste welche in der adaptierten
+     * Dokumentenliste nicht mehr vorhanden sind.
      * <p>
      * Bei der Ermittlung werden nicht persistierte Dokumente (id == null) ignoriert.
      *
      * @param adaptedDokumentenListe
      * @param originalDokumentenListe
-     * @return die Dokumente welche im Vergleich zur adaptierten Liste nicht mehr in der originalen Liste vorhanden sind
+     * @return die Dokumente welche im Vergleich zur adaptierten Liste nicht mehr in der originalen
+     *         Liste vorhanden sind
      */
     protected List<DokumentModel> getDokumenteInOriginalDokumentenListWhichAreMissingInAdaptedDokumentenListe(
-        final List<DokumentModel> adaptedDokumentenListe,
-        final List<DokumentModel> originalDokumentenListe
-    ) {
+            final List<DokumentModel> adaptedDokumentenListe,
+            final List<DokumentModel> originalDokumentenListe) {
         final Map<FilepathModel, DokumentModel> alreadyPersistedAdaptedDokumentenMap = adaptedDokumentenListe
-            .stream()
-            // Entfernen aller nicht persistierten Dokumente
-            .filter(dokumentModel -> ObjectUtils.isNotEmpty(dokumentModel.getId()))
-            .collect(Collectors.toMap(DokumentModel::getFilePath, Function.identity()));
+                .stream()
+                // Entfernen aller nicht persistierten Dokumente
+                .filter(dokumentModel -> ObjectUtils.isNotEmpty(dokumentModel.getId()))
+                .collect(Collectors.toMap(DokumentModel::getFilePath, Function.identity()));
 
         final Map<FilepathModel, DokumentModel> originalDokumentenMap = originalDokumentenListe
-            .stream()
-            // Entfernen aller nicht persistierten Dokumente
-            .filter(dokumentModel -> ObjectUtils.isNotEmpty(dokumentModel.getId()))
-            .collect(Collectors.toMap(DokumentModel::getFilePath, Function.identity()));
+                .stream()
+                // Entfernen aller nicht persistierten Dokumente
+                .filter(dokumentModel -> ObjectUtils.isNotEmpty(dokumentModel.getId()))
+                .collect(Collectors.toMap(DokumentModel::getFilePath, Function.identity()));
 
         /**
          * Entfernen der in der adaptierten Map vorhandenen Dokumente aus der Map der original Dokumente.
-         * In der Map der original Dokumente bleiben die in der adaptierten Map nicht vorhandenen Dokumente übrig.
+         * In der Map der original Dokumente bleiben die in der adaptierten Map nicht vorhandenen Dokumente
+         * übrig.
          */
         originalDokumentenMap.keySet().removeAll(alreadyPersistedAdaptedDokumentenMap.keySet());
         return new ArrayList<>(originalDokumentenMap.values());
@@ -129,13 +128,11 @@ public class DokumentService {
         for (final var dokument : dokumenteToDelete) {
             try {
                 final FileReference fileReference = new FileReference(
-                    this.bucket,
-                    dokument.getFilePath().getPathToFile()
-                );
+                        this.bucket,
+                        dokument.getFilePath().getPathToFile());
                 s3OutPort.deleteFile(fileReference);
             } catch (final S3Exception exception) {
-                final var message =
-                    "Beim Löschen der Datei im ISI-Dokumentenverwaltungssystem ist ein Fehler aufgetreten.";
+                final var message = "Beim Löschen der Datei im ISI-Dokumentenverwaltungssystem ist ein Fehler aufgetreten.";
                 this.exceptionLogging(exception, message);
                 throw new FileHandlingFailedException(message, exception);
             }

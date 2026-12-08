@@ -29,7 +29,8 @@ public interface InfrastruktureinrichtungRepository extends JpaRepository<Infras
     List<String> findNamesEinrichtungByBauvorhabenId(@Param("bauvorhabenId") final UUID bauvorhabenId);
 
     /**
-     * Liefert ausschließlich die Bearbeitungshistorie, ohne die vollständige Entität samt Verortung zu laden.
+     * Liefert ausschließlich die Bearbeitungshistorie, ohne die vollständige Entität samt Verortung zu
+     * laden.
      */
     @Query(
         "SELECT h FROM Infrastruktureinrichtung e JOIN e.bearbeitungshistorie h WHERE e.id = :id ORDER BY h.zeitpunkt ASC"

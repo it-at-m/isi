@@ -18,35 +18,28 @@ public class SobonBerechnungValidator implements ConstraintValidator<SobonBerech
 
     @Override
     public boolean isValid(
-        final SobonBerechnungDto sobonBerechnung,
-        ConstraintValidatorContext constraintValidatorContext
-    ) {
+            final SobonBerechnungDto sobonBerechnung,
+            ConstraintValidatorContext constraintValidatorContext) {
         if (sobonBerechnung != null) {
             boolean isSobonBerechnung = BooleanUtils.toBoolean(sobonBerechnung.getIsASobonBerechnung());
-            boolean isFoerdermixEmtpy =
-                sobonBerechnung.getSobonFoerdermix() == null ||
-                (StringUtils.isEmpty(sobonBerechnung.getSobonFoerdermix().getBezeichnungJahr()) &&
-                    StringUtils.isEmpty(sobonBerechnung.getSobonFoerdermix().getBezeichnung()) &&
-                    CollectionUtils.isEmpty(sobonBerechnung.getSobonFoerdermix().getFoerderarten()));
-            boolean isSobonOrientierungswertJahrSobonUrsaechlichEmpty =
-                ObjectUtils.isEmpty(sobonBerechnung.getSobonOrientierungswertJahrSobonUrsaechlich()) ||
-                sobonBerechnung
-                    .getSobonOrientierungswertJahrSobonUrsaechlich()
-                    .equals(SobonOrientierungswertJahr.UNSPECIFIED);
+            boolean isFoerdermixEmtpy = sobonBerechnung.getSobonFoerdermix() == null ||
+                    (StringUtils.isEmpty(sobonBerechnung.getSobonFoerdermix().getBezeichnungJahr()) &&
+                            StringUtils.isEmpty(sobonBerechnung.getSobonFoerdermix().getBezeichnung()) &&
+                            CollectionUtils.isEmpty(sobonBerechnung.getSobonFoerdermix().getFoerderarten()));
+            boolean isSobonOrientierungswertJahrSobonUrsaechlichEmpty = ObjectUtils.isEmpty(sobonBerechnung.getSobonOrientierungswertJahrSobonUrsaechlich()) ||
+                    sobonBerechnung
+                            .getSobonOrientierungswertJahrSobonUrsaechlich()
+                            .equals(SobonOrientierungswertJahr.UNSPECIFIED);
             boolean isVersorgungsquoteHortSobonEmpty = ObjectUtils.isEmpty(
-                sobonBerechnung.getVersorgungsquoteHortSobon()
-            );
+                    sobonBerechnung.getVersorgungsquoteHortSobon());
 
-            boolean isVersorgungsquoteHortSobonValid =
-                !isVersorgungsquoteHortSobonEmpty &&
-                sobonBerechnung.getVersorgungsquoteHortSobon().compareTo(BigDecimal.ZERO) >= 0 &&
-                sobonBerechnung.getVersorgungsquoteHortSobon().compareTo(BigDecimal.ONE) <= 0;
+            boolean isVersorgungsquoteHortSobonValid = !isVersorgungsquoteHortSobonEmpty &&
+                    sobonBerechnung.getVersorgungsquoteHortSobon().compareTo(BigDecimal.ZERO) >= 0 &&
+                    sobonBerechnung.getVersorgungsquoteHortSobon().compareTo(BigDecimal.ONE) <= 0;
 
-            return (
-                isSobonBerechnung != isFoerdermixEmtpy &&
-                isSobonBerechnung != isSobonOrientierungswertJahrSobonUrsaechlichEmpty &&
-                (!isSobonBerechnung || (!isVersorgungsquoteHortSobonEmpty && isVersorgungsquoteHortSobonValid))
-            );
+            return (isSobonBerechnung != isFoerdermixEmtpy &&
+                    isSobonBerechnung != isSobonOrientierungswertJahrSobonUrsaechlichEmpty &&
+                    (!isSobonBerechnung || (!isVersorgungsquoteHortSobonEmpty && isVersorgungsquoteHortSobonValid)));
         }
         return true;
     }
