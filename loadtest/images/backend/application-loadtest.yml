@@ -21,7 +21,6 @@ spring:
     host: mailpit
     port: 1025
     username: isi-loadtest@example.org
-    password: ""
     properties:
       mail:
         smtp:

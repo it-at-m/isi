@@ -40,11 +40,14 @@ public class NfcHelper {
             return null;
         }
 
-        log.debug("String BEFORE nfc conversion: \"{}\".", in);
-        log.debug("Length of String BEFORE nfc conversion: {}.", in.length());
         final String nfcConvertedContent = Normalizer.normalize(in, Normalizer.Form.NFC);
-        log.debug("String AFTER nfc conversion: \"{}\".", nfcConvertedContent);
-        log.debug("Length of String AFTER nfc conversion: {}.", nfcConvertedContent.length());
+        if (log.isDebugEnabled()) {
+            // Zeilenumbrüche entfernen, damit Eingaben keine zusätzlichen Logzeilen erzeugen können
+            log.debug("String BEFORE nfc conversion: \"{}\".", in.replaceAll("[\\r\\n]", ""));
+            log.debug("Length of String BEFORE nfc conversion: {}.", in.length());
+            log.debug("String AFTER nfc conversion: \"{}\".", nfcConvertedContent.replaceAll("[\\r\\n]", ""));
+            log.debug("Length of String AFTER nfc conversion: {}.", nfcConvertedContent.length());
+        }
         return nfcConvertedContent;
     }
 

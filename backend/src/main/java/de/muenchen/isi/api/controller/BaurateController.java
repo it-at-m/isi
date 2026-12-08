@@ -15,6 +15,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
@@ -56,7 +57,7 @@ public class BaurateController {
     )
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DETERMINE_BAURATEN.name())")
     public ResponseEntity<List<BaurateDto>> determineBauraten(
-        @RequestParam @NotNull @Min(0) final Integer realisierungsbeginn,
+        @RequestParam @NotNull @Min(0) @Max(BaurateService.MAX_REALISIERUNGSBEGINN) final Integer realisierungsbeginn,
         @RequestParam(required = false) @Min(0) final Long wohneinheiten,
         @RequestParam(required = false) @Min(0) final BigDecimal geschossflaecheWohnen
     ) throws EntityNotFoundException {

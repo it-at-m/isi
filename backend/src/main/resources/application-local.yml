@@ -50,7 +50,6 @@ spring:
     host: localhost
     port: 1025
     username: isi-local@example.org
-    password: ""
     properties:
       mail:
         smtp:

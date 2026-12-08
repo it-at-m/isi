@@ -201,7 +201,10 @@ public class UserInfoDataService {
         final Map<String, Object> userInfoEndpointData = restTemplate
             .exchange(this.userInfoUri, HttpMethod.GET, entity, Map.class)
             .getBody();
-        log.debug("Response from user-info Endpoint: {}", userInfoEndpointData);
+        log.debug(
+            "Response from user-info Endpoint: {}",
+            String.valueOf(userInfoEndpointData).replaceAll("[\\r\\n]", "")
+        );
 
         return userInfoEndpointData;
     }

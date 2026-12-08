@@ -19,6 +19,11 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class BaurateService {
 
+    /**
+     * Größtes zulässiges Jahr für den Realisierungsbeginn. Verhindert einen Überlauf bei der Berechnung der Jahre.
+     */
+    public static final int MAX_REALISIERUNGSBEGINN = 9999;
+
     private final IdealtypischeBaurateRepository idealtypischeBaurateRepository;
 
     /**
@@ -38,6 +43,11 @@ public class BaurateService {
         final Long wohneinheiten,
         final BigDecimal geschossflaecheWohnen
     ) throws EntityNotFoundException {
+        if (realisierungsbeginn == null || realisierungsbeginn < 0 || realisierungsbeginn > MAX_REALISIERUNGSBEGINN) {
+            throw new IllegalArgumentException(
+                "Der Realisierungsbeginn muss zwischen 0 und " + MAX_REALISIERUNGSBEGINN + " liegen."
+            );
+        }
         final var idealtypischeBaurate = determineIdealtypischeBaurate(wohneinheiten, geschossflaecheWohnen);
         final var bauraten = new ArrayList<BaurateModel>();
         var partialSum = BigDecimal.ZERO;
