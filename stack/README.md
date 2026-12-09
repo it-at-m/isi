@@ -156,6 +156,7 @@ Volume `keycloak_data`. Um wieder mit der Datei zu starten: `podman compose down
 | `app-config/<anwendung>/application-stack.yml`            | Profil `stack` der Anwendungen im Container                                          |
 | `stammdaten/csv`                                          | Beispiel-Orientierungswerte, die das Backend beim Start importiert                   |
 | `stammdaten/sql/*.sql`                                    | Stammdaten (Fördermixe, Umlegung Förderarten, idealtypische Bauraten, Versorgungsquoten), spielt `stammdaten-init` bei jedem Start ein |
+| `certs/`                                                  | CA-Zertifikate der Stadt für HTTPS-Aufrufe (nicht im Repo), daraus baut `truststore-init` den Truststore |
 | `app-config/logback-stack.xml`                            | Logging von Backend und EAIs (Level, Konsole und Dateien in `logs/`)                 |
 | `keycloak/`                                               | Realm, Plugin und Werkzeuge                                                          |
 | `pentaho-stub/`, `s3/`, `pgadmin/`, `appswitcher-server/` | Konfiguration der jeweiligen Dienste                                                 |
@@ -179,6 +180,16 @@ Ohne diese Dienste starten alle Anwendungen, nur Geodaten-Abfragen und Adresssuc
 mit passender Schnittstelle hat, trägt die URL in `.env` ein (`ISI_GEODATA_FEATURE_SERVER_URI`, `ISI_MASTER_URL`)
 und startet die EAI neu (`podman compose --profile app up -d`). Die Anforderungen stehen in den READMEs von
 [geodata-eai](/geodata-eai) und [master-eai](/master-eai).
+
+Die Dienste der Stadt (z. B. `gsp-test.muenchen.de`, `address-service-test.muenchen.de`) haben Zertifikate der
+städtischen CA, die Java nicht kennt. Ohne sie scheitert jeder Aufruf mit `PKIX path building failed`. Deshalb:
+
+1. Root- und Zwischenzertifikat der Stadt als `*.crt`, `*.cer` oder `*.pem` nach `certs/` legen (der Ordner ist bis
+   auf das Skript in `.gitignore`).
+2. `podman compose --profile app up -d` – der Dienst `truststore-init` baut daraus bei jedem Start
+   `/truststore/cacerts` (JDK-Zertifikate plus die aus `certs/`), alle Anwendungen nutzen ihn über `JAVA_TOOL_OPTIONS`.
+
+Im Log von `truststore-init` steht, welche Zertifikate übernommen wurden.
 
 <p align="right">(<a href="#top">nach oben</a>)</p>
 

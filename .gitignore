@@ -197,3 +197,7 @@ nbdist/
 # ============= ISI specific =============
 # Laufzeitdaten des Lasttests
 /loadtest/.work/
+
+# CA-Zertifikate der Stadt für den lokalen Stack (kommen aus internal, siehe stack/README.md)
+/stack/certs/*
+!/stack/certs/truststore-init.sh

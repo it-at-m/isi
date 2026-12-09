@@ -34,6 +34,8 @@ x-isi-app: &isi_app
     SPRING_CONFIG_ADDITIONAL_LOCATION: "optional:file:/config/"
     # Logging für alle Anwendungen: ./app-config/logback-stack.xml, Logdateien in ./logs
     LOGGING_CONFIG: /logging/logback-stack.xml
+    # Truststore mit den CA-Zertifikaten aus ./certs (für HTTPS-Aufrufe an Dienste der Stadt), erstellt von truststore-init
+    JAVA_TOOL_OPTIONS: "-Djavax.net.ssl.trustStore=/truststore/cacerts -Djavax.net.ssl.trustStorePassword=changeit"
     TZ: Europe/Berlin
   <<: *security_settings
 
@@ -300,6 +302,19 @@ services:
   # ISI-Anwendungen (nur mit --profile app). Konfiguration: ./app-config/<anwendung>/application-stack.yml
   # ---------------------------------------------------------------------------------------------
 
+  # Baut bei jedem "up" den Java-Truststore der Anwendungen: CA-Zertifikate des JDK plus alle Zertifikate aus ./certs
+  # (*.crt, *.cer, *.pem). Nötig, wenn die EAIs Dienste der Stadt aufrufen (Fehler "PKIX path building failed").
+  truststore-init:
+    image: registry.access.redhat.com/ubi9/openjdk-21-runtime:latest
+    profiles: ["app"]
+    user: "0"
+    volumes:
+      - "./certs:/certs:ro"
+      - "truststore:/truststore"
+    entrypoint: ["/bin/sh", "/certs/truststore-init.sh"]
+    restart: "no"
+    <<: *security_settings
+
   backend:
     <<: *isi_app
     image: ${ISI_IMAGE_REGISTRY:-ghcr.io/it-at-m/isi}/backend:${ISI_IMAGE_TAG:-dev}
@@ -315,10 +330,13 @@ services:
       - "8089:8089"
     volumes:
       - "./app-config/backend:/config:ro"
+      - "truststore:/truststore:ro"
       - "./app-config/logback-stack.xml:/logging/logback-stack.xml:ro"
       - "./logs:/logs"
       - "./stammdaten:/stammdaten:ro"
     depends_on:
+      truststore-init:
+        condition: service_completed_successfully
       postgres_backend:
         condition: service_healthy
       elasticsearch:
@@ -354,9 +372,12 @@ services:
       - "8088:8088"
     volumes:
       - "./app-config/reporting-eai:/config:ro"
+      - "truststore:/truststore:ro"
       - "./app-config/logback-stack.xml:/logging/logback-stack.xml:ro"
       - "./logs:/logs"
     depends_on:
+      truststore-init:
+        condition: service_completed_successfully
       postgres_reporting:
         condition: service_healthy
       keycloak:
@@ -372,9 +393,12 @@ services:
       - "8085:8085"
     volumes:
       - "./app-config/geodata-eai:/config:ro"
+      - "truststore:/truststore:ro"
       - "./app-config/logback-stack.xml:/logging/logback-stack.xml:ro"
       - "./logs:/logs"
     depends_on:
+      truststore-init:
+        condition: service_completed_successfully
       keycloak:
         condition: service_healthy
 
@@ -388,9 +412,12 @@ services:
       - "8086:8086"
     volumes:
       - "./app-config/master-eai:/config:ro"
+      - "truststore:/truststore:ro"
       - "./app-config/logback-stack.xml:/logging/logback-stack.xml:ro"
       - "./logs:/logs"
     depends_on:
+      truststore-init:
+        condition: service_completed_successfully
       keycloak:
         condition: service_healthy
 
@@ -403,6 +430,7 @@ services:
 
 volumes:
   keycloak_data:
+  truststore:
   postgres_backend_data:
   postgres_reporting_data:
   s3_data:
