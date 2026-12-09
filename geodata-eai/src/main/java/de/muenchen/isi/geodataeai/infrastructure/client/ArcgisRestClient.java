@@ -2,6 +2,7 @@ package de.muenchen.isi.geodataeai.infrastructure.client;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import de.muenchen.isi.geodataeai.infrastructure.entity.LayerResponse;
 import de.muenchen.isi.geodataeai.infrastructure.entity.enums.FeatureServerLayer;
 import de.muenchen.isi.geodataeai.infrastructure.entity.enums.GeometryType;
 import de.muenchen.isi.geodataeai.infrastructure.entity.enums.SpatialRelation;
@@ -70,8 +71,9 @@ public class ArcgisRestClient {
             final Geometry geometry,
             final ParameterizedTypeReference<RESPONSE> typeRef) throws ArcgisNonRequestException, ClientRequestException, ClientNonRequestException {
         final var requestBody = this.createRequestBody(layer, operation, geometry);
+        final RESPONSE response;
         try {
-            return this.webClient
+            response = this.webClient
                     .post()
                     .uri(URI.create(this.featureServerUri))
                     .contentType(MediaType.APPLICATION_FORM_URLENCODED)
@@ -107,6 +109,56 @@ public class ArcgisRestClient {
                 final var message = "Im ArcgisClient ist ein allgemeiner Fehler aufgetreten.";
                 log.error(message);
                 throw new ClientNonRequestException(message, cause);
+            }
+        }
+        this.checkResponse(response, layer);
+        return response;
+    }
+
+    /**
+     * Prüft die Antwort des FeatureServers. ArcGIS meldet fehlerhafte Anfragen meist mit HTTP-Status 200 und einem
+     * Feld "error" statt der Layer. Ohne diese Prüfung würde der Aufrufer an den fehlenden Layern scheitern.
+     *
+     * @param response die Antwort des FeatureServers
+     * @param layer der angefragte Layer
+     * @throws ClientRequestException wenn der FeatureServer einen Fehler meldet oder keine Layer liefert
+     */
+    protected void checkResponse(final Object response, final FeatureServerLayer layer) throws ClientRequestException {
+        if (response == null) {
+            final var message = String.format(
+                    "Der FeatureServer %s hat für den Layer %s (ID %d) eine leere Antwort geliefert.",
+                    this.featureServerUri,
+                    layer,
+                    layer.getId());
+            log.error(message);
+            throw new ClientRequestException(message);
+        }
+        if (response instanceof LayerResponse<?> layerResponse) {
+            final var error = layerResponse.getError();
+            if (error != null) {
+                final var details = error.getDetails() == null || error.getDetails().isEmpty()
+                        ? ""
+                        : " Details: " + String.join("; ", error.getDetails());
+                final var message = String.format(
+                        "Der FeatureServer %s hat für den Layer %s (ID %d) den Fehler %s gemeldet: %s.%s",
+                        this.featureServerUri,
+                        layer,
+                        layer.getId(),
+                        error.getCode(),
+                        error.getMessage(),
+                        details);
+                log.error(message);
+                throw new ClientRequestException(message);
+            }
+            if (layerResponse.getLayers() == null) {
+                final var message = String.format(
+                        "Der FeatureServer %s hat für den Layer %s (ID %d) keine Layer geliefert. "
+                                + "Die URL muss auf den Query-Endpunkt eines FeatureServers zeigen (.../FeatureServer/query).",
+                        this.featureServerUri,
+                        layer,
+                        layer.getId());
+                log.error(message);
+                throw new ClientRequestException(message);
             }
         }
     }
