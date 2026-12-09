@@ -155,7 +155,7 @@ Volume `keycloak_data`. Um wieder mit der Datei zu starten: `podman compose down
 | `.env`                                                    | Image-Quelle und -Stand, URLs von Geodaten- und Adressdienst                         |
 | `app-config/<anwendung>/application-stack.yml`            | Profil `stack` der Anwendungen im Container                                          |
 | `stammdaten/csv`                                          | Beispiel-Orientierungswerte, die das Backend beim Start importiert                   |
-| `stammdaten/backend-stammdaten.sql`                       | Beispiel-Versorgungsquoten und Gruppenstärken, spielt `stammdaten-init` einmalig ein |
+| `stammdaten/sql/*.sql`                                    | Stammdaten (Fördermixe, Umlegung Förderarten, idealtypische Bauraten, Versorgungsquoten), spielt `stammdaten-init` einmalig ein |
 | `keycloak/`                                               | Realm, Plugin und Werkzeuge                                                          |
 | `pentaho-stub/`, `s3/`, `pgadmin/`, `appswitcher-server/` | Konfiguration der jeweiligen Dienste                                                 |
 
