@@ -32,6 +32,8 @@ x-isi-app: &isi_app
   environment: &isi_app_env
     SPRING_PROFILES_ACTIVE: stack
     SPRING_CONFIG_ADDITIONAL_LOCATION: "optional:file:/config/"
+    # Logging für alle Anwendungen: ./app-config/logback-stack.xml, Logdateien in ./logs
+    LOGGING_CONFIG: /logging/logback-stack.xml
     TZ: Europe/Berlin
   <<: *security_settings
 
@@ -313,6 +315,8 @@ services:
       - "8089:8089"
     volumes:
       - "./app-config/backend:/config:ro"
+      - "./app-config/logback-stack.xml:/logging/logback-stack.xml:ro"
+      - "./logs:/logs"
       - "./stammdaten:/stammdaten:ro"
     depends_on:
       postgres_backend:
@@ -350,6 +354,8 @@ services:
       - "8088:8088"
     volumes:
       - "./app-config/reporting-eai:/config:ro"
+      - "./app-config/logback-stack.xml:/logging/logback-stack.xml:ro"
+      - "./logs:/logs"
     depends_on:
       postgres_reporting:
         condition: service_healthy
@@ -366,6 +372,8 @@ services:
       - "8085:8085"
     volumes:
       - "./app-config/geodata-eai:/config:ro"
+      - "./app-config/logback-stack.xml:/logging/logback-stack.xml:ro"
+      - "./logs:/logs"
     depends_on:
       keycloak:
         condition: service_healthy
@@ -380,6 +388,8 @@ services:
       - "8086:8086"
     volumes:
       - "./app-config/master-eai:/config:ro"
+      - "./app-config/logback-stack.xml:/logging/logback-stack.xml:ro"
+      - "./logs:/logs"
     depends_on:
       keycloak:
         condition: service_healthy

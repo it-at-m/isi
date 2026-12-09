@@ -156,10 +156,22 @@ Volume `keycloak_data`. Um wieder mit der Datei zu starten: `podman compose down
 | `app-config/<anwendung>/application-stack.yml`            | Profil `stack` der Anwendungen im Container                                          |
 | `stammdaten/csv`                                          | Beispiel-Orientierungswerte, die das Backend beim Start importiert                   |
 | `stammdaten/sql/*.sql`                                    | Stammdaten (Fördermixe, Umlegung Förderarten, idealtypische Bauraten, Versorgungsquoten), spielt `stammdaten-init` bei jedem Start ein |
+| `app-config/logback-stack.xml`                            | Logging von Backend und EAIs (Level, Konsole und Dateien in `logs/`)                 |
 | `keycloak/`                                               | Realm, Plugin und Werkzeuge                                                          |
 | `pentaho-stub/`, `s3/`, `pgadmin/`, `appswitcher-server/` | Konfiguration der jeweiligen Dienste                                                 |
 
 Alle Stammdaten sind plausible Beispielwerte, keine fachlich gültigen Planungsgrundlagen.
+
+### Logs
+
+Backend, Reporting-, Geodata- und Master-EAI loggen nach `app-config/logback-stack.xml`: eigener Code (`de.muenchen.isi`)
+mit DEBUG, ausgehende HTTP-Aufrufe mit URL und Status, sonst INFO.
+
+- Live: `podman compose logs -f backend geodata-eai master-eai reporting-eai`
+- Dateien: `logs/isi-backend.log`, `logs/isi-geodata-eai.log`, `logs/isi-master-eai.log`, `logs/isi-reporting-eai.log`
+  (eine Datei pro Tag, 7 Tage aufbewahrt, der Ordner ist in `.gitignore`)
+
+Level ändern: `app-config/logback-stack.xml` anpassen und `podman compose restart <dienst>`.
 
 ### Geodaten- und Adressdienst
 

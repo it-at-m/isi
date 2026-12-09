@@ -108,9 +108,4 @@ metabase:
 search:
   totalHitCountThreshold: 1000
 
-logging:
-  level:
-    root: WARN
-    de.muenchen.isi: INFO
-    org.flywaydb: INFO
-    org.springframework.boot.web: INFO
+# Log-Level und -Ausgabe stehen in ../logback-stack.xml (für alle Anwendungen gemeinsam).

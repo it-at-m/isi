@@ -27,8 +27,4 @@ isi:
     password: cluster
     job.home: /jobs
 
-logging:
-  level:
-    root: WARN
-    de.muenchen.isi: INFO
-    org.flywaydb: INFO
+# Log-Level und -Ausgabe stehen in ../logback-stack.xml (für alle Anwendungen gemeinsam).

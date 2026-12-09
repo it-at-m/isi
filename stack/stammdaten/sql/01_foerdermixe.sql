@@ -69,7 +69,7 @@ values ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Grundmod
      , ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Städtische Fläche'), 30,
         'Anteil an Wohneinheiten im MünchenModell')
      , ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Städtische Fläche'), 20,
-        'Anteil an preisgedämpftem Mietwohnungsbau'),
+        'Anteil an preisgedämpftem Mietwohnungsbau')
 
      , ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Freie Eingabe'), 0,
         'Anteil an freifinanziertem Geschosswohnungsbau')
