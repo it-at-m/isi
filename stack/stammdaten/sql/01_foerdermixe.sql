@@ -52,7 +52,7 @@ insert into isidbuser.foerdermix_stamm_foerderarten(foerdermix_stamm_id,
                                                     anteil_prozent,
                                                     bezeichnung)
 
-values ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Grundmodell'), 30,
+values ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Grundmodell'), 0,
         'Anteil an freifinanziertem Geschosswohnungsbau')
      , ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Grundmodell'), 40,
         'Anteil an gefördertem Mietwohnungsbau (EOF)')
@@ -68,6 +68,21 @@ values ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Grundmod
         'Anteil an gefördertem Mietwohnungsbau (EOF)')
      , ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Städtische Fläche'), 30,
         'Anteil an Wohneinheiten im MünchenModell')
-     , ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Städtische Fläche'), 0,
+     , ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Städtische Fläche'), 20,
+        'Anteil an preisgedämpftem Mietwohnungsbau'),
+
+     , ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Freie Eingabe'), 0,
+        'Anteil an freifinanziertem Geschosswohnungsbau')
+     , ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Freie Eingabe'), 0,
+        'Anteil an gefördertem Mietwohnungsbau (EOF)')
+     , ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Freie Eingabe'), 0,
+        'Anteil an Wohneinheiten im MünchenModell')
+     , ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Freie Eingabe'), 0,
         'Anteil an preisgedämpftem Mietwohnungsbau')
-;
+     , ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Freie Eingabe'), 0,
+        'Anteil an Baugemeinschaften')
+     , ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Freie Eingabe'), 0,
+        'Anteil an konzeptionellem Mietwohnungsbau')
+     , ((select id from isidbuser.foerdermix_stamm where bezeichnung = 'Freie Eingabe'), 0,
+        'Anteil an Ein- und Zweifamilienhäusern')
+; 

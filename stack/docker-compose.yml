@@ -324,9 +324,9 @@ services:
       s3-init:
         condition: service_completed_successfully
 
-  # Spielt einmalig die Stammdaten aus ./stammdaten/sql ein (Fördermixe, Umlegung der Förderarten, idealtypische Bauraten,
-  # Versorgungsquoten und Gruppenstärken, SoBoN-Versorgungsquoten Hort). Wartet, bis das Backend die Tabellen per Flyway
-  # angelegt hat. Sind schon Bauraten da, passiert nichts (erzwingen mit STAMMDATEN_FORCE=true).
+  # Spielt bei jedem "up" die Stammdaten aus ./stammdaten/sql ein (Fördermixe, Umlegung der Förderarten, idealtypische
+  # Bauraten, Versorgungsquoten und Gruppenstärken, SoBoN-Versorgungsquoten Hort) und überschreibt vorhandene Werte.
+  # Wartet, bis das Backend die Tabellen per Flyway angelegt hat.
   stammdaten-init:
     image: docker.io/postgis/postgis:15-3.4
     profiles: ["app"]
@@ -337,7 +337,6 @@ services:
       PGUSER: isidbuser
       PGPASSWORD: isidbuser
       PGDATABASE: postgres_backend
-      STAMMDATEN_FORCE: ${STAMMDATEN_FORCE:-false}
     volumes:
       - "./stammdaten/sql:/sql:ro"
       - "./stammdaten/init.sh:/init.sh:ro"
