@@ -32,6 +32,7 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.util.UriComponentsBuilder;
 import reactor.core.publisher.Mono;
 
 @Slf4j
@@ -42,12 +43,14 @@ public class ArcgisRestClient {
 
     private static final String GEOMETRY_PRECISION = "25";
 
-    private final String featureServerUri;
+    private final String featureServerBaseUri;
 
     private final WebClient webClient;
 
-    public ArcgisRestClient(@Value("${feature.server.uri}") final String featureServerUri, final WebClient webClient) {
-        this.featureServerUri = featureServerUri;
+    public ArcgisRestClient(
+            @Value("${feature.server.base-uri}") final String featureServerBaseUri,
+            final WebClient webClient) {
+        this.featureServerBaseUri = featureServerBaseUri;
         this.webClient = webClient;
     }
 
@@ -75,7 +78,7 @@ public class ArcgisRestClient {
         try {
             response = this.webClient
                     .post()
-                    .uri(URI.create(this.featureServerUri))
+                    .uri(this.createQueryUri(layer))
                     .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                     .body(BodyInserters.fromFormData(requestBody))
                     .retrieve()
@@ -116,18 +119,21 @@ public class ArcgisRestClient {
     }
 
     /**
-     * Prüft die Antwort des FeatureServers. ArcGIS meldet fehlerhafte Anfragen meist mit HTTP-Status 200 und einem
-     * Feld "error" statt der Layer. Ohne diese Prüfung würde der Aufrufer an den fehlenden Layern scheitern.
+     * Prüft die Antwort des FeatureServers. ArcGIS meldet fehlerhafte Anfragen meist mit HTTP-Status
+     * 200 und einem
+     * Feld "error" statt der Layer. Ohne diese Prüfung würde der Aufrufer an den fehlenden Layern
+     * scheitern.
      *
      * @param response die Antwort des FeatureServers
      * @param layer der angefragte Layer
-     * @throws ClientRequestException wenn der FeatureServer einen Fehler meldet oder keine Layer liefert
+     * @throws ClientRequestException wenn der FeatureServer einen Fehler meldet oder keine Layer
+     *             liefert
      */
     protected void checkResponse(final Object response, final FeatureServerLayer layer) throws ClientRequestException {
         if (response == null) {
             final var message = String.format(
-                    "Der FeatureServer %s hat für den Layer %s (ID %d) eine leere Antwort geliefert.",
-                    this.featureServerUri,
+                    "Der FeatureServer %s hat für den Layer %s eine leere Antwort geliefert.",
+                    this.createQueryUri(layer),
                     layer,
                     layer.getId());
             log.error(message);
@@ -140,27 +146,45 @@ public class ArcgisRestClient {
                         ? ""
                         : " Details: " + String.join("; ", error.getDetails());
                 final var message = String.format(
-                        "Der FeatureServer %s hat für den Layer %s (ID %d) den Fehler %s gemeldet: %s.%s",
-                        this.featureServerUri,
+                        "Der FeatureServer %s hat für den Layer %s den Fehler %s gemeldet: %s.%s",
+                        this.createQueryUri(layer),
                         layer,
-                        layer.getId(),
                         error.getCode(),
                         error.getMessage(),
                         details);
                 log.error(message);
                 throw new ClientRequestException(message);
             }
-            if (layerResponse.getLayers() == null) {
+            if (layerResponse.getFeatures() == null) {
                 final var message = String.format(
-                        "Der FeatureServer %s hat für den Layer %s (ID %d) keine Layer geliefert. "
-                                + "Die URL muss auf den Query-Endpunkt eines FeatureServers zeigen (.../FeatureServer/query).",
-                        this.featureServerUri,
+                        "Der FeatureServer %s hat für den Layer %s keine Features geliefert. "
+                                + "Die Basis-URL muss auf die ArcGIS-REST-Dienste zeigen (.../arcgis/rest/services).",
+                        this.createQueryUri(layer),
                         layer,
                         layer.getId());
                 log.error(message);
                 throw new ClientRequestException(message);
             }
         }
+    }
+
+    /**
+     * Erstellt die URI für die Abfrage des Layers im FeatureServer-Dienst.
+     * <p>
+     * Abgefragt wird der einzelne Layer und nicht der gesamte Dienst
+     * ({@code /FeatureServer/query?layerDefs=...}),
+     * da die Abfrage auf Dienstebene nicht bei jedem Dienst anonym erlaubt ist (z. B. Bebauungspläne
+     * auf gsp-test).
+     *
+     * @param layer der Layer im FeatureServer in dem sich das Feature befindet
+     * @return die URI im Format {@code <base-uri>/<Dienst>/FeatureServer/<Layer-ID>/query}
+     */
+    protected URI createQueryUri(final FeatureServerLayer layer) {
+        return UriComponentsBuilder.fromUriString(this.featureServerBaseUri)
+                .pathSegment(layer.getService(), "FeatureServer", String.valueOf(layer.getId()), "query")
+                .build()
+                .encode()
+                .toUri();
     }
 
     /**
@@ -178,7 +202,7 @@ public class ArcgisRestClient {
             final Geometry geometry) throws ArcgisNonRequestException {
         try {
             final MultiValueMap<String, String> requestBody = new LinkedMultiValueMap<>();
-            requestBody.add("layerDefs", String.valueOf(layer.getId()));
+            requestBody.add("outFields", "*");
             requestBody.add("geometry", this.createGeometryJson(geometry));
             requestBody.add("spatialRel", operation.getSpatialRel());
             requestBody.add(

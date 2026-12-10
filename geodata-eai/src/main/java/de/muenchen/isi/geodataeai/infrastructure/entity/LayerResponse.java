@@ -3,13 +3,17 @@ package de.muenchen.isi.geodataeai.infrastructure.entity;
 import java.util.List;
 import lombok.Data;
 
+/**
+ * Antwort des Arcgis-FeatureServers auf eine Abfrage eines einzelnen Layers
+ * ({@code /FeatureServer/<Layer-ID>/query}).
+ */
 @Data
-public class LayerResponse<LAYER extends Layer> {
+public class LayerResponse<FEATURE extends Feature> {
 
-    private List<LAYER> layers;
+    private List<FEATURE> features;
 
     /**
-     * Ist gesetzt, wenn der FeatureServer statt der Layer einen Fehler meldet.
+     * Ist gesetzt, wenn der FeatureServer statt der Features einen Fehler meldet.
      */
     private ArcgisError error;
 }

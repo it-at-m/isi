@@ -59,8 +59,9 @@ info.application.commitHash: ${buildNumber}
 
 feature:
   server:
-    # ArcGIS-FeatureServer, Anforderungen siehe README. In OpenShift setzt das Secret der Umgebung den Wert.
-    uri: ${ISI_GEODATA_FEATURE_SERVER_URI:https://geodaten.example.invalid/arcgis/rest/services/basis_feature/FeatureServer/query}
+    # Basis-URL der ArcGIS-REST-Dienste, Anforderungen siehe README. Dienstname und /FeatureServer/<Layer-ID>/query
+    # werden je Layer angehängt. In OpenShift setzt das Secret der Umgebung den Wert.
+    base-uri: ${ISI_GEODATA_FEATURE_SERVER_URI:https://geodaten.example.invalid/arcgis/rest/services}
 
 springdoc:
   api-docs:

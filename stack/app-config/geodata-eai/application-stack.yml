@@ -1,5 +1,5 @@
 # Profil "stack" der isi-geodata-eai im Container (podman compose --profile app up).
-# Der Geodatendienst (ArcGIS-FeatureServer) gehört nicht zum Stack. Die URL kommt aus .env
+# Der Geodatendienst (ArcGIS-FeatureServer) gehört nicht zum Stack. Die Basis-URL kommt aus .env
 # (ISI_GEODATA_FEATURE_SERVER_URI, in application.yml eingebunden), Anforderungen siehe ../../../geodata-eai/README.md.
 spring:
   security:

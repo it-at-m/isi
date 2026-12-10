@@ -5,28 +5,36 @@ import lombok.Getter;
 
 @AllArgsConstructor
 public enum FeatureServerLayer {
-    STADTBEZIRKE(8),
+    STADTBEZIRKE("Administrative_Gliederung", 15),
 
-    BEZIRKSTEILE(9),
+    BEZIRKSTEILE("Administrative_Gliederung", 16),
 
-    VIERTEL(10),
+    VIERTEL("Administrative_Gliederung", 17),
 
-    SCHULSTANDORT(136),
+    BAUBLOECKE("Administrative_Gliederung", 18),
 
-    SCHULSPRENGEL(137),
+    SCHULSTANDORT("Schulsprengel", 5),
 
-    KITAPLANUNGSBEREICHE(145),
+    GRUNDSCHULSPRENGEL("Schulsprengel", 4),
 
-    GEMARKUNG(175),
+    MITTELSCHULSPRENGEL("Schulsprengel", 1),
 
-    FLURSTUECKE(189),
+    KITAPLANUNGSBEREICHE("Kitaplanungsbereiche", 11),
 
-    BAUBLOECKE(11),
+    GEMARKUNG("Gemarkungen", 96),
 
-    BEBAUUNGSPLAN_UMGRIFF(14);
+    FLURSTUECKE("Stadtgrundkarte", 28),
+
+    BEBAUUNGSPLAN_UMGRIFF("Bebauungspläne", 3);
 
     /**
-     * Die id des Layer im FeatureServer für das jeweilige Feature.
+     * Der Name des Arcgis-FeatureServer-Dienstes in dem sich der Layer befindet.
+     */
+    @Getter
+    private final String service;
+
+    /**
+     * Die id des Layer im FeatureServer-Dienst für das jeweilige Feature.
      */
     @Getter
     private final int id;

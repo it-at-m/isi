@@ -17,7 +17,6 @@ import de.muenchen.isi.geodataeai.domain.model.type.StadtbezirkModel;
 import de.muenchen.isi.geodataeai.domain.model.type.ViertelModel;
 import de.muenchen.isi.geodataeai.infrastructure.client.ArcgisRestClient;
 import de.muenchen.isi.geodataeai.infrastructure.entity.Feature;
-import de.muenchen.isi.geodataeai.infrastructure.entity.Layer;
 import de.muenchen.isi.geodataeai.infrastructure.entity.LayerResponse;
 import de.muenchen.isi.geodataeai.infrastructure.entity.enums.FeatureServerLayer;
 import de.muenchen.isi.geodataeai.infrastructure.entity.enums.SchoolType;
@@ -34,7 +33,6 @@ import de.muenchen.isi.geodataeai.infrastructure.entity.type.Viertel;
 import de.muenchen.isi.geodataeai.infrastructure.exception.ArcgisNonRequestException;
 import de.muenchen.isi.geodataeai.infrastructure.exception.ClientNonRequestException;
 import de.muenchen.isi.geodataeai.infrastructure.exception.ClientRequestException;
-import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -75,7 +73,7 @@ public class PolygonFeatureService {
         final var feature = this.extractFeature(
                 FeatureServerLayer.STADTBEZIRKE,
                 polygone,
-                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Stadtbezirk>>>>() {
+                new ParameterizedTypeReference<LayerResponse<Feature<Stadtbezirk>>>() {
                 });
         final var featureModels = feature
                 .stream()
@@ -99,7 +97,7 @@ public class PolygonFeatureService {
         final var feature = this.extractFeature(
                 FeatureServerLayer.GEMARKUNG,
                 polygone,
-                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Gemarkung>>>>() {
+                new ParameterizedTypeReference<LayerResponse<Feature<Gemarkung>>>() {
                 });
         final var featureModels = feature
                 .stream()
@@ -123,7 +121,7 @@ public class PolygonFeatureService {
         final var feature = this.extractFeature(
                 FeatureServerLayer.FLURSTUECKE,
                 polygone,
-                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {
+                new ParameterizedTypeReference<LayerResponse<Feature<Flurstueck>>>() {
                 });
         final var featureModels = feature
                 .stream()
@@ -155,7 +153,7 @@ public class PolygonFeatureService {
         final var feature = this.extractFeature(
                 FeatureServerLayer.FLURSTUECKE,
                 polygone,
-                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {
+                new ParameterizedTypeReference<LayerResponse<Feature<Flurstueck>>>() {
                 });
         final var featureModels = feature
                 .stream()
@@ -203,7 +201,7 @@ public class PolygonFeatureService {
         final var feature = this.extractFeature(
                 FeatureServerLayer.SCHULSTANDORT,
                 polygone,
-                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Schulstandort>>>>() {
+                new ParameterizedTypeReference<LayerResponse<Feature<Schulstandort>>>() {
                 });
         final var featureModels = feature
                 .stream()
@@ -227,7 +225,7 @@ public class PolygonFeatureService {
         final var feature = this.extractFeature(
                 FeatureServerLayer.BEZIRKSTEILE,
                 polygone,
-                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Bezirksteil>>>>() {
+                new ParameterizedTypeReference<LayerResponse<Feature<Bezirksteil>>>() {
                 });
         final var featureModels = feature
                 .stream()
@@ -250,9 +248,9 @@ public class PolygonFeatureService {
             final MultiPolygonGeometryModel multiPolygonGeometry) throws FeatureRequestFailedException, GeometryOperationFailedException {
         final var polygone = geometryOperationService.getPolygonsFromMultiPolygonGeometryModel(multiPolygonGeometry);
         final var feature = this.extractFeature(
-                FeatureServerLayer.SCHULSPRENGEL,
+                FeatureServerLayer.GRUNDSCHULSPRENGEL,
                 polygone,
-                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Grundschulsprengel>>>>() {
+                new ParameterizedTypeReference<LayerResponse<Feature<Grundschulsprengel>>>() {
                 });
         final var featureModels = feature
                 .stream()
@@ -277,9 +275,9 @@ public class PolygonFeatureService {
             final MultiPolygonGeometryModel multiPolygonGeometry) throws FeatureRequestFailedException, GeometryOperationFailedException {
         final var polygone = geometryOperationService.getPolygonsFromMultiPolygonGeometryModel(multiPolygonGeometry);
         final var feature = this.extractFeature(
-                FeatureServerLayer.SCHULSPRENGEL,
+                FeatureServerLayer.MITTELSCHULSPRENGEL,
                 polygone,
-                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Mittelschulsprengel>>>>() {
+                new ParameterizedTypeReference<LayerResponse<Feature<Mittelschulsprengel>>>() {
                 });
         final var featureModels = feature
                 .stream()
@@ -306,7 +304,7 @@ public class PolygonFeatureService {
         final var feature = this.extractFeature(
                 FeatureServerLayer.KITAPLANUNGSBEREICHE,
                 polygone,
-                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Kitaplanungsbereich>>>>() {
+                new ParameterizedTypeReference<LayerResponse<Feature<Kitaplanungsbereich>>>() {
                 });
         final var featureModels = feature
                 .stream()
@@ -330,7 +328,7 @@ public class PolygonFeatureService {
         final var feature = this.extractFeature(
                 FeatureServerLayer.VIERTEL,
                 polygone,
-                new ParameterizedTypeReference<LayerResponse<Layer<Feature<Viertel>>>>() {
+                new ParameterizedTypeReference<LayerResponse<Feature<Viertel>>>() {
                 });
         final var featureModels = feature
                 .stream()
@@ -355,7 +353,7 @@ public class PolygonFeatureService {
     protected <TYPE_WITH_ATTRIBUTES> Set<Feature<TYPE_WITH_ATTRIBUTES>> extractFeature(
             final FeatureServerLayer layer,
             final List<Polygon> polygone,
-            final ParameterizedTypeReference<LayerResponse<Layer<Feature<TYPE_WITH_ATTRIBUTES>>>> typeRef) throws FeatureRequestFailedException {
+            final ParameterizedTypeReference<LayerResponse<Feature<TYPE_WITH_ATTRIBUTES>>> typeRef) throws FeatureRequestFailedException {
         Set<Feature<TYPE_WITH_ATTRIBUTES>> feature = new HashSet<>();
         try {
             for (final var polygon : polygone) {
@@ -364,13 +362,7 @@ public class PolygonFeatureService {
                         SpatialRelation.INTERSECTS,
                         polygon,
                         typeRef);
-                final var featureResponse = response
-                        .getLayers()
-                        .stream()
-                        .map(Layer::getFeatures)
-                        .flatMap(Collection::stream)
-                        .collect(Collectors.toSet());
-                feature.addAll(featureResponse);
+                feature.addAll(response.getFeatures());
             }
         } catch (ArcgisNonRequestException | ClientRequestException | ClientNonRequestException exception) {
             final var message = "Die Ermittlung der Feature für ein Multipolygon ist fehlgeschlagen.";

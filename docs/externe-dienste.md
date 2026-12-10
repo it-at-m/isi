@@ -56,25 +56,27 @@ Anlegen, Bearbeiten, der Ablauf und die Bedarfsberechnung funktionieren trotzdem
 
 **Eigener Dienst:** Gebraucht wird ein Dienst mit der Schnittstelle des
 [ArcGIS-FeatureServers](https://developers.arcgis.com/rest/services-reference/enterprise/query-feature-service/)
-(`…/FeatureServer/query`), der folgende Ebenen mit den erwarteten Attributen liefert:
+(`…/<Dienst>/FeatureServer/<Layer-ID>/query`), der folgende Ebenen mit den erwarteten Attributen liefert:
 
-| Ebene                          | Layer-ID |
-| ------------------------------ | -------- |
-| Stadtbezirke                   | 8        |
-| Bezirksteile                   | 9        |
-| Viertel                        | 10       |
-| Baublöcke                      | 11       |
-| Umgriffe der Bebauungspläne    | 14       |
-| Schulstandorte                 | 136      |
-| Grund- und Mittelschulsprengel | 137      |
-| Kitaplanungsbereiche           | 145      |
-| Gemarkungen                    | 175      |
-| Flurstücke                     | 189      |
+| Ebene                       | Dienst                    | Layer-ID |
+| --------------------------- | ------------------------- | -------- |
+| Stadtbezirke                | Administrative_Gliederung | 15       |
+| Bezirksteile                | Administrative_Gliederung | 16       |
+| Viertel                     | Administrative_Gliederung | 17       |
+| Baublöcke                   | Administrative_Gliederung | 18       |
+| Umgriffe der Bebauungspläne | Bebauungspläne            | 3        |
+| Schulstandorte              | Schulsprengel             | 5        |
+| Grundschulsprengel          | Schulsprengel             | 4        |
+| Mittelschulsprengel         | Schulsprengel             | 1        |
+| Kitaplanungsbereiche        | Kitaplanungsbereiche      | 11       |
+| Gemarkungen                 | Gemarkungen               | 96       |
+| Flurstücke                  | Stadtgrundkarte           | 28       |
 
 Anfrageformat, Koordinatensystem und alle Attributnamen stehen in der
-[README von geodata-eai](https://github.com/it-at-m/isi/tree/main/geodata-eai#geodatendienst). Die URL wird über die
-Umgebungsvariable `ISI_GEODATA_FEATURE_SERVER_URI` gesetzt, im lokalen Stack in `stack/.env`. Eigene Layer-IDs lassen
-sich in `geodata-eai` anpassen (`FeatureServerLayer`).
+[README von geodata-eai](https://github.com/it-at-m/isi/tree/main/geodata-eai#geodatendienst). Die Basis-URL
+(z. B. `https://<server>/arcgis/rest/services`) wird über die Umgebungsvariable `ISI_GEODATA_FEATURE_SERVER_URI`
+gesetzt, im lokalen Stack in `stack/.env`. Eigene Dienstnamen und Layer-IDs lassen sich in `geodata-eai` anpassen
+(`FeatureServerLayer`).
 
 Das ArcGIS-Format ist kein Muss. Mit einem eigenen Client in `geodata-eai` lässt sich auch ein anderer Dienst anbinden,
 z. B. ein WFS oder eine PostGIS-Datenbank mit den Geometrien. Die Schnittstelle von `geodata-eai` zum Frontend bleibt

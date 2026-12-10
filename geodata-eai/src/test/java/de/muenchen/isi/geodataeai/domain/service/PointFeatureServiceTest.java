@@ -20,7 +20,6 @@ import de.muenchen.isi.geodataeai.domain.model.type.StadtbezirkModel;
 import de.muenchen.isi.geodataeai.domain.model.type.ViertelModel;
 import de.muenchen.isi.geodataeai.infrastructure.client.ArcgisRestClient;
 import de.muenchen.isi.geodataeai.infrastructure.entity.Feature;
-import de.muenchen.isi.geodataeai.infrastructure.entity.Layer;
 import de.muenchen.isi.geodataeai.infrastructure.entity.LayerResponse;
 import de.muenchen.isi.geodataeai.infrastructure.entity.enums.FeatureServerLayer;
 import de.muenchen.isi.geodataeai.infrastructure.entity.enums.SchoolType;
@@ -87,7 +86,7 @@ class PointFeatureServiceTest {
             throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var point = geometryFactory.createPoint(new Coordinate(1.0, 2.0));
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Stadtbezirk>>>>() {
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Feature<Stadtbezirk>>>() {
         };
 
         final var stadtbezirk = new Stadtbezirk();
@@ -104,11 +103,8 @@ class PointFeatureServiceTest {
                         )));
         arcgisFeature.setAttributes(stadtbezirk);
         arcgisFeature.setGeometry(rings);
-        Layer<Feature<Stadtbezirk>> arcgisLayer = new Layer<>();
-        arcgisLayer.setFeatures(List.of(arcgisFeature));
-        arcgisLayer.setId(FeatureServerLayer.STADTBEZIRKE.getId());
-        LayerResponse<Layer<Feature<Stadtbezirk>>> arcgisLayerResponse = new LayerResponse<>();
-        arcgisLayerResponse.setLayers(List.of(arcgisLayer));
+        LayerResponse<Feature<Stadtbezirk>> arcgisLayerResponse = new LayerResponse<>();
+        arcgisLayerResponse.setFeatures(List.of(arcgisFeature));
 
         Mockito.when(
                 arcgisRestClient.getFeatureData(FeatureServerLayer.STADTBEZIRKE, SpatialRelation.INTERSECTS, point, typeRef)).thenReturn(arcgisLayerResponse);
@@ -146,7 +142,7 @@ class PointFeatureServiceTest {
             throws FeatureRequestFailedException, ArcgisNonRequestException, ClientNonRequestException, ClientRequestException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var point = geometryFactory.createPoint(new Coordinate(1.0, 2.0));
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Gemarkung>>>>() {
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Feature<Gemarkung>>>() {
         };
 
         final var gemarkung = new Gemarkung();
@@ -163,11 +159,8 @@ class PointFeatureServiceTest {
                         )));
         arcgisFeature.setAttributes(gemarkung);
         arcgisFeature.setGeometry(rings);
-        Layer<Feature<Gemarkung>> arcgisLayer = new Layer<>();
-        arcgisLayer.setFeatures(List.of(arcgisFeature));
-        arcgisLayer.setId(FeatureServerLayer.GEMARKUNG.getId());
-        LayerResponse<Layer<Feature<Gemarkung>>> arcgisLayerResponse = new LayerResponse<>();
-        arcgisLayerResponse.setLayers(List.of(arcgisLayer));
+        LayerResponse<Feature<Gemarkung>> arcgisLayerResponse = new LayerResponse<>();
+        arcgisLayerResponse.setFeatures(List.of(arcgisFeature));
 
         Mockito.when(
                 arcgisRestClient.getFeatureData(FeatureServerLayer.GEMARKUNG, SpatialRelation.INTERSECTS, point, typeRef)).thenReturn(arcgisLayerResponse);
@@ -205,7 +198,7 @@ class PointFeatureServiceTest {
             throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var point = geometryFactory.createPoint(new Coordinate(1.0, 2.0));
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Flurstueck>>>>() {
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Feature<Flurstueck>>>() {
         };
 
         final var flurstueck = new Flurstueck();
@@ -222,11 +215,8 @@ class PointFeatureServiceTest {
                         )));
         arcgisFeature.setAttributes(flurstueck);
         arcgisFeature.setGeometry(rings);
-        Layer<Feature<Flurstueck>> arcgisLayer = new Layer<>();
-        arcgisLayer.setFeatures(List.of(arcgisFeature));
-        arcgisLayer.setId(FeatureServerLayer.FLURSTUECKE.getId());
-        LayerResponse<Layer<Feature<Flurstueck>>> arcgisLayerResponse = new LayerResponse<>();
-        arcgisLayerResponse.setLayers(List.of(arcgisLayer));
+        LayerResponse<Feature<Flurstueck>> arcgisLayerResponse = new LayerResponse<>();
+        arcgisLayerResponse.setFeatures(List.of(arcgisFeature));
 
         Mockito.when(
                 arcgisRestClient.getFeatureData(FeatureServerLayer.FLURSTUECKE, SpatialRelation.INTERSECTS, point, typeRef)).thenReturn(arcgisLayerResponse);
@@ -264,7 +254,7 @@ class PointFeatureServiceTest {
             throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var point = geometryFactory.createPoint(new Coordinate(1.0, 2.0));
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Bezirksteil>>>>() {
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Feature<Bezirksteil>>>() {
         };
 
         final var bezirksteil = new Bezirksteil();
@@ -281,11 +271,8 @@ class PointFeatureServiceTest {
                         )));
         arcgisFeature.setAttributes(bezirksteil);
         arcgisFeature.setGeometry(rings);
-        Layer<Feature<Bezirksteil>> arcgisLayer = new Layer<>();
-        arcgisLayer.setFeatures(List.of(arcgisFeature));
-        arcgisLayer.setId(FeatureServerLayer.BEZIRKSTEILE.getId());
-        LayerResponse<Layer<Feature<Bezirksteil>>> arcgisLayerResponse = new LayerResponse<>();
-        arcgisLayerResponse.setLayers(List.of(arcgisLayer));
+        LayerResponse<Feature<Bezirksteil>> arcgisLayerResponse = new LayerResponse<>();
+        arcgisLayerResponse.setFeatures(List.of(arcgisFeature));
 
         Mockito.when(
                 arcgisRestClient.getFeatureData(FeatureServerLayer.BEZIRKSTEILE, SpatialRelation.INTERSECTS, point, typeRef)).thenReturn(arcgisLayerResponse);
@@ -323,7 +310,7 @@ class PointFeatureServiceTest {
             throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var point = geometryFactory.createPoint(new Coordinate(1.0, 2.0));
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Kitaplanungsbereich>>>>() {
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Feature<Kitaplanungsbereich>>>() {
         };
 
         final var kitaplanungsbereich = new Kitaplanungsbereich();
@@ -340,11 +327,8 @@ class PointFeatureServiceTest {
                         )));
         arcgisFeature.setAttributes(kitaplanungsbereich);
         arcgisFeature.setGeometry(rings);
-        Layer<Feature<Kitaplanungsbereich>> arcgisLayer = new Layer<>();
-        arcgisLayer.setFeatures(List.of(arcgisFeature));
-        arcgisLayer.setId(FeatureServerLayer.KITAPLANUNGSBEREICHE.getId());
-        LayerResponse<Layer<Feature<Kitaplanungsbereich>>> arcgisLayerResponse = new LayerResponse<>();
-        arcgisLayerResponse.setLayers(List.of(arcgisLayer));
+        LayerResponse<Feature<Kitaplanungsbereich>> arcgisLayerResponse = new LayerResponse<>();
+        arcgisLayerResponse.setFeatures(List.of(arcgisFeature));
 
         Mockito.when(
                 arcgisRestClient.getFeatureData(
@@ -387,7 +371,7 @@ class PointFeatureServiceTest {
             throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var point = geometryFactory.createPoint(new Coordinate(1.0, 2.0));
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Grundschulsprengel>>>>() {
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Feature<Grundschulsprengel>>>() {
         };
 
         final var grundschulsprengel = new Grundschulsprengel();
@@ -405,15 +389,12 @@ class PointFeatureServiceTest {
                         )));
         arcgisFeature.setAttributes(grundschulsprengel);
         arcgisFeature.setGeometry(rings);
-        Layer<Feature<Grundschulsprengel>> arcgisLayer = new Layer<>();
-        arcgisLayer.setFeatures(List.of(arcgisFeature));
-        arcgisLayer.setId(FeatureServerLayer.SCHULSPRENGEL.getId());
-        LayerResponse<Layer<Feature<Grundschulsprengel>>> arcgisLayerResponse = new LayerResponse<>();
-        arcgisLayerResponse.setLayers(List.of(arcgisLayer));
+        LayerResponse<Feature<Grundschulsprengel>> arcgisLayerResponse = new LayerResponse<>();
+        arcgisLayerResponse.setFeatures(List.of(arcgisFeature));
 
         Mockito.when(
                 arcgisRestClient.getFeatureData(
-                        FeatureServerLayer.SCHULSPRENGEL,
+                        FeatureServerLayer.GRUNDSCHULSPRENGEL,
                         SpatialRelation.INTERSECTS,
                         point,
                         typeRef))
@@ -454,7 +435,7 @@ class PointFeatureServiceTest {
             throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var point = geometryFactory.createPoint(new Coordinate(1.0, 2.0));
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Mittelschulsprengel>>>>() {
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Feature<Mittelschulsprengel>>>() {
         };
 
         final var mittelschulsprengel = new Mittelschulsprengel();
@@ -472,15 +453,12 @@ class PointFeatureServiceTest {
                         )));
         arcgisFeature.setAttributes(mittelschulsprengel);
         arcgisFeature.setGeometry(rings);
-        Layer<Feature<Mittelschulsprengel>> arcgisLayer = new Layer<>();
-        arcgisLayer.setFeatures(List.of(arcgisFeature));
-        arcgisLayer.setId(FeatureServerLayer.SCHULSPRENGEL.getId());
-        LayerResponse<Layer<Feature<Mittelschulsprengel>>> arcgisLayerResponse = new LayerResponse<>();
-        arcgisLayerResponse.setLayers(List.of(arcgisLayer));
+        LayerResponse<Feature<Mittelschulsprengel>> arcgisLayerResponse = new LayerResponse<>();
+        arcgisLayerResponse.setFeatures(List.of(arcgisFeature));
 
         Mockito.when(
                 arcgisRestClient.getFeatureData(
-                        FeatureServerLayer.SCHULSPRENGEL,
+                        FeatureServerLayer.MITTELSCHULSPRENGEL,
                         SpatialRelation.INTERSECTS,
                         point,
                         typeRef))
@@ -521,7 +499,7 @@ class PointFeatureServiceTest {
             throws ArcgisNonRequestException, ClientNonRequestException, ClientRequestException, FeatureRequestFailedException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var point = geometryFactory.createPoint(new Coordinate(1.0, 2.0));
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Viertel>>>>() {
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Feature<Viertel>>>() {
         };
 
         final var viertel = new Viertel();
@@ -538,11 +516,8 @@ class PointFeatureServiceTest {
                         )));
         arcgisFeature.setAttributes(viertel);
         arcgisFeature.setGeometry(rings);
-        Layer<Feature<Viertel>> arcgisLayer = new Layer<>();
-        arcgisLayer.setFeatures(List.of(arcgisFeature));
-        arcgisLayer.setId(FeatureServerLayer.VIERTEL.getId());
-        LayerResponse<Layer<Feature<Viertel>>> arcgisLayerResponse = new LayerResponse<>();
-        arcgisLayerResponse.setLayers(List.of(arcgisLayer));
+        LayerResponse<Feature<Viertel>> arcgisLayerResponse = new LayerResponse<>();
+        arcgisLayerResponse.setFeatures(List.of(arcgisFeature));
 
         Mockito.when(
                 arcgisRestClient.getFeatureData(FeatureServerLayer.VIERTEL, SpatialRelation.INTERSECTS, point, typeRef)).thenReturn(arcgisLayerResponse);
@@ -580,7 +555,7 @@ class PointFeatureServiceTest {
             throws FeatureRequestFailedException, ArcgisNonRequestException, ClientNonRequestException, ClientRequestException {
         final var geometryFactory = JTSFactoryFinder.getGeometryFactory();
         final var point = geometryFactory.createPoint(new Coordinate(1.0, 2.0));
-        final var typeRef = new ParameterizedTypeReference<LayerResponse<Layer<Feature<Stadtbezirk>>>>() {
+        final var typeRef = new ParameterizedTypeReference<LayerResponse<Feature<Stadtbezirk>>>() {
         };
 
         final var stadtbezirk = new Stadtbezirk();
@@ -597,11 +572,8 @@ class PointFeatureServiceTest {
                         )));
         arcgisFeature.setAttributes(stadtbezirk);
         arcgisFeature.setGeometry(rings);
-        Layer<Feature<Stadtbezirk>> arcgisLayer = new Layer<>();
-        arcgisLayer.setFeatures(List.of(arcgisFeature));
-        arcgisLayer.setId(FeatureServerLayer.STADTBEZIRKE.getId());
-        LayerResponse<Layer<Feature<Stadtbezirk>>> arcgisLayerResponse = new LayerResponse<>();
-        arcgisLayerResponse.setLayers(List.of(arcgisLayer));
+        LayerResponse<Feature<Stadtbezirk>> arcgisLayerResponse = new LayerResponse<>();
+        arcgisLayerResponse.setFeatures(List.of(arcgisFeature));
 
         Mockito.when(
                 arcgisRestClient.getFeatureData(FeatureServerLayer.STADTBEZIRKE, SpatialRelation.INTERSECTS, point, typeRef)).thenReturn(arcgisLayerResponse);
