@@ -49,6 +49,9 @@ public class SecurityConfiguration {
                                 AntPathRequestMatcher.antMatcher("/actuator/health/liveness"),
                                 // allow access to /actuator/health/readiness for OpenShift Readiness Check
                                 AntPathRequestMatcher.antMatcher("/actuator/health/readiness"),
+                                // allow access to /actuator/sbom (software bill of materials, as in refarch-templates)
+                                AntPathRequestMatcher.antMatcher("/actuator/sbom"),
+                                AntPathRequestMatcher.antMatcher("/actuator/sbom/application"),
                                 // allow access to /actuator/metrics for Prometheus monitoring in OpenShift
                                 AntPathRequestMatcher.antMatcher("/actuator/metrics"))
                         .permitAll()

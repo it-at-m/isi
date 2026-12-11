@@ -21,6 +21,7 @@
         <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
         <itm-java-codeformat.version>1.0.10</itm-java-codeformat.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
+        <cyclonedx-maven-plugin.version>2.9.3</cyclonedx-maven-plugin.version>
         <spring.boot.version>4.1.2</spring.boot.version>
         <spring.cloud.version>2025.1.4</spring.cloud.version>
         <logstash.encoder>9.0</logstash.encoder>
@@ -298,6 +299,27 @@
             </resource>
         </resources>
         <plugins>
+            <plugin>
+                <!-- SBOM for the actuator endpoint /actuator/sbom, configured as in spring-boot-starter-parent -->
+                <groupId>org.cyclonedx</groupId>
+                <artifactId>cyclonedx-maven-plugin</artifactId>
+                <version>${cyclonedx-maven-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>makeAggregateBom</goal>
+                        </goals>
+                        <phase>generate-resources</phase>
+                        <configuration>
+                            <projectType>application</projectType>
+                            <outputDirectory>${project.build.outputDirectory}/META-INF/sbom</outputDirectory>
+                            <outputFormat>json</outputFormat>
+                            <outputName>application.cdx</outputName>
+                            <skipNotDeployed>false</skipNotDeployed>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

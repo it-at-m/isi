@@ -58,6 +58,9 @@ public class SecurityEnabledBackendConfiguration {
                         pathMatcher.matcher("/actuator/health/liveness"),
                         // allow access to /actuator/health/readiness for OpenShift Readiness Check
                         pathMatcher.matcher("/actuator/health/readiness"),
+                        // allow access to /actuator/sbom (software bill of materials, as in refarch-templates)
+                        pathMatcher.matcher("/actuator/sbom"),
+                        pathMatcher.matcher("/actuator/sbom/application"),
                         // allow access to /actuator/metrics for Prometheus monitoring in OpenShift
                         pathMatcher.matcher("/actuator/metrics"))
                 .permitAll()

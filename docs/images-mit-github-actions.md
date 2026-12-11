@@ -46,9 +46,8 @@ oder später ein eigenes Image `FROM <Carte-Image>` + `COPY jobs files`), `loadt
 
 ## Offene Punkte vor dem ersten Lauf
 
-1. **Basis-Images pinnen**: in den Dockerfiles steht `:latest` (wie heute bei S2I). Auf `Tag@sha256:…` umstellen und Renovate pflegen lassen (wie refarch-templates).
-2. **Maven-Build in GitHub**: Alle Anwendungen bauen ohne städtisches Artifactory (der Parent `de.muenchen:muenchen-pom` ist entfernt, GeoTools kommt aus dem OSGeo-Repository im `pom.xml`). Lokal mit `-DskipTests` geprüft; die Tests mit Testcontainers müssen im ersten Workflow-Lauf noch zeigen, dass sie auf GitHub-Runnern laufen.
-3. **Sichtbarkeit der Packages**: ghcr-Packages nach dem ersten Push auf „public“ stellen, dann braucht die Stadt keine Zugangsdaten zum Pullen.
+1. **Maven-Build in GitHub**: Alle Anwendungen bauen ohne städtisches Artifactory (der Parent `de.muenchen:muenchen-pom` ist entfernt, GeoTools kommt aus dem OSGeo-Repository im `pom.xml`). Lokal mit `-DskipTests` geprüft; die Tests mit Testcontainers müssen im ersten Workflow-Lauf noch zeigen, dass sie auf GitHub-Runnern laufen.
+2. **Sichtbarkeit der Packages**: ghcr-Packages nach dem ersten Push auf „public“ stellen, dann braucht die Stadt keine Zugangsdaten zum Pullen.
 
 ## Pullen und Deployen in der Stadt
 

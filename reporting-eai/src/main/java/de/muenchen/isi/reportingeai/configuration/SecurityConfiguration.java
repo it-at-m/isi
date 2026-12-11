@@ -48,6 +48,9 @@ public class SecurityConfiguration {
                                 "/actuator/health/liveness",
                                 // allow access to /actuator/health/readiness for OpenShift Readiness Check
                                 "/actuator/health/readiness",
+                                // allow access to /actuator/sbom (software bill of materials, as in refarch-templates)
+                                "/actuator/sbom",
+                                "/actuator/sbom/application",
                                 // allow access to /actuator/metrics for Prometheus monitoring in OpenShift
                                 "/actuator/metrics")
                         .permitAll()

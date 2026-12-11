@@ -134,8 +134,7 @@ public class ArcgisRestClient {
             final var message = String.format(
                     "Der FeatureServer %s hat für den Layer %s eine leere Antwort geliefert.",
                     this.createQueryUri(layer),
-                    layer,
-                    layer.getId());
+                    layer);
             log.error(message);
             throw new ClientRequestException(message);
         }
@@ -160,8 +159,7 @@ public class ArcgisRestClient {
                         "Der FeatureServer %s hat für den Layer %s keine Features geliefert. "
                                 + "Die Basis-URL muss auf die ArcGIS-REST-Dienste zeigen (.../arcgis/rest/services).",
                         this.createQueryUri(layer),
-                        layer,
-                        layer.getId());
+                        layer);
                 log.error(message);
                 throw new ClientRequestException(message);
             }

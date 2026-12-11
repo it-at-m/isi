@@ -2,8 +2,8 @@
 # Based on it-at-m/refarch-templates. Difference: the build type is chosen per folder instead of via hashFiles,
 # because the frontend also contains a pom.xml (generation of the API clients).
 # The Java projects check their formatting with Spotless during the Maven build, as in refarch-templates.
-# Second difference: images for a branch can be built on demand (workflow_dispatch). The image tag is the branch name,
-# so a feature branch can be deployed to the dev environment of the city before it is merged.
+# Difference: to be able to test a feature branch before merging it into the default branch, it is now possible to build
+# images on demand (using workflow_dispatch) on feature branches. The image tag for these images is the branch name.
 name: build
 
 on:
@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       apps:
-        description: "Anwendungen, für die ein Image mit dem Branchnamen als Tag gebaut wird (durch Leerzeichen getrennt)"
+        description: "Modules for which an image tagged with the branch name is built (separated by spaces). Allowed: backend frontend geodata-eai master-eai reporting-eai"
         required: true
         default: "backend frontend geodata-eai master-eai reporting-eai"
 
@@ -65,7 +65,7 @@ jobs:
           fi
           # Manual run: the image tag is the branch name (characters not allowed in tags become "-", as in docker/metadata-action)
           TAG=$(printf '%s' "$BRANCH" | sed -E 's/[^a-zA-Z0-9._-]+/-/g; s/^[.-]+//' | cut -c1-128)
-          if [ "$BRANCH" = "main" ] || echo "$TAG" | grep -qiE '^(dev|latest|main)$|^v?[0-9]+(\.[0-9]+)*$'; then
+          if [ "$BRANCH" = "main" ] || echo "$TAG" | grep -qiE '^(dev|latest|main)$|^[0-9]+(\.[0-9]+)*$'; then
             echo "::error::Branch '$BRANCH' would overwrite an official image tag (dev, latest, main or a version). Please choose a feature branch."
             exit 1
           fi
