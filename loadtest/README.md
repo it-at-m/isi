@@ -1,30 +1,6 @@
-<div id="top"></div>
-
-<!-- PROJECT LOGO -->
-<br />
-<div align="center">
-  <a href="https://github.com/it-at-m/isi">
-    <img src="/images/logo.png" alt="Logo" height="200">
-  </a>
-
-<h3 align="center">Informationssystem für soziale Infrastrukturplanung (ISI)</h3>
-
-  <p align="center">
-    <i>Lasttest für Backend und Reporting-EAI</i>
-    <br /><a href="https://github.com/it-at-m/isi/issues">Fehler melden</a>
-    ·
-    <a href="https://github.com/it-at-m/isi/issues">Anforderung einstellen</a>
-  </p>
-</div>
-
-<!-- ABOUT THE PROJECT -->
+# loadtest
 
 ## Über das Projekt
-
-Das **Informationssystem für soziale Infrastrukturplanung (ISI)** ist eine integrierte Lösung
-für das Referat für Stadtplanung und Bauordnung der Landeshauptstadt München, die die
-kommunale Pflichtaufgabe zur Planung einer bedarfs- und zeitgerechten Versorgung mit
-**Kindertagesbetreuungs- und Grundschulplätzen** unterstützt und bestehende Planungsinstrumente ablöst.
 
 Der Lasttest prüft, wie sich `isi-backend` und `isi-reporting-eai` unter mehreren gleichzeitigen Nutzern verhalten:
 Antwortzeiten, Fehler, Heap, GC und Container-Speicher. Derselbe Mehrbenutzer-Test läuft nacheinander gegen zwei
@@ -43,34 +19,12 @@ Umgebung, identischen Container-Limits und denselben, reproduzierbar erzeugten T
 Das Projekt ist Teil des [ISI-Monorepos](/README.md). Wie alle Teile zusammenspielen und wie man ISI lokal startet,
 steht dort.
 
-<p align="right">(<a href="#top">nach oben</a>)</p>
-
 ### Verwendete Technologien
 
 - [k6](https://k6.io/)
 - Docker oder Podman Compose
 - mock-oauth2-server, WireMock, Mailpit
 - Bash und Python 3 für Auswertung und Bericht
-
-<p align="right">(<a href="#top">nach oben</a>)</p>
-
-<!-- ROADMAP -->
-
-## Roadmap
-
-<br />
-<div align="center">
-    <img src="/images/roadmap.png" alt="Roadmap">
-
-  <p align="center">
-    <i>ISI Roadmap</i>
-  </p>
-  <br/>
-</div>
-
-Siehe auch unter [open issues](https://github.com/it-at-m/isi/issues) die Liste der vorgeschlagenen Verbesserungen (und bekannten Fehler).
-
-<p align="right">(<a href="#top">nach oben</a>)</p>
 
 ## Erste Schritte
 
@@ -239,51 +193,3 @@ Der Test arbeitet mit einer festen Zahl gleichzeitiger Nutzer (geschlossenes Las
 Liegt „Heap belegt – Maximum“ bei beiden Varianten nahe am Heap-Maximum (60 % von `BACKEND_MEM`), ist die JVM gesättigt. Dann wirken sich die Optimierungen vor allem auf GC-Pausen, Antwortzeiten und Durchsatz aus. Mit weniger Nutzern (z. B. `SUCHE_VUS=8 BEARBEITUNG_VUS=3 STATUS_VUS=2`) bleibt der Heap unter dem Limit, dann werden die Unterschiede im Speicherbedarf direkt sichtbar.
 
 Messwerte schwanken etwas. Für belastbare Aussagen beide Läufe zweimal durchführen oder `DURATION` erhöhen.
-
-<p align="right">(<a href="#top">nach oben</a>)</p>
-
-## Dokumentation
-
-Die Dokumentation befindet sich unter <a href="https://isi.oss.muenchen.de/">isi.oss.muenchen.de</a>,
-der Quelltext dazu im Ordner [docs](/docs).
-
-<p align="right">(<a href="#top">nach oben</a>)</p>
-
-<!-- CONTRIBUTING -->
-
-## Beiträge
-
-Beiträge sind es, die die Open Source Community so wertvoll machen - zum Lernen und Erstellen sowie zur Inspiration.
-Beiträge sind **sehr willkommen**:
-
-Um Verbesserungsvorschläge einzureichen, öffne bitte ein _Issue_ mit dem _Tag_ "enhancement", erstelle einen _Fork_ des Repos und
-erzeuge einen _Pull Request_. Es ist natürlich auch möglich, nur ein Issue mit dem _Tag_ "enhancement" zu öffnen.
-
-Vielen Dank, dass du diesem Projekt einen _Star_ vergibst!
-
-1. Öffne ein **Issue** mit dem Tag "enhancement"
-2. Erstelle einen **Fork** des Projekts
-3. Erzeuge deinen eigenen **Feature Branch** (`git checkout -b feature/AmazingFeature`)
-4. **Commit** deine Änderungen (`git commit -m 'Add some AmazingFeature'`)
-5. **Push** in den Feature Branch (`git push origin feature/AmazingFeature`)
-6. Erstelle einen **Pull Request**
-
-Mehr dazu in der Datei [CODE_OF_CONDUCT](/CODE_OF_CONDUCT.md).
-
-<p align="right">(<a href="#top">nach oben</a>)</p>
-
-<!-- LICENSE -->
-
-## Lizenzierung
-
-Die Distribution erfolgt unter der MIT License. Mehr dazu in der Datei [LICENSE](/LICENSE).
-
-<p align="right">(<a href="#top">nach oben</a>)</p>
-
-<!-- CONTACT -->
-
-## Kontakt
-
-it@m - opensource@muenchen.de
-
-<p align="right">(<a href="#top">nach oben</a>)</p>

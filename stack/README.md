@@ -1,21 +1,4 @@
-<div id="top"></div>
-
-<!-- PROJECT LOGO -->
-<br />
-<div align="center">
-  <a href="https://github.com/it-at-m/isi">
-    <img src="/images/logo.png" alt="Logo" height="200">
-  </a>
-
-<h3 align="center">Informationssystem für soziale Infrastrukturplanung (ISI)</h3>
-
-  <p align="center">
-    <i>Lokale Umgebung für Entwicklung und Test</i>
-    <br /><a href="https://github.com/it-at-m/isi/issues">Fehler melden</a>
-    ·
-    <a href="https://github.com/it-at-m/isi/issues">Anforderung einstellen</a>
-  </p>
-</div>
+# stack
 
 ## Über das Projekt
 
@@ -23,8 +6,6 @@ Der Stack startet mit Podman Compose (oder Docker Compose) alles, was ISI lokal 
 Datenbanken, Elasticsearch, S3, Mailserver, das Refarch-Gateway und auf Wunsch alle ISI-Anwendungen als Images.
 Er ersetzt die Dienste der Stadt, die von außen nicht erreichbar sind. Nicht enthalten sind der Geodatendienst und der
 Adressdienst, siehe [geodata-eai](/geodata-eai) und [master-eai](/master-eai).
-
-<p align="right">(<a href="#top">nach oben</a>)</p>
 
 ### Verwendete Technologien
 
@@ -34,8 +15,6 @@ Adressdienst, siehe [geodata-eai](/geodata-eai) und [master-eai](/master-eai).
 - Elasticsearch 8
 - SeaweedFS (S3), Mailpit, WireMock
 - [Refarch-Gateway](https://github.com/it-at-m/refarch) und Appswitcher
-
-<p align="right">(<a href="#top">nach oben</a>)</p>
 
 ## Erste Schritte
 
@@ -89,8 +68,6 @@ cd ../backend && ./runLocal.sh           # Backend aus dem Quelltext auf 8089
 podman compose --profile app down        # stoppen, Daten bleiben erhalten
 podman compose --profile app down -v     # stoppen und alle Daten löschen (Datenbanken, S3, Keycloak)
 ```
-
-<p align="right">(<a href="#top">nach oben</a>)</p>
 
 ## Dienste
 
@@ -185,21 +162,19 @@ Der Benutzer `admin` im Realm `ISI` ist ein anderer als der Administrator der Ke
 Der Realm wird beim ersten Start aus `keycloak/ISI-realm.json` importiert. Änderungen aus der Admin-Konsole bleiben im
 Volume `keycloak_data`. Um wieder mit der Datei zu starten: `podman compose down` und `podman volume rm isi_keycloak_data`.
 
-<p align="right">(<a href="#top">nach oben</a>)</p>
-
 ## Konfiguration
 
-| Datei / Ordner                                            | Inhalt                                                                               |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `docker-compose.yml`                                      | alle Dienste                                                                         |
-| `.env`                                                    | Image-Quelle und -Stand, URLs von Geodaten- und Adressdienst                         |
-| `app-config/<anwendung>/application-stack.yml`            | Profil `stack` der Anwendungen im Container                                          |
-| `stammdaten/csv`                                          | Beispiel-Orientierungswerte, die das Backend beim Start importiert                   |
+| Datei / Ordner                                            | Inhalt                                                                                                                                 |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `docker-compose.yml`                                      | alle Dienste                                                                                                                           |
+| `.env`                                                    | Image-Quelle und -Stand, URLs von Geodaten- und Adressdienst                                                                           |
+| `app-config/<anwendung>/application-stack.yml`            | Profil `stack` der Anwendungen im Container                                                                                            |
+| `stammdaten/csv`                                          | Beispiel-Orientierungswerte, die das Backend beim Start importiert                                                                     |
 | `stammdaten/sql/*.sql`                                    | Stammdaten (Fördermixe, Umlegung Förderarten, idealtypische Bauraten, Versorgungsquoten), spielt `stammdaten-init` bei jedem Start ein |
-| `certs/`                                                  | CA-Zertifikate der Stadt für HTTPS-Aufrufe (nicht im Repo), daraus baut `truststore-init` den Truststore |
-| `app-config/logback-stack.xml`                            | Logging von Backend und EAIs (Level, Konsole und Dateien in `logs/`)                 |
-| `keycloak/`                                               | Realm, Plugin und Werkzeuge                                                          |
-| `pentaho-stub/`, `s3/`, `pgadmin/`, `appswitcher-server/` | Konfiguration der jeweiligen Dienste                                                 |
+| `certs/`                                                  | CA-Zertifikate der Stadt für HTTPS-Aufrufe (nicht im Repo), daraus baut `truststore-init` den Truststore                               |
+| `app-config/logback-stack.xml`                            | Logging von Backend und EAIs (Level, Konsole und Dateien in `logs/`)                                                                   |
+| `keycloak/`                                               | Realm, Plugin und Werkzeuge                                                                                                            |
+| `pentaho-stub/`, `s3/`, `pgadmin/`, `appswitcher-server/` | Konfiguration der jeweiligen Dienste                                                                                                   |
 
 Alle Stammdaten sind plausible Beispielwerte, keine fachlich gültigen Planungsgrundlagen.
 
@@ -231,8 +206,6 @@ städtischen CA, die Java nicht kennt. Ohne sie scheitert jeder Aufruf mit `PKIX
 
 Im Log von `truststore-init` steht, welche Zertifikate übernommen wurden.
 
-<p align="right">(<a href="#top">nach oben</a>)</p>
-
 ## Werkzeuge (`keycloak/tools`)
 
 | Skript                                                                | Zweck                                                                                        |
@@ -251,15 +224,3 @@ gedacht, die den Realm nach Änderungen an Rollen oder Rechten neu erzeugen.
 - Rootless Podman unter Linux mit SELinux: an die Bind-Mounts ein `,Z` anhängen (z. B. `:ro,Z`).
 - Erreicht das Gateway die Anwendungen nicht, in den Routen `host.containers.internal` statt `host.docker.internal` verwenden.
 - Das Keycloak-Image enthält kein `curl`. Der Health-Check nutzt deshalb Bash (`/dev/tcp`).
-
-<p align="right">(<a href="#top">nach oben</a>)</p>
-
-## Lizenzierung
-
-Die Distribution erfolgt unter der MIT License. Mehr dazu in der Datei [LICENSE](/LICENSE).
-
-## Kontakt
-
-it@m - opensource@muenchen.de
-
-<p align="right">(<a href="#top">nach oben</a>)</p>

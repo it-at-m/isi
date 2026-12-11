@@ -161,7 +161,8 @@ Dann die Anwendung lokal starten:
 Geöffnet wird ISI weiterhin über das Gateway unter <http://localhost:12345>. Wer nur die Infrastruktur ohne Anwendungen
 will, startet den Stack ohne `--profile app`.
 
-Details, Tests und Formatierung stehen in den READMEs der Anwendungen. Für alle gilt:
+Wie man eine Anwendung startet und was sie braucht, steht in ihrer README. Build, Tests und Formatierung sind für
+alle gleich:
 
 ```bash
 mvn verify                # Java: Build, Tests und Formatierung prüfen (Testcontainers braucht Podman oder Docker)
@@ -169,6 +170,12 @@ mvn spotless:apply        # Java: Formatierung korrigieren (Spotless wie in den 
 npm run lint              # Frontend und Doku: Formatierung prüfen wie in der CI
 npm run fix               # Frontend und Doku: Formatierung korrigieren
 ```
+
+Die Java-Anwendungen formatieren wie die [refarch-templates](https://github.com/it-at-m/refarch-templates) mit
+[Spotless](https://github.com/diffplug/spotless) und dem Eclipse-Format der Stadt
+([itm-java-codeformat](https://github.com/it-at-m/itm-java-codeformat)). Früher lief das über Prettier; wir haben auf
+Spotless gewechselt, um näher an der Referenzarchitektur zu sein. `mvn verify` und die CI schlagen bei Abweichungen fehl,
+Node.js wird dafür nicht gebraucht.
 
 ### Selbst gebaute Images im Stack
 
