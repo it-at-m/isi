@@ -1,0 +1,6 @@
+# Replaces Keycloak: issues tokens with role "admin" and all backend authorities and answers /userinfo.
+# Every virtual user uses its own client_id, which ends up as "sub" in the token.
+FROM ghcr.io/navikt/mock-oauth2-server:3.0.1
+COPY config.json /config/config.json
+ENV JSON_CONFIG_PATH=/config/config.json \
+    SERVER_PORT=8080

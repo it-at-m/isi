@@ -1,1 +1,4 @@
-"@muenchen/prettier-codeformat"
+{
+  "printWidth": 120,
+  "singleAttributePerLine": true
+}

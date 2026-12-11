@@ -58,9 +58,12 @@ body:
       options:
         - frontend
         - backend
-        - eai
-        - webcomponent
+        - geodata-eai
+        - master-eai
+        - reporting-eai
+        - pentaho
         - stack
+        - loadtest
         - cicd
     validations:
       required: false

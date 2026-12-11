@@ -1,0 +1,16 @@
+# Exported sources of isi-backend and isi-reporting-eai that run-comparison.sh creates for the image build
+.work/
+
+# Results of the load test runs (created again on every run)
+results/
+
+# Python (tools/report.py, tools/compare.py)
+__pycache__/
+*.pyc
+
+# Editors and operating system
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

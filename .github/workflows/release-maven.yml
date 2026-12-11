@@ -22,7 +22,9 @@ on:
         required: true
         options: # Add or modify paths according to your project structure
           - backend
-          - eai
+          - geodata-eai
+          - master-eai
+          - reporting-eai
 
 jobs:
   release-maven-artifact:

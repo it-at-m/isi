@@ -1,66 +1,28 @@
 import { defineConfig } from "vitepress";
-import { withMermaid } from "vitepress-plugin-mermaid";
 
 // https://vitepress.dev/reference/site-config
-const vitepressConfig = defineConfig({
-  base: "/", // needs to be changed if delivered via sub path (e.g. "/docs/" for example.com/docs)
-  title: "RefArch Docs Template",
-  description: "Documentation template from the RefArch Templates",
-  head: [
-    [
-      "link",
-      {
-        rel: "icon",
-        href: `https://assets.muenchen.de/logos/lhm/icon-lhm-muenchen-32.png`,
-      },
-    ],
-  ],
-  lastUpdated: true,
+export default defineConfig({
+  title: "ISI Dokumentation",
+  description: "Informationssystem für soziale Infrastrukturplanung",
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: "Home", link: "/" },
-      {
-        text: "Docs",
-        items: [
-          { text: "Example", link: "/example" },
-          { text: "External link", link: "https://refarch.oss.muenchen.de" },
-        ],
-      },
+      { text: "Release Notes", link: "/release_notes" },
+      { text: "Einführung", link: "/einfuehrung" },
+      { text: "Technischer Setup", link: "/technical_setup" },
+      { text: "Externe Dienste", link: "/externe-dienste" },
+      { text: "Build und Deployment", link: "/images-mit-github-actions" },
+      { text: "Roadmap", link: "/roadmap" },
+      { text: "Konventionen", link: "/conventions" },
+      { text: "Kontakt", link: "/contact" },
+      { text: "Impressum", link: "/impressum" },
     ],
-    sidebar: [
-      { text: "Example", link: "/example" },
-      { text: "External link", link: "https://refarch.oss.muenchen.de" },
-    ],
-    socialLinks: [
-      { icon: "github", link: "https://github.com/it-at-m/refarch-templates" },
-    ],
-    editLink: {
-      pattern:
-        "https://github.com/it-at-m/refarch-templates/blob/main/docs/:path",
-      text: "View this page on GitHub",
-    },
-    footer: {
-      message: `<a href="https://opensource.muenchen.de/impress.html">Impress and Contact</a>`,
-    },
-    outline: {
-      level: "deep",
-    },
+
+    socialLinks: [{ icon: "github", link: "https://github.com/it-at-m/isi" }],
+
     search: {
       provider: "local",
     },
   },
-  markdown: {
-    image: {
-      lazyLoading: true,
-    },
-  },
-  // see https://github.com/emersonbottero/vitepress-plugin-mermaid/issues/98 and https://github.com/vitejs/devtools/pull/567
-  vite: {
-    optimizeDeps: {
-      include: ["fastdom", "fastdom/extensions/fastdom-promised.js"],
-    },
-  },
 });
-
-export default withMermaid(vitepressConfig);

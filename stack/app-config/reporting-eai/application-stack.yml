@@ -1,0 +1,30 @@
+# Profile "stack" of the isi-reporting-eai in the container (podman compose --profile app up).
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres_reporting:5431/postgres_reporting
+    username: isidbuser
+    password: isidbuser
+  flyway:
+    schemas: isidbuser
+    create-schemas: true
+  jpa:
+    properties:
+      hibernate:
+        default_schema: isidbuser
+  security:
+    logging.requests: none
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://keycloak:8100/auth/realms/ISI
+          jwk-set-uri: http://keycloak:8100/auth/realms/ISI/protocol/openid-connect/certs
+
+isi:
+  pentaho:
+    # Pentaho is replaced by the WireMock stub from the stack.
+    url: http://pentaho-stub:8080
+    user: cluster
+    password: cluster
+    job.home: /jobs
+
+# Log levels and output are defined in ../logback-stack.xml (shared by all applications).

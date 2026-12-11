@@ -1,0 +1,238 @@
+<template>
+  <field-group-card card-title="Allgemeine Informationen zum Verfahren / Vorhaben">
+    <v-row justify="center">
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <v-text-field
+          id="aktenzeichen_pro_lbk_field"
+          ref="aktenzeichenProLbkField"
+          v-model="abfrage.aktenzeichenProLbk"
+          :readonly="!isEditable"
+          variant="underlined"
+          label="Aktenzeichen ProLBK"
+          maxlength="255"
+          @update:model-value="formChanged"
+          :class="isEditable ? '' : 'text-grey-lighten-1'"
+        />
+      </v-col>
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <v-text-field
+          id="bebauungsplannummer_field"
+          ref="bebauungsplannummerField"
+          v-model="abfrage.bebauungsplannummer"
+          :readonly="!isEditable"
+          variant="underlined"
+          label="Bebauungsplannummer"
+          maxlength="255"
+          @update:model-value="formChanged"
+          :class="isEditable ? '' : 'text-grey-lighten-1'"
+        />
+      </v-col>
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <v-text-field
+          id="vorhaben_field"
+          ref="vorhabenField"
+          v-model="nameBauvorhaben"
+          :readonly="true"
+          variant="underlined"
+          label="Vorhaben"
+          :class="isEditable ? '' : 'text-grey-lighten-1'"
+        />
+      </v-col>
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <div class="d-flex align-center ml-8">
+          <v-btn
+            id="show_bauvorhaben"
+            class="mt-3"
+            variant="plain"
+            icon="mdi-eye-outline"
+            target="_blank"
+            :disabled="!vorhabenExists"
+            :href="linkVorhaben"
+          />
+          <v-btn
+            id="open_auswahl_bauvorhaben"
+            class="mt-3"
+            variant="plain"
+            :icon="isBauverfahrenEditable ? 'mdi-pencil-outline' : 'mdi-eye-outline'"
+            :disabled="!isBauverfahrenEditable"
+            @click="isAuswahlBauvorhabenDialogOpen = true"
+          />
+          <v-btn
+            id="bauvorhaben_loeschen"
+            variant="plain"
+            class="mt-3"
+            icon="mdi-delete"
+            :disabled="!isBauverfahrenDeleteable"
+            @click="deleteBauvorhaben"
+          />
+        </div>
+      </v-col>
+    </v-row>
+    <v-row justify="center">
+      <v-col
+        cols="12"
+        md="6"
+      >
+        <v-select
+          id="verfahrensstand_dropdown"
+          ref="verfahrensstandDropdown"
+          v-model="abfrage.verfahrensstand"
+          :disabled="!isEditable"
+          variant="underlined"
+          :items="lookupStore.verfahrensstandBaugenehmigungsverfahren"
+          item-value="key"
+          item-title="value"
+          :rules="[pflichtfeld, notUnspecified]"
+          @update:model-value="formChanged"
+        >
+          <template #label> Verfahrensstand <span class="text-secondary">*</span></template>
+        </v-select>
+      </v-col>
+      <v-col
+        cols="12"
+        md="6"
+      >
+        <v-slide-y-reverse-transition>
+          <v-text-field
+            v-if="verfahrensstandFreieEingabeVisible"
+            id="verfahrensstand_freie_eingabe_field"
+            ref="verfahrensstandFreieEingabeField"
+            v-model="abfrage.verfahrensstandFreieEingabe"
+            :readonly="!isEditable"
+            variant="underlined"
+            label="Freie Eingabe"
+            maxlength="1000"
+            @update:model-value="formChanged"
+            :class="isEditable ? '' : 'text-grey-lighten-1'"
+          />
+        </v-slide-y-reverse-transition>
+      </v-col>
+    </v-row>
+  </field-group-card>
+  <auswahl-bauvorhaben-dialog
+    id="auswahl_bauvorhaben_dialog"
+    v-model="isAuswahlBauvorhabenDialogOpen"
+    v-model:selected-bauvorhaben-id="abfrage.bauvorhaben"
+    @vorhaben-uebernehmen="vorhabenUebernehmen"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref, watch, computed } from "vue";
+import FieldGroupCard from "@/components/common/FieldGroupCard.vue";
+import BaugenehmigungsverfahrenModel from "@/types/model/abfrage/BaugenehmigungsverfahrenModel";
+import {
+  AbfrageDto,
+  BaugenehmigungsverfahrenDtoVerfahrensstandEnum,
+  BauvorhabenDto,
+} from "@/api/api-client/isi-backend";
+import { pflichtfeld, notUnspecified } from "@/utils/FieldValidationRules";
+import { useLookupStore } from "@/stores/LookupStore";
+import { useSaveLeave } from "@/composables/SaveLeave";
+
+import { useAbfrageSecurity } from "@/composables/security/AbfrageSecurity";
+import _ from "lodash";
+import AuswahlBauvorhabenDialog from "@/components/common/AuswahlBauvorhabenDialog.vue";
+import { useBauvorhabenApi } from "@/composables/requests/BauvorhabenApi";
+import { createBauvorhabenDto } from "@/utils/Factories";
+
+const { getBauvorhabenById } = useBauvorhabenApi();
+
+interface Props {
+  isEditable?: boolean;
+}
+
+const { formChanged } = useSaveLeave();
+const lookupStore = useLookupStore();
+const { isEditableByAbfrageerstellung, isEditableBySachbearbeitung } = useAbfrageSecurity();
+const abfrage = defineModel<BaugenehmigungsverfahrenModel>({ required: true });
+const verfahrensstandFreieEingabeVisible = ref(false);
+const bauvorhaben = ref<BauvorhabenDto>(createBauvorhabenDto());
+const isAuswahlBauvorhabenDialogOpen = ref(false);
+
+const isBauverfahrenEditable = computed(() => {
+  return isEditableByAbfrageerstellung.value || isEditableBySachbearbeitung.value;
+});
+const isBauverfahrenDeleteable = computed(() => {
+  return (
+    (isEditableByAbfrageerstellung.value || isEditableBySachbearbeitung.value) && !_.isEmpty(abfrage.value.bauvorhaben)
+  );
+});
+const nameBauvorhaben = computed(() => {
+  return !_.isEmpty(bauvorhaben.value.nameVorhaben) ? bauvorhaben.value.nameVorhaben : "";
+});
+
+const appBase = `${window.location.origin}${window.location.pathname}`.replace(/\/+$/, "");
+
+watch(
+  () => abfrage.value.bauvorhaben,
+  async (newValue, oldValue) => {
+    if (!_.isUndefined(oldValue) && newValue !== oldValue) {
+      formChanged();
+    }
+
+    await getBauvorhaben();
+  },
+  { immediate: true },
+);
+
+/**
+ * Lädt das aktuell referenzierte Bauvorhaben anhand der gespeicherten ID
+ * und setzt es für die Anzeige im Formular.
+ */
+async function getBauvorhaben(): Promise<void> {
+  if (!_.isNil(abfrage.value.bauvorhaben) && !_.isEmpty(abfrage.value.bauvorhaben)) {
+    try {
+      bauvorhaben.value = await getBauvorhabenById(abfrage.value.bauvorhaben);
+    } catch {
+      bauvorhaben.value = createBauvorhabenDto();
+    }
+  } else {
+    bauvorhaben.value = createBauvorhabenDto();
+  }
+}
+
+withDefaults(defineProps<Props>(), { isEditable: false });
+
+watch(
+  () => abfrage.value.verfahrensstand,
+  (value) => {
+    if (value?.includes(BaugenehmigungsverfahrenDtoVerfahrensstandEnum.FreieEingabe)) {
+      verfahrensstandFreieEingabeVisible.value = true;
+    } else {
+      verfahrensstandFreieEingabeVisible.value = false;
+      abfrage.value.verfahrensstandFreieEingabe = undefined;
+    }
+  },
+  { immediate: true },
+);
+
+function deleteBauvorhaben(): void {
+  abfrage.value.bauvorhaben = undefined;
+  formChanged();
+}
+
+const vorhabenExists = computed(() => {
+  return !_.isEmpty(bauvorhaben.value.id);
+});
+
+const linkVorhaben = computed(() => {
+  return vorhabenExists.value ? `${appBase}/#/bauvorhaben/${encodeURIComponent(bauvorhaben.value.id as string)}` : "";
+});
+
+function vorhabenUebernehmen(value: string | undefined): void {
+  formChanged();
+}
+</script>

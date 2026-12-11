@@ -19,7 +19,6 @@ on:
         default: frontend
         options: # Add or modify paths according to your project structure
           - frontend
-          - webcomponent
           
 jobs:
   release-npm-artifact:
