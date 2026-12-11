@@ -41,20 +41,28 @@ export function useDokumenteApi() {
     }
   }
 
-  async function saveDokumentWithUrl(dto: PresignedUrlDto, file: File): Promise<void> {
-    if (!_.isNil(dto.url)) {
-      try {
-        const response = await fetch(dto.url, {
-          method: dto.httpMethodToUse as string,
-          body: file,
-          headers: { "Content-Type": "application/octet-stream" },
-        });
-        if (!response.ok) {
-          toast.error(errorMessage, { timeout: false });
-        }
-      } catch {
+  /**
+   * Lädt die Datei über die Presigned-URL direkt in den S3-Speicher.
+   *
+   * @returns true, wenn der Upload erfolgreich war, sonst false (der Fehler wird als Toast angezeigt)
+   */
+  async function saveDokumentWithUrl(dto: PresignedUrlDto, file: File): Promise<boolean> {
+    if (_.isNil(dto.url)) {
+      return false;
+    }
+    try {
+      const response = await fetch(dto.url, {
+        method: dto.httpMethodToUse as string,
+        body: file,
+        headers: { "Content-Type": "application/octet-stream" },
+      });
+      if (!response.ok) {
         toast.error(errorMessage, { timeout: false });
       }
+      return response.ok;
+    } catch {
+      toast.error(errorMessage, { timeout: false });
+      return false;
     }
   }
 

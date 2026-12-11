@@ -285,7 +285,11 @@ async function saveFile(pathToFile: string, file: File): Promise<void> {
   });
 
   if (!_.isNil(presignedUrlDto.url)) {
-    await saveDokumentWithUrl(presignedUrlDto, file).then(() => {
+    await saveDokumentWithUrl(presignedUrlDto, file).then((uploaded) => {
+      // Ohne erfolgreichen Upload liegt keine Datei im S3, die geprüft werden könnte.
+      if (!uploaded) {
+        return;
+      }
       const newDokument = createDokumentDto();
       newDokument.filePath.pathToFile = filepathDto.pathToFile;
       extractMediaTypeInformationForAllowedMediaType(filepathDto)

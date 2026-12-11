@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import lombok.Data;
+import lombok.ToString;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.ObjectUtils;
 import org.springframework.cache.Cache;
@@ -39,7 +40,16 @@ public class UserInfoDataService {
 
         private Map<String, Object> claims;
 
+        /**
+         * Nicht im toString enthalten, da die vollständige Liste das Log stark aufbläht.
+         */
+        @ToString.Exclude
         private Collection<SimpleGrantedAuthority> authorities;
+
+        @ToString.Include(name = "anzahlAuthorities")
+        private int anzahlAuthorities() {
+            return this.authorities == null ? 0 : this.authorities.size();
+        }
     }
 
     public static final String CLAIM_AUTHORITIES = "authorities";
@@ -197,7 +207,12 @@ public class UserInfoDataService {
         final Map<String, Object> userInfoEndpointData = restTemplate
                 .exchange(this.userInfoUri, HttpMethod.GET, entity, Map.class)
                 .getBody();
-        log.debug("Response from user-info Endpoint: {}", String.valueOf(userInfoEndpointData).replaceAll("\\R", ""));
+        if (log.isDebugEnabled() && userInfoEndpointData != null) {
+            // Ohne den Claim "authorities", da die vollständige Liste das Log stark aufbläht.
+            final var dataToLog = new HashMap<>(userInfoEndpointData);
+            dataToLog.remove(CLAIM_AUTHORITIES);
+            log.debug("Response from user-info Endpoint: {}", String.valueOf(dataToLog).replaceAll("\\R", ""));
+        }
 
         return userInfoEndpointData;
     }

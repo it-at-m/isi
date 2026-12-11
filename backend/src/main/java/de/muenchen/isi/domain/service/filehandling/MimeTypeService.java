@@ -104,6 +104,7 @@ public class MimeTypeService {
             return this.s3OutPort.getFileContent(fileReference);
         } catch (final S3Exception exception) {
             final var message = "Beim Herunterladen zur Dateiprüfung vom ISI-Dokumentenverwaltungssystem ist ein Fehler aufgetreten.";
+            log.error("{} Ursache: {}", message, String.valueOf(exception.getMessage()).replaceAll("\\R", ""));
             throw new FileHandlingFailedException(message, exception);
         }
     }
@@ -113,7 +114,8 @@ public class MimeTypeService {
             final FileReference fileReference = new FileReference(this.bucket, filepath.getPathToFile());
             this.s3OutPort.deleteFile(fileReference);
         } catch (final S3Exception exception) {
-            final var message = "Beim Herunterladen zur Dateiprüfung vom ISI-Dokumentenverwaltungssystem ist ein Fehler aufgetreten.";
+            final var message = "Beim Löschen der nicht zulässigen Datei im ISI-Dokumentenverwaltungssystem ist ein Fehler aufgetreten.";
+            log.error("{} Ursache: {}", message, String.valueOf(exception.getMessage()).replaceAll("\\R", ""));
             throw new FileHandlingFailedException(message, exception);
         }
     }
