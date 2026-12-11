@@ -1,5 +1,5 @@
 #!/bin/sh
-# Legt den Bucket isi-local an, falls es ihn noch nicht gibt. Läuft im Container s3-init (siehe ../docker-compose.yml).
+# Creates the bucket isi-local if it does not exist yet. Runs in the container s3-init (see ../docker-compose.yml).
 if echo 's3.bucket.list' | weed shell -master=s3:9333 | grep -qw 'isi-local'; then
     echo "Bucket isi-local vorhanden"
 else

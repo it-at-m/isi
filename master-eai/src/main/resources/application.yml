@@ -15,7 +15,7 @@ spring:
 # Define the local keycloak realm here
 realm: ISI
 keycloak:
-  # Lokaler Keycloak aus ../stack. In OpenShift setzt das Secret der Umgebung den Wert.
+  # Local Keycloak from ../stack. In OpenShift the secret of the environment sets the value.
   auth-server-url: http://keycloak:8100/auth
 
 server:
@@ -59,7 +59,7 @@ info.application.commitHash: ${buildNumber}
 
 isi:
   master:
-    # Adress-Service, Anforderungen siehe README. In OpenShift setzt das Secret der Umgebung den Wert.
+    # Address service, requirements see README. In OpenShift the secret of the environment sets the value.
     url: ${ISI_MASTER_URL:https://adressen.example.invalid}
 
 springdoc:

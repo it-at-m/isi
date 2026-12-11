@@ -1,6 +1,6 @@
-# Profil "stack" der isi-master-eai im Container (podman compose --profile app up).
-# Der Adressdienst gehört nicht zum Stack. Die URL kommt aus .env (ISI_MASTER_URL, in application.yml eingebunden),
-# Anforderungen siehe ../../../master-eai/README.md.
+# Profile "stack" of the isi-master-eai in the container (podman compose --profile app up).
+# The address service is not part of the stack. The URL comes from .env (ISI_MASTER_URL, referenced in application.yml),
+# requirements see ../../../master-eai/README.md.
 spring:
   security:
     oauth2:

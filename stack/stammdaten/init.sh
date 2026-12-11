@@ -1,8 +1,8 @@
 #!/bin/sh
-# Spielt die Stammdaten aus /sql (./sql im Repo) bei jedem Start des Stacks ein, sobald das Backend die Tabellen angelegt hat.
-# Läuft im Container stammdaten-init (siehe ../docker-compose.yml), Verbindung über PGHOST, PGUSER, PGPASSWORD, PGDATABASE.
-# Die Skripte leeren die jeweilige Tabelle und befüllen sie neu, Änderungen aus der Oberfläche gehen dabei verloren.
-# Sie laufen alphabetisch sortiert in einer Transaktion: Schlägt eines fehl, bleiben die bisherigen Daten erhalten.
+# Loads the master data from /sql (./sql in the repo) on every start of the stack, as soon as the backend has created the tables.
+# Runs in the container stammdaten-init (see ../docker-compose.yml), connection via PGHOST, PGUSER, PGPASSWORD, PGDATABASE.
+# The scripts empty the respective table and fill it again, changes made in the UI are lost.
+# They run in alphabetical order in one transaction: if one fails, the previous data is kept.
 until psql -tAc "select 1 from isidbuser.idealtypische_baurate limit 1" >/dev/null 2>&1; do
     echo "Warte auf die Tabellen des Backends ..."
     sleep 5

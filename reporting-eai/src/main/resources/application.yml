@@ -17,13 +17,13 @@ spring:
         enabled: false
 
   jpa:
-    # Der Persistence-Context endet mit der Transaktion und nicht erst nach dem Schreiben der Response.
+    # The persistence context ends with the transaction and not only after the response has been written.
     open-in-view: false
     properties:
       hibernate:
-        # Lädt Lazy-Collections gebündelt statt einzeln (verhindert N+1-Abfragen).
+        # Loads lazy collections in batches instead of one by one (prevents N+1 queries).
         default_batch_fetch_size: 50
-        # Schreibt gleichartige INSERTs/UPDATEs gebündelt, z. B. für Wohneinheiten und Bedarfe.
+        # Writes similar INSERTs/UPDATEs in batches, e.g. for Wohneinheiten and Bedarfe.
         jdbc:
           batch_size: 50
         order_inserts: true

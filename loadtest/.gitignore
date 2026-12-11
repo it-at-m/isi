@@ -1,14 +1,14 @@
-# Exportierte Quellstände von isi-backend und isi-reporting-eai, die run-comparison.sh für den Image-Build anlegt
+# Exported sources of isi-backend and isi-reporting-eai that run-comparison.sh creates for the image build
 .work/
 
-# Ergebnisse der Lasttest-Läufe (werden bei jedem Lauf neu erzeugt)
+# Results of the load test runs (created again on every run)
 results/
 
 # Python (tools/report.py, tools/compare.py)
 __pycache__/
 *.pyc
 
-# Editoren und Betriebssystem
+# Editors and operating system
 .idea/
 .vscode/
 *.iml

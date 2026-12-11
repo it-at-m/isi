@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-    Logging der Spring-Boot-Anwendungen im Stack (backend, reporting-eai, geodata-eai, master-eai).
-    Eingebunden über LOGGING_CONFIG in ../docker-compose.yml, gilt für das Profil "stack".
-    Die logback-spring.xml in den Images kennt dieses Profil nicht und würde gar nichts ausgeben.
+    Logging of the Spring Boot applications in the stack (backend, reporting-eai, geodata-eai, master-eai).
+    Referenced via LOGGING_CONFIG in ../docker-compose.yml, applies to the profile "stack".
+    The logback-spring.xml in the images does not know this profile and would not output anything.
 
-    Ausgabe:
-    - Konsole: podman compose logs -f <dienst>
-    - Datei:   ./logs/<anwendung>.log im Ordner stack, täglich neue Datei, 7 Tage aufbewahrt
+    Output:
+    - Console: podman compose logs -f <service>
+    - File:    ./logs/<application>.log in the folder stack, new file every day, kept for 7 days
 
-    Änderungen hier wirken nach "podman compose restart <dienst>", ein neues Image ist nicht nötig.
-    Einzelne Level lassen sich auch in .env.local setzen, z. B. LOGGING_LEVEL_ORG_HIBERNATE_SQL=DEBUG
-    (in docker-compose.yml beim Dienst unter environment eintragen).
+    Changes here take effect after "podman compose restart <service>", no new image is needed.
+    Single levels can also be set in .env.local, e.g. LOGGING_LEVEL_ORG_HIBERNATE_SQL=DEBUG
+    (add it to the environment of the service in docker-compose.yml).
 -->
 <configuration>
     <springProperty scope="context" name="springAppName" source="spring.application.name" defaultValue="isi"/>
@@ -34,20 +34,20 @@
         </encoder>
     </appender>
 
-    <!-- Eigener Code ausführlich -->
+    <!-- Own code in detail -->
     <logger name="de.muenchen.isi" level="DEBUG"/>
-    <!-- Unicode-Normalisierung jeder Anfrage, sonst sehr viele Zeilen -->
+    <!-- Unicode normalization of every request, otherwise very many lines -->
     <logger name="de.muenchen.isi.geodataeai.configuration.nfcconverter" level="ERROR"/>
     <logger name="de.muenchen.isi.mastereai.configuration.nfcconverter" level="ERROR"/>
     <logger name="de.muenchen.isi.reportingeai.configuration.nfcconverter" level="ERROR"/>
     <logger name="de.muenchen.isi.configuration.nfcconverter" level="ERROR"/>
 
-    <!-- Ausgehende HTTP-Aufrufe (z. B. Geodata-EAI an ArcGIS, Master-EAI an den Adressdienst, Backend an die EAIs):
-         URL, Methode und Status jeder Anfrage -->
+    <!-- Outgoing HTTP calls (e.g. geodata-eai to ArcGIS, master-eai to the address service, backend to the EAIs):
+         URL, method and status of every request -->
     <logger name="org.springframework.web.reactive.function.client.ExchangeFunctions" level="DEBUG"/>
-    <!-- Ausnahmen beim Verarbeiten eingehender Anfragen -->
+    <!-- Exceptions while processing incoming requests -->
     <logger name="org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver" level="DEBUG"/>
-    <!-- Datenbankmigrationen und Start -->
+    <!-- Database migrations and startup -->
     <logger name="org.flywaydb" level="INFO"/>
     <logger name="org.springframework.boot.web" level="INFO"/>
 

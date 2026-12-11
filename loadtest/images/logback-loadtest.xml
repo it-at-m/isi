@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Einheitliches Logging für den Lasttest, unabhängig von den profilabhängigen logback-spring.xml der Projekte. -->
+<!-- Uniform logging for the load test, independent of the profile-dependent logback-spring.xml of the projects. -->
 <configuration>
     <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>

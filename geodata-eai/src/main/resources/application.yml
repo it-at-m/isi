@@ -17,7 +17,7 @@ spring:
 # Define the local keycloak realm here
 realm: ISI
 keycloak:
-  # Lokaler Keycloak aus ../stack. In OpenShift setzt das Secret der Umgebung den Wert.
+  # Local Keycloak from ../stack. In OpenShift the secret of the environment sets the value.
   auth-server-url: http://keycloak:8100/auth
 
 server:
@@ -61,8 +61,8 @@ info.application.commitHash: ${buildNumber}
 
 feature:
   server:
-    # Basis-URL der ArcGIS-REST-Dienste, Anforderungen siehe README. Dienstname und /FeatureServer/<Layer-ID>/query
-    # werden je Layer angehängt. In OpenShift setzt das Secret der Umgebung den Wert.
+    # Base URL of the ArcGIS REST services, requirements see README. Service name and /FeatureServer/<layer id>/query
+    # are appended per layer. In OpenShift the secret of the environment sets the value.
     base-uri: ${ISI_GEODATA_FEATURE_SERVER_URI:https://geodaten.example.invalid/arcgis/rest/services}
 
 springdoc:

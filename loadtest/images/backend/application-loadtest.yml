@@ -1,11 +1,11 @@
-# Konfiguration des isi-backend für den Lasttest. Identisch für beide Varianten (dev und Optimierung).
+# Configuration of the isi-backend for the load test. Identical for both variants (dev and optimization).
 spring:
   datasource:
     url: jdbc:postgresql://db-backend:5432/isi
     username: isidbuser
     password: isidbuser
   flyway:
-    # Die Migrationen erwarten das Schema "isidbuser" (über den Postgres-Suchpfad "$user"). Flyway legt es an.
+    # The migrations expect the schema "isidbuser" (via the Postgres search path "$user"). Flyway creates it.
     schemas: isidbuser
     create-schemas: true
   jpa:
@@ -34,14 +34,14 @@ spring:
       kommentar-bauvorhaben: kommentar@example.org
   security:
     logging.requests: none
-    # Keycloak wird durch den OAuth2-Mock (Container "oauth") ersetzt.
+    # Keycloak is replaced by the OAuth2 mock (container "oauth").
     oauth2:
       resource.user-info-uri: http://oauth:8080/isi/userinfo
       resourceserver:
         jwt:
           jwk-set-uri: http://oauth:8080/isi/jwks
       client:
-        # Wird für die Aufrufe des Backends an die Reporting-EAI verwendet (Client Credentials).
+        # Used for the calls of the backend to the reporting-eai (client credentials).
         registration:
           server-to-server:
             provider: loadtest
@@ -68,7 +68,7 @@ de.muenchen.isi:
   cronjob:
     shedlock: 1m
     s3.cleanup:
-      # Der Cronjob für verwaiste S3-Dateien ist im Lasttest deaktiviert.
+      # The cron job for orphaned S3 files is disabled in the load test.
       orphan-files: "-"
 
 refarch.s3:

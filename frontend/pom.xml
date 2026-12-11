@@ -36,7 +36,7 @@
 
                     <plugin>
                         <!--
-                           Verwendung von typescript-fetch:
+                           Usage of typescript-fetch:
                            https://github.com/OpenAPITools/openapi-generator/blob/master/docs/generators/typescript-fetch.md
                         -->
                         <groupId>org.openapitools</groupId>

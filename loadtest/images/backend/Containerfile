@@ -1,22 +1,22 @@
-# Baut das isi-backend aus einem exportierten Git-Stand (Build-Kontext = Quellcode des jeweiligen Branches).
-# Die Lasttest-Konfiguration kommt als eigene Schicht darüber (Containerfile.config), damit eine
-# Konfigurationsänderung nicht den Maven-Build neu auslöst.
+# Builds the isi-backend from an exported Git state (build context = source code of the respective branch).
+# The load test configuration is added as a separate layer on top (Containerfile.config), so that a
+# configuration change does not trigger the Maven build again.
 
 FROM docker.io/library/maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /src
 COPY . .
-# Die Stammdaten-CSVs sind nicht eingecheckt. Für den Lasttest werden die Beispieldateien aus den Tests verwendet.
-# Die SoBoN-Orientierungswerte werden über die Jahresbezeichnung gesucht. Die Beispielwerte (2021) werden deshalb
-# als Jahr 2022 übernommen, das es als SobonOrientierungswertJahr.JAHR_2022 gibt.
+# The master data CSVs are not checked in. The load test uses the sample files from the tests.
+# The SoBoN orientation values are looked up by the year label. The sample values (2021) are therefore
+# taken over as year 2022, which exists as SobonOrientierungswertJahr.JAHR_2022.
 RUN mkdir -p src/main/resources/csv \
     && sed 's/^2021;2021;/2022;2022;/' src/test/resources/testfile_SoBoNOrientierungswerteSozialeInfrastruktur.csv \
         > src/main/resources/csv/testfile_SoBoNOrientierungswerteSozialeInfrastruktur.csv \
     && cp src/test/resources/testfile_StaedtebaulicheOrientierungswerte.csv src/main/resources/csv/
-# Optionaler Proxy für Maven. Maven ignoriert HTTP(S)_PROXY, deshalb wird daraus eine globale settings.xml erzeugt
-# (-gs), die mit der Projekt-settings.xml zusammengeführt wird. Quelle des Proxys, in dieser Reihenfolge:
-#   1. Build-Argumente MAVEN_PROXY_* (von run-comparison.sh aus MAVEN_PROXY gesetzt)
-#   2. HTTPS_PROXY/HTTP_PROXY und NO_PROXY, die Podman automatisch in den Build durchreicht
-# Die Datei liegt nur in der Build-Stufe, nicht im fertigen Image.
+# Optional proxy for Maven. Maven ignores HTTP(S)_PROXY, therefore a global settings.xml is generated from it
+# (-gs), which is merged with the project settings.xml. Source of the proxy, in this order:
+#   1. build arguments MAVEN_PROXY_* (set by run-comparison.sh from MAVEN_PROXY)
+#   2. HTTPS_PROXY/HTTP_PROXY and NO_PROXY, which Podman passes into the build automatically
+# The file only exists in the build stage, not in the final image.
 ARG MAVEN_PROXY_HOST=""
 ARG MAVEN_PROXY_PORT="8080"
 ARG MAVEN_PROXY_USER=""

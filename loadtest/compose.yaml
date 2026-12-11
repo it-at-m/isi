@@ -1,8 +1,8 @@
-# Lasttest-Umgebung für isi-backend und isi-reporting-eai.
-# Funktioniert mit "docker compose" und "podman compose"/"podman-compose".
-# Die Images BACKEND_IMAGE und REPORTING_IMAGE werden von run-comparison.sh gebaut und je Lauf gesetzt.
-# Die Startreihenfolge steuert run-comparison.sh (es wartet auf Health-Checks), damit kein
-# "depends_on: condition" benötigt wird, das nicht jede Compose-Implementierung unterstützt.
+# Load test environment for isi-backend and isi-reporting-eai.
+# Works with "podman compose"/"podman-compose" and "docker compose".
+# The images BACKEND_IMAGE and REPORTING_IMAGE are built by run-comparison.sh and set per run.
+# The start order is controlled by run-comparison.sh (it waits for health checks), so that no
+# "depends_on: condition" is needed, which not every Compose implementation supports.
 
 name: isi-loadtest
 
@@ -11,13 +11,13 @@ networks:
     name: isi-loadtest
 
 services:
-  # PostgreSQL 15 wie in Produktion und im Stack (Backend mit PostGIS).
+  # PostgreSQL 15 as in production and in the stack (backend with PostGIS).
   db-backend:
     image: docker.io/postgis/postgis:15-3.4
     container_name: isi-lt-db-backend
     environment:
       POSTGRES_DB: isi
-      # Die Flyway-Migrationen des Backends setzen "OWNER TO isidbuser" voraus.
+      # The Flyway migrations of the backend require "OWNER TO isidbuser".
       POSTGRES_USER: isidbuser
       POSTGRES_PASSWORD: isidbuser
     mem_limit: 1g
@@ -27,7 +27,7 @@ services:
     container_name: isi-lt-db-reporting
     environment:
       POSTGRES_DB: isi_reporting
-      # Die Flyway-Migrationen der Reporting-EAI setzen "OWNER TO isidbuser" voraus.
+      # The Flyway migrations of the reporting-eai require "OWNER TO isidbuser".
       POSTGRES_USER: isidbuser
       POSTGRES_PASSWORD: isidbuser
     mem_limit: 512m
@@ -54,7 +54,7 @@ services:
     mem_limit: 256m
 
   oauth:
-    # Ersetzt Keycloak (Tokens, JWKS, /userinfo). Issuer: http://oauth:8080/isi
+    # Replaces Keycloak (tokens, JWKS, /userinfo). Issuer: http://oauth:8080/isi
     image: localhost/isi-loadtest-oauth:latest
     container_name: isi-lt-oauth
     ports:
@@ -80,8 +80,8 @@ services:
     image: ${BACKEND_IMAGE:-localhost/isi-loadtest-backend:opt}
     container_name: isi-lt-backend
     environment:
-      # 60 % Heap: Das Backend braucht außerhalb des Heaps rund 360 MiB (Metaspace, Code Cache, Puffer) plus Threads und
-      # GC-Strukturen. Mit 75 % überschreitet es das Containerlimit, sobald der Heap ausgereizt ist (OOM-Kill).
+      # 60 % heap: outside the heap the backend needs about 360 MiB (metaspace, code cache, buffers) plus threads and
+      # GC structures. With 75 % it exceeds the container limit as soon as the heap is exhausted (OOM kill).
       JAVA_OPTS: ${BACKEND_JAVA_OPTS:--XX:MaxRAMPercentage=60 -XX:+UseG1GC}
     ports:
       - "8080:8080"

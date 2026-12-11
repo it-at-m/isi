@@ -1,8 +1,8 @@
 #!/bin/sh
-# Baut den Java-Truststore für die Anwendungen im Stack: die CA-Zertifikate des JDK plus alle Zertifikate aus /certs
-# (./certs im Stack, Dateien *.crt, *.cer oder *.pem, PEM auch mit mehreren Zertifikaten in einer Datei).
-# Läuft im Container truststore-init (siehe ../docker-compose.yml) und schreibt nach /truststore/cacerts.
-# Die Anwendungen lesen ihn über JAVA_TOOL_OPTIONS (-Djavax.net.ssl.trustStore=/truststore/cacerts).
+# Builds the Java truststore for the applications in the stack: the CA certificates of the JDK plus all certificates from /certs
+# (./certs in the stack, files *.crt, *.cer or *.pem, PEM also with several certificates in one file).
+# Runs in the container truststore-init (see ../docker-compose.yml) and writes to /truststore/cacerts.
+# The applications read it via JAVA_TOOL_OPTIONS (-Djavax.net.ssl.trustStore=/truststore/cacerts).
 set -e
 ziel=/truststore/cacerts
 passwort=changeit
@@ -18,8 +18,8 @@ for datei in /certs/*.crt /certs/*.cer /certs/*.pem; do
     name="$(basename "$datei")"
     name="$(echo "${name%.*}" | tr 'A-Z ' 'a-z_')"
     if grep -q "BEGIN CERTIFICATE" "$datei"; then
-        # PEM, eventuell mehrere Zertifikate in einer Datei: einzeln ablegen, keytool liest nur das erste.
-        # Nur Shell-Mittel, das Image (ubi9-minimal) hat kein awk.
+        # PEM, possibly several certificates in one file: store them separately, keytool only reads the first one.
+        # Shell built-ins only, the image (ubi9-minimal) has no awk.
         n=0
         while IFS= read -r zeile || [ -n "$zeile" ]; do
             zeile="$(printf '%s' "$zeile" | tr -d '\r')"
@@ -27,7 +27,7 @@ for datei in /certs/*.crt /certs/*.cer /certs/*.pem; do
             [ "$n" -gt 0 ] && printf '%s\n' "$zeile" >> "$arbeit/$name-$n.pem"
         done < "$datei"
     else
-        # DER (binär)
+        # DER (binary)
         cp "$datei" "$arbeit/$name-1.der"
     fi
 done

@@ -1,7 +1,7 @@
-# Profil "stack" des isi-backend im Container (podman compose --profile app up).
-# Alle Hostnamen sind Dienstnamen aus ../../docker-compose.yml.
+# Profile "stack" of the isi-backend in the container (podman compose --profile app up).
+# All host names are service names from ../../docker-compose.yml.
 server:
-  # Das Gateway erwartet das Backend auf 8089.
+  # The gateway expects the backend on 8089.
   port: 8089
 
 spring:
@@ -17,7 +17,7 @@ spring:
       hibernate:
         default_schema: isidbuser
         search:
-          # Der Index wird bei jedem Start neu aufgebaut.
+          # The index is rebuilt on every start.
           reindex-database: true
           schema_management:
             strategy: drop-and-create
@@ -50,7 +50,7 @@ spring:
           issuer-uri: http://keycloak:8100/auth/realms/ISI
           jwk-set-uri: http://keycloak:8100/auth/realms/ISI/protocol/openid-connect/certs
       client:
-        # Für die Aufrufe an die Reporting-EAI (Client Credentials).
+        # For the calls to the reporting-eai (client credentials).
         registration:
           server-to-server:
             provider: keycloak
@@ -70,7 +70,7 @@ isi:
 stammdaten:
   csv-locations:
     import-files: true
-    # Beispieldateien aus ../../stammdaten/csv (aus den Backend-Tests), per loader.path im Klassenpfad.
+    # Sample files from ../../stammdaten/csv (from the backend tests), on the classpath via loader.path.
     sobon-orientierungswerte-sozialinfrastruktur: csv/SoBoNOrientierungswerteSozialeInfrastruktur.csv
     staedtebauliche-orientierungswerte: csv/StaedtebaulicheOrientierungswerte.csv
 
@@ -78,12 +78,12 @@ de.muenchen.isi:
   cronjob:
     shedlock: 1m
     s3.cleanup:
-      # Löscht verwaiste Dateien im S3 jede Nacht um 3 Uhr.
+      # Deletes orphaned files in S3 every night at 3 am.
       orphan-files: "0 0 3 * * *"
 
 refarch.s3:
-  # S3 (SeaweedFS) aus dem Stack. Der Browser lädt Dateien direkt über Presigned-URLs,
-  # deshalb muss "s3" wie "keycloak" in der hosts-Datei auf 127.0.0.1 zeigen.
+  # S3 (SeaweedFS) from the stack. The browser uploads files directly via presigned URLs,
+  # therefore "s3" must point to 127.0.0.1 in the hosts file, like "keycloak".
   url: http://s3:8333
   bucket-name: isi-local
   access-key: isilocal
@@ -92,7 +92,7 @@ refarch.s3:
   initial-connection-test: false
 
 metabase:
-  # Metabase gehört nicht zum Stack, die Report-Links zeigen ins Leere.
+  # Metabase is not part of the stack, the report links lead nowhere.
   reporting:
     url: http://localhost:3000
     reports:
@@ -108,4 +108,4 @@ metabase:
 search:
   totalHitCountThreshold: 1000
 
-# Log-Level und -Ausgabe stehen in ../logback-stack.xml (für alle Anwendungen gemeinsam).
+# Log levels and output are defined in ../logback-stack.xml (shared by all applications).

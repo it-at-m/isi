@@ -1,53 +1,53 @@
-# Lokale Umgebung für ISI (Docker Compose oder Podman Compose).
+# Local environment for ISI (Podman Compose or Docker Compose).
 #
-#   podman compose up -d                  # nur Infrastruktur, Anwendungen startet man selbst (IDE, npm run serve)
-#   podman compose --profile app up -d    # zusätzlich alle ISI-Anwendungen als Images aus ghcr.io
-# Mit Docker gilt dasselbe mit "docker compose".
+#   podman compose up -d                  # infrastructure only, start the applications yourself (IDE, npm run serve)
+#   podman compose --profile app up -d    # additionally all ISI applications as images from ghcr.io
+# With Docker the same applies with "docker compose".
 #
-# Voraussetzung: in der hosts-Datei "127.0.0.1 keycloak s3"
+# Prerequisite: "127.0.0.1 keycloak s3" in the hosts file
 # (Windows: C:\Windows\System32\drivers\etc\hosts, Linux/macOS: /etc/hosts).
-# ISI öffnen: http://localhost:12345, Testbenutzer siehe Keycloak unten (Passwort jeweils "test").
+# Open ISI: http://localhost:12345, test users see Keycloak below (password "test" for all).
 #
-# Das Gateway leitet immer auf die Ports am Rechner weiter (host.docker.internal). Deshalb kann man einzelne
-# Anwendungen beliebig tauschen: Container stoppen ("podman compose stop backend") und die Anwendung
-# aus der IDE auf demselben Port starten.
+# The gateway always forwards to the ports on the host (host.docker.internal). Therefore single applications
+# can be swapped as needed: stop the container ("podman compose stop backend") and start the application
+# from the IDE on the same port.
 #
-#   Port   Dienst
-#   12345  Gateway (ISI im Browser)
+#   Port   Service
+#   12345  Gateway (ISI in the browser)
 #   8081   frontend              8089  backend              8088  reporting-eai
 #   8085   geodata-eai           8086  master-eai
 #   8100   Keycloak              8333  S3 (SeaweedFS)
 #   5432   Postgres Backend      5431  Postgres Reporting   9200  Elasticsearch
-#   8025   Mailpit               8087  Pentaho-Stub         5050  pgAdmin       8084  Appswitcher
+#   8025   Mailpit               8087  Pentaho stub         5050  pgAdmin       8084  Appswitcher
 name: isi
 
 x-security: &security_settings
   security_opt:
     - no-new-privileges:true
 
-# Gemeinsame Einstellungen der Spring-Boot-Anwendungen im Profil "app"
+# Common settings of the Spring Boot applications in the profile "app"
 x-isi-app: &isi_app
   profiles: ["app"]
   restart: on-failure
   environment: &isi_app_env
     SPRING_PROFILES_ACTIVE: stack
     SPRING_CONFIG_ADDITIONAL_LOCATION: "optional:file:/config/"
-    # Logging für alle Anwendungen: ./app-config/logback-stack.xml, Logdateien in ./logs
+    # Logging for all applications: ./app-config/logback-stack.xml, log files in ./logs
     LOGGING_CONFIG: /logging/logback-stack.xml
-    # Truststore mit den CA-Zertifikaten aus ./certs (für HTTPS-Aufrufe an Dienste der Stadt), erstellt von truststore-init
+    # Truststore with the CA certificates from ./certs (for HTTPS calls to services of the city), created by truststore-init
     JAVA_TOOL_OPTIONS: "-Djavax.net.ssl.trustStore=/truststore/cacerts -Djavax.net.ssl.trustStorePassword=changeit"
     TZ: Europe/Berlin
   <<: *security_settings
 
 services:
-  # Lokaler Keycloak (Realm ISI aus ./keycloak/ISI-realm.json, wird beim ersten Start importiert).
+  # Local Keycloak (realm ISI from ./keycloak/ISI-realm.json, imported on the first start).
   # - Admin-Konsole: http://keycloak:8100/auth/admin (admin / admin)
-  # - Testbenutzer: admin, anwender, abfrageerstellung, sachbearbeitung, bedarfsmeldung,
+  # - Test users: admin, anwender, abfrageerstellung, sachbearbeitung, bedarfsmeldung,
   #   bedarfsmeldung-kita, bedarfsmeldung-schule, flaechenbedarfsmeldung, bedarfsmeldung-sozialplanung
-  # - Rechte stehen im Reiter "Authorization" des Clients isi. Das Plugin authority-mapper
-  #   (de.muenchen.keycloak:authority-mapper aus it-at-m/refarch-templates) schreibt sie als Claim "authorities".
-  # - Änderungen aus der Admin-Konsole bleiben im Volume keycloak_data. Neu aus der JSON-Datei:
-  #   "podman compose down" und "podman volume rm isi_keycloak_data".
+  # - Permissions are defined in the tab "Authorization" of the client isi. The plugin authority-mapper
+  #   (de.muenchen.keycloak:authority-mapper from it-at-m/refarch-templates) writes them as claim "authorities".
+  # - Changes made in the admin console are kept in the volume keycloak_data. To reload from the JSON file:
+  #   "podman compose down" and "podman volume rm isi_keycloak_data".
   keycloak:
     image: quay.io/keycloak/keycloak:26.4
     command: ["start-dev", "--import-realm"]
@@ -56,7 +56,7 @@ services:
       - KC_BOOTSTRAP_ADMIN_PASSWORD=admin
       - KC_HTTP_RELATIVE_PATH=/auth
       - KC_HTTP_PORT=8100
-      # Einheitlicher Issuer http://keycloak:8100/auth/realms/ISI für Browser, Container und lokal gestartete Anwendungen.
+      # Same issuer http://keycloak:8100/auth/realms/ISI for the browser, containers and locally started applications.
       - KC_HOSTNAME=http://keycloak:8100/auth
       - KC_HEALTH_ENABLED=true
     ports:
@@ -66,7 +66,7 @@ services:
       - "./keycloak/ISI-realm.json:/opt/keycloak/data/import/ISI-realm.json:ro"
       - "./keycloak/plugins:/opt/keycloak/providers:ro"
     healthcheck:
-      # Das Keycloak-Image enthält kein curl, daher ein HTTP-Aufruf direkt über Bash.
+      # The Keycloak image contains no curl, hence an HTTP call directly via Bash.
       test:
         [
           "CMD-SHELL",
@@ -100,9 +100,9 @@ services:
       timeout: 10s
       retries: 60
 
-  # PostgreSQL 15 mit PostGIS wie in Produktion. Produktion nutzt PostGIS 3.2.10, ein offizielles Image 15-3.2 gibt es
-  # nicht, 15-3.4 ist die nächstliegende Version. Keine PostGIS-Funktionen ab 3.3 verwenden.
-  # Backups einspielen: siehe README, Abschnitt "Datenbanken und Backups".
+  # PostgreSQL 15 with PostGIS as in production. Production uses PostGIS 3.2.10, there is no official image 15-3.2,
+  # 15-3.4 is the closest version. Do not use PostGIS functions introduced in 3.3 or later.
+  # Restoring backups: see README, section "Datenbanken und Backups".
   postgres_backend:
     image: docker.io/postgis/postgis:15-3.4
     environment:
@@ -121,8 +121,8 @@ services:
       retries: 30
     <<: *security_settings
 
-  # PostgreSQL 15 wie das Backend und die Produktion. Beim Wechsel von 17 auf 15 das Volume postgres_reporting_data
-  # löschen (siehe README).
+  # PostgreSQL 15 like the backend and production. When switching from 17 to 15, delete the volume
+  # postgres_reporting_data (see README).
   postgres_reporting:
     image: docker.io/library/postgres:15.20-alpine3.25@sha256:d8b7ec839863b06e7767043b78fe457abac4a467d515669f33db72fa6a232f0d
     environment:
@@ -141,8 +141,8 @@ services:
       retries: 30
     <<: *security_settings
 
-  # S3-Speicher für Dokumente (SeaweedFS, S3-API auf 8333, Zugang isilocal / isilocal-secret).
-  # Der Browser lädt Dateien direkt über Presigned-URLs, deshalb steht "s3" in der hosts-Datei.
+  # S3 storage for documents (SeaweedFS, S3 API on 8333, credentials isilocal / isilocal-secret).
+  # The browser uploads files directly via presigned URLs, therefore "s3" is in the hosts file.
   s3:
     image: docker.io/chrislusf/seaweedfs:4.50
     command:
@@ -171,7 +171,7 @@ services:
       retries: 30
     <<: *security_settings
 
-  # Legt einmalig den Bucket isi-local an
+  # Creates the bucket isi-local once
   s3-init:
     image: docker.io/chrislusf/seaweedfs:4.50
     depends_on:
@@ -182,14 +182,14 @@ services:
     entrypoint: ["/bin/sh", "/init.sh"]
     restart: "no"
 
-  # Fängt die Mails des Backends ab. Oberfläche: http://localhost:8025
+  # Catches the mails of the backend. UI: http://localhost:8025
   mailpit:
     image: docker.io/axllent/mailpit:v1.27
     ports:
       - "1025:1025"
       - "8025:8025"
 
-  # Ersetzt Pentaho: beantwortet jeden Job-Aufruf der Reporting-EAI mit einer Erfolgsmeldung.
+  # Replaces Pentaho: answers every job call of the reporting-eai with a success message.
   pentaho-stub:
     image: docker.io/wiremock/wiremock:3.13.1
     ports:
@@ -206,8 +206,8 @@ services:
       - PGADMIN_CONFIG_SERVER_MODE=False
       - PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=False
       - PGADMIN_LISTEN_PORT=5050
-      # pg_dump/pg_restore 18 auch für PostgreSQL 15: Backups aktueller pg_dump-Versionen (17.6+, 18) haben das
-      # Archivformat 1.16, das pg_restore 15 nicht lesen kann ("unsupported version (1.16) in file header").
+      # pg_dump/pg_restore 18 also for PostgreSQL 15: backups of current pg_dump versions (17.6+, 18) use the
+      # archive format 1.16, which pg_restore 15 cannot read ("unsupported version (1.16) in file header").
       - "PGADMIN_CONFIG_DEFAULT_BINARY_PATHS={'pg': '/usr/local/pgsql-18', 'pg-18': '/usr/local/pgsql-18', 'pg-17': '/usr/local/pgsql-17', 'pg-16': '/usr/local/pgsql-16', 'pg-15': '/usr/local/pgsql-18', 'pg-14': '/usr/local/pgsql-14'}"
     ports:
       - "5050:5050"
@@ -239,7 +239,7 @@ services:
       - ALLOWED_ORIGINS_PUBLIC=http://localhost:*,http://127.0.0.1:*
       - ALLOWED_ORIGINS_CLIENTS=http://localhost:*,http://127.0.0.1:*
       - REFARCH_SECURITY_CSRF_WHITELISTED=/api/isi-backend-service/**, /api/isi-master-eai/**, /api/isi-geodata-eai/**, /api/isi-reporting-eai/**
-      # SSO (lokaler Keycloak)
+      # SSO (local Keycloak)
       - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_ID=sso
       - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_URI=http://keycloak:8100
       - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_PREDICATES_0=Path=/api/sso/userinfo
@@ -268,11 +268,11 @@ services:
       - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_4_PREDICATES_0=Path=/api/isi-reporting-eai/**
       - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_4_FILTERS_0=RewritePath=/api/isi-reporting-eai/(?<urlsegments>.*), /$\{urlsegments}
       - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_4_FILTERS_1=RemoveResponseHeader=WWW-Authenticate
-      # frontend (Container oder "npm run serve", beide auf 8081)
+      # frontend (container or "npm run serve", both on 8081)
       - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_5_ID=frontend
       - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_5_URI=http://host.docker.internal:8081/
       - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_5_PREDICATES_0=Path=/**
-      # Das Profil "local" des Gateways ist für einen Keycloak unter http://keycloak:8100/auth eingerichtet (Registrierung "sso").
+      # The profile "local" of the gateway is set up for a Keycloak at http://keycloak:8100/auth (registration "sso").
       - SPRING_PROFILES_ACTIVE=local
       - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUERURI=http://keycloak:8100/auth/realms/ISI
       - SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_SSO_CLIENTID=isi
@@ -306,11 +306,11 @@ services:
     <<: *security_settings
 
   # ---------------------------------------------------------------------------------------------
-  # ISI-Anwendungen (nur mit --profile app). Konfiguration: ./app-config/<anwendung>/application-stack.yml
+  # ISI applications (only with --profile app). Configuration: ./app-config/<application>/application-stack.yml
   # ---------------------------------------------------------------------------------------------
 
-  # Baut bei jedem "up" den Java-Truststore der Anwendungen: CA-Zertifikate des JDK plus alle Zertifikate aus ./certs
-  # (*.crt, *.cer, *.pem). Nötig, wenn die EAIs Dienste der Stadt aufrufen (Fehler "PKIX path building failed").
+  # Builds the Java truststore of the applications on every "up": CA certificates of the JDK plus all certificates from ./certs
+  # (*.crt, *.cer, *.pem). Needed when the EAIs call services of the city (error "PKIX path building failed").
   truststore-init:
     image: registry.access.redhat.com/ubi9/openjdk-21-runtime:latest
     profiles: ["app"]
@@ -325,8 +325,8 @@ services:
   backend:
     <<: *isi_app
     image: ${ISI_IMAGE_REGISTRY:-ghcr.io/it-at-m/isi}/backend:${ISI_IMAGE_TAG:-dev}
-    # PropertiesLauncher statt -jar, damit die Beispiel-Stammdaten aus ./stammdaten im Klassenpfad liegen
-    # (das Backend liest die CSV-Dateien als Classpath-Ressource).
+    # PropertiesLauncher instead of -jar, so that the sample master data from ./stammdaten is on the classpath
+    # (the backend reads the CSV files as classpath resources).
     entrypoint:
       - java
       - -Dloader.path=/stammdaten
@@ -353,9 +353,9 @@ services:
       s3-init:
         condition: service_completed_successfully
 
-  # Spielt bei jedem "up" die Stammdaten aus ./stammdaten/sql ein (Fördermixe, Umlegung der Förderarten, idealtypische
-  # Bauraten, Versorgungsquoten und Gruppenstärken, SoBoN-Versorgungsquoten Hort) und überschreibt vorhandene Werte.
-  # Wartet, bis das Backend die Tabellen per Flyway angelegt hat.
+  # Loads the master data from ./stammdaten/sql on every "up" (Fördermixe, Umlegung der Förderarten, idealtypische
+  # Bauraten, Versorgungsquoten and Gruppenstärken, SoBoN-Versorgungsquoten Hort) and overwrites existing values.
+  # Waits until the backend has created the tables via Flyway.
   stammdaten-init:
     image: docker.io/postgis/postgis:15-3.4
     profiles: ["app"]

@@ -28,7 +28,7 @@
         <git.scm.url>scm:git:https://github.com/it-at-m/isi.git</git.scm.url>
         <git.url>https://github.com/it-at-m/isi</git.url>
         <java.version>21</java.version>
-        <!-- Codeformatierung wie in it-at-m/refarch-templates -->
+        <!-- Code formatting as in it-at-m/refarch-templates -->
         <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
         <itm-java-codeformat.version>1.0.10</itm-java-codeformat.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
@@ -52,14 +52,14 @@
         <maven-scm-plugin.version>2.2.1</maven-scm-plugin.version>
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
-        <!-- Version muss mit der in den spring-boot-dependencies bereitgestellten Lombok-Version
-        übereinstimmen -->
+        <!-- Version must match the Lombok version provided by spring-boot-dependencies
+        -->
         <org.projectlombok.lombok.version>1.18.48</org.projectlombok.lombok.version>
         <org.projectlombok.mapstructbinding.version>0.2.0</org.projectlombok.mapstructbinding.version>
         <mapstruct.version>1.6.3</mapstruct.version>
         <s3.integration.version>4.2.0</s3.integration.version>
         <!-- https://mvnrepository.com/artifact/org.geotools/gt-main?repo=geotools-releases
-        (Register: GeoTools) -->
+        (tab: GeoTools) -->
         <geotools.version>35.0</geotools.version>
         <apache.tika.version>3.3.3</apache.tika.version>
         <spring.statemachine>4.0.2</spring.statemachine>
@@ -68,14 +68,14 @@
         <openapi-generator-version>7.27.0</openapi-generator-version>
         <jackson.databind.nullable.version>0.2.13</jackson.databind.nullable.version>
         <shedlock.version>7.12.0</shedlock.version>
-        <!-- Override der von Spring Boot verwalteten OpenTelemetry-Version (CVE-2026-118259) -->
+        <!-- Overrides the OpenTelemetry version managed by Spring Boot (CVE-2026-118259) -->
         <opentelemetry.version>1.68.0</opentelemetry.version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <!-- Muss vor spring-boot-dependencies stehen, damit die OpenTelemetry-Version überschrieben wird -->
+                <!-- Must be placed before spring-boot-dependencies so that the OpenTelemetry version is overridden -->
                 <groupId>io.opentelemetry</groupId>
                 <artifactId>opentelemetry-bom</artifactId>
                 <version>${opentelemetry.version}</version>
@@ -185,7 +185,7 @@
             <artifactId>jackson-databind-nullable</artifactId>
             <version>${jackson.databind.nullable.version}</version>
         </dependency>
-        <!-- Jackson 2 JSR-310 fuer den generierten Reporting-EAI-Client (ApiClient); kommt seit springdoc 3.2.1 nicht mehr transitiv -->
+        <!-- Jackson 2 JSR-310 for the generated reporting-eai client (ApiClient); no longer transitive since springdoc 3.2.1 -->
         <dependency>
             <groupId>com.fasterxml.jackson.datatype</groupId>
             <artifactId>jackson-datatype-jsr310</artifactId>
@@ -453,7 +453,7 @@
 
     </dependencies>
 
-    <!-- GeoTools liegt nicht auf Maven Central, sondern im OSGeo-Repository. -->
+    <!-- GeoTools is not available on Maven Central but in the OSGeo repository. -->
     <repositories>
         <repository>
             <snapshots>
@@ -505,7 +505,7 @@
                         </goals>
                         <!--
                         https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.2-Release-Notes#nested-jar-support -->
-                        <!-- Erforderlich wegen Hibernate-Search-Kompatibilität
+                        <!-- Required for Hibernate Search compatibility
                         <configuration>
                             <loaderImplementation>CLASSIC</loaderImplementation>
                         </configuration>
@@ -638,7 +638,7 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- Linting: Codeformatierung wie in it-at-m/refarch-templates (mvn spotless:apply formatiert) -->
+            <!-- Linting: code formatting as in it-at-m/refarch-templates (mvn spotless:apply formats the code) -->
             <plugin>
                 <groupId>com.diffplug.spotless</groupId>
                 <artifactId>spotless-maven-plugin</artifactId>

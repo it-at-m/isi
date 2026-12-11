@@ -1,4 +1,4 @@
-# Profil "stack" der isi-reporting-eai im Container (podman compose --profile app up).
+# Profile "stack" of the isi-reporting-eai in the container (podman compose --profile app up).
 spring:
   datasource:
     url: jdbc:postgresql://postgres_reporting:5431/postgres_reporting
@@ -21,10 +21,10 @@ spring:
 
 isi:
   pentaho:
-    # Pentaho wird durch den WireMock-Stub aus dem Stack ersetzt.
+    # Pentaho is replaced by the WireMock stub from the stack.
     url: http://pentaho-stub:8080
     user: cluster
     password: cluster
     job.home: /jobs
 
-# Log-Level und -Ausgabe stehen in ../logback-stack.xml (für alle Anwendungen gemeinsam).
+# Log levels and output are defined in ../logback-stack.xml (shared by all applications).

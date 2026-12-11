@@ -1,15 +1,15 @@
-# Baut die isi-reporting-eai aus einem exportierten Git-Stand (Build-Kontext = Quellcode des jeweiligen Branches).
-# Der Parent muenchen-pom liegt in einem internen Repository und wird für den Build entfernt.
+# Builds the isi-reporting-eai from an exported Git state (build context = source code of the respective branch).
+# The parent muenchen-pom is located in an internal repository and is removed for the build.
 
 FROM docker.io/library/maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /src
 COPY . .
 RUN sed -i '/<parent>/,/<\/parent>/d' pom.xml
-# Optionaler Proxy für Maven. Maven ignoriert HTTP(S)_PROXY, deshalb wird daraus eine globale settings.xml erzeugt
-# (-gs), die mit der Projekt-settings.xml zusammengeführt wird. Quelle des Proxys, in dieser Reihenfolge:
-#   1. Build-Argumente MAVEN_PROXY_* (von run-comparison.sh aus MAVEN_PROXY gesetzt)
-#   2. HTTPS_PROXY/HTTP_PROXY und NO_PROXY, die Podman automatisch in den Build durchreicht
-# Die Datei liegt nur in der Build-Stufe, nicht im fertigen Image.
+# Optional proxy for Maven. Maven ignores HTTP(S)_PROXY, therefore a global settings.xml is generated from it
+# (-gs), which is merged with the project settings.xml. Source of the proxy, in this order:
+#   1. build arguments MAVEN_PROXY_* (set by run-comparison.sh from MAVEN_PROXY)
+#   2. HTTPS_PROXY/HTTP_PROXY and NO_PROXY, which Podman passes into the build automatically
+# The file only exists in the build stage, not in the final image.
 ARG MAVEN_PROXY_HOST=""
 ARG MAVEN_PROXY_PORT="8080"
 ARG MAVEN_PROXY_USER=""

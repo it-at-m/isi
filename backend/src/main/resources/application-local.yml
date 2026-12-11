@@ -1,6 +1,6 @@
-# Profil "local": Start aus der IDE bzw. mit runLocal.sh gegen die lokale Umgebung aus ../stack.
-# Voraussetzungen: Stack läuft ("docker compose up -d" in ../stack), hosts-Eintrag "127.0.0.1 keycloak s3".
-# Alle Zugangsdaten gelten nur für den lokalen Stack.
+# Profile "local": start from the IDE or with runLocal.sh against the local environment from ../stack.
+# Prerequisites: the stack is running ("podman compose up -d" in ../stack), hosts entry "127.0.0.1 keycloak s3".
+# All credentials are only valid for the local stack.
 server:
   port: 8089
 
@@ -23,7 +23,7 @@ spring:
   jpa:
     database: postgresql
     hibernate:
-      # Muss zur Strategy bei spring.jpa.properties.hibernate.search.schema_management.strategy passen.
+      # Must match the strategy in spring.jpa.properties.hibernate.search.schema_management.strategy.
       ddl-auto: validate
     show-sql: false
     properties:
@@ -32,7 +32,7 @@ spring:
         format_sql: true
         # https://docs.jboss.org/hibernate/search/6.2/reference/en-US/html_single/#backend-elasticsearch-configuration-client
         search:
-          # Die Entitäten werden beim Start neu indiziert, so passt der Index auch nach einem Branch-Wechsel.
+          # The entities are reindexed on startup, so the index also fits after switching branches.
           reindex-database: true
           schema_management:
             strategy: drop-and-create
@@ -45,7 +45,7 @@ spring:
             connection_timeout: 1000
             read_timeout: 30000
 
-  # Mailpit aus dem Stack, Oberfläche: http://localhost:8025
+  # Mailpit from the stack, UI: http://localhost:8025
   mail:
     host: localhost
     port: 1025
@@ -77,26 +77,26 @@ spring:
           server-to-server:
             token-uri: ${keycloak.auth-server-url}/realms/${realm}/protocol/openid-connect/token
         registration:
-          # Für die Aufrufe an die Reporting-EAI (Client Credentials)
+          # For the calls to the reporting-eai (client credentials)
           server-to-server:
             client-id: isi
             client-secret: isi-local-secret
             authorization-grant-type: client_credentials
             client-authentication-method: client_secret_post
 
-# Lokaler Keycloak aus ../stack (Realm ISI, Testbenutzer siehe ../stack/README.md)
+# Local Keycloak from ../stack (realm ISI, test users see ../stack/README.md)
 realm: ISI
 keycloak:
   auth-server-url: http://keycloak:8100/auth
 
 de.muenchen.isi:
   cronjob:
-    shedlock: 1m # Muss niedriger sein als die Periode von orphan-files!
+    shedlock: 1m # Must be lower than the period of orphan-files!
     s3.cleanup:
       # CronExpression: https://docs.spring.io/spring-framework/docs/current/reference/html/integration.html#scheduling-cron-expression
-      orphan-files: "0 0/2 * * * *" # alle 2 Minuten
+      orphan-files: "0 0/2 * * * *" # every 2 minutes
 
-# S3 (SeaweedFS) aus dem Stack. Der Browser lädt Dateien direkt über Presigned-URLs, deshalb "s3" statt localhost.
+# S3 (SeaweedFS) from the stack. The browser uploads files directly via presigned URLs, hence "s3" instead of localhost.
 refarch.s3:
   url: http://s3:8333
   file-expiration-time: 1 # 1 minute
@@ -105,7 +105,7 @@ refarch.s3:
   secret-key: isilocal-secret
   initial-connection-test: false
 
-# Beispiel-Orientierungswerte aus ../stack/stammdaten/csv. runLocal.sh nimmt den Ordner in den Klassenpfad auf.
+# Sample orientation values from ../stack/stammdaten/csv. runLocal.sh adds the folder to the classpath.
 stammdaten:
   csv-locations:
     import-files: true
@@ -118,7 +118,7 @@ isi:
   environment:
     url: "http://localhost:12345"
 
-# Metabase gehört nicht zum Stack, die Report-Links zeigen ins Leere.
+# Metabase is not part of the stack, the report links lead nowhere.
 metabase:
   reporting:
     url: http://localhost:3000
