@@ -30,7 +30,7 @@ Adressdienst, siehe [geodata-eai](/geodata-eai) und [master-eai](/master-eai).
 
 - Podman Compose / Docker Compose
 - Keycloak 26 mit dem Authority-Mapper der LHM
-- PostgreSQL 15 mit PostGIS, PostgreSQL 17
+- PostgreSQL 15 (Backend mit PostGIS, Reporting) wie in Produktion
 - Elasticsearch 8
 - SeaweedFS (S3), Mailpit, WireMock
 - [Refarch-Gateway](https://github.com/it-at-m/refarch) und Appswitcher
@@ -113,6 +113,46 @@ podman compose --profile app down -v     # stoppen und alle Daten löschen (Date
 | 8084  | Appswitcher                  | Links zu den Werkzeugen                                            |
 
 Alle Zugangsdaten gelten nur für diese lokale Umgebung.
+
+## Datenbanken und Backups
+
+| Service              | Port | Image                    | Produktion                    |
+| -------------------- | ---- | ------------------------ | ----------------------------- |
+| `postgres_backend`   | 5432 | `postgis/postgis:15-3.4` | PostgreSQL 15, PostGIS 3.2.10 |
+| `postgres_reporting` | 5431 | `postgres:15.20-alpine`  | PostgreSQL 15                 |
+
+- **PostgreSQL 15 beibehalten**, das ist die Hauptversion der Produktion. Bestehende Volumes lassen sich außerdem nicht
+  mit einer anderen Hauptversion starten.
+- **Reporting von 17 auf 15 umgestellt:** Ein vorhandenes Volume mit Daten von PostgreSQL 17 startet mit 15 nicht
+  (`database files are incompatible with server`). Einmalig das Volume löschen und die Daten neu einspielen:
+
+  ```powershell
+  podman compose rm -sf postgres_reporting
+  podman volume rm isi_postgres_reporting_data
+  podman compose up -d postgres_reporting
+  ```
+
+- **PostGIS ist lokal neuer als in Produktion:** Ein offizielles Image `postgis/postgis:15-3.2` gibt es nicht, `15-3.4`
+  ist die nächstliegende Version. Keine PostGIS-Funktionen verwenden, die es erst ab 3.3 gibt, und das Image nicht ohne
+  Abwägung weiter anheben.
+- pgAdmin läuft auf <http://localhost:5050> und ist mit beiden Datenbanken vorkonfiguriert.
+
+### Backup einspielen: „unsupported version (1.16) in file header“
+
+Backups von `pg_dump` 17.6 oder neuer (auch 18) haben das Archivformat 1.16. Das kann `pg_restore` 15 in keiner Version
+lesen. Ein neueres `pg_restore` spielt dagegen problemlos in eine ältere Datenbank ein.
+
+Deshalb verwendet pgAdmin für PostgreSQL-15-Server die Programme von Version 18 (`PGADMIN_CONFIG_DEFAULT_BINARY_PATHS`,
+Eintrag `'pg-15': '/usr/local/pgsql-18'`). Die Variable ersetzt die komplette Standardtabelle des Images, deshalb stehen
+alle Versionen darin.
+
+- Backups am besten **über pgAdmin** einspielen. Das gilt für beide Datenbanken.
+- Die Einstellung wird nur beim Erstellen des Containers übernommen. Nach Änderungen:
+  `podman compose up -d --force-recreate pg-admin`.
+- Ohne pgAdmin: `pg_restore` 18 aus dem pgAdmin-Image verwenden (`/usr/local/pgsql-18/pg_restore`), nicht das
+  `pg_restore` in den Containern `postgres_backend` oder `postgres_reporting`.
+- Die Meldung `unrecognized configuration parameter "transaction_timeout"` beim Einspielen ist harmlos (Einstellung, die
+  es erst ab PostgreSQL 17 gibt). Die Daten werden trotzdem eingespielt.
 
 ## Testbenutzer
 

@@ -11,8 +11,9 @@ networks:
     name: isi-loadtest
 
 services:
+  # PostgreSQL 15 wie in Produktion und im Stack (Backend mit PostGIS).
   db-backend:
-    image: docker.io/library/postgres:17-alpine
+    image: docker.io/postgis/postgis:15-3.4
     container_name: isi-lt-db-backend
     environment:
       POSTGRES_DB: isi
@@ -22,7 +23,7 @@ services:
     mem_limit: 1g
 
   db-reporting:
-    image: docker.io/library/postgres:17-alpine
+    image: docker.io/library/postgres:15.20-alpine3.25@sha256:d8b7ec839863b06e7767043b78fe457abac4a467d515669f33db72fa6a232f0d
     container_name: isi-lt-db-reporting
     environment:
       POSTGRES_DB: isi_reporting

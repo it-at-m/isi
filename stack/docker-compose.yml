@@ -100,7 +100,9 @@ services:
       timeout: 10s
       retries: 60
 
-  # PostgreSQL 15 mit PostGIS wie in Produktion
+  # PostgreSQL 15 mit PostGIS wie in Produktion. Produktion nutzt PostGIS 3.2.10, ein offizielles Image 15-3.2 gibt es
+  # nicht, 15-3.4 ist die nächstliegende Version. Keine PostGIS-Funktionen ab 3.3 verwenden.
+  # Backups einspielen: siehe README, Abschnitt "Datenbanken und Backups".
   postgres_backend:
     image: docker.io/postgis/postgis:15-3.4
     environment:
@@ -119,8 +121,10 @@ services:
       retries: 30
     <<: *security_settings
 
+  # PostgreSQL 15 wie das Backend und die Produktion. Beim Wechsel von 17 auf 15 das Volume postgres_reporting_data
+  # löschen (siehe README).
   postgres_reporting:
-    image: docker.io/library/postgres:17.4-alpine3.21@sha256:7062a2109c4b51f3c792c7ea01e83ed12ef9a980886e3b3d380a7d2e5f6ce3f5
+    image: docker.io/library/postgres:15.20-alpine3.25@sha256:d8b7ec839863b06e7767043b78fe457abac4a467d515669f33db72fa6a232f0d
     environment:
       - POSTGRES_DB=postgres_reporting
       - POSTGRES_USER=isidbuser
@@ -195,13 +199,16 @@ services:
 
   # see https://event-driven.io/en/automatically_connect_pgadmin_to_database/
   pg-admin:
-    image: docker.io/dpage/pgadmin4:9.0.0@sha256:1b2f1ecb93ed2c20530703f77acdfa0da8c2470a4e17044504057cea2d6b4fac
+    image: docker.io/dpage/pgadmin4:9.20.0@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077
     environment:
       - PGADMIN_DEFAULT_EMAIL=admin@admin.com
       - PGADMIN_DEFAULT_PASSWORD=admin
       - PGADMIN_CONFIG_SERVER_MODE=False
       - PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=False
       - PGADMIN_LISTEN_PORT=5050
+      # pg_dump/pg_restore 18 auch für PostgreSQL 15: Backups aktueller pg_dump-Versionen (17.6+, 18) haben das
+      # Archivformat 1.16, das pg_restore 15 nicht lesen kann ("unsupported version (1.16) in file header").
+      - "PGADMIN_CONFIG_DEFAULT_BINARY_PATHS={'pg': '/usr/local/pgsql-18', 'pg-18': '/usr/local/pgsql-18', 'pg-17': '/usr/local/pgsql-17', 'pg-16': '/usr/local/pgsql-16', 'pg-15': '/usr/local/pgsql-18', 'pg-14': '/usr/local/pgsql-14'}"
     ports:
       - "5050:5050"
     depends_on:

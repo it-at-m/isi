@@ -98,7 +98,7 @@ Vor dem Test werden 20 Bauvorhaben mit je 2 Abfragen und je einer Einrichtung je
 | `backend`                    | isi-backend, Profil `loadtest` (mit Security), Limit 1536 MB / 2 CPUs                                            |
 | `reporting`                  | isi-reporting-eai, Profil `loadtest,no-security`, Limit 768 MB / 1,5 CPUs                                        |
 | `oauth`                      | [mock-oauth2-server](https://github.com/navikt/mock-oauth2-server), ersetzt Keycloak (Tokens, JWKS, `/userinfo`) |
-| `db-backend`, `db-reporting` | PostgreSQL 17                                                                                                    |
+| `db-backend`, `db-reporting` | PostgreSQL 15 wie in Produktion (Backend mit PostGIS)                                                            |
 | `elasticsearch`              | Elasticsearch 8.19 für die Suche                                                                                 |
 | `pentaho-stub`               | WireMock, ersetzt Pentaho und bestätigt jeden ETL-Job                                                            |
 | `mailpit`                    | fängt die Mails bei Statuswechseln ab (Oberfläche: <http://localhost:8025>)                                      |
