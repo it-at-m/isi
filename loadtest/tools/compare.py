@@ -10,7 +10,7 @@ import re
 import sys
 from pathlib import Path
 
-from report import backend_outage, describe_outage
+from report import OBJEKTE, backend_outage, describe_outage, objekt_stats
 
 
 def load_summary(directory: Path) -> dict:
@@ -186,6 +186,13 @@ EXPLANATIONS = [
      "Die Nutzerzahl ist fest, und jeder virtuelle Nutzer wartet auf die Antwort, bevor er weitermacht. Mehr Requests "
      "heißt also: Das System hat in derselben Zeit mehr Arbeit geschafft.",
      "höher"),
+    ("Objektvergleich",
+     "Requests, Antwortzeiten und Fehler je fachlichem Objekt (Abfragen samt Statusübergängen, Bauvorhaben, "
+     "Infrastruktureinrichtungen aller Typen), gemessen über den objekt-Tag der Requests. „Angelegt“ zählt die "
+     "neu angelegten Objekte einschließlich Grundbestand.",
+     "Zeigt, welches Objekt von der Optimierung am meisten profitiert und wo noch Last entsteht. Wie bei den "
+     "Durchläufen gilt: Bei fester Nutzerzahl heißen mehr Requests mehr geschaffte Arbeit.",
+     "mehr Requests, kürzere Antwortzeiten"),
     ("Fehlerquote",
      "Anteil der Requests mit HTTP-Fehler oder Zeitüberschreitung.",
      "Fehler unter Last deuten auf Überlastung hin (Timeouts, OutOfMemoryError, Sperrkonflikte).",
@@ -311,6 +318,10 @@ def main():
         sys.exit(1)
     base_dir, opt_dir = Path(sys.argv[1]), Path(sys.argv[2])
     base, opt = load_summary(base_dir), load_summary(opt_dir)
+    with open(base_dir / "summary.json", encoding="utf-8") as file:
+        base_objekte = objekt_stats(json.load(file))
+    with open(opt_dir / "summary.json", encoding="utf-8") as file:
+        opt_objekte = objekt_stats(json.load(file))
 
     lines = [
         "# Lasttest-Vergleich",
@@ -334,6 +345,31 @@ def main():
     for area, label, name, stat, unit, lower in ROWS:
         b, o = value(base, name, stat), value(opt, name, stat)
         lines.append(f"| {area} | {label} | {fmt(b, unit)} | {fmt(o, unit)} | {delta(b, o, lower)} |")
+
+    lines += [
+        "",
+        "## Objektvergleich",
+        "",
+        "Alle Requests je fachlichem Objekt über alle Szenarien. Statusübergänge zählen zur Abfrage, die Suche zu "
+        "keinem Objekt. Die Infrastruktureinrichtungen sind über alle Typen zusammengefasst.",
+        "",
+        "| Objekt | Kennzahl | Basis | Optimierung | Δ |",
+        "| --- | --- | ---: | ---: | ---: |",
+    ]
+    for objekt, label in OBJEKTE.items():
+        b, o = base_objekte[objekt], opt_objekte[objekt]
+        for key, text, unit, lower in (
+            ("angelegt", "Angelegt", "", False),
+            ("requests", "Requests", "", False),
+            ("avg", "Antwortzeit Durchschnitt", "ms", True),
+            ("med", "Antwortzeit Median", "ms", True),
+            ("p95", "Antwortzeit p95", "ms", True),
+            ("failed", "Fehlerquote", "%", True),
+        ):
+            lines.append(f"| {label} | {text} | {fmt(b[key], unit)} | {fmt(o[key], unit)} | {delta(b[key], o[key], lower)} |")
+    if any(base_objekte[x]["p95"] is None or opt_objekte[x]["p95"] is None for x in OBJEKTE):
+        lines += ["", "Median und p95 je Objekt gibt es erst ab Läufen mit dem `objekt`-Tag (ältere Skriptversion). "
+                      "Requests, Fehlerquote und Durchschnitt sind aus den Werten je Endpunkt zusammengerechnet."]
 
     base_stats, opt_stats = container_stats(base_dir), container_stats(opt_dir)
     if base_stats or opt_stats:

@@ -48,15 +48,19 @@ ENDPOINT_LABELS = OrderedDict([
     ("infrastruktur_delete", "Einrichtung löschen"),
 ])
 
-INFRASTRUKTUR_TYPEN = OrderedDict([
-    ("KINDERKRIPPE", "Kinderkrippe"),
-    ("KINDERGARTEN", "Kindergarten"),
-    ("HAUS_FUER_KINDER", "Haus für Kinder"),
-    ("GS_NACHMITTAG_BETREUUNG", "Nachmittagsbetreuung Grundschule"),
-    ("GRUNDSCHULE", "Grundschule"),
-    ("MITTELSCHULE", "Mittelschule"),
-    ("NACHBARSCHAFTSTREFF", "Nachbarschaftstreff"),
+# Objektvergleich: fachliche Objekte und die Endpunkte, die zu ihnen gehören (wie objektOf in k6/lib/api.js).
+OBJEKTE = OrderedDict([
+    ("abfrage", "Abfragen"),
+    ("bauvorhaben", "Bauvorhaben"),
+    ("infrastruktur", "Infrastruktureinrichtungen"),
 ])
+
+
+def objekt_of(endpoint):
+    if endpoint.startswith("status_"):
+        return "abfrage"
+    prefix = endpoint.split("_")[0]
+    return prefix if prefix in OBJEKTE else None
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -82,18 +86,35 @@ def check_counts(group, counts=None):
     return counts
 
 
-def infrastruktur_counts(group, counts=None):
-    """Zählt die Einrichtungs-Aufrufe je Typ aus den k6-Checks, z. B. 'infrastruktur_create → 201/200 (GRUNDSCHULE)'."""
-    counts = {} if counts is None else counts
-    for check in group.get("checks", []):
-        match = re.match(r"infrastruktur_(\w+) .*\((\w+)\)$", check["name"])
-        if match:
-            entry = counts.setdefault(match.group(2), {"fails": 0})
-            entry[match.group(1)] = entry.get(match.group(1), 0) + check["passes"] + check["fails"]
-            entry["fails"] += check["fails"]
-    for subgroup in group.get("groups", []):
-        infrastruktur_counts(subgroup, counts)
-    return counts
+def objekt_stats(summary):
+    """Kennzahlen je fachlichem Objekt für den Objektvergleich.
+
+    Seit dem objekt-Tag weist k6 Requests, Antwortzeiten und Fehler je Objekt direkt aus. Bei älteren Läufen werden
+    Requests, Fehler und die mittlere Antwortzeit aus den Werten je Endpunkt zusammengerechnet; Median und p95 lassen
+    sich daraus nicht bilden und bleiben leer.
+    """
+    calls = check_counts(summary["root_group"])
+    stats = OrderedDict()
+    for objekt in OBJEKTE:
+        endpoints = {name: passes + fails for name, (passes, fails) in calls.items() if objekt_of(name) == objekt}
+        count = sum(endpoints.values())
+        fails = sum(calls[name][1] for name in endpoints)
+        weighted = [(metric(summary, f"http_req_duration{{name:{name}}}", "avg"), n) for name, n in endpoints.items()]
+        weighted = [(avg, n) for avg, n in weighted if avg is not None]
+        tagged = f"http_req_duration{{objekt:{objekt}}}"
+        requests = metric(summary, f"http_reqs{{objekt:{objekt}}}", "count")
+        failed = metric(summary, f"http_req_failed{{objekt:{objekt}}}", "rate")
+        stats[objekt] = {
+            "requests": requests if requests is not None else count,
+            "angelegt": endpoints.get(f"{objekt}_create", 0),
+            "avg": metric(summary, tagged, "avg")
+                   or (sum(a * n for a, n in weighted) / sum(n for _, n in weighted) if weighted else None),
+            "med": metric(summary, tagged, "med"),
+            "p95": metric(summary, tagged, "p(95)"),
+            "max": metric(summary, tagged, "max"),
+            "failed": failed if failed is not None else (fails / count if count else None),
+        }
+    return stats
 
 
 def read_timeline(path: Path):
@@ -533,23 +554,26 @@ def main():
         lines += ["", "| Endpunkt | Aufrufe | Fehler |", "| --- | ---: | ---: |"]
         lines += [f"| {label} | {num(count)} | {pct(rate, 2)} |" for _, label, count, _, _, _, rate in endpoint_rows]
 
-    einrichtungen = infrastruktur_counts(summary["root_group"])
-    if einrichtungen:
+    objekte = objekt_stats(summary)
+    if any(o["requests"] for o in objekte.values()):
         lines += [
             "",
-            "## Infrastruktureinrichtungen je Typ",
+            "## Objektvergleich",
             "",
-            "Anzahl der Aufrufe je Typ, einschließlich Grundbestand und der aus der Suche geöffneten Einrichtungen. "
-            "Gelöscht werden nur Einrichtungen ohne Bauvorhaben.",
+            "Alle Requests je fachlichem Objekt über alle Szenarien, einschließlich Grundbestand und der aus der Suche "
+            "geöffneten Objekte. Statusübergänge zählen zur Abfrage, die Suche zu keinem Objekt. Die "
+            "Infrastruktureinrichtungen sind über alle Typen zusammengefasst.",
             "",
-            "| | Typ | Angelegt | Geladen | Geändert | Gelöscht | Fehler |",
-            "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+            "| | Objekt | Angelegt | Requests | Ø Antwortzeit | Median | p95 | Maximum | Fehler |",
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         ]
-        for typ, label in INFRASTRUKTUR_TYPEN.items():
-            e = einrichtungen.get(typ, {"fails": 0})
-            status = YELLOW if not e.get("create") else RED if e["fails"] else GREEN
-            lines.append(f"| {status} | {label} | {num(e.get('create', 0))} | {num(e.get('get', 0))} | {num(e.get('update', 0))} "
-                         f"| {num(e.get('delete', 0))} | {num(e['fails'])} |")
+        for objekt, label in OBJEKTE.items():
+            o = objekte[objekt]
+            status = min(p95_status(o["p95"]), error_status(o["failed"]), key=SEVERITY_ORDER.get)
+            lines.append(f"| {status} | {label} | {num(o['angelegt'])} | {num(o['requests'])} | {num(o['avg'], 0, 'ms')} "
+                         f"| {num(o['med'], 0, 'ms')} | {num(o['p95'], 0, 'ms')} | {num(o['max'], 0, 'ms')} | {pct(o['failed'], 2)} |")
+        if all(o["p95"] is None for o in objekte.values()):
+            lines += ["", "Median, p95 und Maximum je Objekt gibt es erst ab Läufen mit dem `objekt`-Tag (ältere Skriptversion)."]
 
     if server:
         lines += [

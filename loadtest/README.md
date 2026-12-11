@@ -196,7 +196,7 @@ Nach einem Lauf liegen unter `results/`:
 
 | Datei                                                     | Inhalt                                                                                          |
 | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `vergleich.md`                                            | Vergleichstabelle base gegen opt                                                                |
+| `vergleich.md`                                            | Vergleichstabelle base gegen opt, mit Objektvergleich                                           |
 | `<variante>/bericht.md`                                   | Bericht für einen einzelnen Lauf: Wo hat dieser Stand unter Last Probleme? (siehe unten)        |
 | `<variante>/jvm-timeline.csv`                             | Heap, Old Gen, GC, DB-Connection-Pool und Threads von Backend und Reporting-EAI alle 5 Sekunden |
 | `<variante>/backend-metrics.txt`, `reporting-metrics.txt` | Prometheus-Metriken am Ende des Tests (u. a. Antwortzeiten pro URI aus Spring)                  |
@@ -214,6 +214,7 @@ Inhalt:
 
 - **Ergebnis auf einen Blick**: alle Befunde mit Ampel (🔴 Problem, 🟡 auffällig, 🟢 in Ordnung), die schwersten zuerst
 - **Antwortzeiten pro Endpunkt**: Median, p95, Maximum und Fehlerquote für jeden fachlichen Aufruf
+- **Objektvergleich**: angelegte Objekte, Requests, Antwortzeiten und Fehler je Objekt (Abfragen, Bauvorhaben, Infrastruktureinrichtungen aller Typen zusammen). Dieselbe Kategorie steht in `vergleich.md` als Basis gegen Optimierung
 - **Serverseitige Sicht**: Welche URIs das Backend insgesamt am meisten beschäftigt haben, inklusive 4xx/5xx (aus den Spring-Metriken)
 - **Speicher und GC**: Heap-Spitze gegen Maximum, GC-Anteil, Zeitverlauf pro Minute. Daran erkennt man Speicher, der über die Zeit wächst, und einen ausgeschöpften DB-Connection-Pool
 - **Fehler und Exceptions**: fehlgeschlagene Endpunkte und die häufigsten Exceptions aus den Logs

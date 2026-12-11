@@ -76,6 +76,10 @@ const perScenario = (metric, rule) =>
         ['suche', 'bearbeitung', 'statuswechsel', 'infrastruktur'].map((s) => [`${metric}{scenario:${s}}`, [rule]]),
     );
 
+// Objektvergleich: Requests, Antwortzeiten und Fehler je fachlichem Objekt (objekt-Tag aus lib/api.js).
+const perObjekt = (metric, rule) =>
+    Object.fromEntries(['abfrage', 'bauvorhaben', 'infrastruktur'].map((o) => [`${metric}{objekt:${o}}`, [rule]]));
+
 const INFRASTRUKTUR_VUS = vus('INFRASTRUKTUR_VUS', '4');
 
 export const options = {
@@ -102,6 +106,9 @@ export const options = {
         ...perScenario('iterations', 'count>=0'),
         ...perEndpoint('http_req_duration', 'p(95)<600000'),
         ...perEndpoint('http_req_failed', 'rate<=1'),
+        ...perObjekt('http_req_duration', 'p(95)<600000'),
+        ...perObjekt('http_req_failed', 'rate<=1'),
+        ...perObjekt('http_reqs', 'count>=0'),
         // Speichervorgänge der Sachbearbeitung (Bedarfe → Reporting-EAI), für normierte Kennzahlen im Vergleich.
         'http_reqs{name:abfrage_patch_sachbearbeitung}': ['count>=0'],
         checks: ['rate>=0'],
@@ -188,7 +195,7 @@ export function suche() {
             api.getAbfrage(hit.id);
             api.transitions(hit.id);
         } else if (hit.type === 'INFRASTRUKTUREINRICHTUNG') {
-            api.openInfrastruktur(hit.id, hit.infrastruktureinrichtungTyp);
+            api.openInfrastruktur(hit.id);
         }
         think(r);
     }
@@ -272,7 +279,7 @@ export function infrastruktur(data) {
     const created = api.createInfrastruktur(infrastruktureinrichtung(r, typ, name, bauvorhabenId));
     if (!created) return think(r);
     think(r);
-    const geladen = api.getInfrastruktur(created.id, typ);
+    const geladen = api.getInfrastruktur(created.id);
     if (geladen) {
         geladen.flaecheTeilgrundstueck = r.int(1000, 4000);
         api.updateInfrastruktur(geladen);
@@ -281,7 +288,7 @@ export function infrastruktur(data) {
     if (bauvorhabenId) {
         api.referencedInfrastruktur(bauvorhabenId);
     } else {
-        api.deleteInfrastruktur(created.id, typ);
+        api.deleteInfrastruktur(created.id);
     }
     think(r);
 }

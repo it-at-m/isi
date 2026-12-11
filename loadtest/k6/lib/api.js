@@ -25,19 +25,28 @@ function authorization() {
     return `Bearer ${token}`;
 }
 
-// label unterscheidet die Checks eines Endpunkts, z. B. nach Einrichtungstyp. Der name-Tag bleibt dadurch gleich.
-function call(method, path, body, name, expected, label) {
+// Fachliches Objekt eines Endpunkts für den Objektvergleich (Abfragen, Bauvorhaben, Infrastruktureinrichtungen).
+// Statusübergänge gehören zur Abfrage, die Suche zu keinem Objekt.
+function objektOf(name) {
+    if (name.startsWith('abfrage_') || name.startsWith('status_')) return 'abfrage';
+    if (name.startsWith('bauvorhaben_')) return 'bauvorhaben';
+    if (name.startsWith('infrastruktur_')) return 'infrastruktur';
+    return null;
+}
+
+function call(method, path, body, name, expected) {
+    const objekt = objektOf(name);
     const response = http.request(method, `${BACKEND_URL}${path}`, body === null ? null : JSON.stringify(body), {
         headers: { 'Content-Type': 'application/json', Authorization: authorization() },
-        tags: { name },
+        tags: objekt ? { name, objekt } : { name },
         timeout: '120s',
         // Für http_req_failed zählen dieselben Statuscodes als Erfolg wie für den Check.
         responseCallback: http.expectedStatuses(...expected),
     });
-    const checkName = `${name} → ${expected.join('/')}${label ? ` (${label})` : ''}`;
+    const checkName = `${name} → ${expected.join('/')}`;
     const ok = check(response, { [checkName]: (r) => expected.includes(r.status) });
     if (!ok && __ENV.LOG_ERRORS === 'true') {
-        console.warn(`${name}${label ? ` (${label})` : ''}: HTTP ${response.status} ${String(response.body).substring(0, 300)}`);
+        console.warn(`${name}: HTTP ${response.status} ${String(response.body).substring(0, 300)}`);
     }
     return ok ? response : null;
 }
@@ -53,14 +62,14 @@ export const api = {
         call('GET', `/bauvorhaben/referenced/infrastruktureinrichtung/${id}`, null, 'bauvorhaben_infrastruktur', [200]),
 
     createInfrastruktur: (body) =>
-        json(call('POST', '/infrastruktureinrichtung', body, 'infrastruktur_create', [201, 200], body.infrastruktureinrichtungTyp)),
-    getInfrastruktur: (id, typ) => json(call('GET', `/infrastruktureinrichtung/${id}`, null, 'infrastruktur_get', [200], typ)),
+        json(call('POST', '/infrastruktureinrichtung', body, 'infrastruktur_create', [201, 200])),
+    getInfrastruktur: (id) => json(call('GET', `/infrastruktureinrichtung/${id}`, null, 'infrastruktur_get', [200])),
     // Aus der Suche geöffnet: Ein anderer Nutzer kann die Einrichtung inzwischen gelöscht haben, 404 ist dann korrekt.
-    openInfrastruktur: (id, typ) => call('GET', `/infrastruktureinrichtung/${id}`, null, 'infrastruktur_get', [200, 404], typ),
+    openInfrastruktur: (id) => call('GET', `/infrastruktureinrichtung/${id}`, null, 'infrastruktur_get', [200, 404]),
     updateInfrastruktur: (body) =>
-        json(call('PUT', '/infrastruktureinrichtung', body, 'infrastruktur_update', [200], body.infrastruktureinrichtungTyp)),
-    deleteInfrastruktur: (id, typ) =>
-        call('DELETE', `/infrastruktureinrichtung/${id}`, null, 'infrastruktur_delete', [204, 200], typ),
+        json(call('PUT', '/infrastruktureinrichtung', body, 'infrastruktur_update', [200])),
+    deleteInfrastruktur: (id) =>
+        call('DELETE', `/infrastruktureinrichtung/${id}`, null, 'infrastruktur_delete', [204, 200]),
 
     createAbfrage: (body) => json(call('POST', '/abfrage', body, 'abfrage_create', [201, 200])),
     getAbfrage: (id) => json(call('GET', `/abfrage/${id}`, null, 'abfrage_get', [200])),
