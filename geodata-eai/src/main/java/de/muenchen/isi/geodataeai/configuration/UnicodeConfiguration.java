@@ -1,7 +1,3 @@
-/*
- * Copyright (c): it@M - Dienstleister für Informations- und Telekommunikationstechnik
- * der Landeshauptstadt München, 2022
- */
 package de.muenchen.isi.geodataeai.configuration;
 
 import de.muenchen.isi.geodataeai.configuration.nfcconverter.NfcRequestFilter;

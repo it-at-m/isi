@@ -7,7 +7,7 @@ FROM registry.access.redhat.com/ubi10/nginx-126:10.2-1794217665@sha256:903aca1f9
 # is mounted from a ConfigMap to /opt/app-root/src/config.js.
 COPY dist .
 
-# Copy custom nginx configurations (health endpoint). The router uses hash history,
+# Copy custom nginx configurations (health and SBOM endpoints, compression, logging). The router uses hash history,
 # so no try_files fallback to index.html is needed.
 COPY docker/nginx/*.conf "${NGINX_DEFAULT_CONF_PATH}"
 

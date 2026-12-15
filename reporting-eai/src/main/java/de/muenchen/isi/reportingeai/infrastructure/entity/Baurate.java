@@ -1,7 +1,3 @@
-/*
- * Copyright (c): it@M - Dienstleister für Informations- und Telekommunikationstechnik
- * der Landeshauptstadt München, 2022
- */
 package de.muenchen.isi.reportingeai.infrastructure.entity;
 
 import de.muenchen.isi.reportingeai.api.dto.BaseEntityDto;
