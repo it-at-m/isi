@@ -65,8 +65,8 @@ jobs:
           fi
           # Manual run: the image tag is the branch name (characters not allowed in tags become "-", as in docker/metadata-action)
           TAG=$(printf '%s' "$BRANCH" | sed -E 's/[^a-zA-Z0-9._-]+/-/g; s/^[.-]+//' | cut -c1-128)
-          if [ "$BRANCH" = "main" ] || echo "$TAG" | grep -qiE '^(dev|latest|main)$|^[0-9]+(\.[0-9]+)*$'; then
-            echo "::error::Branch '$BRANCH' would overwrite an official image tag (dev, latest, main or a version). Please choose a feature branch."
+          if [ "$BRANCH" = "main" ] || echo "$TAG" | grep -qiE '^(dev|test|demo|prod|latest|main)$|^[0-9]+(\.[0-9]+)*$'; then
+            echo "::error::Branch '$BRANCH' would overwrite an official image tag (dev, test, demo, prod, latest, main or a version). Please choose a feature branch."
             exit 1
           fi
           PACKAGES=$(printf '%s' "$APPS" | jq -Rc 'split(" ") | map(select(IN("backend", "frontend", "geodata-eai", "master-eai", "reporting-eai"))) | unique')

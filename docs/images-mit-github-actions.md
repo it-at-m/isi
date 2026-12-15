@@ -19,10 +19,11 @@ GitHub (it-at-m/isi, öffentlich), Workflows wie in it-at-m/refarch-templates
                      manuell        → ghcr.io/it-at-m/isi/<app>:<branchname> (Feature-Branch vor dem Merge testen)
   release-maven.yml  manuell je App → Version, Git-Tag <app>-<version>, ghcr.io/it-at-m/isi/<app>:<version> und :latest
   release-npm.yml    manuell        → dasselbe für das Frontend
+  retag-image.yml    manuell        → vorhandenen Tag als Umgebung setzen (dev, test, demo, prod)
 
 Stadt (GitLab/OpenShift, intern)
-  Image aus ghcr.io holen (über die interne Registry, siehe unten) → Helm-Deployment wie bisher,
-  Secrets/ConfigMaps bleiben in den internen Konfigurations-Repos
+  ImageStream je Anwendung importiert ghcr.io/it-at-m/isi/<app>:<env> und rollt automatisch aus (siehe unten),
+  Helm-Deployment wie bisher, Secrets/ConfigMaps bleiben in den internen Konfigurations-Repos
 ```
 
 Der Bauweg ist derselbe wie in `it-at-m/refarch-templates`: `lhm_actions` (`action-maven-build`, `action-npm-build`,
@@ -51,23 +52,23 @@ oder später ein eigenes Image `FROM <Carte-Image>` + `COPY jobs files`), `loadt
 
 ## Pullen und Deployen in der Stadt
 
-Die Cluster der Stadt ziehen ihre Images aus einer internen Registry. Ein Kopierjob im städtischen GitLab übernimmt
-ein Image von ghcr.io dorthin, und zwar an die Stelle, an der bisher der S2I-Build das Image abgelegt hat:
+Die OpenShift-Umgebungen der Stadt holen die Images direkt von ghcr.io, wie DAVe und das API-Gateway. Jede Umgebung
+verwendet den gleichnamigen Tag (`dev`, `test`, `demo`, `prod`). Ein ImageStream importiert ihn regelmäßig und rollt
+bei einem neuen Image automatisch aus (Helm-Values im städtischen Repository `isi-infrastructure-helm`).
 
-```bash
-skopeo copy docker://ghcr.io/it-at-m/isi/backend:1.2.3 docker://<interne-registry>/<organisation>/isi-backend:latest
-```
+- `dev` setzt jeder Build von `main`.
+- `test`, `demo` und `prod` setzt der Workflow _retag-image_ (_Actions_ → _retag-image_ → _Run workflow_): Module,
+  vorhandener Tag (z. B. `dev`, `test` oder eine Release-Version `1.2.3`) und Ziel-Umgebung angeben.
 
 ### Feature-Branch vor dem Merge deployen
 
 Für einen Feature-Branch baut GitHub nur auf Anforderung ein Image: unter _Actions_ → _build_ → _Run workflow_ den
 Branch auswählen und die gewünschten Anwendungen angeben. Das Image bekommt den Branchnamen als Tag, z. B.
 `ghcr.io/it-at-m/isi/backend:ISI2-208`. Zeichen, die in Tags nicht erlaubt sind (etwa `/`), werden zu `-`. Branches mit
-den Namen `main`, `dev`, `latest` oder einer Versionsnummer lehnt der Workflow ab, damit keine offiziellen Images
-überschrieben werden. Im städtischen GitLab setzt man dann `ISI_VERSION` auf den Branchnamen und deployt nach dev.
+den Namen `main`, `dev`, `test`, `demo`, `prod`, `latest` oder einer Versionsnummer lehnt der Workflow ab, damit keine
+offiziellen Images überschrieben werden. Danach setzt _retag-image_ den Branch-Tag als `dev`; der nächste Build von
+`main` überschreibt `dev` wieder.
 
-Ab dort bleibt alles wie bisher: Die Deploy-Jobs taggen das Image weiter (`latest` → `dev` → `test` → `demo` →
-`prod`) und rollen es aus. In den Helm-Values ist `build.enabled: false`, eine S2I-BuildConfig gibt es nicht mehr.
 Secrets, die ConfigMap `isi-frontend-<env>` und der CA-Truststore-Mount bleiben unverändert.
 
 Was beim Build bisher zusätzlich ins Backend-Image kam (umgebungsabhängige Spring-Profile und die Stammdaten-CSVs),
