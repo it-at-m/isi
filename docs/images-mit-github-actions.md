@@ -52,7 +52,7 @@ oder später ein eigenes Image `FROM <Carte-Image>` + `COPY jobs files`), `loadt
 
 ## Pullen und Deployen in der Stadt
 
-Die OpenShift-Umgebungen der Stadt holen die Images direkt von ghcr.io, wie DAVe und das API-Gateway. Jede Umgebung
+Die OpenShift-Umgebungen der Stadt holen die Images direkt von ghcr.io, wie das [API-Gateway](https://github.com/it-at-m/helm-charts/tree/main/charts/refarch-gateway). Jede Umgebung
 verwendet den gleichnamigen Tag (`dev`, `test`, `demo`, `prod`). Ein ImageStream importiert ihn regelmäßig und rollt
 bei einem neuen Image automatisch aus (Helm-Values im städtischen Repository `isi-infrastructure-helm`).
 
