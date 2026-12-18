@@ -4871,16 +4871,8 @@
       , infrastruktureinrichtung.north
       , infrastruktureinrichtung.id_kibig_web
 	  , infrastruktureinrichtung.anlass_planung
-	  , infrastruktureinrichtung.flaeche_gesamtgrundstueck
-      , infrastruktureinrichtung.flaeche_teilgrundstueck
       , haus_fuer_kinder.verteilung_kitaplanungsbereiche
       , haus_fuer_kinder.verteilung_grundschulsprengel
-      , haus_fuer_kinder.anzahl_hort_gruppen
-      , haus_fuer_kinder.anzahl_hort_plaetze
-      , haus_fuer_kinder.anzahl_kindergarten_gruppen
-      , haus_fuer_kinder.anzahl_kindergarten_plaetze
-      , haus_fuer_kinder.anzahl_kinderkrippe_gruppen
-      , haus_fuer_kinder.anzahl_kinderkrippe_plaetze
       , haus_fuer_kinder.einrichtungstraeger
 	  , haus_fuer_kinder.fertigstellungsmonat
 	  , haus_fuer_kinder.sobon_relevant
