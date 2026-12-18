@@ -1344,6 +1344,26 @@
             "ownerManagedAccess": false,
             "attributes": {},
             "uris": []
+          },
+          {
+            "name": "ISI_BACKEND_WRITE_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE",
+            "type": "isi-backend-service",
+            "scopes": []
+          },
+          {
+            "name": "ISI_BACKEND_DELETE_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE",
+            "type": "isi-backend-service",
+            "scopes": []
+          },
+          {
+            "name": "ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE",
+            "type": "isi-backend-service",
+            "scopes": []
+          },
+          {
+            "name": "ISI_BACKEND_DELETE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE",
+            "type": "isi-backend-service",
+            "scopes": []
           }
         ],
         "policies": [
@@ -1645,7 +1665,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"ISI_BACKEND_READ_STAMMDATEN_VERSORGUNGSQUOTE\"]",
-              "applyPolicies": "[\"rolepolicy_bedarfsmeldung\",\"rolepolicy_abfrageerstellung\",\"rolepolicy_flaechenbedarfsmeldung\",\"rolepolicy_anwender\",\"rolepolicy_bedarfsmeldung_kita\",\"rolepolicy_sachbearbeitung\",\"rolepolicy_bedarfsmeldung_schule\",\"rolepolicy_admin\"]"
+              "applyPolicies": "[\"rolepolicy_admin\", \"rolepolicy_anwender\", \"rolepolicy_abfrageerstellung\", \"rolepolicy_sachbearbeitung\", \"rolepolicy_bedarfsmeldung\", \"rolepolicy_bedarfsmeldung_kita\", \"rolepolicy_bedarfsmeldung_schule\", \"rolepolicy_flaechenbedarfsmeldung\", \"rolepolicy_bedarfsmeldung_sozialplanung\"]"
             }
           },
           {
@@ -1665,7 +1685,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"ISI_BACKEND_DELETE_INFRASTRUKTUREINRICHTUNG\"]",
-              "applyPolicies": "[\"rolepolicy_bedarfsmeldung\",\"rolepolicy_flaechenbedarfsmeldung\",\"rolepolicy_bedarfsmeldung_kita\",\"rolepolicy_bedarfsmeldung_schule\",\"rolepolicy_admin\"]"
+              "applyPolicies": "[\"rolepolicy_admin\", \"rolepolicy_bedarfsmeldung\"]"
             }
           },
           {
@@ -1685,7 +1705,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"ISI_BACKEND_WRITE_INFRASTRUKTUREINRICHTUNG\"]",
-              "applyPolicies": "[\"rolepolicy_bedarfsmeldung\",\"rolepolicy_flaechenbedarfsmeldung\",\"rolepolicy_bedarfsmeldung_kita\",\"rolepolicy_bedarfsmeldung_schule\",\"rolepolicy_admin\"]"
+              "applyPolicies": "[\"rolepolicy_admin\", \"rolepolicy_bedarfsmeldung\"]"
             }
           },
           {
@@ -1855,7 +1875,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG\"]",
-              "applyPolicies": "[\"rolepolicy_bedarfsmeldung\",\"rolepolicy_flaechenbedarfsmeldung\",\"rolepolicy_bedarfsmeldung_kita\",\"rolepolicy_sachbearbeitung\",\"rolepolicy_bedarfsmeldung_schule\",\"rolepolicy_admin\"]"
+              "applyPolicies": "[\"rolepolicy_admin\", \"rolepolicy_sachbearbeitung\", \"rolepolicy_bedarfsmeldung\", \"rolepolicy_bedarfsmeldung_schule\", \"rolepolicy_flaechenbedarfsmeldung\"]"
             }
           },
           {
@@ -1885,7 +1905,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"ISI_BACKEND_DELETE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG\"]",
-              "applyPolicies": "[\"rolepolicy_bedarfsmeldung\",\"rolepolicy_flaechenbedarfsmeldung\",\"rolepolicy_bedarfsmeldung_kita\",\"rolepolicy_sachbearbeitung\",\"rolepolicy_bedarfsmeldung_schule\",\"rolepolicy_admin\"]"
+              "applyPolicies": "[\"rolepolicy_admin\", \"rolepolicy_sachbearbeitung\", \"rolepolicy_bedarfsmeldung\"]"
             }
           },
           {
@@ -1906,6 +1926,46 @@
             "config": {
               "resources": "[\"ISI_BACKEND_READ_METABASE_REPORTING\"]",
               "applyPolicies": "[\"rolepolicy_bedarfsmeldung\",\"rolepolicy_abfrageerstellung\",\"rolepolicy_flaechenbedarfsmeldung\",\"rolepolicy_anwender\",\"rolepolicy_bedarfsmeldung_kita\",\"rolepolicy_sachbearbeitung\",\"rolepolicy_bedarfsmeldung_schule\",\"rolepolicy_admin\",\"rolepolicy_bedarfsmeldung_sozialplanung\"]"
+            }
+          },
+          {
+            "name": "permission_ISI_BACKEND_DELETE_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"ISI_BACKEND_DELETE_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE\"]",
+              "applyPolicies": "[\"rolepolicy_admin\", \"rolepolicy_bedarfsmeldung_kita\", \"rolepolicy_bedarfsmeldung_schule\", \"rolepolicy_flaechenbedarfsmeldung\"]"
+            }
+          },
+          {
+            "name": "permission_ISI_BACKEND_WRITE_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"ISI_BACKEND_WRITE_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE\"]",
+              "applyPolicies": "[\"rolepolicy_admin\", \"rolepolicy_bedarfsmeldung_kita\", \"rolepolicy_bedarfsmeldung_schule\", \"rolepolicy_flaechenbedarfsmeldung\"]"
+            }
+          },
+          {
+            "name": "permission_ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE\"]",
+              "applyPolicies": "[\"rolepolicy_admin\", \"rolepolicy_bedarfsmeldung_kita\", \"rolepolicy_bedarfsmeldung_schule\", \"rolepolicy_flaechenbedarfsmeldung\"]"
+            }
+          },
+          {
+            "name": "permission_ISI_BACKEND_DELETE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"ISI_BACKEND_DELETE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE\"]",
+              "applyPolicies": "[\"rolepolicy_admin\", \"rolepolicy_bedarfsmeldung_kita\", \"rolepolicy_bedarfsmeldung_schule\", \"rolepolicy_flaechenbedarfsmeldung\"]"
             }
           }
         ],
