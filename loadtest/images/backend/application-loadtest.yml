@@ -1,0 +1,102 @@
+# Configuration of the isi-backend for the load test. Identical for both variants (dev and optimization).
+spring:
+  datasource:
+    url: jdbc:postgresql://db-backend:5432/isi
+    username: isidbuser
+    password: isidbuser
+  flyway:
+    # The migrations expect the schema "isidbuser" (via the Postgres search path "$user"). Flyway creates it.
+    schemas: isidbuser
+    create-schemas: true
+  jpa:
+    properties:
+      hibernate:
+        search:
+          backend:
+            hosts: elasticsearch:9200
+            protocol: http
+            username: elastic
+            password: changeme
+  mail:
+    host: mailpit
+    port: 1025
+    username: isi-loadtest@example.org
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls.enable: false
+    receiver:
+      rbs: rbs@example.org
+      soz: soz@example.org
+      sobon: sobon@example.org
+      sachbearbeitung: sachbearbeitung@example.org
+      kommentar-bauvorhaben: kommentar@example.org
+  security:
+    logging.requests: none
+    # Keycloak is replaced by the OAuth2 mock (container "oauth").
+    oauth2:
+      resource.user-info-uri: http://oauth:8080/isi/userinfo
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://oauth:8080/isi/jwks
+      client:
+        # Used for the calls of the backend to the reporting-eai (client credentials).
+        registration:
+          server-to-server:
+            provider: loadtest
+            client-id: isi-backend
+            client-secret: loadtest
+            authorization-grant-type: client_credentials
+        provider:
+          loadtest:
+            token-uri: http://oauth:8080/isi/token
+
+isi:
+  reporting:
+    url: http://reporting:8088
+  environment:
+    url: http://localhost:8081
+
+stammdaten:
+  csv-locations:
+    import-files: true
+    sobon-orientierungswerte-sozialinfrastruktur: csv/testfile_SoBoNOrientierungswerteSozialeInfrastruktur.csv
+    staedtebauliche-orientierungswerte: csv/testfile_StaedtebaulicheOrientierungswerte.csv
+
+de.muenchen.isi:
+  cronjob:
+    shedlock: 1m
+    s3.cleanup:
+      # The cron job for orphaned S3 files is disabled in the load test.
+      orphan-files: "-"
+
+refarch.s3:
+  file-expiration-time: 1
+  initial-connection-test: false
+  bucket-name: loadtest
+  access-key: loadtest
+  secret-key: loadtest
+  url: http://localhost:9000
+
+metabase:
+  reporting:
+    url: http://localhost:3000
+    reports:
+      global: collection/root
+      report.ergebnisse.planungsursaechlich: dashboard/1
+      report.ergebnisse.sobonursaechlich: dashboard/1
+      report.wohneinheiten: dashboard/1
+      report.bauratendatei: collection/1
+      report.kitaplanungsbereichKrippe: collection/1
+      report.kitaplanungsbereichKiga: collection/1
+      report.andere: collection/1
+
+search:
+  totalHitCountThreshold: 1000
+
+logging:
+  level:
+    root: WARN
+    de.muenchen.isi: WARN
+    org.springframework.boot.web: INFO

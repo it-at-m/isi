@@ -1,46 +1,31 @@
+import "@mdi/font/css/materialdesignicons.css";
+import "@fontsource/roboto";
 import "vuetify/styles";
-
-import type { VueI18nAdapterParams } from "vuetify/locale/adapters/vue-i18n";
-
-import { useI18n } from "vue-i18n";
 import { createVuetify } from "vuetify";
-import { aliases, mdi } from "vuetify/iconsets/mdi-svg";
-import { createVueI18nAdapter } from "vuetify/locale/adapters/vue-i18n";
+import { de } from "vuetify/locale";
+import colors from "vuetify/util/colors";
 
-import i18n from "@/plugins/i18n";
-
-export default createVuetify({
-  icons: {
-    defaultSet: "mdi",
-    aliases,
-    sets: {
-      mdi,
-    },
-  },
+const vuetify = createVuetify({
   theme: {
+    defaultTheme: "light",
     themes: {
       light: {
+        dark: false,
         colors: {
-          primary: "#333333",
-          secondary: "#FFCC00",
-          accent: "#7BA4D9",
-          success: "#69BE28",
-          error: "#FF0000",
-        },
-      },
-      dark: {
-        colors: {
-          primary: "#333333",
-          secondary: "#FFCC00",
-          accent: "#90CAF9",
-          success: "#81C784",
-          error: "#E57373",
+          primary: colors.blueGrey.darken2,
+          accent: colors.blueGrey.darken1,
+          secondary: colors.orange.darken1,
+          success: colors.green.accent4,
+          warning: colors.yellow.accent4,
+          error: colors.red.accent4,
         },
       },
     },
   },
   locale: {
-    // @ts-expect-error false positive for type mismatch (no tsc compilation error)
-    adapter: createVueI18nAdapter({ i18n, useI18n } as VueI18nAdapterParams),
+    locale: "de",
+    messages: { de },
   },
 });
+
+export default vuetify;

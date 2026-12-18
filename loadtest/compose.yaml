@@ -1,0 +1,89 @@
+# Load test environment for isi-backend and isi-reporting-eai.
+# Works with "podman compose"/"podman-compose" and "docker compose".
+# The images BACKEND_IMAGE and REPORTING_IMAGE are built by run-comparison.sh and set per run.
+# The start order is controlled by run-comparison.sh (it waits for health checks), so that no
+# "depends_on: condition" is needed, which not every Compose implementation supports.
+
+name: isi-loadtest
+
+networks:
+  default:
+    name: isi-loadtest
+
+services:
+  # PostgreSQL 15 as in production and in the stack (backend with PostGIS).
+  db-backend:
+    image: docker.io/postgis/postgis:15-3.4
+    container_name: isi-lt-db-backend
+    environment:
+      POSTGRES_DB: isi
+      # The Flyway migrations of the backend require "OWNER TO isidbuser".
+      POSTGRES_USER: isidbuser
+      POSTGRES_PASSWORD: isidbuser
+    mem_limit: 1g
+
+  db-reporting:
+    image: docker.io/library/postgres:15.20-alpine3.25@sha256:d8b7ec839863b06e7767043b78fe457abac4a467d515669f33db72fa6a232f0d
+    container_name: isi-lt-db-reporting
+    environment:
+      POSTGRES_DB: isi_reporting
+      # The Flyway migrations of the reporting-eai require "OWNER TO isidbuser".
+      POSTGRES_USER: isidbuser
+      POSTGRES_PASSWORD: isidbuser
+    mem_limit: 512m
+
+  elasticsearch:
+    image: docker.io/library/elasticsearch:${ELASTICSEARCH_VERSION:-8.19.6}
+    container_name: isi-lt-elasticsearch
+    environment:
+      discovery.type: single-node
+      ELASTIC_PASSWORD: changeme
+      xpack.security.enabled: "true"
+      xpack.security.http.ssl.enabled: "false"
+      xpack.security.transport.ssl.enabled: "false"
+      ES_JAVA_OPTS: -Xms768m -Xmx768m
+    ports:
+      - "9200:9200"
+    mem_limit: 1536m
+
+  mailpit:
+    image: docker.io/axllent/mailpit:v1.27
+    container_name: isi-lt-mailpit
+    ports:
+      - "8025:8025"
+    mem_limit: 256m
+
+  oauth:
+    # Replaces Keycloak (tokens, JWKS, /userinfo). Issuer: http://oauth:8080/isi
+    image: localhost/isi-loadtest-oauth:latest
+    container_name: isi-lt-oauth
+    ports:
+      - "8090:8080"
+    mem_limit: 512m
+
+  pentaho-stub:
+    image: localhost/isi-loadtest-pentaho-stub:latest
+    container_name: isi-lt-pentaho-stub
+    mem_limit: 256m
+
+  reporting:
+    image: ${REPORTING_IMAGE:-localhost/isi-loadtest-reporting:opt}
+    container_name: isi-lt-reporting
+    environment:
+      JAVA_OPTS: ${REPORTING_JAVA_OPTS:--XX:MaxRAMPercentage=75 -XX:+UseG1GC}
+    ports:
+      - "8088:8088"
+    mem_limit: ${REPORTING_MEM:-768m}
+    cpus: ${REPORTING_CPUS:-1.5}
+
+  backend:
+    image: ${BACKEND_IMAGE:-localhost/isi-loadtest-backend:opt}
+    container_name: isi-lt-backend
+    environment:
+      # 60 % heap: outside the heap the backend needs about 360 MiB (metaspace, code cache, buffers) plus threads and
+      # GC structures. With 75 % it exceeds the container limit as soon as the heap is exhausted (OOM kill).
+      JAVA_OPTS: ${BACKEND_JAVA_OPTS:--XX:MaxRAMPercentage=60 -XX:+UseG1GC}
+    ports:
+      - "8080:8080"
+    mem_limit: ${BACKEND_MEM:-1536m}
+    cpus: ${BACKEND_CPUS:-2}

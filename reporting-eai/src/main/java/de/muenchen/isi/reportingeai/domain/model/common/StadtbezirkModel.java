@@ -1,0 +1,13 @@
+package de.muenchen.isi.reportingeai.domain.model.common;
+
+import lombok.Data;
+
+@Data
+public class StadtbezirkModel {
+
+    private String nummer;
+
+    private String name;
+
+    private MultiPolygonGeometryModel multiPolygon;
+}

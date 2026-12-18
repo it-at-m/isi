@@ -1,157 +1,443 @@
-name: refarch-stack
+# Local environment for ISI (Podman Compose or Docker Compose).
+#
+#   podman compose up -d                  # infrastructure only, start the applications yourself (IDE, npm run serve)
+#   podman compose --profile app up -d    # additionally all ISI applications as images from ghcr.io
+# With Docker the same applies with "docker compose".
+#
+# Prerequisite: "127.0.0.1 keycloak s3" in the hosts file
+# (Windows: C:\Windows\System32\drivers\etc\hosts, Linux/macOS: /etc/hosts).
+# Open ISI: http://localhost:12345, test users see Keycloak below (password "test" for all).
+#
+# The gateway always forwards to the ports on the host (host.docker.internal). Therefore single applications
+# can be swapped as needed: stop the container ("podman compose stop backend") and start the application
+# from the IDE on the same port.
+#
+#   Port   Service
+#   12345  Gateway (ISI in the browser)
+#   8081   frontend              8089  backend              8088  reporting-eai
+#   8085   geodata-eai           8086  master-eai
+#   8100   Keycloak              8333  S3 (SeaweedFS)
+#   5432   Postgres Backend      5431  Postgres Reporting   9200  Elasticsearch
+#   8025   Mailpit               8087  Pentaho stub         5050  pgAdmin       8084  Appswitcher
+name: isi
 
-x-healthcheck: &healthcheck
-  interval: 30s
-  timeout: 60s
-  retries: 3
-  start_period: 60s
-
-x-security-settings: &security_settings
+x-security: &security_settings
   security_opt:
     - no-new-privileges:true
 
+# Common settings of the Spring Boot applications in the profile "app"
+x-isi-app: &isi_app
+  profiles: ["app"]
+  restart: on-failure
+  environment: &isi_app_env
+    SPRING_PROFILES_ACTIVE: stack
+    SPRING_CONFIG_ADDITIONAL_LOCATION: "optional:file:/config/"
+    # Logging for all applications: ./app-config/logback-stack.xml, log files in ./logs
+    LOGGING_CONFIG: /logging/logback-stack.xml
+    # Truststore with the CA certificates from ./certs (for HTTPS calls to services of the city), created by truststore-init
+    JAVA_TOOL_OPTIONS: "-Djavax.net.ssl.trustStore=/truststore/cacerts -Djavax.net.ssl.trustStorePassword=changeit"
+    TZ: Europe/Berlin
+  <<: *security_settings
+
 services:
-  postgres:
-    image: postgres:18.7-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+  # Local Keycloak (realm ISI from ./keycloak/ISI-realm.json, imported on the first start).
+  # - Admin-Konsole: http://keycloak:8100/auth/admin (admin / admin)
+  # - Test users: admin, anwender, abfrageerstellung, sachbearbeitung, bedarfsmeldung,
+  #   bedarfsmeldung-kita, bedarfsmeldung-schule, flaechenbedarfsmeldung, bedarfsmeldung-sozialplanung
+  # - Permissions are defined in the tab "Authorization" of the client isi. The plugin authority-mapper
+  #   (de.muenchen.keycloak:authority-mapper from it-at-m/refarch-templates) writes them as claim "authorities".
+  # - Changes made in the admin console are kept in the volume keycloak_data. To reload from the JSON file:
+  #   "podman compose down" and "podman volume rm isi_keycloak_data".
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    command: ["start-dev", "--import-realm"]
     environment:
-      POSTGRES_DB: postgres
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: admin
+      - KC_BOOTSTRAP_ADMIN_USERNAME=admin
+      - KC_BOOTSTRAP_ADMIN_PASSWORD=admin
+      - KC_HTTP_RELATIVE_PATH=/auth
+      - KC_HTTP_PORT=8100
+      # Same issuer http://keycloak:8100/auth/realms/ISI for the browser, containers and locally started applications.
+      - KC_HOSTNAME=http://keycloak:8100/auth
+      - KC_HEALTH_ENABLED=true
     ports:
-      - "5432:5432"
+      - "8100:8100"
+    volumes:
+      - "keycloak_data:/opt/keycloak/data"
+      - "./keycloak/ISI-realm.json:/opt/keycloak/data/import/ISI-realm.json:ro"
+      - "./keycloak/plugins:/opt/keycloak/providers:ro"
     healthcheck:
-      <<: *healthcheck
-      test: ["CMD-SHELL", "pg_isready -d postgres -U admin"]
+      # The Keycloak image contains no curl, hence an HTTP call directly via Bash.
+      test:
+        [
+          "CMD-SHELL",
+          "exec 3<>/dev/tcp/localhost/9000 && printf 'GET /auth/health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q '\"UP\"' <&3",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
     <<: *security_settings
 
-  pg-admin:
-    image: dpage/pgadmin4:9.19.0@sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83
+  elasticsearch:
+    image: docker.io/library/elasticsearch:8.11.4
+    ports:
+      - "9200:9200"
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@admin.com
-      PGADMIN_DEFAULT_PASSWORD: admin
-      PGADMIN_LISTEN_PORT: 5050
-      # pgAdmin Boolean environment variables always have to be passed as "True" / "False"
-      PGADMIN_CONFIG_SERVER_MODE: "False"
-      PGADMIN_REPLACE_SERVERS_ON_STARTUP: "True"
-      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
-      PGADMIN_DISABLE_POSTFIX: "True"
-      PGADMIN_CONFIG_UPGRADE_CHECK_ENABLED: "False"
+      - node.name=elastic
+      - cluster.name=elastic-cluster
+      - cluster.initial_master_nodes=elastic
+      - ELASTIC_PASSWORD=elastic
+      - xpack.security.enabled=false
+      - xpack.security.enrollment.enabled=false
+      - xpack.security.http.ssl.enabled=false
+      - xpack.security.transport.ssl.enabled=false
+      - xpack.license.self_generated.type=basic
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    mem_limit: 1GB
+    healthcheck:
+      test: ["CMD-SHELL", 'curl -fs http://localhost:9200/_cluster/health | grep -qv ''"status":"red"''']
+      interval: 10s
+      timeout: 10s
+      retries: 60
+
+  # PostgreSQL 15 with PostGIS as in production. Production uses PostGIS 3.2.10, there is no official image 15-3.2,
+  # 15-3.4 is the closest version. Do not use PostGIS functions introduced in 3.3 or later.
+  # Restoring backups: see README, section "Datenbanken und Backups".
+  postgres_backend:
+    image: docker.io/postgis/postgis:15-3.4
+    environment:
+      - POSTGRES_DB=postgres_backend
+      - POSTGRES_USER=isidbuser
+      - POSTGRES_PASSWORD=isidbuser
+      - PGPORT=5432
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_backend_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d postgres_backend -U isidbuser"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+    <<: *security_settings
+
+  # PostgreSQL 15 like the backend and production. When switching from 17 to 15, delete the volume
+  # postgres_reporting_data (see README).
+  postgres_reporting:
+    image: docker.io/library/postgres:15.20-alpine3.25@sha256:d8b7ec839863b06e7767043b78fe457abac4a467d515669f33db72fa6a232f0d
+    environment:
+      - POSTGRES_DB=postgres_reporting
+      - POSTGRES_USER=isidbuser
+      - POSTGRES_PASSWORD=isidbuser
+      - PGPORT=5431
+    ports:
+      - "5431:5431"
+    volumes:
+      - postgres_reporting_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d postgres_reporting -U isidbuser"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+    <<: *security_settings
+
+  # S3 storage for documents (SeaweedFS, S3 API on 8333, credentials isilocal / isilocal-secret).
+  # The browser uploads files directly via presigned URLs, therefore "s3" is in the hosts file.
+  s3:
+    image: docker.io/chrislusf/seaweedfs:4.50
+    command:
+      [
+        "server",
+        "-ip=s3",
+        "-ip.bind=0.0.0.0",
+        "-dir=/data",
+        "-s3",
+        "-s3.port=8333",
+        "-s3.config=/etc/seaweedfs/s3.json",
+      ]
+    ports:
+      - "8333:8333"
+    volumes:
+      - s3_data:/data
+      - "./s3/s3.json:/etc/seaweedfs/s3.json:ro"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -q -O /dev/null http://127.0.0.1:9333/cluster/status && wget -q -O /dev/null http://127.0.0.1:8333/status",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    <<: *security_settings
+
+  # Creates the bucket isi-local once
+  s3-init:
+    image: docker.io/chrislusf/seaweedfs:4.50
+    depends_on:
+      s3:
+        condition: service_healthy
+    volumes:
+      - "./s3/init.sh:/init.sh:ro"
+    entrypoint: ["/bin/sh", "/init.sh"]
+    restart: "no"
+
+  # Catches the mails of the backend. UI: http://localhost:8025
+  mailpit:
+    image: docker.io/axllent/mailpit:v1.27
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  # Replaces Pentaho: answers every job call of the reporting-eai with a success message.
+  pentaho-stub:
+    image: docker.io/wiremock/wiremock:3.13.1
+    ports:
+      - "8087:8080"
+    volumes:
+      - "./pentaho-stub/mappings:/home/wiremock/mappings:ro"
+
+  # see https://event-driven.io/en/automatically_connect_pgadmin_to_database/
+  pg-admin:
+    image: docker.io/dpage/pgadmin4:9.20.0@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
+      - PGADMIN_CONFIG_SERVER_MODE=False
+      - PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=False
+      - PGADMIN_LISTEN_PORT=5050
+      # pg_dump/pg_restore 18 also for PostgreSQL 15: backups of current pg_dump versions (17.6+, 18) use the
+      # archive format 1.16, which pg_restore 15 cannot read ("unsupported version (1.16) in file header").
+      - "PGADMIN_CONFIG_DEFAULT_BINARY_PATHS={'pg': '/usr/local/pgsql-18', 'pg-18': '/usr/local/pgsql-18', 'pg-17': '/usr/local/pgsql-17', 'pg-16': '/usr/local/pgsql-16', 'pg-15': '/usr/local/pgsql-18', 'pg-14': '/usr/local/pgsql-14'}"
     ports:
       - "5050:5050"
     depends_on:
-      - postgres
+      - postgres_backend
+      - postgres_reporting
     volumes:
-      - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
-      - ./pgadmin/preferences.json:/pgadmin4/preferences.json:ro
-      - ./pgadmin/pgpass:/tmp/pgpass.mounted:ro
-      - ./pgadmin/data:/tmp/data
-    entrypoint: >
-      /bin/sh -c "
-        cp -f /tmp/pgpass.mounted /tmp/pgpass;
-        chmod 600 /tmp/pgpass;
-        /entrypoint.sh
-      "
+      - "./pgadmin/servers.json:/pgadmin4/servers.json:ro"
+      - "./pgadmin/pgpass:/pgadmin4/pgpass"
+    user: root # see https://github.com/pgadmin-org/pgadmin4/issues/6257
+    entrypoint: /bin/sh -c "chmod 600 /pgadmin4/pgpass; /entrypoint.sh;"
     healthcheck:
-      <<: *healthcheck
       test: ["CMD", "wget", "-O", "-", "http://localhost:5050/misc/ping"]
-    <<: *security_settings
-
-  keycloak:
-    image: quay.io/keycloak/keycloak:26.6.4@sha256:0aae0de7fca85525f727d3354df17896092de8bb26ae4c12d89c77e5df8cbce4
-    command:
-      - start-dev
-    environment:
-      KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
-      KC_HEALTH_ENABLED: "true"
-      KC_HTTP_PORT: 8100
-      KC_HTTP_RELATIVE_PATH: /auth
-    ports:
-      - "8100:8100"
-    networks:
-      - keycloak
-    healthcheck:
-      <<: *healthcheck
-      test: [
-        "CMD-SHELL",
-        # health check see https://www.keycloak.org/observability/health#_healthcheck
-        "{ printf 'HEAD /auth/health/ready HTTP/1.0\r\n\r\n' >&0; grep 'HTTP/1.0 200'; } 0<>/dev/tcp/localhost/9000"
-      ]
-    <<: *security_settings
-
-  init-keycloak:
-    image: klg71/keycloakmigration:0.2.130@sha256:fbec0fbbec2f90e9e912576cfb2ff108fb5703a59383b5e51c8633c130173af8
-    depends_on:
-      - keycloak
-    environment:
-      ADMIN_USER: admin
-      ADMIN_PASSWORD: admin
-      BASEURL: http://keycloak:8100/auth
-      WAIT_FOR_KEYCLOAK: "true"
-      FAIL_ON_UNDEFINED_VARIABLES: "true"
-      KEYCLOAK_CHANGELOG: /migration/keycloak-changelog.yml
-      EXIT_ON_ERROR: "true"
-    volumes:
-      - ./keycloak/migration:/migration
-    networks:
-      - keycloak
+      interval: 10s
+      timeout: 10s
+      retries: 30
     <<: *security_settings
 
   refarch-gateway:
-    image: ghcr.io/it-at-m/refarch/refarch-gateway:1.10.2@sha256:f24e12962045eb27d6a35d02d1358f6c5ac1268ed1b8cb44e0f3df9850b8c870
+    image: ghcr.io/it-at-m/refarch/refarch-gateway
+    ports:
+      - "12345:12345"
     depends_on:
-      init-keycloak:
-        condition: service_completed_successfully
       keycloak:
         condition: service_healthy
-    ports:
-      - "8083:8080"
+    restart: on-failure
     environment:
-      ALLOWED_ORIGINS_PUBLIC: http://localhost:*
-      ALLOWED_ORIGINS_CLIENTS: http://localhost:*
-      SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_TRUSTED_PROXIES: .* # required for local X-Forwarded-* headers (used by Swagger UI), do not use .* in production
-      SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_ID: sso
-      SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_URI: http://keycloak:8100/
-      SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_PREDICATES_0: Path=/api/sso/userinfo
-      SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_FILTERS_0: RewritePath=/api/sso/userinfo, /auth/realms/local_realm/protocol/openid-connect/userinfo
-      SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_1_ID: backend
-      SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_1_URI: http://host.docker.internal:8086/
-      SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_1_PREDICATES_0: Path=/api/backend/**
-      SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_1_FILTERS_0: RewritePath=/api/backend/(?<urlsegments>.*), /$\{urlsegments}
-      SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_2_ID: frontend
-      SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_2_URI: http://host.docker.internal:8081/
-      SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_2_PREDICATES_0: Path=/**
-      SPRING_PROFILES_ACTIVE: hazelcast-local
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUERURI: http://keycloak:8100/auth/realms/local_realm
-      SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_SSO_ISSUERURI: $${spring.security.oauth2.resourceserver.jwt.issuer-uri}
-      SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_SSO_PROVIDER: sso
-      SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_SSO_CLIENTID: local
-      SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_SSO_CLIENTSECRET: client_secret
-      SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_SSO_SCOPE: profile, openid, roles
-      LOGGING_STRUCTURED_FORMAT_CONSOLE: ""
-    networks:
-      - keycloak
+      - SERVER_PORT=12345
+      - ALLOWED_ORIGINS_PUBLIC=http://localhost:*,http://127.0.0.1:*
+      - ALLOWED_ORIGINS_CLIENTS=http://localhost:*,http://127.0.0.1:*
+      - REFARCH_SECURITY_CSRF_WHITELISTED=/api/isi-backend-service/**, /api/isi-master-eai/**, /api/isi-geodata-eai/**, /api/isi-reporting-eai/**
+      # SSO (local Keycloak)
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_ID=sso
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_URI=http://keycloak:8100
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_PREDICATES_0=Path=/api/sso/userinfo
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_FILTERS_0=RewritePath=/api/sso/userinfo,/auth/realms/ISI/protocol/openid-connect/userinfo
+      # backend
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_1_ID=backend
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_1_URI=http://host.docker.internal:8089/
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_1_PREDICATES_0=Path=/api/isi-backend-service/**
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_1_FILTERS_0=RewritePath=/api/isi-backend-service/(?<urlsegments>.*), /$\{urlsegments}
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_1_FILTERS_1=RemoveResponseHeader=WWW-Authenticate
+      # master-eai
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_2_ID=isi-master-eai
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_2_URI=http://host.docker.internal:8086/
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_2_PREDICATES_0=Path=/api/isi-master-eai/**
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_2_FILTERS_0=RewritePath=/api/isi-master-eai/(?<urlsegments>.*), /$\{urlsegments}
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_2_FILTERS_1=RemoveResponseHeader=WWW-Authenticate
+      # geodata-eai
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_3_ID=isi-geodata-eai
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_3_URI=http://host.docker.internal:8085/
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_3_PREDICATES_0=Path=/api/isi-geodata-eai/**
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_3_FILTERS_0=RewritePath=/api/isi-geodata-eai/(?<urlsegments>.*), /$\{urlsegments}
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_3_FILTERS_1=RemoveResponseHeader=WWW-Authenticate
+      # reporting-eai
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_4_ID=isi-reporting-eai
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_4_URI=http://host.docker.internal:8088/
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_4_PREDICATES_0=Path=/api/isi-reporting-eai/**
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_4_FILTERS_0=RewritePath=/api/isi-reporting-eai/(?<urlsegments>.*), /$\{urlsegments}
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_4_FILTERS_1=RemoveResponseHeader=WWW-Authenticate
+      # frontend (container or "npm run serve", both on 8081)
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_5_ID=frontend
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_5_URI=http://host.docker.internal:8081/
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_5_PREDICATES_0=Path=/**
+      # The profile "local" of the gateway is set up for a Keycloak at http://keycloak:8100/auth (registration "sso").
+      - SPRING_PROFILES_ACTIVE=local
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUERURI=http://keycloak:8100/auth/realms/ISI
+      - SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_SSO_CLIENTID=isi
+      - SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_SSO_CLIENTSECRET=isi-local-secret
+      - SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_SSO_SCOPE=profile, openid, roles, basic, lhm-core
+      - LOGGING_LEVEL_ROOT=ERROR
     extra_hosts:
       - "host.docker.internal:host-gateway"
     healthcheck:
-      <<: *healthcheck
-      test: ["CMD-SHELL", "curl http://localhost:8080/actuator/health/liveness"]
+      test: ["CMD-SHELL", "curl -fs http://localhost:12345/actuator/health/liveness"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
     <<: *security_settings
 
   appswitcher-server:
-    image: ghcr.io/it-at-m/appswitcher-server-native:1.4.1@sha256:973cd1939e7ba42a71f647a42dd56dbc8a2621f573d0b56a5f7766c5e5fb4667
+    image: ghcr.io/it-at-m/appswitcher-server:1.3.0@sha256:10006bc0f3093a548cf977dd65b3df56baa8a08e42eb04872e9e51011c9e21f8
     environment:
-      SPRING_WEB_RESOURCES_STATIC_LOCATIONS: file:/workspace/static
-      THC_PATH: /actuator/health/liveness
+      - SPRING_WEB_RESOURCES_STATIC_LOCATIONS=file:/workspace/static
+      - THC_PATH=/actuator/health/liveness
     ports:
       - "8084:8080"
     volumes:
-      - ./appswitcher-server/application.yml:/workspace/config/application.yml
-      - ./appswitcher-server/static:/workspace/static
+      - "./appswitcher-server/application.yml:/workspace/config/application.yml"
+      - "./appswitcher-server/static:/workspace/static"
     healthcheck:
-      <<: *healthcheck
-      test: ["CMD", "/workspace/health-check"]
+      test: ["CMD-SHELL", "/workspace/health-check"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
     <<: *security_settings
 
-networks:
-  keycloak:
+  # ---------------------------------------------------------------------------------------------
+  # ISI applications (only with --profile app). Configuration: ./app-config/<application>/application-stack.yml
+  # ---------------------------------------------------------------------------------------------
+
+  # Builds the Java truststore of the applications on every "up": CA certificates of the JDK plus all certificates from ./certs
+  # (*.crt, *.cer, *.pem). Needed when the EAIs call services of the city (error "PKIX path building failed").
+  truststore-init:
+    image: registry.access.redhat.com/ubi9/openjdk-21-runtime:latest
+    profiles: ["app"]
+    user: "0"
+    volumes:
+      - "./certs:/certs:ro"
+      - "truststore:/truststore"
+    entrypoint: ["/bin/sh", "/certs/truststore-init.sh"]
+    restart: "no"
+    <<: *security_settings
+
+  backend:
+    <<: *isi_app
+    image: ${ISI_IMAGE_REGISTRY:-ghcr.io/it-at-m/isi}/backend:${ISI_IMAGE_TAG:-dev}
+    # PropertiesLauncher instead of -jar, so that the sample master data from ./stammdaten is on the classpath
+    # (the backend reads the CSV files as classpath resources).
+    entrypoint:
+      - java
+      - -Dloader.path=/stammdaten
+      - -cp
+      - /deployments/application.jar
+      - org.springframework.boot.loader.launch.PropertiesLauncher
+    ports:
+      - "8089:8089"
+    volumes:
+      - "./app-config/backend:/config:ro"
+      - "truststore:/truststore:ro"
+      - "./app-config/logback-stack.xml:/logging/logback-stack.xml:ro"
+      - "./logs:/logs"
+      - "./stammdaten:/stammdaten:ro"
+    depends_on:
+      truststore-init:
+        condition: service_completed_successfully
+      postgres_backend:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+      s3-init:
+        condition: service_completed_successfully
+
+  # Loads the master data from ./stammdaten/sql on every "up" (Fördermixe, Umlegung der Förderarten, idealtypische
+  # Bauraten, Versorgungsquoten and Gruppenstärken, SoBoN-Versorgungsquoten Hort) and overwrites existing values.
+  # Waits until the backend has created the tables via Flyway.
+  stammdaten-init:
+    image: docker.io/postgis/postgis:15-3.4
+    profiles: ["app"]
+    depends_on:
+      - backend
+    environment:
+      PGHOST: postgres_backend
+      PGUSER: isidbuser
+      PGPASSWORD: isidbuser
+      PGDATABASE: postgres_backend
+    volumes:
+      - "./stammdaten/sql:/sql:ro"
+      - "./stammdaten/init.sh:/init.sh:ro"
+    entrypoint: ["/bin/sh", "/init.sh"]
+    restart: "no"
+
+  reporting-eai:
+    <<: *isi_app
+    image: ${ISI_IMAGE_REGISTRY:-ghcr.io/it-at-m/isi}/reporting-eai:${ISI_IMAGE_TAG:-dev}
+    ports:
+      - "8088:8088"
+    volumes:
+      - "./app-config/reporting-eai:/config:ro"
+      - "truststore:/truststore:ro"
+      - "./app-config/logback-stack.xml:/logging/logback-stack.xml:ro"
+      - "./logs:/logs"
+    depends_on:
+      truststore-init:
+        condition: service_completed_successfully
+      postgres_reporting:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+
+  geodata-eai:
+    <<: *isi_app
+    image: ${ISI_IMAGE_REGISTRY:-ghcr.io/it-at-m/isi}/geodata-eai:${ISI_IMAGE_TAG:-dev}
+    environment:
+      <<: *isi_app_env
+      ISI_GEODATA_FEATURE_SERVER_URI: ${ISI_GEODATA_FEATURE_SERVER_URI}
+    ports:
+      - "8085:8085"
+    volumes:
+      - "./app-config/geodata-eai:/config:ro"
+      - "truststore:/truststore:ro"
+      - "./app-config/logback-stack.xml:/logging/logback-stack.xml:ro"
+      - "./logs:/logs"
+    depends_on:
+      truststore-init:
+        condition: service_completed_successfully
+      keycloak:
+        condition: service_healthy
+
+  master-eai:
+    <<: *isi_app
+    image: ${ISI_IMAGE_REGISTRY:-ghcr.io/it-at-m/isi}/master-eai:${ISI_IMAGE_TAG:-dev}
+    environment:
+      <<: *isi_app_env
+      ISI_MASTER_URL: ${ISI_MASTER_URL}
+    ports:
+      - "8086:8086"
+    volumes:
+      - "./app-config/master-eai:/config:ro"
+      - "truststore:/truststore:ro"
+      - "./app-config/logback-stack.xml:/logging/logback-stack.xml:ro"
+      - "./logs:/logs"
+    depends_on:
+      truststore-init:
+        condition: service_completed_successfully
+      keycloak:
+        condition: service_healthy
+
+  frontend:
+    image: ${ISI_IMAGE_REGISTRY:-ghcr.io/it-at-m/isi}/frontend:${ISI_IMAGE_TAG:-dev}
+    profiles: ["app"]
+    ports:
+      - "8081:8080"
+    <<: *security_settings
+
+volumes:
+  keycloak_data:
+  truststore:
+  postgres_backend_data:
+  postgres_reporting_data:
+  s3_data:

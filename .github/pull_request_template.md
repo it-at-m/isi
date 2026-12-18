@@ -1,9 +1,8 @@
 # Pull Request
 
 <!-- Links -->
-[code-quality-link]: https://refarch.oss.muenchen.de/templates/develop#code-quality
-[refarch-create-issue-link]: https://github.com/it-at-m/refarch/issues/new/choose
-[refarch-create-documentation-issue-link]: https://github.com/it-at-m/refarch/issues/new?template=4-documentation-change.yml
+[create-issue-link]: https://github.com/it-at-m/isi/issues/new/choose
+[create-documentation-issue-link]: https://github.com/it-at-m/isi/issues/new?template=4-documentation-change.yml
 
 ## Changes
 
@@ -23,16 +22,16 @@ Issue: #XXX
 - [ ] ~~I have read the Contribution Guidelines (TBD)~~
 - [ ] Met all acceptance criteria of the issue
 - [ ] Added meaningful PR title and list of changes in the description
-- [ ] Opened documentation issue in [refarch repository][refarch-create-documentation-issue-link] (if applicable)
-- [ ] Opened follow-up issue in [refarch repository][refarch-create-issue-link] (if applicable)
+- [ ] Updated README / docs or opened a [documentation issue][create-documentation-issue-link] (if applicable)
+- [ ] Opened [follow-up issue][create-issue-link] (if applicable)
 
 ### Code
 
 - [ ] Wrote code and comments in English
 - [ ] Added unit tests
-- [ ] Removed waste on branch (e.g. `console.log`), see [code quality tooling][code-quality-link]
+- [ ] Removed waste on branch (e.g. `console.log`) and ran `npm run lint`
 
-#### Frontend / WebComponent
+#### Frontend
 
 - [ ] Added component tests (if component was changed)
 - [ ] Considered and tested accessibility (if UI change was made)
@@ -44,10 +43,9 @@ Issue: #XXX
 - [ ] Added integration tests
 - [ ] Updated database migration scripts (if changes to model were made)
 - [ ] Added Swagger API annotations (if changes to API was made)
-- [ ] Checked Spring Boot version matching Camel version in `pom.xml` (if Camel version was bumped)
 
 ### Development Stack
 
-- [ ] Checked functionality of Docker stack (if Docker stack was modified or images were changed)
+- [ ] Checked functionality of the stack (if the stack was modified or images were changed)
 
 ## Screenshots (if UI was changed)

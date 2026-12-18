@@ -3,24 +3,25 @@
 layout: home
 
 hero:
-  name: "RefArch Docs Template"
-  text: "Starter files for Vitepress-based documentation"
-  tagline: "This is the default template for writing documentation in RefArch applications"
+  name: "ISI"
+  text: "Informationssystem für soziale Infrastrukturplanung"
+  tagline: "Planung von Kita- und Grundschulplätzen für neue Wohngebiete der Landeshauptstadt München"
   actions:
     - theme: brand
-      text: Example
-      link: /example
+      text: Einführung
+      link: /einfuehrung
     - theme: alt
-      text: ⤴ External link
-      link: https://refarch.oss.muenchen.de
+      text: Lokal starten
+      link: /technical_setup
+    - theme: alt
+      text: GitHub
+      link: https://github.com/it-at-m/isi
+
 features:
-  - icon: 1️⃣
-    title: Title 1
-    details: Add some interesting information here
-  - icon: 2️⃣
-    title: Title 2
-    details: Add some interesting information here
-  - icon: 3️⃣
-    title: Title 3
-    details: Add some interesting information here
+  - title: Bedarfe früh erkennen
+    details: Für jedes Bauvorhaben berechnet ISI, wie viele Krippen-, Kindergarten-, Grundschul- und Nachmittagsbetreuungsplätze durch die neuen Wohnungen gebraucht werden.
+  - title: Alles an einem Ort
+    details: Abfragen aus Bauleitplanung und Baugenehmigung, Bauvorhaben, bestehende und geplante Einrichtungen sowie deren Lage auf der Karte.
+  - title: Offen und nachnutzbar
+    details: Quelltext, lokale Entwicklungsumgebung und Dokumentation sind unter der MIT-Lizenz frei verfügbar.
 ---

@@ -23,10 +23,13 @@
     - any-glob-to-any-file: ['backend/**']
 "Component: EAI":
   - changed-files:
-    - any-glob-to-any-file: ['eai/**']
+    - any-glob-to-any-file: ['geodata-eai/**', 'master-eai/**', 'reporting-eai/**']
 "Component: Frontend":
   - changed-files:
     - any-glob-to-any-file: ['frontend/**']
-"Component: Web Component":
+"Component: Pentaho":
   - changed-files:
-    - any-glob-to-any-file: ['webcomponent/**']
+    - any-glob-to-any-file: ['pentaho/**']
+"Component: Loadtest":
+  - changed-files:
+    - any-glob-to-any-file: ['loadtest/**']
