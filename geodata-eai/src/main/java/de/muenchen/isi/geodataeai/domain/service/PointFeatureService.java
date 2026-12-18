@@ -324,6 +324,10 @@ public class PointFeatureService {
         Set<Feature<TYPE_WITH_ATTRIBUTES>> feature = new HashSet<>();
         try {
             final var response = arcgisRestClient.getFeatureData(layer, SpatialRelation.INTERSECTS, point, typeRef);
+            if (response.getError() != null) {
+                throw new ClientRequestException(
+                        String.format("Der FeatureServer hat einen Fehler gemeldet: %s", response.getError()));
+            }
             feature.addAll(response.getFeatures());
         } catch (ArcgisNonRequestException | ClientRequestException | ClientNonRequestException exception) {
             final var message = "Die Ermittlung der Feature für eine Punktkoordinate ist fehlgeschlagen.";

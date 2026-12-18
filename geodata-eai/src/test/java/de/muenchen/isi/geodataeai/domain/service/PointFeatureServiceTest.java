@@ -19,6 +19,7 @@ import de.muenchen.isi.geodataeai.domain.model.type.MittelschulsprengelModel;
 import de.muenchen.isi.geodataeai.domain.model.type.StadtbezirkModel;
 import de.muenchen.isi.geodataeai.domain.model.type.ViertelModel;
 import de.muenchen.isi.geodataeai.infrastructure.client.ArcgisRestClient;
+import de.muenchen.isi.geodataeai.infrastructure.entity.ArcgisError;
 import de.muenchen.isi.geodataeai.infrastructure.entity.Feature;
 import de.muenchen.isi.geodataeai.infrastructure.entity.LayerResponse;
 import de.muenchen.isi.geodataeai.infrastructure.entity.enums.FeatureServerLayer;
@@ -617,6 +618,22 @@ class PointFeatureServiceTest {
         Mockito.doThrow(new ClientNonRequestException("outermessage"))
                 .when(this.arcgisRestClient)
                 .getFeatureData(FeatureServerLayer.STADTBEZIRKE, SpatialRelation.INTERSECTS, point, typeRef);
+
+        Assertions.assertThrows(FeatureRequestFailedException.class, () -> {
+            pointFeatureService.extractFeature(FeatureServerLayer.STADTBEZIRKE, point, typeRef);
+        });
+        Mockito.reset(arcgisRestClient);
+
+        // --
+
+        final var arcgisError = new ArcgisError();
+        arcgisError.setCode(400);
+        arcgisError.setMessage("Unable to complete operation.");
+        final LayerResponse<Feature<Stadtbezirk>> arcgisErrorResponse = new LayerResponse<>();
+        arcgisErrorResponse.setError(arcgisError);
+
+        Mockito.when(
+                arcgisRestClient.getFeatureData(FeatureServerLayer.STADTBEZIRKE, SpatialRelation.INTERSECTS, point, typeRef)).thenReturn(arcgisErrorResponse);
 
         Assertions.assertThrows(FeatureRequestFailedException.class, () -> {
             pointFeatureService.extractFeature(FeatureServerLayer.STADTBEZIRKE, point, typeRef);

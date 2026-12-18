@@ -33,6 +33,7 @@ import de.muenchen.isi.geodataeai.domain.model.type.MittelschulsprengelModel;
 import de.muenchen.isi.geodataeai.domain.model.type.SchulstandortModel;
 import de.muenchen.isi.geodataeai.domain.model.type.StadtbezirkModel;
 import de.muenchen.isi.geodataeai.domain.model.type.ViertelModel;
+import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.SubclassMapping;
 
@@ -69,6 +70,10 @@ public interface ResponseApiMapper {
 
     FeatureCollectionDto<FeatureDto<KitaplanungsbereichDto>> kitaplanungsbereichModel2Dto(
             final FeatureCollectionModel<FeatureModel<KitaplanungsbereichModel>> model);
+
+    List<KitaplanungsbereichDto> kitaplanungsbereicheModel2Dto(final List<KitaplanungsbereichModel> models);
+
+    List<GrundschulsprengelDto> grundschulsprengelModel2Dto(final List<GrundschulsprengelModel> models);
 
     FeatureCollectionDto<FeatureDto<ViertelDto>> viertelModel2Dto(
             final FeatureCollectionModel<FeatureModel<ViertelModel>> model);

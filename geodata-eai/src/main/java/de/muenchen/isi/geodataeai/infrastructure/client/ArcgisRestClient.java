@@ -1,7 +1,5 @@
 package de.muenchen.isi.geodataeai.infrastructure.client;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.muenchen.isi.geodataeai.infrastructure.entity.LayerResponse;
 import de.muenchen.isi.geodataeai.infrastructure.entity.enums.FeatureServerLayer;
 import de.muenchen.isi.geodataeai.infrastructure.entity.enums.GeometryType;
@@ -34,6 +32,8 @@ import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.util.UriComponentsBuilder;
 import reactor.core.publisher.Mono;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.json.JsonMapper;
 
 @Slf4j
 @Service
@@ -42,6 +42,11 @@ public class ArcgisRestClient {
     private static final String SPATIAL_REFERENCE_WGS_84 = "{ \"wkid\": 4326 }";
 
     private static final String GEOMETRY_PRECISION = "25";
+
+    /**
+     * Maximale Anzahl an Zeichen, die von der Fehlerantwort des FeatureServers geloggt werden.
+     */
+    static final int MAX_LOGGED_RESPONSE_BODY_LENGTH = 2000;
 
     private final String featureServerBaseUri;
 
@@ -73,7 +78,32 @@ public class ArcgisRestClient {
             final SpatialRelation operation,
             final Geometry geometry,
             final ParameterizedTypeReference<RESPONSE> typeRef) throws ArcgisNonRequestException, ClientRequestException, ClientNonRequestException {
-        final var requestBody = this.createRequestBody(layer, operation, geometry);
+        return this.query(layer, this.createRequestBody(layer, operation, geometry), typeRef);
+    }
+
+    /**
+     * Liest die Attribute aller Feature eines Layers ohne Geometrie, z. B. für Auswahllisten.
+     *
+     * @param layer der Layer im FeatureServer
+     * @param where SQL-Bedingung für die Attribute der Feature, z. B. {@code 1=1} für alle
+     * @param typeRef definiert die Datenstruktur welche von Arcgis erwartet und von dieser Methode
+     *            zurückgegeben wird
+     * @param <RESPONSE> als Type definiert in Parameter typeRef
+     * @return die gefundenen Feature ohne Geometrie
+     * @throws ClientRequestException
+     * @throws ClientNonRequestException
+     */
+    public <RESPONSE> RESPONSE getFeatureAttributes(
+            final FeatureServerLayer layer,
+            final String where,
+            final ParameterizedTypeReference<RESPONSE> typeRef) throws ClientRequestException, ClientNonRequestException {
+        return this.query(layer, this.createRequestBodyWithoutGeometry(where), typeRef);
+    }
+
+    private <RESPONSE> RESPONSE query(
+            final FeatureServerLayer layer,
+            final MultiValueMap<String, String> requestBody,
+            final ParameterizedTypeReference<RESPONSE> typeRef) throws ClientRequestException, ClientNonRequestException {
         final RESPONSE response;
         try {
             response = this.webClient
@@ -91,6 +121,9 @@ public class ArcgisRestClient {
                                 log.error(message);
                                 return clientResponse.createException().flatMap(webClientResponseException -> {
                                     log.error(webClientResponseException.getMessage());
+                                    log.error(
+                                            "Antwort des FeatureServers: {}",
+                                            truncateResponseBody(webClientResponseException.getResponseBodyAsString()));
                                     return Mono.error(new ClientRequestException(message, webClientResponseException));
                                 });
                             })
@@ -186,6 +219,39 @@ public class ArcgisRestClient {
     }
 
     /**
+     * Kürzt die Fehlerantwort des FeatureServers für das Logging, damit z. B. lange HTML-Fehlerseiten
+     * das Log nicht fluten.
+     *
+     * @param responseBody die Fehlerantwort des FeatureServers
+     * @return die Fehlerantwort, gekürzt auf {@link #MAX_LOGGED_RESPONSE_BODY_LENGTH} Zeichen, oder ein
+     *         Hinweis bei leerer Antwort
+     */
+    static String truncateResponseBody(final String responseBody) {
+        if (responseBody == null || responseBody.isBlank()) {
+            return "<leer>";
+        }
+        if (responseBody.length() <= MAX_LOGGED_RESPONSE_BODY_LENGTH) {
+            return responseBody;
+        }
+        return responseBody.substring(0, MAX_LOGGED_RESPONSE_BODY_LENGTH) + " … (gekürzt)";
+    }
+
+    /**
+     * Erstellt den Request-Body für eine Abfrage der Attribute ohne Geometrie.
+     *
+     * @param where SQL-Bedingung für die Attribute der Feature
+     * @return den Body für den Request an den Arcgis-FeatureServer
+     */
+    protected MultiValueMap<String, String> createRequestBodyWithoutGeometry(final String where) {
+        final MultiValueMap<String, String> requestBody = new LinkedMultiValueMap<>();
+        requestBody.add("where", where);
+        requestBody.add("outFields", "*");
+        requestBody.add("returnGeometry", "false");
+        requestBody.add("f", "json");
+        return requestBody;
+    }
+
+    /**
      * Erstellt den Request-Body für den Request an den Arcgis-FeatureServer.
      *
      * @param layer der Layer im FeatureServer in dem sich das Feature befindet
@@ -211,7 +277,7 @@ public class ArcgisRestClient {
             requestBody.add("geometryPrecision", GEOMETRY_PRECISION);
             requestBody.add("f", "json");
             return requestBody;
-        } catch (final JsonProcessingException exception) {
+        } catch (final JacksonException exception) {
             final var message = "Bei der Erstellung des Request-Body ist ein Fehler aufgetreten.";
             log.error(message);
             throw new ArcgisNonRequestException(message, exception);
@@ -228,17 +294,16 @@ public class ArcgisRestClient {
      * @param geometry
      * @return die JSON-Representation der Geometry.
      * @throws GeometryNotFoundException falls die Geometry nicht unterstüzt wird.
-     * @throws JsonProcessingException falls keine JSON-Representation erstellt werden konnte.
+     * @throws JacksonException falls keine JSON-Representation erstellt werden konnte.
      */
-    protected String createGeometryJson(final Geometry geometry)
-            throws GeometryNotFoundException, JsonProcessingException {
+    protected String createGeometryJson(final Geometry geometry) throws GeometryNotFoundException {
         final String geometryJson;
         if (Polygon.class.equals(geometry.getClass())) {
             final var arcgisPolygon = this.createArcgisRings((Polygon) geometry);
-            geometryJson = new ObjectMapper().writeValueAsString(arcgisPolygon);
+            geometryJson = new JsonMapper().writeValueAsString(arcgisPolygon);
         } else if (Point.class.equals(geometry.getClass())) {
             final var arcgisPoint = this.createPoint((Point) geometry);
-            geometryJson = new ObjectMapper().writeValueAsString(arcgisPoint);
+            geometryJson = new JsonMapper().writeValueAsString(arcgisPoint);
         } else {
             throw new GeometryNotFoundException(
                     "Für die im Request angedachte Geometry konnte kein JSON-Objekt erzeugt werden.");

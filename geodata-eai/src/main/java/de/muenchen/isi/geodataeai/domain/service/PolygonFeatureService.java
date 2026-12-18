@@ -362,6 +362,10 @@ public class PolygonFeatureService {
                         SpatialRelation.INTERSECTS,
                         polygon,
                         typeRef);
+                if (response.getError() != null) {
+                    throw new ClientRequestException(
+                            String.format("Der FeatureServer hat einen Fehler gemeldet: %s", response.getError()));
+                }
                 feature.addAll(response.getFeatures());
             }
         } catch (ArcgisNonRequestException | ClientRequestException | ClientNonRequestException exception) {

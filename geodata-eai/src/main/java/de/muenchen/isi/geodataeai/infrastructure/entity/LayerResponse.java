@@ -16,4 +16,9 @@ public class LayerResponse<FEATURE extends Feature> {
      * Ist gesetzt, wenn der FeatureServer statt der Features einen Fehler meldet.
      */
     private ArcgisError error;
+
+    /**
+     * true, wenn der FeatureServer wegen seiner maximalen Anzahl nicht alle Feature geliefert hat.
+     */
+    private Boolean exceededTransferLimit;
 }

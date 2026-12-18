@@ -1,7 +1,5 @@
 package de.muenchen.isi.geodataeai.domain.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectWriter;
 import de.muenchen.isi.geodataeai.domain.exception.GeometryOperationFailedException;
 import de.muenchen.isi.geodataeai.domain.model.geometry.GeometryModel;
 import de.muenchen.isi.geodataeai.domain.model.geometry.MultiPolygonGeometryModel;
@@ -38,6 +36,10 @@ import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Polygon;
 import org.springframework.stereotype.Service;
 import si.uom.SI;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectWriter;
+import tools.jackson.databind.json.JsonMapper;
 
 @Service
 @Slf4j
@@ -188,11 +190,11 @@ public class GeometryOperationService {
     public MultiPolygon createMultiPolygon(final MultiPolygonGeometryModel multiPolygonGeometry)
             throws GeometryOperationFailedException {
         final GeometryJSON jsonGeometry = new GeometryJSON(NUMBER_GEO_JSON_DECIMALS);
-        final ObjectWriter objectWriter = new ObjectMapper().writer().withDefaultPrettyPrinter();
+        final ObjectWriter objectWriter = new JsonMapper().writer().withDefaultPrettyPrinter();
         try {
             final String geoJsonMultiPolygon = objectWriter.writeValueAsString(multiPolygonGeometry);
             return (MultiPolygon) jsonGeometry.read(geoJsonMultiPolygon);
-        } catch (final IOException exception) {
+        } catch (final JacksonException | IOException exception) {
             final var message = "Das übergebene Multipolygon konnte nicht verarbeitet werden.";
             log.error(message);
             throw new GeometryOperationFailedException(message, exception);
@@ -237,11 +239,11 @@ public class GeometryOperationService {
         final var coordinate = new Coordinate(point.getX().doubleValue(), point.getY().doubleValue());
         final var pointCoordiante = geometryFactory.createPoint(coordinate);
         final GeometryJSON jsonGeometry = new GeometryJSON(NUMBER_GEO_JSON_DECIMALS);
-        final ObjectMapper objectMapper = new ObjectMapper();
+        final ObjectMapper objectMapper = new JsonMapper();
         try (final ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
             jsonGeometry.writePoint(pointCoordiante, outputStream);
             return objectMapper.readValue(outputStream.toByteArray(), PointGeometryModel.class);
-        } catch (final IOException exception) {
+        } catch (final JacksonException | IOException exception) {
             final var message = "Das übergebene Multipolygon konnte nicht verarbeitet werden.";
             log.error(message);
             throw new GeometryOperationFailedException(message, exception);
@@ -272,11 +274,11 @@ public class GeometryOperationService {
     public MultiPolygonGeometryModel createMultiPolygonGeometryModel(final MultiPolygon multiPolygon)
             throws GeometryOperationFailedException {
         final GeometryJSON jsonGeometry = new GeometryJSON(NUMBER_GEO_JSON_DECIMALS);
-        final ObjectMapper objectMapper = new ObjectMapper();
+        final ObjectMapper objectMapper = new JsonMapper();
         try (final ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
             jsonGeometry.writeMultiPolygon(multiPolygon, outputStream);
             return objectMapper.readValue(outputStream.toByteArray(), MultiPolygonGeometryModel.class);
-        } catch (final IOException exception) {
+        } catch (final JacksonException | IOException exception) {
             final var message = "Das übergebene Multipolygon konnte nicht verarbeitet werden.";
             log.error(message);
             throw new GeometryOperationFailedException(message, exception);

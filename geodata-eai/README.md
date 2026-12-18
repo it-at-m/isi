@@ -9,7 +9,7 @@ steht dort.
 
 ### Verwendete Technologien
 
-- Java 21, Spring Boot 3
+- Java 21, Spring Boot 4
 - Spring WebFlux (WebClient)
 - GeoTools / JTS
 - OpenAPI (springdoc)

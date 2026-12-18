@@ -85,6 +85,10 @@ public abstract class ResponseDomainMapper {
     public abstract FeatureModel<KitaplanungsbereichModel> kitaplanungsbereichEntity2Model(
             final Feature<Kitaplanungsbereich> entity);
 
+    public abstract KitaplanungsbereichModel kitaplanungsbereichAttributes2Model(final Kitaplanungsbereich entity);
+
+    public abstract GrundschulsprengelModel grundschulsprengelAttributes2Model(final Grundschulsprengel entity);
+
     @Mapping(target = "geometry", ignore = true)
     @Mapping(target = "type", ignore = true)
     @Mapping(source = "attributes", target = "properties")
