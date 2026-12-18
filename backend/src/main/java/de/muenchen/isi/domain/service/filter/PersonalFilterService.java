@@ -160,8 +160,9 @@ public class PersonalFilterService {
      * @return den gefundenen Filter sofern keine Exception geworfen wurde
      * @throws EntityNotFoundException falls der Nutzer keinen persönlichen Filter mit dieser ID besitzt
      */
-    private PersoenlicherFilter getFilter(final List<PersoenlicherFilter> persoenlicheFilter, final UUID filterId)
-            throws EntityNotFoundException {
+    private PersoenlicherFilter getFilter(
+            final List<PersoenlicherFilter> persoenlicheFilter,
+            final UUID filterId) throws EntityNotFoundException {
         if (persoenlicheFilter != null) {
             for (final var filter : persoenlicheFilter) {
                 if (Objects.equals(filter.getId(), filterId)) {

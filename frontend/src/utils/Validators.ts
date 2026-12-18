@@ -12,6 +12,7 @@ import {
   GsNachmittagBetreuungDto,
   HausFuerKinderDto,
   InfrastruktureinrichtungDto,
+  InfrastruktureinrichtungDtoAnlassPlanungEnum,
   InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum,
   KindergartenDto,
   KinderkrippeDto,
@@ -56,6 +57,7 @@ import BedarfsmeldungModel from "@/types/model/abfragevariante/BedarfsmeldungMod
 import type { AnyAbfrageModel, AnyAbfragevarianteDto, AnyAbfragevarianteModel } from "@/types/common/Abfrage";
 import { JAHR_FOERDERART_SEPERATOR, sumWohneinheitenOfBauratendateiInput } from "@/utils/BauratendateiUtils";
 import { isAdresseEmpty } from "@/utils/AdresseUtil";
+import { findFaultInPlatzverteilung } from "@/utils/Platzverteilung";
 
 /**
  * Prüft die komplette Abfrage vor dem Speichern
@@ -74,6 +76,63 @@ export function findFaultInAbfrageForSave(abfrage: AnyAbfrageModel): string | nu
     }
   } else {
     return null;
+  }
+}
+
+function isSobonRelevantUnspecified(abfrage: BauleitplanverfahrenModel | WeiteresVerfahrenModel): boolean {
+  return _.isNil(abfrage.sobonRelevant) || abfrage.sobonRelevant === UncertainBoolean.Unspecified;
+}
+
+/**
+ * Prüfung beim Speichern einer Abfrage als Entwurf im Status ANGELEGT.
+ * Die Pflichtangaben werden erst vor dem Statusübergang über {@link findFaultInAbfrageForSave} geprüft.
+ * Bauabschnitte, Baugebiete und Bauraten müssen bereits vollständig sein, da aus ihnen beim Speichern die Bedarfe berechnet werden.
+ */
+export function findFaultInAbfrageForEntwurf(abfrage: AnyAbfrageModel): string | null {
+  if (_.isEmpty(_.trim(abfrage.name))) {
+    return "Der Name der Abfrage ist anzugeben.";
+  }
+  if (_.size(abfrage.name) > 70) {
+    return "Der Name der Abfrage ist zu lang.";
+  }
+  if (
+    abfrage.artAbfrage !== AbfrageDtoArtAbfrageEnum.Baugenehmigungsverfahren &&
+    isSobonRelevantUnspecified(abfrage as BauleitplanverfahrenModel | WeiteresVerfahrenModel)
+  ) {
+    return "Bitte angeben ob die Abfrage SoBoN-relevant ist";
+  }
+  const messageFaultInFristBearbeitung = findFaultInFristBearbeitung(abfrage);
+  if (!_.isNil(messageFaultInFristBearbeitung)) {
+    return messageFaultInFristBearbeitung;
+  }
+  const messageFaultInDokumente = findFaultInDokumente(abfrage.dokumente);
+  if (!_.isNil(messageFaultInDokumente)) {
+    return messageFaultInDokumente;
+  }
+  const abfragevarianten = getAbfragevariantenAbfrageerstellung(abfrage);
+  if (abfragevarianten.length > 5) {
+    return "Die Abfrageerstellung kann maximal fünf Abfragevarianten erstellen.";
+  }
+  for (const abfragevariante of abfragevarianten) {
+    if (_.size(abfragevariante.name) > 30) {
+      return `Der Name der Abfragevariante ${abfragevariante.name} ist zu lang.`;
+    }
+    const messageFault = findFaultInBauabschnitte(abfragevariante) ?? findFaultInDokumente(abfragevariante.dokumente);
+    if (!_.isNil(messageFault)) {
+      return messageFault;
+    }
+  }
+  return null;
+}
+
+function getAbfragevariantenAbfrageerstellung(abfrage: AnyAbfrageModel): AnyAbfragevarianteDto[] {
+  switch (abfrage.artAbfrage) {
+    case AbfrageDtoArtAbfrageEnum.Bauleitplanverfahren:
+      return _.toArray((abfrage as BauleitplanverfahrenModel).abfragevariantenBauleitplanverfahren);
+    case AbfrageDtoArtAbfrageEnum.Baugenehmigungsverfahren:
+      return _.toArray((abfrage as BaugenehmigungsverfahrenModel).abfragevariantenBaugenehmigungsverfahren);
+    default:
+      return _.toArray((abfrage as WeiteresVerfahrenModel).abfragevariantenWeiteresVerfahren);
   }
 }
 
@@ -468,11 +527,15 @@ export function findFaultInKinderkrippeForSave(kinderkrippe: KinderkrippeDto): s
   let validationMessage: string | null;
   validationMessage = findFaultInInfrastruktureinrichtung(kinderkrippe);
   if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Kinderkrippenplätze",
-      kinderkrippe.anzahlKinderkrippePlaetze,
-      kinderkrippe.wohnungsnaheKinderkrippePlaetze,
-    );
+    if (
+      kinderkrippe.anlassPlanung === InfrastruktureinrichtungDtoAnlassPlanungEnum.NeubauBebauungsplan &&
+      (_.isNil(kinderkrippe.sobonRelevant) || kinderkrippe.sobonRelevant === UncertainBoolean.Unspecified)
+    ) {
+      validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
+    }
+  }
+  if (_.isNil(validationMessage)) {
+    validationMessage = findFaultInPlatzverteilung(kinderkrippe.verteilungKitaplanungsbereiche, "Kinderkrippenplätze");
   }
   return validationMessage;
 }
@@ -481,11 +544,15 @@ export function findFaultInKindergartenForSave(kindergarten: KindergartenDto): s
   let validationMessage: string | null;
   validationMessage = findFaultInInfrastruktureinrichtung(kindergarten);
   if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Kindergartenplätze",
-      kindergarten.anzahlKindergartenPlaetze,
-      kindergarten.wohnungsnaheKindergartenPlaetze,
-    );
+    if (
+      kindergarten.anlassPlanung === InfrastruktureinrichtungDtoAnlassPlanungEnum.NeubauBebauungsplan &&
+      (_.isNil(kindergarten.sobonRelevant) || kindergarten.sobonRelevant === UncertainBoolean.Unspecified)
+    ) {
+      validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
+    }
+  }
+  if (_.isNil(validationMessage)) {
+    validationMessage = findFaultInPlatzverteilung(kindergarten.verteilungKitaplanungsbereiche, "Kindergartenplätze");
   }
   return validationMessage;
 }
@@ -494,25 +561,18 @@ export function findFaultInHausFuerKinderForSave(hausFuerKinder: HausFuerKinderD
   let validationMessage: string | null;
   validationMessage = findFaultInInfrastruktureinrichtung(hausFuerKinder);
   if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Kinderkrippenplätze",
-      hausFuerKinder.anzahlKinderkrippePlaetze,
-      hausFuerKinder.wohnungsnaheKinderkrippePlaetze,
-    );
+    if (
+      hausFuerKinder.anlassPlanung === InfrastruktureinrichtungDtoAnlassPlanungEnum.NeubauBebauungsplan &&
+      (_.isNil(hausFuerKinder.sobonRelevant) || hausFuerKinder.sobonRelevant === UncertainBoolean.Unspecified)
+    ) {
+      validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
+    }
   }
   if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Kindergartenplätze",
-      hausFuerKinder.anzahlKindergartenPlaetze,
-      hausFuerKinder.wohnungsnaheKindergartenPlaetze,
-    );
+    validationMessage = findFaultInPlatzverteilung(hausFuerKinder.verteilungKitaplanungsbereiche, "Kita-Plätze");
   }
   if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Hortplätze",
-      hausFuerKinder.anzahlHortPlaetze,
-      hausFuerKinder.wohnungsnaheHortPlaetze,
-    );
+    validationMessage = findFaultInPlatzverteilung(hausFuerKinder.verteilungGrundschulsprengel, "Hortplätze");
   }
   return validationMessage;
 }
@@ -528,6 +588,9 @@ export function findFaultInGsNachmittagBetreuungForSave(
       gsNachmittagBetreuung.anzahlHortPlaetze,
       gsNachmittagBetreuung.wohnungsnaheHortPlaetze,
     );
+  }
+  if (_.isNil(validationMessage)) {
+    validationMessage = findFaultInPlatzverteilung(gsNachmittagBetreuung.verteilungGrundschulsprengel, "Hortplätze");
   }
   return validationMessage;
 }
@@ -616,9 +679,13 @@ function findFaultInAbfrage(abfrage: AnyAbfrageModel): string | null {
   ) {
     return "Bitte Verfahrensstand angeben";
   }
-  const date = moment(abfrage.fristBearbeitung, "DD.MM.YYYY", true);
-  if (!date.isValid() || abfrage.fristBearbeitung?.toISOString() == new Date(0).toISOString()) {
-    return "Bearbeitungsfrist nicht angegeben oder nicht im Format TT.MM.JJJJ";
+  const messageFaultInFristBearbeitung = findFaultInFristBearbeitung(abfrage);
+  if (!_.isNil(messageFaultInFristBearbeitung)) {
+    return messageFaultInFristBearbeitung;
+  }
+  // Bei der Freigabe aus dem Status ANGELEGT muss die Bearbeitungsfrist in der Zukunft liegen.
+  if (abfrage.statusAbfrage === StatusAbfrage.Angelegt && !isFristBearbeitungInZukunft(abfrage)) {
+    return "Die Bearbeitungsfrist muss in der Zukunft liegen";
   }
 
   let validationMessage: string | null = null;
@@ -776,6 +843,21 @@ export function findFaultInKommentar(
   kommentar: KommentarBauvorhabenDto | KommentarInfrastruktureinrichtungDto,
 ): string | null {
   return findFaultInDokumente(kommentar.dokumente);
+}
+
+/**
+ * Die Bearbeitungsfrist muss angegeben sein. Der Unix Timestamp 0 ist der Platzhalter für eine fehlende Angabe.
+ */
+function findFaultInFristBearbeitung(abfrage: AnyAbfrageModel): string | null {
+  const date = moment(abfrage.fristBearbeitung, "DD.MM.YYYY", true);
+  if (!date.isValid() || abfrage.fristBearbeitung?.toISOString() == new Date(0).toISOString()) {
+    return "Bearbeitungsfrist nicht angegeben oder nicht im Format TT.MM.JJJJ";
+  }
+  return null;
+}
+
+export function isFristBearbeitungInZukunft(abfrage: AnyAbfrageModel): boolean {
+  return moment(abfrage.fristBearbeitung).isAfter(moment(), "day");
 }
 
 function findFaultInDokumente(dokumente: Array<DokumentDto> | undefined): string | null {

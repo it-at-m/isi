@@ -77,6 +77,8 @@ public class BauvorhabenService {
 
     private final BearbeitungshistorieService bearbeitungshistorieService;
 
+    private final VerortungGeometrieService verortungGeometrieService;
+
     /**
      * Die Methode gibt ein {@link BauvorhabenModel} identifiziert durch die ID zurück.
      *
@@ -110,7 +112,11 @@ public class BauvorhabenService {
      *             auftritt.
      */
     public BauvorhabenModel saveBauvorhaben(final BauvorhabenModel bauvorhaben, final UUID abfrageId)
-            throws OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+            throws OptimisticLockingException,
+            EntityNotFoundException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            ReportingException {
         var bauvorhabenEntity = this.bauvorhabenDomainMapper.model2Entity(bauvorhaben);
         bauvorhabenEntity.setBearbeitungshistorie(
                 this.bearbeitungshistorieService.fortschreiben(
@@ -121,6 +127,7 @@ public class BauvorhabenService {
                 bauvorhabenEntity.setBauvorhabenNummer(this.buildBauvorhabennummer(bauvorhabenEntity.getVerortung()));
             }
             bauvorhabenEntity = this.bauvorhabenRepository.saveAndFlush(bauvorhabenEntity);
+            this.verortungGeometrieService.synchronizeGeometrie(bauvorhabenEntity.getId(), bauvorhaben.getVerortung());
             // falls bei Neuanlage eines Bauvorhabens eine Datenübernahme mit einer Abfrage durchgeführt wurde, dann wird diese mit dem Bauvorhaben verknüpft
             if (bauvorhaben.getId() == null && abfrageId != null) {
                 final var abfrageModel = this.abfrageService.getById(abfrageId);
@@ -160,7 +167,11 @@ public class BauvorhabenService {
      *             auftritt.
      */
     public BauvorhabenModel updateBauvorhaben(final BauvorhabenModel bauvorhaben)
-            throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException, EntityIsReferencedException, UserRoleNotAllowedException,
+            throws EntityNotFoundException,
+            OptimisticLockingException,
+            FileHandlingFailedException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
             ReportingException {
         final var originalBauvorhabenDb = this.getBauvorhabenById(bauvorhaben.getId());
         dokumentService.deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
@@ -210,8 +221,14 @@ public class BauvorhabenService {
      *             auftritt.
      */
     public BauvorhabenModel changeRelevanteAbfragevariante(final UUID abfragevarianteId)
-            throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException,
-            BauvorhabenNotReferencedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+            throws EntityNotFoundException,
+            UniqueViolationException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            BauvorhabenNotReferencedException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            ReportingException {
         final AbfrageModel abfrage = abfrageService.getByAbfragevarianteId(abfragevarianteId);
 
         final var bauvorhabenId = abfrage.getBauvorhaben();

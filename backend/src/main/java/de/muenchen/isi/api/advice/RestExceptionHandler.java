@@ -11,6 +11,8 @@ import de.muenchen.isi.domain.exception.EntityIsReferencedException;
 import de.muenchen.isi.domain.exception.EntityNotFoundException;
 import de.muenchen.isi.domain.exception.FileHandlingFailedException;
 import de.muenchen.isi.domain.exception.FileImportFailedException;
+import de.muenchen.isi.domain.exception.InvalidGeometrieException;
+import de.muenchen.isi.domain.exception.InvalidTypeException;
 import de.muenchen.isi.domain.exception.KoordinatenException;
 import de.muenchen.isi.domain.exception.MaxCreationsReachedException;
 import de.muenchen.isi.domain.exception.MimeTypeExtractionFailedException;
@@ -207,6 +209,16 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.status(httpStatus).body(errorResponseDto);
     }
 
+    @ExceptionHandler(InvalidTypeException.class)
+    public ResponseEntity<Object> handleInvalidTypeException(final InvalidTypeException ex) {
+        final var httpStatus = HttpStatus.FORBIDDEN;
+        final var errorResponseDto = this.createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionNameAndStatusAndMessage(
+                ex,
+                httpStatus.value(),
+                List.of(ex.getMessage()));
+        return ResponseEntity.status(httpStatus).body(errorResponseDto);
+    }
+
     @ExceptionHandler(MaxCreationsReachedException.class)
     public ResponseEntity<Object> handleMaxCreationsReachedException(final MaxCreationsReachedException ex) {
         final var httpStatus = HttpStatus.CONFLICT;
@@ -249,6 +261,16 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(CalculationException.class)
     public ResponseEntity<Object> handleCalculationException(final CalculationException ex) {
+        final var httpStatus = HttpStatus.BAD_REQUEST;
+        final InformationResponseDto errorResponseDto = new InformationResponseDto();
+        errorResponseDto.setMessages(List.of(ex.getMessage()));
+        errorResponseDto.setHttpStatus(httpStatus.value());
+        errorResponseDto.setType(InformationResponseType.ERROR);
+        return ResponseEntity.status(httpStatus).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(InvalidGeometrieException.class)
+    public ResponseEntity<Object> handleInvalidGeometrieException(final InvalidGeometrieException ex) {
         final var httpStatus = HttpStatus.BAD_REQUEST;
         final InformationResponseDto errorResponseDto = new InformationResponseDto();
         errorResponseDto.setMessages(List.of(ex.getMessage()));

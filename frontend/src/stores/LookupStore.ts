@@ -24,6 +24,7 @@ interface State {
   anlassPlanung: LookupEntryDto[];
   einrichtungstraeger: LookupEntryDto[];
   einrichtungstraegerSchulen: LookupEntryDto[];
+  einrichtungstraegerKinderkrippeKindergartenHausFuerKinder: LookupEntryDto[];
   infrastruktureinrichtungArt: LookupEntryDto[];
   infrastruktureinrichtungTyp: LookupEntryDto[];
   artGsNachmittagBetreuung: LookupEntryDto[];
@@ -56,6 +57,7 @@ export const useLookupStore = defineStore("lookup", {
       anlassPlanung: [],
       einrichtungstraeger: [],
       einrichtungstraegerSchulen: [],
+      einrichtungstraegerKinderkrippeKindergartenHausFuerKinder: [],
       infrastruktureinrichtungArt: [],
       infrastruktureinrichtungTyp: [],
       artGsNachmittagBetreuung: [],
@@ -91,6 +93,9 @@ export const useLookupStore = defineStore("lookup", {
         this.setAnlassPlanung(lookupLists.anlassPlanung);
         this.setEinrichtungstraeger(lookupLists.einrichtungstraeger);
         this.setEinrichtungstraegerSchulen(lookupLists.einrichtungstraegerSchulen);
+        this.setEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(
+          lookupLists.einrichtungstraegerKinderkrippeKindergartenHausFuerKinder,
+        );
         this.setInfrastruktureinrichtungArt(lookupLists.infrastruktureinrichtungArt);
         this.setInfrastruktureinrichtungTyp(lookupLists.infrastruktureinrichtungTyp);
         this.setArtGsNachmittagBetreuung(lookupLists.artGsNachmittagBetreuung);
@@ -191,6 +196,11 @@ export const useLookupStore = defineStore("lookup", {
       !_.isNil(payload) && !_.isNil(payload.list)
         ? (this.einrichtungstraegerSchulen = payload?.list)
         : (this.einrichtungstraegerSchulen = []);
+    },
+    setEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(payload: LookupListDto | undefined): void {
+      !_.isNil(payload) && !_.isNil(payload.list)
+        ? (this.einrichtungstraegerKinderkrippeKindergartenHausFuerKinder = payload?.list)
+        : (this.einrichtungstraegerKinderkrippeKindergartenHausFuerKinder = []);
     },
     setInfrastruktureinrichtungArt(payload: LookupListDto | undefined): void {
       !_.isNil(payload) && !_.isNil(payload.list)

@@ -6,10 +6,12 @@ import de.muenchen.isi.api.dto.filehandling.DokumentDto;
 import de.muenchen.isi.api.validation.HasAllowedNumberOfDocuments;
 import de.muenchen.isi.api.validation.NotUnspecified;
 import de.muenchen.isi.api.validation.VerfahrensstandWeiteresVerfahrenValid;
+import de.muenchen.isi.api.validation.Vollstaendig;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.SobonVerfahrensgrundsaetzeJahr;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.UncertainBoolean;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Verfahrensstand;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -33,7 +35,7 @@ public class WeiteresVerfahrenAngelegtDto extends AbfrageAngelegtDto {
 
     private SobonVerfahrensgrundsaetzeJahr sobonJahr;
 
-    @NotNull @NotUnspecified
+    @NotNull @NotUnspecified(groups = Vollstaendig.class)
     @VerfahrensstandWeiteresVerfahrenValid
     private Verfahrensstand verfahrensstand;
 
@@ -46,9 +48,9 @@ public class WeiteresVerfahrenAngelegtDto extends AbfrageAngelegtDto {
     @HasAllowedNumberOfDocuments
     private List<@Valid DokumentDto> dokumente;
 
-    @NotNull private LocalDate fristBearbeitung;
+    @NotNull @Future(groups = Vollstaendig.class, message = "Die Bearbeitungsfrist muss in der Zukunft liegen.") private LocalDate fristBearbeitung;
 
     @NotNull private UncertainBoolean mitzeichnungBeschlussentwurf;
 
-    @NotEmpty @Size(min = 1, max = 5) private List<@Valid @NotNull AbfragevarianteWeiteresVerfahrenAngelegtDto> abfragevariantenWeiteresVerfahren;
+    @NotEmpty(groups = Vollstaendig.class) @Size(max = 5) private List<@Valid @NotNull AbfragevarianteWeiteresVerfahrenAngelegtDto> abfragevariantenWeiteresVerfahren;
 }

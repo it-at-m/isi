@@ -69,7 +69,11 @@ class StammdatenImportServiceTest {
 
     @Test
     void importStaedtebaulicheOrientierungswerte()
-            throws IOException, CsvRequiredFieldEmptyException, CsvDataTypeMismatchException, CsvAttributeErrorException, FileImportFailedException {
+            throws IOException,
+            CsvRequiredFieldEmptyException,
+            CsvDataTypeMismatchException,
+            CsvAttributeErrorException,
+            FileImportFailedException {
         final InputStream inputStream = new ByteArrayInputStream("the-file".getBytes());
         Mockito.when(this.multipartFile.getInputStream()).thenReturn(inputStream);
 
@@ -124,7 +128,11 @@ class StammdatenImportServiceTest {
 
     @Test
     void importSoBoNOrientierungswerteSozialeInfrastruktur()
-            throws IOException, CsvRequiredFieldEmptyException, CsvDataTypeMismatchException, CsvAttributeErrorException, FileImportFailedException {
+            throws IOException,
+            CsvRequiredFieldEmptyException,
+            CsvDataTypeMismatchException,
+            CsvAttributeErrorException,
+            FileImportFailedException {
         final InputStream inputStream = new ByteArrayInputStream("the-file".getBytes());
         Mockito.when(this.multipartFile.getInputStream()).thenReturn(inputStream);
 

@@ -12,7 +12,10 @@ import de.muenchen.isi.domain.model.search.request.BauvorhabenInfrastruktureinri
 import de.muenchen.isi.domain.model.search.request.BauvorhabenRecord;
 import de.muenchen.isi.domain.model.search.request.InfrastrukturRecord;
 import de.muenchen.isi.domain.model.search.request.SearchQueryAndSortingModel;
+import de.muenchen.isi.domain.model.search.response.BauvorhabenSearchResultModel;
+import de.muenchen.isi.domain.model.search.response.SearchResultModel;
 import de.muenchen.isi.domain.model.search.response.SearchResultsModel;
+import de.muenchen.isi.domain.service.VerortungGeometrieService;
 import de.muenchen.isi.infrastructure.adapter.search.StadtbezirkNummerValueBridge;
 import de.muenchen.isi.infrastructure.entity.BaseEntity;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.StatusAbfrage;
@@ -53,6 +56,13 @@ public class EntitySearchService {
     static final String INDEX_FIELD_STATUS_ABFRAGE = "statusAbfrage_filter";
 
     /**
+     * Das Indexfeld des Status einer Infrastruktureinrichtung. Es existiert nur im Index der
+     * Infrastruktureinrichtungen
+     * und ist dort stets gesetzt.
+     */
+    static final String INDEX_FIELD_STATUS_INFRASTRUKTUREINRICHTUNG = "status_infrastruktureinrichtung_filter";
+
+    /**
      * Die Abfragestatus, in denen ein Nutzer mit ausschließlich der Rolle Anwender eine Abfrage sehen
      * darf.
      */
@@ -63,6 +73,9 @@ public class EntitySearchService {
     private final SearchPreparationService searchPreparationService;
 
     private final SearchDomainMapper searchDomainMapper;
+
+    private final VerortungGeometrieService verortungGeometrieService;
+
     private final AuthenticationUtils authenticationUtils;
 
     @PersistenceContext
@@ -89,8 +102,8 @@ public class EntitySearchService {
      * @throws EntityNotFoundException falls keine zu durchsuchende Entität im Methodenparameter gewählt
      *             ist.
      */
-    public SearchResultsModel searchForEntities(final SearchQueryAndSortingModel searchQueryAndSortingInformation)
-            throws EntityNotFoundException {
+    public SearchResultsModel searchForEntities(
+            final SearchQueryAndSortingModel searchQueryAndSortingInformation) throws EntityNotFoundException {
         // Ermittlung der suchbaren Entitäten
         final List<Class<? extends BaseEntity>> searchableEntities = searchPreparationService.getSearchableEntities(
                 searchQueryAndSortingInformation);
@@ -108,6 +121,16 @@ public class EntitySearchService {
 
         this.prepareFilterGemeinsameAttribute(filterAttributeMap, searchQueryAndSortingInformation);
         this.removeFilterAttributesUnknownInSearchScope(filterAttributeMap, searchableEntities);
+
+        // Bei der Einschränkung auf die eigenen Infrastruktureinrichtungen gilt der Filter auf den Abfragestatus
+        // ausschließlich für die übrigen Entitäten. Er wird daher in createFilterNurEigeneInfrastruktureinrichtungen
+        // statt in createFilterGemeinsameAttribute angewendet.
+        final boolean filterNurEigeneInfrastruktureinrichtungen = this.isFilterNurEigeneInfrastruktureinrichtungenAnwendbar(
+                searchQueryAndSortingInformation,
+                searchableEntities);
+        final List<?> filterStatusAbfrageOhneInfrastruktureinrichtungen = filterNurEigeneInfrastruktureinrichtungen
+                ? filterAttributeMap.remove(INDEX_FIELD_STATUS_ABFRAGE)
+                : null;
 
         // Erstellen der Hibernate-Search-Suchquery
         final var searchQueryOptions = Search.session(entityManager)
@@ -130,6 +153,12 @@ public class EntitySearchService {
                         }
                     });
                     this.createFilterGemeinsameAttribute(filterAttributeMap, root, function);
+                    if (filterNurEigeneInfrastruktureinrichtungen) {
+                        this.createFilterNurEigeneInfrastruktureinrichtungen(
+                                filterStatusAbfrageOhneInfrastruktureinrichtungen,
+                                root,
+                                function);
+                    }
                     this.createFilterAbfragenFuerAnwender(searchableEntities, root, function);
                     this.createFilterRealisierungVonBis(searchQueryAndSortingInformation, root, function);
                     this.createFilterGeplanteWohneinheitenGesamtVonBis(searchQueryAndSortingInformation, root, function);
@@ -231,7 +260,7 @@ public class EntitySearchService {
         filterAttributeMap.put(INDEX_FIELD_STATUS_ABFRAGE, searchQueryAndSortingInformation.getFilterStatusAbfrage());
         filterAttributeMap.put("verfahrensstand_filter", searchQueryAndSortingInformation.getFilterVerfahrensstand());
         filterAttributeMap.put(
-                "status_infrastruktureinrichtung_filter",
+                INDEX_FIELD_STATUS_INFRASTRUKTUREINRICHTUNG,
                 searchQueryAndSortingInformation.getFilterInfrastruktureinrichtungStatus());
     }
 
@@ -305,6 +334,68 @@ public class EntitySearchService {
                         }));
             }
         });
+    }
+
+    /**
+     * Diese Methode prüft, ob die Infrastruktureinrichtungen auf die eigenen eingeschränkt werden.
+     * <p>
+     * Werden keine Infrastruktureinrichtungen durchsucht, entfällt die Einschränkung, da das Indexfeld
+     * des Status
+     * einer Infrastruktureinrichtung dann in keinem Index des Suchscopes existiert.
+     *
+     * @param searchQueryAndSortingInformation mit dem Filter
+     *            {@code filterNurEigeneInfrastruktureinrichtungen}.
+     * @param searchableEntities die zu durchsuchenden Entitätsklassen.
+     * @return true, falls die Einschränkung auf die eigenen Infrastruktureinrichtungen anzuwenden ist.
+     */
+    protected boolean isFilterNurEigeneInfrastruktureinrichtungenAnwendbar(
+            final SearchQueryAndSortingModel searchQueryAndSortingInformation,
+            final List<Class<? extends BaseEntity>> searchableEntities) {
+        return (BooleanUtils.isTrue(searchQueryAndSortingInformation.getFilterNurEigeneInfrastruktureinrichtungen()) &&
+                this.isFieldKnownInSearchScope(INDEX_FIELD_STATUS_INFRASTRUKTUREINRICHTUNG, searchableEntities));
+    }
+
+    /**
+     * Diese Methode schränkt die Infrastruktureinrichtungen in den Suchergebnissen auf die ein, welche
+     * der Nutzer laut
+     * Bearbeitungshistorie erstellt oder bearbeitet hat. Abfragen und Vorhaben bleiben davon unberührt.
+     * <p>
+     * Der Filter auf den Abfragestatus gilt dabei nicht für die Infrastruktureinrichtungen. So liefert
+     * eine Suche
+     * sowohl die Abfragen im gewählten Status als auch die eigenen Infrastruktureinrichtungen.
+     * <p>
+     * Die Infrastruktureinrichtungen werden über das stets gesetzte Indexfeld
+     * {@link #INDEX_FIELD_STATUS_INFRASTRUKTUREINRICHTUNG} erkannt.
+     *
+     * @param filterStatusAbfrage die Abfragestatus, auf welche die übrigen Entitäten eingeschränkt
+     *            werden, oder
+     *            {@code null} ohne Einschränkung.
+     * @param root Startknoten für die Suche (WHERE-Clause)
+     * @param function Benutzerdefinierte Suchfunktion für die Ausführung
+     */
+    protected void createFilterNurEigeneInfrastruktureinrichtungen(
+            final List<?> filterStatusAbfrage,
+            final SimpleBooleanPredicateClausesCollector root,
+            final SearchPredicateFactory function) {
+        final var email = authenticationUtils.getEmail().toLowerCase(Locale.ROOT);
+        root.add(
+                function.bool().filter(b -> {
+                    var theBool = b.bool();
+                    theBool.should(function.match().field(BaseEntity.INDEX_FIELD_BEARBEITER_EMAIL).matching(email));
+                    theBool.should(function.not(function.exists().field(INDEX_FIELD_STATUS_INFRASTRUKTUREINRICHTUNG)));
+                    return theBool;
+                }));
+        if (CollectionUtils.isNotEmpty(filterStatusAbfrage)) {
+            root.add(
+                    function.bool().filter(b -> {
+                        var theBool = b.bool();
+                        for (final var status : filterStatusAbfrage) {
+                            theBool.should(function.match().field(INDEX_FIELD_STATUS_ABFRAGE).matching(status));
+                        }
+                        theBool.should(function.exists().field(INDEX_FIELD_STATUS_INFRASTRUKTUREINRICHTUNG));
+                        return theBool;
+                    }));
+        }
     }
 
     /**
@@ -591,6 +682,7 @@ public class EntitySearchService {
                     .stream()
                     .map(searchDomainMapper::mapProjectionRecordToSearchResultModel)
                     .collect(Collectors.toList());
+            fillUmgriffe(results);
 
             final var model = new SearchResultsModel();
             model.setSearchResults(results);
@@ -738,5 +830,20 @@ public class EntitySearchService {
             return "";
         }
         return input.replace('_', ' ').trim();
+    }
+
+    /**
+     * Der Suchindex enthält keine Polygone. Die Umgriffe für die Karte werden pro Suche gesammelt
+     * nachgeladen.
+     */
+    private void fillUmgriffe(final List<SearchResultModel> results) {
+        final var bauvorhaben = results
+                .stream()
+                .filter(BauvorhabenSearchResultModel.class::isInstance)
+                .map(BauvorhabenSearchResultModel.class::cast)
+                .toList();
+        final var umgriffe = verortungGeometrieService.findUmgriffe(
+                bauvorhaben.stream().map(BauvorhabenSearchResultModel::getId).toList());
+        bauvorhaben.forEach(hit -> hit.setUmgriff(umgriffe.get(hit.getId())));
     }
 }

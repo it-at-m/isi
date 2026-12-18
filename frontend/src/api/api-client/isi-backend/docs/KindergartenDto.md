@@ -6,10 +6,24 @@
 
 Name | Type
 ------------ | -------------
-`anzahlKindergartenPlaetze` | number
-`anzahlKindergartenGruppen` | number
-`wohnungsnaheKindergartenPlaetze` | number
 `einrichtungstraeger` | string
+`fertigstellungsmonat` | number
+`sobonRelevant` | [UncertainBoolean](UncertainBoolean.md)
+`muenchnerKitafoerderung` | boolean
+`miniKita` | boolean
+`integrationseinrichtung` | boolean
+`nameTraeger` | string
+`gesamtplaetzeNachBE` | number
+`kindergartenplaetzeNachBE` | number
+`ueberregionaleKindergartenplaetze` | number
+`belegungKindergartenplaetze` | number
+`sollBelegungKindergartenplaetzeKePlus` | number
+`sollBelegungKindergartenplaetze` | number
+`integrationsplaetzeKindergartenKePlus` | number
+`integrationsplaetzeKindergarten` | number
+`belegungIntegrationsplaetzeKindergarten` | number
+`linkKePlus` | string
+`verteilungKitaplanungsbereiche` | [Array&lt;PlatzverteilungEintragDto&gt;](PlatzverteilungEintragDto.md)
 
 ## Example
 
@@ -18,10 +32,24 @@ import type { KindergartenDto } from ''
 
 // TODO: Update the object below with actual values
 const example = {
-  "anzahlKindergartenPlaetze": null,
-  "anzahlKindergartenGruppen": null,
-  "wohnungsnaheKindergartenPlaetze": null,
   "einrichtungstraeger": null,
+  "fertigstellungsmonat": null,
+  "sobonRelevant": null,
+  "muenchnerKitafoerderung": null,
+  "miniKita": null,
+  "integrationseinrichtung": null,
+  "nameTraeger": null,
+  "gesamtplaetzeNachBE": null,
+  "kindergartenplaetzeNachBE": null,
+  "ueberregionaleKindergartenplaetze": null,
+  "belegungKindergartenplaetze": null,
+  "sollBelegungKindergartenplaetzeKePlus": null,
+  "sollBelegungKindergartenplaetze": null,
+  "integrationsplaetzeKindergartenKePlus": null,
+  "integrationsplaetzeKindergarten": null,
+  "belegungIntegrationsplaetzeKindergarten": null,
+  "linkKePlus": null,
+  "verteilungKitaplanungsbereiche": null,
 } satisfies KindergartenDto
 
 console.log(example)

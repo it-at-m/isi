@@ -45,6 +45,8 @@ public class LookupListsModel {
 
     private LookupListModel einrichtungstraegerSchulen;
 
+    private LookupListModel einrichtungstraegerKinderkrippeKindergartenHausFuerKinder;
+
     private LookupListModel infrastruktureinrichtungTyp;
 
     private LookupListModel artGsNachmittagBetreuung;

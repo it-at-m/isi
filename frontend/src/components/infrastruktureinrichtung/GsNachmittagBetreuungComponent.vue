@@ -15,7 +15,6 @@
           <num-field
             id="infrastruktureinrichtung_gsNachmittagBetreuung_anzahlHortPlaetze"
             v-model="gsNachmittagBetreuung.anzahlHortPlaetze"
-            class="mx-3"
             label="Anzahl der Hortplätze"
             integer
             required
@@ -30,7 +29,6 @@
           <num-field
             id="infrastruktureinrichtung_gsNachmittagBetreuung_anzahlHortGruppen"
             v-model="gsNachmittagBetreuung.anzahlHortGruppen"
-            class="mx-3"
             label="Anzahl der Hortgruppen"
             integer
             required
@@ -47,7 +45,6 @@
           <num-field
             id="infrastruktureinrichtung_gsNachmittagBetreuung_wohnungsnaheHortPlaetze"
             v-model="gsNachmittagBetreuung.wohnungsnaheHortPlaetze"
-            class="mx-3"
             label="Anzahl der wohnungsnahen Hortplätze"
             integer
             :readonly="!isEditable"
@@ -72,10 +69,23 @@
         </v-col>
       </v-row>
     </field-group-card>
+    <field-group-card card-title="Verteilung auf Planungsbereiche">
+      <platzverteilung-component
+        v-model="gsNachmittagBetreuung.verteilungGrundschulsprengel"
+        :art="PlanungsbereichArt.Grundschulsprengel"
+        bezeichnung="der Hortplätze"
+        :eigener-planungsbereich="eigenerGrundschulsprengel(gsNachmittagBetreuung.verortung)"
+        :is-editable="isEditable"
+        id-prefix="infrastruktureinrichtung_gs_nachmittag_betreuung_verteilung_grundschulsprengel"
+      />
+    </field-group-card>
   </div>
 </template>
 
 <script setup lang="ts">
+import PlatzverteilungComponent from "@/components/infrastruktureinrichtung/PlatzverteilungComponent.vue";
+import { PlanungsbereichArt } from "@/stores/PlanungsbereichStore";
+import { eigenerGrundschulsprengel } from "@/utils/Platzverteilung";
 import GsNachmittagBetreuungModel from "@/types/model/infrastruktureinrichtung/GsNachmittagBetreuungModel";
 import FieldGroupCard from "@/components/common/FieldGroupCard.vue";
 import EinrichtungstraegerComponent from "@/components/infrastruktureinrichtung/EinrichtungstraegerComponent.vue";

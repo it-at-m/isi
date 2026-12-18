@@ -27,7 +27,7 @@ public class EinrichtungstraegerValidator
      *
      * @param value {@link InfrastruktureinrichtungDto} zum Validieren.
      * @param context in welchem die Validierung stattfindet.
-     * @return true, falls das Fertigstellungsjahr einen gültigen Wert hat, andernfalls false.
+     * @return true, falls der Einrichtungsträger einen gültigen Wert hat, andernfalls false.
      */
     @Override
     public boolean isValid(final InfrastruktureinrichtungDto value, final ConstraintValidatorContext context) {
@@ -35,30 +35,32 @@ public class EinrichtungstraegerValidator
     }
 
     private boolean einrichtungstraegerValid(final InfrastruktureinrichtungDto value) {
+        // Kinderkrippe and Kindergarten must always have a valid einrichtungstraeger regardless of status
+        if (value instanceof KinderkrippeDto dtoKk) {
+            var einrichtungstraeger = dtoKk.getEinrichtungstraeger();
+            return this.isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(einrichtungstraeger);
+        }
+        if (value instanceof KindergartenDto dtoKg) {
+            var einrichtungstraeger = dtoKg.getEinrichtungstraeger();
+            return this.isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(einrichtungstraeger);
+        }
+        if (value instanceof HausFuerKinderDto dtoHk) {
+            var einrichtungstraeger = dtoHk.getEinrichtungstraeger();
+            return this.isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(einrichtungstraeger);
+        }
+
         if (isStatusBestand(value)) {
             switch (value) {
-            case GrundschuleDto dto4 -> {
-                var einrichtungstraeger = dto4.getSchule().getEinrichtungstraeger();
-                return this.isValidEinrichtungstraegerSchule(einrichtungstraeger);
-            }
-            case MittelschuleDto dto3 -> {
+            case GrundschuleDto dto3 -> {
                 var einrichtungstraeger = dto3.getSchule().getEinrichtungstraeger();
                 return this.isValidEinrichtungstraegerSchule(einrichtungstraeger);
             }
-            case GsNachmittagBetreuungDto dto2 -> {
-                var einrichtungstraeger = dto2.getEinrichtungstraeger();
-                return this.isValidEinrichtungstraeger(einrichtungstraeger);
+            case MittelschuleDto dto2 -> {
+                var einrichtungstraeger = dto2.getSchule().getEinrichtungstraeger();
+                return this.isValidEinrichtungstraegerSchule(einrichtungstraeger);
             }
-            case HausFuerKinderDto dto1 -> {
+            case GsNachmittagBetreuungDto dto1 -> {
                 var einrichtungstraeger = dto1.getEinrichtungstraeger();
-                return this.isValidEinrichtungstraeger(einrichtungstraeger);
-            }
-            case KindergartenDto dto -> {
-                var einrichtungstraeger = dto.getEinrichtungstraeger();
-                return this.isValidEinrichtungstraeger(einrichtungstraeger);
-            }
-            case KinderkrippeDto dto -> {
-                var einrichtungstraeger = dto.getEinrichtungstraeger();
                 return this.isValidEinrichtungstraeger(einrichtungstraeger);
             }
             default -> {
@@ -104,5 +106,19 @@ public class EinrichtungstraegerValidator
     public boolean isValidEinrichtungstraeger(final Einrichtungstraeger einrichtungstraeger) {
         return (ObjectUtils.isNotEmpty(einrichtungstraeger) &&
                 Einrichtungstraeger.getEinrichtungstraeger().contains(einrichtungstraeger));
+    }
+
+    /**
+     * Überprüft, ob der gegebene {@link Einrichtungstraeger} gültig ist.
+     * Gültig bedeutet, dass der Einrichtungsträger in der Liste der Einrichtungsträger enthalten ist.
+     *
+     * @param einrichtungstraeger Der zu überprüfende {@link Einrichtungstraeger}.
+     * @return True, wenn der Einrichtungsträger gültig ist, ansonsten false.
+     */
+    public boolean isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(
+            final Einrichtungstraeger einrichtungstraeger) {
+        return (einrichtungstraeger == null ||
+                Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder().contains(
+                        einrichtungstraeger));
     }
 }

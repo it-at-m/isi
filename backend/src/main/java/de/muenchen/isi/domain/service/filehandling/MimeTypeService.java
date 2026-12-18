@@ -120,8 +120,8 @@ public class MimeTypeService {
         }
     }
 
-    protected MimeTypeInformationModel extractMediaTypeInformationOfFileAndCloseStream(final InputStream file)
-            throws MimeTypeExtractionFailedException {
+    protected MimeTypeInformationModel extractMediaTypeInformationOfFileAndCloseStream(
+            final InputStream file) throws MimeTypeExtractionFailedException {
         try (
                 final InputStream fileInputStream = file;
                 final TikaInputStream tikaInputStream = TikaInputStream.get(fileInputStream)) {

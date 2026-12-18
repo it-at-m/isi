@@ -39,4 +39,13 @@ public enum Einrichtungstraeger implements ILookup {
                 ELTERN_KIND_INITIATIVE,
                 STAATLICHE_EINRICHTUNG);
     }
+
+    public static List<Einrichtungstraeger> getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder() {
+        return List.of(
+                UNSPECIFIED,
+                STAEDTISCHE_EINRICHTUNG,
+                EINRICHTUNG_BETRIEBSTRAEGERSCHAFT,
+                FREIE_GEMEINNUETZIGE_SONSTIGE,
+                ELTERN_KIND_INITIATIVE);
+    }
 }

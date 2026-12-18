@@ -30,15 +30,43 @@ Name | Type
 `anzahlHortGruppen` | number
 `wohnungsnaheHortPlaetze` | number
 `einrichtungstraeger` | string
-`anzahlKinderkrippePlaetze` | number
-`anzahlKindergartenPlaetze` | number
-`anzahlKinderkrippeGruppen` | number
-`anzahlKindergartenGruppen` | number
-`wohnungsnaheKinderkrippePlaetze` | number
-`wohnungsnaheKindergartenPlaetze` | number
+`verteilungGrundschulsprengel` | [Array&lt;PlatzverteilungEintragDto&gt;](PlatzverteilungEintragDto.md)
+`fertigstellungsmonat` | number
+`sobonRelevant` | [UncertainBoolean](UncertainBoolean.md)
+`muenchnerKitafoerderung` | boolean
+`miniKita` | boolean
+`kitz` | boolean
+`integrationseinrichtung` | boolean
+`nameTraeger` | string
+`gesamtplaetzeNachBE` | number
+`kinderkrippenplaetzeNachBE` | number
+`ueberregionaleKinderkrippenplaetze` | number
+`belegungKinderkrippenplaetze` | number
+`sollBelegungKinderkrippenplaetzeKePlus` | number
+`sollBelegungKinderkrippenplaetze` | number
+`integrationsplaetzeKinderkrippeKePlus` | number
+`integrationsplaetzeKinderkrippe` | number
+`belegungIntegrationsplaetzeKinderkrippe` | number
+`kindergartenplaetzeNachBE` | number
+`ueberregionaleKindergartenplaetze` | number
+`belegungKindergartenplaetze` | number
+`sollBelegungKindergartenplaetzeKePlus` | number
+`sollBelegungKindergartenplaetze` | number
+`integrationsplaetzeKindergartenKePlus` | number
+`integrationsplaetzeKindergarten` | number
+`belegungIntegrationsplaetzeKindergarten` | number
+`hortplaetzeNachBE` | number
+`ueberregionaleHortplaetze` | number
+`belegungHortplaetze` | number
+`sollBelegungHortplaetzeKePlus` | number
+`sollBelegungHortplaetze` | number
+`integrationsplaetzeHortKePlus` | number
+`integrationsplaetzeHort` | number
+`belegungIntegrationsplaetzeHort` | number
+`linkKePlus` | string
+`verteilungKitaplanungsbereiche` | [Array&lt;PlatzverteilungEintragDto&gt;](PlatzverteilungEintragDto.md)
 `kooperation` | string
 `kooperationFreieEingabe` | string
-`sobonRelevant` | [UncertainBoolean](UncertainBoolean.md)
 
 ## Example
 
@@ -71,15 +99,43 @@ const example = {
   "anzahlHortGruppen": null,
   "wohnungsnaheHortPlaetze": null,
   "einrichtungstraeger": null,
-  "anzahlKinderkrippePlaetze": null,
-  "anzahlKindergartenPlaetze": null,
-  "anzahlKinderkrippeGruppen": null,
-  "anzahlKindergartenGruppen": null,
-  "wohnungsnaheKinderkrippePlaetze": null,
-  "wohnungsnaheKindergartenPlaetze": null,
+  "verteilungGrundschulsprengel": null,
+  "fertigstellungsmonat": null,
+  "sobonRelevant": null,
+  "muenchnerKitafoerderung": null,
+  "miniKita": null,
+  "kitz": null,
+  "integrationseinrichtung": null,
+  "nameTraeger": null,
+  "gesamtplaetzeNachBE": null,
+  "kinderkrippenplaetzeNachBE": null,
+  "ueberregionaleKinderkrippenplaetze": null,
+  "belegungKinderkrippenplaetze": null,
+  "sollBelegungKinderkrippenplaetzeKePlus": null,
+  "sollBelegungKinderkrippenplaetze": null,
+  "integrationsplaetzeKinderkrippeKePlus": null,
+  "integrationsplaetzeKinderkrippe": null,
+  "belegungIntegrationsplaetzeKinderkrippe": null,
+  "kindergartenplaetzeNachBE": null,
+  "ueberregionaleKindergartenplaetze": null,
+  "belegungKindergartenplaetze": null,
+  "sollBelegungKindergartenplaetzeKePlus": null,
+  "sollBelegungKindergartenplaetze": null,
+  "integrationsplaetzeKindergartenKePlus": null,
+  "integrationsplaetzeKindergarten": null,
+  "belegungIntegrationsplaetzeKindergarten": null,
+  "hortplaetzeNachBE": null,
+  "ueberregionaleHortplaetze": null,
+  "belegungHortplaetze": null,
+  "sollBelegungHortplaetzeKePlus": null,
+  "sollBelegungHortplaetze": null,
+  "integrationsplaetzeHortKePlus": null,
+  "integrationsplaetzeHort": null,
+  "belegungIntegrationsplaetzeHort": null,
+  "linkKePlus": null,
+  "verteilungKitaplanungsbereiche": null,
   "kooperation": null,
   "kooperationFreieEingabe": null,
-  "sobonRelevant": null,
 } satisfies UpdateInfrastruktureinrichtungRequest
 
 console.log(example)

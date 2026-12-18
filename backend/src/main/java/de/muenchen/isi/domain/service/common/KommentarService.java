@@ -82,8 +82,8 @@ public class KommentarService {
      * @return den Kommentar.
      * @throws EntityNotFoundException falls kein Kommentar mit der ID existiert.
      */
-    public KommentarInfrastruktureinrichtungModel getKommentarForInfrastruktureinrichtungById(final UUID id)
-            throws EntityNotFoundException {
+    public KommentarInfrastruktureinrichtungModel getKommentarForInfrastruktureinrichtungById(
+            final UUID id) throws EntityNotFoundException {
         return kommentarInfrastruktureinrichtungMapper.entity2Model(this.getKommentarById(id));
     }
 

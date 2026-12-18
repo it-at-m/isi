@@ -82,7 +82,11 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser(roles = { "anwender" })
     void getAbfrageInStatusErledigtMitFachreferateRoleAnwender()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, UserRoleNotAllowedException, CalculationException,
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            UserRoleNotAllowedException,
+            CalculationException,
             ReportingException {
         AbfrageModel abfrageModel = TestData.createBauleitplanverfahrenModel();
         abfrageModel = this.abfrageService.save(abfrageModel);
@@ -98,7 +102,11 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser(roles = { "anwender" })
     void getAbfrageInStatusErledigtOhneFachreferateRoleAnwender()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, UserRoleNotAllowedException, CalculationException,
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            UserRoleNotAllowedException,
+            CalculationException,
             ReportingException {
         AbfrageModel abfrageModel = TestData.createBauleitplanverfahrenModel();
         abfrageModel = this.abfrageService.save(abfrageModel);
@@ -114,7 +122,11 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser(roles = { "anwender", "admin" })
     void getAbfrageInStatusAngelegtRoleAnwenderAndAdmin()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, UserRoleNotAllowedException, CalculationException,
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            UserRoleNotAllowedException,
+            CalculationException,
             ReportingException {
         AbfrageModel abfrageModel = TestData.createBauleitplanverfahrenModel();
         abfrageModel = this.abfrageService.save(abfrageModel);
@@ -128,7 +140,11 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser(roles = { "anwender" })
     void throwUserRoleNotAllowedExceptionWhenStatusIsNotErledigt()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            CalculationException,
+            ReportingException {
         AbfrageModel abfrageModel = TestData.createBauleitplanverfahrenModel();
         abfrageModel = this.abfrageService.save(abfrageModel);
 
@@ -160,7 +176,11 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void getByAbfragevarianteId()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, UserRoleNotAllowedException, CalculationException,
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            UserRoleNotAllowedException,
+            CalculationException,
             ReportingException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
@@ -193,7 +213,11 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void getByAbfragevarianteIdEntityNotFoundException()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            CalculationException,
+            ReportingException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         this.abfrageService.save(abfrage);
 
@@ -205,8 +229,14 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchAngelegtBauleitplanverfahren()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, FileHandlingFailedException, AbfrageStatusNotAllowedException,
-            UserRoleNotAllowedException, CalculationException, ReportingException {
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            FileHandlingFailedException,
+            AbfrageStatusNotAllowedException,
+            UserRoleNotAllowedException,
+            CalculationException,
+            ReportingException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
 
         abfrage = this.abfrageService.save(abfrage);
@@ -227,8 +257,14 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchAngelegtBaugenehmigungsverfahren()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, FileHandlingFailedException, AbfrageStatusNotAllowedException,
-            CalculationException, ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            FileHandlingFailedException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBaugenehmigungsverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
 
@@ -248,8 +284,14 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchAngelegtWeiteresVerfahren()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, FileHandlingFailedException, AbfrageStatusNotAllowedException,
-            UserRoleNotAllowedException, CalculationException, ReportingException {
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            FileHandlingFailedException,
+            AbfrageStatusNotAllowedException,
+            UserRoleNotAllowedException,
+            CalculationException,
+            ReportingException {
         AbfrageModel abfrage = TestData.createWeiteresVerfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
 
@@ -269,8 +311,13 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchStartBearbeitungBauleitplanverfahren()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
-            ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
@@ -307,8 +354,13 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchStartBearbeitungBaugenehmigungsverfahren()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
-            ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBaugenehmigungsverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
@@ -344,8 +396,13 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchStartBearbeitungWeiteresVerfahren()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
-            ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createWeiteresVerfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
@@ -383,8 +440,13 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchEinpflegenBedarfsmeldungBauleitplanverfahren()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
-            ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
@@ -431,8 +493,13 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchEinpflegenBedarfsmeldungBaugenehmigungsverfahren()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
-            ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBaugenehmigungsverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
@@ -479,8 +546,13 @@ class AbfrageServiceSpringTest {
     @Transactional
     @MockCustomUser
     void patchEinpflegenBedarfsmeldungWeiteresVerfahren()
-            throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException,
-            ReportingException, UserRoleNotAllowedException {
+            throws UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createWeiteresVerfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);

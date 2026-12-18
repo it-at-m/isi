@@ -15,5 +15,5 @@ public class GemarkungDto {
 
     @NotNull private Set<@Valid FlurstueckDto> flurstuecke;
 
-    @Valid @NotNull private MultiPolygonGeometryDto multiPolygon;
+    @Valid private MultiPolygonGeometryDto multiPolygon;
 }

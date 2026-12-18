@@ -11,6 +11,8 @@ import de.muenchen.isi.domain.exception.EntityNotFoundException;
 import de.muenchen.isi.domain.exception.OptimisticLockingException;
 import de.muenchen.isi.domain.exception.ReportingException;
 import de.muenchen.isi.domain.model.common.BearbeitungshistorieModel;
+import de.muenchen.isi.domain.model.common.PlatzverteilungEintragModel;
+import de.muenchen.isi.domain.model.infrastruktureinrichtung.HausFuerKinderModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.InfrastruktureinrichtungModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.KindergartenModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.KinderkrippeModel;
@@ -21,6 +23,7 @@ import de.muenchen.isi.domain.service.etlInterface.EtlInterfaceService;
 import de.muenchen.isi.infrastructure.entity.Bauvorhaben;
 import de.muenchen.isi.infrastructure.entity.enums.BearbeitungsArt;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.AnlassPlanung;
+import de.muenchen.isi.infrastructure.entity.enums.lookup.Einrichtungstraeger;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.InfrastruktureinrichtungTyp;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Kooperation;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.StatusInfrastruktureinrichtung;
@@ -30,9 +33,12 @@ import de.muenchen.isi.infrastructure.entity.enums.lookup.WesentlicheRechtsgrund
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Grundschule;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kindergarten;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kinderkrippe;
+import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Nachbarschaftstreff;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Schule;
 import de.muenchen.isi.infrastructure.repository.BauvorhabenRepository;
 import de.muenchen.isi.infrastructure.repository.InfrastruktureinrichtungRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -68,6 +74,9 @@ class InfrastruktureinrichtungServiceTest {
     @MockitoBean
     private EtlInterfaceService etlInterfaceService;
 
+    @PersistenceContext
+    private EntityManager entityManager;
+
     @BeforeEach
     public void beforeEach() {
         infrastruktureinrichtungRepository.deleteAll();
@@ -77,22 +86,36 @@ class InfrastruktureinrichtungServiceTest {
         kinderkrippe1.setNameEinrichtung("Kinderkrippe 1");
         kinderkrippe1.setStatus(StatusInfrastruktureinrichtung.BESTAND);
         kinderkrippe1.setAnlassPlanung(AnlassPlanung.SCHLIESSUNG);
-        kinderkrippe1.setAnzahlKinderkrippeGruppen(10);
-        kinderkrippe1.setAnzahlKinderkrippePlaetze(100);
+        kinderkrippe1.setGesamtplaetzeNachBE(10);
+        kinderkrippe1.setKinderkrippenplaetzeNachBE(8);
+        kinderkrippe1.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
+        kinderkrippe1.setSobonRelevant(UncertainBoolean.TRUE);
+        kinderkrippe1.setMuenchnerKitafoerderung(true);
 
         Kinderkrippe kinderkrippe2 = new Kinderkrippe();
         kinderkrippe2.setNameEinrichtung("Kinderkrippe 2");
         kinderkrippe2.setStatus(StatusInfrastruktureinrichtung.GESICHERTE_PLANUNG);
         kinderkrippe2.setAnlassPlanung(AnlassPlanung.SCHLIESSUNG);
-        kinderkrippe2.setAnzahlKinderkrippeGruppen(11);
-        kinderkrippe2.setAnzahlKinderkrippePlaetze(110);
+        kinderkrippe2.setIntegrationsplaetzeKinderkrippeKePlus(10);
+        kinderkrippe2.setIntegrationsplaetzeKinderkrippe(20);
+        kinderkrippe2.setBelegungIntegrationsplaetzeKinderkrippe(15);
+        kinderkrippe2.setUeberregionaleKinderkrippenplaetze(5);
+        kinderkrippe2.setEinrichtungstraeger(Einrichtungstraeger.ELTERN_KIND_INITIATIVE);
+        kinderkrippe2.setSobonRelevant(UncertainBoolean.FALSE);
+        kinderkrippe2.setMuenchnerKitafoerderung(false);
 
         Kindergarten kindergarten = new Kindergarten();
         kindergarten.setNameEinrichtung("Kindergarten");
         kindergarten.setStatus(StatusInfrastruktureinrichtung.BESTAND);
         kindergarten.setAnlassPlanung(AnlassPlanung.SCHLIESSUNG);
-        kindergarten.setAnzahlKindergartenGruppen(9);
-        kindergarten.setAnzahlKindergartenPlaetze(90);
+        kindergarten.setEinrichtungstraeger(Einrichtungstraeger.ELTERN_KIND_INITIATIVE);
+        kindergarten.setSobonRelevant(UncertainBoolean.TRUE);
+        kindergarten.setMuenchnerKitafoerderung(false);
+        kindergarten.setUeberregionaleKindergartenplaetze(9);
+        kindergarten.setBelegungIntegrationsplaetzeKindergarten(5);
+        kindergarten.setIntegrationsplaetzeKindergartenKePlus(3);
+        kindergarten.setSollBelegungKindergartenplaetze(5);
+        kindergarten.setSollBelegungKindergartenplaetzeKePlus(5);
 
         Grundschule grundschule = new Grundschule();
         grundschule.setNameEinrichtung("Grundschule");
@@ -102,7 +125,16 @@ class InfrastruktureinrichtungServiceTest {
         grundschule.getSchule().setAnzahlKlassen(5);
         grundschule.getSchule().setAnzahlPlaetze(50);
 
-        infrastruktureinrichtungRepository.saveAll(List.of(kinderkrippe1, kinderkrippe2, kindergarten, grundschule));
+        Nachbarschaftstreff nachbarschaftstreff = new Nachbarschaftstreff();
+        nachbarschaftstreff.setNameEinrichtung("Nachbarschaftstreff");
+        nachbarschaftstreff.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        nachbarschaftstreff.setAnlassPlanung(AnlassPlanung.UNSPECIFIED);
+        nachbarschaftstreff.setSobonRelevant(UncertainBoolean.FALSE);
+        nachbarschaftstreff.setKooperation(Kooperation.SONSTIGES);
+        nachbarschaftstreff.setKooperationFreieEingabe("freie Eingabe");
+
+        infrastruktureinrichtungRepository.saveAll(
+                List.of(kinderkrippe1, kinderkrippe2, kindergarten, grundschule, nachbarschaftstreff));
     }
 
     @Test
@@ -368,8 +400,7 @@ class InfrastruktureinrichtungServiceTest {
 
     @Test
     @Transactional
-    void throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben()
-            throws EntityIsReferencedException {
+    void throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben() throws EntityIsReferencedException {
         this.infrastruktureinrichtungService.throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben(
                 new KinderkrippeModel());
 
@@ -385,5 +416,49 @@ class InfrastruktureinrichtungServiceTest {
         Assertions.assertThrows(EntityIsReferencedException.class,
                 () -> this.infrastruktureinrichtungService.throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben(
                         infrastruktureinrichtung));
+    }
+
+    /**
+     * ISI2-876: Die Platzverteilungen eines Hauses für Kinder werden als jsonb gespeichert und
+     * unverändert wieder gelesen.
+     * Der EntityManager wird vor dem Lesen geleert, damit die Werte wirklich aus der Datenbank kommen.
+     */
+    @Test
+    @Transactional
+    void saveInfrastruktureinrichtungMitPlatzverteilung()
+            throws OptimisticLockingException, EntityNotFoundException, ReportingException {
+        final var hausFuerKinder = new HausFuerKinderModel();
+        hausFuerKinder.setNameEinrichtung("Haus für Kinder");
+        hausFuerKinder.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        hausFuerKinder.setAnlassPlanung(AnlassPlanung.UNSPECIFIED);
+        hausFuerKinder.setSobonRelevant(UncertainBoolean.FALSE);
+        hausFuerKinder.setVerteilungKitaplanungsbereiche(List.of(eintrag("21_45", 60), eintrag("22_15", 40)));
+        hausFuerKinder.setVerteilungGrundschulsprengel(List.of(eintrag("101", 50), eintrag("102", 50)));
+
+        final var saved = this.infrastruktureinrichtungService.saveInfrastruktureinrichtung(hausFuerKinder);
+        entityManager.flush();
+        entityManager.clear();
+        final var loaded = (HausFuerKinderModel) this.infrastruktureinrichtungService.getInfrastruktureinrichtungById(
+                saved.getId());
+
+        assertThat(loaded.getVerteilungKitaplanungsbereiche(), is(hausFuerKinder.getVerteilungKitaplanungsbereiche()));
+        assertThat(loaded.getVerteilungGrundschulsprengel(), is(hausFuerKinder.getVerteilungGrundschulsprengel()));
+
+        final var kinderkrippe = (KinderkrippeModel) this.infrastruktureinrichtungService.getInfrastruktureinrichtungById(
+                infrastruktureinrichtungRepository
+                        .findAll()
+                        .stream()
+                        .filter(Kinderkrippe.class::isInstance)
+                        .findFirst()
+                        .orElseThrow()
+                        .getId());
+        assertThat(kinderkrippe.getVerteilungKitaplanungsbereiche(), is(List.of()));
+    }
+
+    private static PlatzverteilungEintragModel eintrag(final String planungsbereich, final int anteil) {
+        final var eintrag = new PlatzverteilungEintragModel();
+        eintrag.setPlanungsbereich(planungsbereich);
+        eintrag.setAnteil(anteil);
+        return eintrag;
     }
 }

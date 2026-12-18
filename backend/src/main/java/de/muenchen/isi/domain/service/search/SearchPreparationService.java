@@ -171,8 +171,8 @@ public class SearchPreparationService {
      * @throws EntityNotFoundException falls im Objekt des Methodenparameters keine zu durchsuchende
      *             Entität markiert ist.
      */
-    public List<Class<? extends BaseEntity>> getSearchableEntities(final SearchQueryModel searchQueryInformation)
-            throws EntityNotFoundException {
+    public List<Class<? extends BaseEntity>> getSearchableEntities(
+            final SearchQueryModel searchQueryInformation) throws EntityNotFoundException {
         final List<Class<? extends BaseEntity>> searchableEntities = new ArrayList<>();
         if (BooleanUtils.isTrue(searchQueryInformation.getSelectBauleitplanverfahren())) {
             searchableEntities.add(Bauleitplanverfahren.class);

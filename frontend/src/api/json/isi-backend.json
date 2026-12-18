@@ -250,6 +250,10 @@
             "description": "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
             "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
           },
+          "403": {
+            "description": "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
           "404": {
             "description": "NOT_FOUND -> Kommentar mit dieser ID nicht vorhanden.",
             "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
@@ -277,6 +281,74 @@
           },
           "400": {
             "description": "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "403": {
+            "description": "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "412": {
+            "description": "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          }
+        }
+      }
+    },
+    "/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche": {
+      "put": {
+        "tags": ["Kommentare"],
+        "summary": "Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung",
+        "operationId": "updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/KommentarInfrastruktureinrichtungDto" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK -> Kommentar wurde erfolgreich aktualisiert.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/KommentarInfrastruktureinrichtungDto" } } }
+          },
+          "400": {
+            "description": "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "403": {
+            "description": "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "404": {
+            "description": "NOT_FOUND -> Kommentar mit dieser ID nicht vorhanden.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "412": {
+            "description": "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Kommentare"],
+        "summary": "Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung",
+        "operationId": "createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/KommentarInfrastruktureinrichtungDto" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "CREATED -> Kommentar wurde erfolgreich erstellt.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/KommentarInfrastruktureinrichtungDto" } } }
+          },
+          "400": {
+            "description": "BAD_REQUEST -> Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "403": {
+            "description": "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
             "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
           },
           "412": {
@@ -492,6 +564,10 @@
             "description": "BAD_REQUEST -> Infrastruktureinrichtung konnte nicht aktualisiert werden, überprüfen sie die Eingabe.",
             "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
           },
+          "403": {
+            "description": "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
           "404": {
             "description": "NOT_FOUND -> Es gibt keine Infrastruktureinrichtung mit der ID.",
             "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
@@ -545,6 +621,126 @@
           },
           "400": {
             "description": "BAD_REQUEST -> Infrastruktureinrichtung konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "403": {
+            "description": "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "412": {
+            "description": "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          }
+        }
+      }
+    },
+    "/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche": {
+      "put": {
+        "tags": ["Infrastruktureinrichtung"],
+        "summary": "Aktualisierung einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung",
+        "operationId": "updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  { "$ref": "#/components/schemas/GrundschuleDto" },
+                  { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
+                  { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                  { "$ref": "#/components/schemas/KindergartenDto" },
+                  { "$ref": "#/components/schemas/KinderkrippeDto" },
+                  { "$ref": "#/components/schemas/MittelschuleDto" },
+                  { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK -> Infrastruktureinrichtung wurde erfolgreich aktualisiert.",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "oneOf": [
+                    { "$ref": "#/components/schemas/GrundschuleDto" },
+                    { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
+                    { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                    { "$ref": "#/components/schemas/KindergartenDto" },
+                    { "$ref": "#/components/schemas/KinderkrippeDto" },
+                    { "$ref": "#/components/schemas/MittelschuleDto" },
+                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BAD_REQUEST -> Infrastruktureinrichtung konnte nicht aktualisiert werden, überprüfen sie die Eingabe.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "403": {
+            "description": "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "404": {
+            "description": "NOT_FOUND -> Es gibt keine Infrastruktureinrichtung mit der ID.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "412": {
+            "description": "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Infrastruktureinrichtung"],
+        "summary": "Anlegen einer neuen Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung",
+        "operationId": "createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  { "$ref": "#/components/schemas/GrundschuleDto" },
+                  { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
+                  { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                  { "$ref": "#/components/schemas/KindergartenDto" },
+                  { "$ref": "#/components/schemas/KinderkrippeDto" },
+                  { "$ref": "#/components/schemas/MittelschuleDto" },
+                  { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "CREATED -> Infrastruktureinrichtung wurde erfolgreich erstellt.",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "oneOf": [
+                    { "$ref": "#/components/schemas/GrundschuleDto" },
+                    { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
+                    { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                    { "$ref": "#/components/schemas/KindergartenDto" },
+                    { "$ref": "#/components/schemas/KinderkrippeDto" },
+                    { "$ref": "#/components/schemas/MittelschuleDto" },
+                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BAD_REQUEST -> Infrastruktureinrichtung konnte nicht erstellt werden, überprüfen sie die Eingabe.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "403": {
+            "description": "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
             "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
           },
           "412": {
@@ -2121,6 +2317,35 @@
             "description": "BAD_REQUEST -> Kommentar konnte nicht gelöscht werden",
             "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
           },
+          "403": {
+            "description": "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "404": {
+            "description": "NOT FOUND -> Kommentar mit dieser ID nicht vorhanden.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          }
+        }
+      }
+    },
+    "/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id}": {
+      "delete": {
+        "tags": ["Kommentare"],
+        "summary": "Löschen eines Kommentars einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung",
+        "operationId": "deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "204": { "description": "NO CONTENT" },
+          "400": {
+            "description": "BAD_REQUEST -> Kommentar konnte nicht gelöscht werden",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "403": {
+            "description": "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
           "404": {
             "description": "NOT FOUND -> Kommentar mit dieser ID nicht vorhanden.",
             "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
@@ -2161,6 +2386,35 @@
           "204": { "description": "NO CONTENT" },
           "404": {
             "description": "NOT FOUND -> Infrastruktureinrichtung mit dieser ID nicht vorhanden.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "403": {
+            "description": "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "409": {
+            "description": "CONFLICT -> Die Infrastruktureinrichtung referenziert ein Bauvorhaben.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          }
+        }
+      }
+    },
+    "/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id}": {
+      "delete": {
+        "tags": ["Infrastruktureinrichtung"],
+        "summary": "Löschen einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung",
+        "operationId": "deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "204": { "description": "NO CONTENT" },
+          "404": {
+            "description": "NOT FOUND -> Infrastruktureinrichtung mit dieser ID nicht vorhanden.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
+          "403": {
+            "description": "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
             "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
           },
           "409": {
@@ -2301,7 +2555,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "enum": ["UNSPECIFIED", "UNGESICHERTE_PLANUNG", "GESICHERTE_PLANUNG", "PLANUNG_ZURUECKGEZOGEN", "BESTAND"]
+              "enum": ["UNSPECIFIED", "BESTAND", "UNGESICHERTE_PLANUNG", "GESICHERTE_PLANUNG", "PLANUNG_ZURUECKGEZOGEN"]
             }
           }
         },
@@ -2446,6 +2700,16 @@
           "angabeLageErgaenzendeAdressinformation": { "type": "string", "maxLength": 255, "minLength": 0 }
         }
       },
+      "BearbeitungsArt": { "type": "string", "enum": ["ERSTELLT", "AKTUALISIERT", "STATUSAENDERUNG"] },
+      "BearbeitungshistorieDto": {
+        "type": "object",
+        "properties": {
+          "art": { "$ref": "#/components/schemas/BearbeitungsArt" },
+          "zielStatus": { "$ref": "#/components/schemas/StatusAbfrage" },
+          "zeitpunkt": { "type": "string", "format": "date-time" },
+          "bearbeitendePerson": { "$ref": "#/components/schemas/BearbeitendePersonDto" }
+        }
+      },
       "BezirksteilDto": {
         "type": "object",
         "properties": {
@@ -2529,6 +2793,10 @@
                   "PRIVATE_TRAEGERSCHAFT",
                   "KIRCHLICHE_TRAEGERSCHAFT"
                 ]
+              },
+              "verteilungGrundschulsprengel": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
               }
             }
           }
@@ -2541,15 +2809,6 @@
           {
             "type": "object",
             "properties": {
-              "anzahlKinderkrippePlaetze": { "type": "integer", "format": "int32" },
-              "anzahlKindergartenPlaetze": { "type": "integer", "format": "int32" },
-              "anzahlHortPlaetze": { "type": "integer", "format": "int32" },
-              "anzahlKinderkrippeGruppen": { "type": "integer", "format": "int32" },
-              "anzahlKindergartenGruppen": { "type": "integer", "format": "int32" },
-              "anzahlHortGruppen": { "type": "integer", "format": "int32" },
-              "wohnungsnaheKinderkrippePlaetze": { "type": "integer", "format": "int32" },
-              "wohnungsnaheKindergartenPlaetze": { "type": "integer", "format": "int32" },
-              "wohnungsnaheHortPlaetze": { "type": "integer", "format": "int32" },
               "einrichtungstraeger": {
                 "type": "string",
                 "enum": [
@@ -2563,11 +2822,52 @@
                   "PRIVATE_TRAEGERSCHAFT",
                   "KIRCHLICHE_TRAEGERSCHAFT"
                 ]
+              },
+              "fertigstellungsmonat": { "type": "integer", "format": "int32", "maximum": 12, "minimum": 1 },
+              "sobonRelevant": { "$ref": "#/components/schemas/UncertainBoolean" },
+              "muenchnerKitafoerderung": { "type": "boolean" },
+              "miniKita": { "type": "boolean" },
+              "kitz": { "type": "boolean" },
+              "integrationseinrichtung": { "type": "boolean" },
+              "nameTraeger": { "type": "string" },
+              "gesamtplaetzeNachBE": { "type": "integer", "format": "int32" },
+              "kinderkrippenplaetzeNachBE": { "type": "integer", "format": "int32" },
+              "ueberregionaleKinderkrippenplaetze": { "type": "integer", "format": "int32" },
+              "belegungKinderkrippenplaetze": { "type": "integer", "format": "int32" },
+              "sollBelegungKinderkrippenplaetzeKePlus": { "type": "integer", "format": "int32" },
+              "sollBelegungKinderkrippenplaetze": { "type": "integer", "format": "int32" },
+              "integrationsplaetzeKinderkrippeKePlus": { "type": "integer", "format": "int32" },
+              "integrationsplaetzeKinderkrippe": { "type": "integer", "format": "int32" },
+              "belegungIntegrationsplaetzeKinderkrippe": { "type": "integer", "format": "int32" },
+              "kindergartenplaetzeNachBE": { "type": "integer", "format": "int32" },
+              "ueberregionaleKindergartenplaetze": { "type": "integer", "format": "int32" },
+              "belegungKindergartenplaetze": { "type": "integer", "format": "int32" },
+              "sollBelegungKindergartenplaetzeKePlus": { "type": "integer", "format": "int32" },
+              "sollBelegungKindergartenplaetze": { "type": "integer", "format": "int32" },
+              "integrationsplaetzeKindergartenKePlus": { "type": "integer", "format": "int32" },
+              "integrationsplaetzeKindergarten": { "type": "integer", "format": "int32" },
+              "belegungIntegrationsplaetzeKindergarten": { "type": "integer", "format": "int32" },
+              "hortplaetzeNachBE": { "type": "integer", "format": "int32" },
+              "ueberregionaleHortplaetze": { "type": "integer", "format": "int32" },
+              "belegungHortplaetze": { "type": "integer", "format": "int32" },
+              "sollBelegungHortplaetzeKePlus": { "type": "integer", "format": "int32" },
+              "sollBelegungHortplaetze": { "type": "integer", "format": "int32" },
+              "integrationsplaetzeHortKePlus": { "type": "integer", "format": "int32" },
+              "integrationsplaetzeHort": { "type": "integer", "format": "int32" },
+              "belegungIntegrationsplaetzeHort": { "type": "integer", "format": "int32" },
+              "linkKePlus": { "type": "string" },
+              "verteilungKitaplanungsbereiche": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
+              },
+              "verteilungGrundschulsprengel": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
               }
             }
           }
         ],
-        "required": ["anlassPlanung", "nameEinrichtung", "status"]
+        "required": ["anlassPlanung", "nameEinrichtung", "sobonRelevant", "status"]
       },
       "InfrastruktureinrichtungDto": {
         "type": "object",
@@ -2615,7 +2915,7 @@
           "fertigstellungsjahr": { "type": "integer", "format": "int32", "maximum": 2100, "minimum": 1900 },
           "status": {
             "type": "string",
-            "enum": ["UNSPECIFIED", "UNGESICHERTE_PLANUNG", "GESICHERTE_PLANUNG", "PLANUNG_ZURUECKGEZOGEN", "BESTAND"]
+            "enum": ["UNSPECIFIED", "BESTAND", "UNGESICHERTE_PLANUNG", "GESICHERTE_PLANUNG", "PLANUNG_ZURUECKGEZOGEN"]
           },
           "flaecheGesamtgrundstueck": { "type": "number" },
           "flaecheTeilgrundstueck": { "type": "number" },
@@ -2642,9 +2942,6 @@
           {
             "type": "object",
             "properties": {
-              "anzahlKindergartenPlaetze": { "type": "integer", "format": "int32" },
-              "anzahlKindergartenGruppen": { "type": "integer", "format": "int32" },
-              "wohnungsnaheKindergartenPlaetze": { "type": "integer", "format": "int32" },
               "einrichtungstraeger": {
                 "type": "string",
                 "enum": [
@@ -2658,17 +2955,31 @@
                   "PRIVATE_TRAEGERSCHAFT",
                   "KIRCHLICHE_TRAEGERSCHAFT"
                 ]
+              },
+              "fertigstellungsmonat": { "type": "integer", "format": "int32", "maximum": 12, "minimum": 1 },
+              "sobonRelevant": { "$ref": "#/components/schemas/UncertainBoolean" },
+              "muenchnerKitafoerderung": { "type": "boolean" },
+              "miniKita": { "type": "boolean" },
+              "integrationseinrichtung": { "type": "boolean" },
+              "nameTraeger": { "type": "string" },
+              "gesamtplaetzeNachBE": { "type": "integer", "format": "int32" },
+              "kindergartenplaetzeNachBE": { "type": "integer", "format": "int32" },
+              "ueberregionaleKindergartenplaetze": { "type": "integer", "format": "int32" },
+              "belegungKindergartenplaetze": { "type": "integer", "format": "int32" },
+              "sollBelegungKindergartenplaetzeKePlus": { "type": "integer", "format": "int32" },
+              "sollBelegungKindergartenplaetze": { "type": "integer", "format": "int32" },
+              "integrationsplaetzeKindergartenKePlus": { "type": "integer", "format": "int32" },
+              "integrationsplaetzeKindergarten": { "type": "integer", "format": "int32" },
+              "belegungIntegrationsplaetzeKindergarten": { "type": "integer", "format": "int32" },
+              "linkKePlus": { "type": "string" },
+              "verteilungKitaplanungsbereiche": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
               }
             }
           }
         ],
-        "required": [
-          "anlassPlanung",
-          "anzahlKindergartenGruppen",
-          "anzahlKindergartenPlaetze",
-          "nameEinrichtung",
-          "status"
-        ]
+        "required": ["anlassPlanung", "nameEinrichtung", "sobonRelevant", "status"]
       },
       "KinderkrippeDto": {
         "allOf": [
@@ -2676,9 +2987,6 @@
           {
             "type": "object",
             "properties": {
-              "anzahlKinderkrippePlaetze": { "type": "integer", "format": "int32" },
-              "anzahlKinderkrippeGruppen": { "type": "integer", "format": "int32" },
-              "wohnungsnaheKinderkrippePlaetze": { "type": "integer", "format": "int32" },
               "einrichtungstraeger": {
                 "type": "string",
                 "enum": [
@@ -2692,17 +3000,31 @@
                   "PRIVATE_TRAEGERSCHAFT",
                   "KIRCHLICHE_TRAEGERSCHAFT"
                 ]
+              },
+              "fertigstellungsmonat": { "type": "integer", "format": "int32", "maximum": 12, "minimum": 1 },
+              "sobonRelevant": { "$ref": "#/components/schemas/UncertainBoolean" },
+              "muenchnerKitafoerderung": { "type": "boolean" },
+              "miniKita": { "type": "boolean" },
+              "integrationseinrichtung": { "type": "boolean" },
+              "nameTraeger": { "type": "string" },
+              "gesamtplaetzeNachBE": { "type": "integer", "format": "int32" },
+              "kinderkrippenplaetzeNachBE": { "type": "integer", "format": "int32" },
+              "ueberregionaleKinderkrippenplaetze": { "type": "integer", "format": "int32" },
+              "belegungKinderkrippenplaetze": { "type": "integer", "format": "int32" },
+              "sollBelegungKinderkrippenplaetzeKePlus": { "type": "integer", "format": "int32" },
+              "sollBelegungKinderkrippenplaetze": { "type": "integer", "format": "int32" },
+              "integrationsplaetzeKinderkrippeKePlus": { "type": "integer", "format": "int32" },
+              "integrationsplaetzeKinderkrippe": { "type": "integer", "format": "int32" },
+              "belegungIntegrationsplaetzeKinderkrippe": { "type": "integer", "format": "int32" },
+              "linkKePlus": { "type": "string" },
+              "verteilungKitaplanungsbereiche": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
               }
             }
           }
         ],
-        "required": [
-          "anlassPlanung",
-          "anzahlKinderkrippeGruppen",
-          "anzahlKinderkrippePlaetze",
-          "nameEinrichtung",
-          "status"
-        ]
+        "required": ["anlassPlanung", "nameEinrichtung", "sobonRelevant", "status"]
       },
       "KitaplanungsbereichDto": {
         "type": "object",
@@ -2756,6 +3078,14 @@
           }
         ],
         "required": ["anlassPlanung", "nameEinrichtung", "sobonRelevant", "status"]
+      },
+      "PlatzverteilungEintragDto": {
+        "type": "object",
+        "properties": {
+          "planungsbereich": { "type": "string", "minLength": 1 },
+          "anteil": { "type": "integer", "format": "int32", "maximum": 100, "minimum": 1 }
+        },
+        "required": ["anteil", "planungsbereich"]
       },
       "PointGeometryDto": {
         "type": "object",
@@ -3020,6 +3350,7 @@
           "filterRealisierungsbeginnBis": { "type": "integer", "format": "int32" },
           "filterNurEigeneAbfragen": { "type": "boolean" },
           "filterNurEigeneVorgaenge": { "type": "boolean" },
+          "filterNurEigeneInfrastruktureinrichtungen": { "type": "boolean" },
           "filterStatusAbfrage": { "type": "array", "items": { "$ref": "#/components/schemas/StatusAbfrage" } },
           "filterSobonRelevant": { "$ref": "#/components/schemas/UncertainBoolean" },
           "filterWeGesamtVon": { "type": "integer", "format": "int32" },
@@ -3056,7 +3387,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "enum": ["UNSPECIFIED", "UNGESICHERTE_PLANUNG", "GESICHERTE_PLANUNG", "PLANUNG_ZURUECKGEZOGEN", "BESTAND"]
+              "enum": ["UNSPECIFIED", "BESTAND", "UNGESICHERTE_PLANUNG", "GESICHERTE_PLANUNG", "PLANUNG_ZURUECKGEZOGEN"]
             }
           },
           "filterAnlassPlanung": {
@@ -3120,6 +3451,7 @@
           "filterRealisierungsbeginnBis": { "type": "integer", "format": "int32" },
           "filterNurEigeneAbfragen": { "type": "boolean" },
           "filterNurEigeneVorgaenge": { "type": "boolean" },
+          "filterNurEigeneInfrastruktureinrichtungen": { "type": "boolean" },
           "filterStatusAbfrage": { "type": "array", "items": { "$ref": "#/components/schemas/StatusAbfrage" } },
           "filterSobonRelevant": { "$ref": "#/components/schemas/UncertainBoolean" },
           "filterWeGesamtVon": { "type": "integer", "format": "int32" },
@@ -3156,7 +3488,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "enum": ["UNSPECIFIED", "UNGESICHERTE_PLANUNG", "GESICHERTE_PLANUNG", "PLANUNG_ZURUECKGEZOGEN", "BESTAND"]
+              "enum": ["UNSPECIFIED", "BESTAND", "UNGESICHERTE_PLANUNG", "GESICHERTE_PLANUNG", "PLANUNG_ZURUECKGEZOGEN"]
             }
           },
           "filterAnlassPlanung": {
@@ -3315,10 +3647,10 @@
                 "type": "string",
                 "enum": [
                   "UNSPECIFIED",
+                  "BESTAND",
                   "UNGESICHERTE_PLANUNG",
                   "GESICHERTE_PLANUNG",
-                  "PLANUNG_ZURUECKGEZOGEN",
-                  "BESTAND"
+                  "PLANUNG_ZURUECKGEZOGEN"
                 ]
               },
               "anlassPlanung": {
@@ -3444,8 +3776,7 @@
                 "BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG",
                 "BEFREIUNG"
               ]
-            },
-            "minItems": 1
+            }
           },
           "wesentlicheRechtsgrundlageFreieEingabe": { "type": "string", "maxLength": 1000, "minLength": 0 },
           "wesentlicheRechtsgrundlageAngabenZurBefreiung": { "type": "string", "maxLength": 1000, "minLength": 0 },
@@ -3469,19 +3800,10 @@
           "weAnmerkung": { "type": "string", "maxLength": 200, "minLength": 0 },
           "bauabschnitte": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/BauabschnittDto" },
-            "minItems": 1
+            "items": { "$ref": "#/components/schemas/BauabschnittDto" }
           }
         },
-        "required": [
-          "abfragevariantenNr",
-          "bauabschnitte",
-          "gfWohnenSonderwohnformen",
-          "name",
-          "realisierungVon",
-          "weSonderwohnformen",
-          "wesentlicheRechtsgrundlage"
-        ]
+        "required": ["abfragevariantenNr", "gfWohnenSonderwohnformen", "name", "weSonderwohnformen"]
       },
       "AbfragevarianteBauleitplanverfahrenAngelegtDto": {
         "type": "object",
@@ -3506,8 +3828,7 @@
                 "BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG",
                 "FREIE_EINGABE"
               ]
-            },
-            "minItems": 1
+            }
           },
           "planartFreieEingabe": { "type": "string", "maxLength": 1000, "minLength": 0 },
           "realisierungVon": { "type": "integer", "format": "int32", "maximum": 2100, "minimum": 1900 },
@@ -3527,19 +3848,10 @@
           "weAnmerkung": { "type": "string", "maxLength": 200, "minLength": 0 },
           "bauabschnitte": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/BauabschnittDto" },
-            "minItems": 1
+            "items": { "$ref": "#/components/schemas/BauabschnittDto" }
           }
         },
-        "required": [
-          "abfragevariantenNr",
-          "bauabschnitte",
-          "gfWohnenSonderwohnformen",
-          "name",
-          "planart",
-          "realisierungVon",
-          "weSonderwohnformen"
-        ]
+        "required": ["abfragevariantenNr", "gfWohnenSonderwohnformen", "name", "weSonderwohnformen"]
       },
       "AbfragevarianteWeiteresVerfahrenAngelegtDto": {
         "type": "object",
@@ -3570,8 +3882,7 @@
                 "BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG",
                 "BEFREIUNG"
               ]
-            },
-            "minItems": 1
+            }
           },
           "wesentlicheRechtsgrundlageFreieEingabe": { "type": "string", "maxLength": 1000, "minLength": 0 },
           "wesentlicheRechtsgrundlageAngabenZurBefreiung": { "type": "string", "maxLength": 1000, "minLength": 0 },
@@ -3596,14 +3907,7 @@
           "weAnmerkung": { "type": "string", "maxLength": 200, "minLength": 0 },
           "bauabschnitte": { "type": "array", "items": { "$ref": "#/components/schemas/BauabschnittDto" } }
         },
-        "required": [
-          "abfragevariantenNr",
-          "gfWohnenSonderwohnformen",
-          "name",
-          "realisierungVon",
-          "weSonderwohnformen",
-          "wesentlicheRechtsgrundlage"
-        ]
+        "required": ["abfragevariantenNr", "gfWohnenSonderwohnformen", "name", "weSonderwohnformen"]
       },
       "BauabschnittDto": {
         "type": "object",
@@ -3682,13 +3986,12 @@
               "abfragevariantenBaugenehmigungsverfahren": {
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/AbfragevarianteBaugenehmigungsverfahrenAngelegtDto" },
-                "maxItems": 5,
-                "minItems": 1
+                "maxItems": 5
               }
             }
           }
         ],
-        "required": ["abfragevariantenBaugenehmigungsverfahren", "fristBearbeitung", "name", "verfahrensstand"]
+        "required": ["fristBearbeitung", "name", "verfahrensstand"]
       },
       "BauleitplanverfahrenAngelegtDto": {
         "allOf": [
@@ -3745,14 +4048,12 @@
               "abfragevariantenBauleitplanverfahren": {
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/AbfragevarianteBauleitplanverfahrenAngelegtDto" },
-                "maxItems": 5,
-                "minItems": 1
+                "maxItems": 5
               }
             }
           }
         ],
         "required": [
-          "abfragevariantenBauleitplanverfahren",
           "fristBearbeitung",
           "mitzeichnungBeschlussentwurf",
           "name",
@@ -3829,20 +4130,12 @@
               "abfragevariantenWeiteresVerfahren": {
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/AbfragevarianteWeiteresVerfahrenAngelegtDto" },
-                "maxItems": 5,
-                "minItems": 1
+                "maxItems": 5
               }
             }
           }
         ],
-        "required": [
-          "abfragevariantenWeiteresVerfahren",
-          "fristBearbeitung",
-          "mitzeichnungBeschlussentwurf",
-          "name",
-          "sobonRelevant",
-          "verfahrensstand"
-        ]
+        "required": ["fristBearbeitung", "mitzeichnungBeschlussentwurf", "name", "sobonRelevant", "verfahrensstand"]
       },
       "AbfrageDto": {
         "type": "object",
@@ -4302,16 +4595,6 @@
             "type": "array",
             "items": { "$ref": "#/components/schemas/WohneinheitenProFoerderartProJahrDto" }
           }
-        }
-      },
-      "BearbeitungsArt": { "type": "string", "enum": ["ERSTELLT", "AKTUALISIERT", "STATUSAENDERUNG"] },
-      "BearbeitungshistorieDto": {
-        "type": "object",
-        "properties": {
-          "art": { "$ref": "#/components/schemas/BearbeitungsArt" },
-          "zielStatus": { "$ref": "#/components/schemas/StatusAbfrage" },
-          "zeitpunkt": { "type": "string", "format": "date-time" },
-          "bearbeitendePerson": { "$ref": "#/components/schemas/BearbeitendePersonDto" }
         }
       },
       "BedarfsmeldungDto": {
@@ -5232,14 +5515,14 @@
       "MetabaseReportingDto": {
         "type": "object",
         "properties": {
-          "url": { "type": "string" },
-          "reportErgebnissePlanungsursaechlich": { "type": "string" },
-          "reportErgebnisseSobonUrsaechlich": { "type": "string" },
-          "reportWohneinheiten": { "type": "string" },
           "reportBauratendatei": { "type": "string" },
           "reportKitaplanungsbereichKrippe": { "type": "string" },
           "reportKitaplanungsbereichKiga": { "type": "string" },
-          "reportAndere": { "type": "string" }
+          "reportAndere": { "type": "string" },
+          "url": { "type": "string" },
+          "reportErgebnissePlanungsursaechlich": { "type": "string" },
+          "reportErgebnisseSobonUrsaechlich": { "type": "string" },
+          "reportWohneinheiten": { "type": "string" }
         }
       },
       "FileInformationDto": {
@@ -5289,6 +5572,7 @@
           "anlassPlanung": { "$ref": "#/components/schemas/LookupListDto" },
           "einrichtungstraeger": { "$ref": "#/components/schemas/LookupListDto" },
           "einrichtungstraegerSchulen": { "$ref": "#/components/schemas/LookupListDto" },
+          "einrichtungstraegerKinderkrippeKindergartenHausFuerKinder": { "$ref": "#/components/schemas/LookupListDto" },
           "infrastruktureinrichtungTyp": { "$ref": "#/components/schemas/LookupListDto" },
           "artGsNachmittagBetreuung": { "$ref": "#/components/schemas/LookupListDto" },
           "sobonOrientierungswertJahr": { "$ref": "#/components/schemas/LookupListDto" },

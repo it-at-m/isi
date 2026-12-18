@@ -33,10 +33,9 @@
         <itm-java-codeformat.version>1.0.10</itm-java-codeformat.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <spring.cloud.version>2025.1.5</spring.cloud.version>
+        <spring.cloud.version>2026.0.0</spring.cloud.version>
         <cyclonedx-maven-plugin.version>2.9.3</cyclonedx-maven-plugin.version>
         <spring.boot.version>4.2.0</spring.boot.version>
-        <spring.boot.test>4.1.0</spring.boot.test>
         <apache.commons.text>1.15.0</apache.commons.text>
         <apache.commons.collections4>4.6.0</apache.commons.collections4>
         <logstash.encoder>9.0</logstash.encoder>
@@ -260,6 +259,11 @@
             <scope>test</scope>
         </dependency>
         <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
             <scope>test</scope>
@@ -304,6 +308,12 @@
         <dependency>
             <groupId>org.testcontainers</groupId>
             <artifactId>testcontainers-elasticsearch</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Tests against PostgreSQL with the Flyway migrations (JDBC URL jdbc:tc:..., see application-unittest.yml) -->
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-postgresql</artifactId>
             <scope>test</scope>
         </dependency>
 
@@ -408,6 +418,12 @@
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-text</artifactId>
             <version>${apache.commons.text}</version>
+        </dependency>
+
+        <!-- PostGIS geometries in entities (JTS) -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-spatial</artifactId>
         </dependency>
 
         <!-- geotools -->
