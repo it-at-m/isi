@@ -15,16 +15,6 @@
         <description/>
       </parameter>
       <parameter>
-        <name>anzahl_kinderkrippe_gruppen</name>
-        <default_value/>
-        <description/>
-      </parameter>
-      <parameter>
-        <name>anzahl_kinderkrippe_plaetze</name>
-        <default_value/>
-        <description/>
-      </parameter>
-      <parameter>
         <name>bauvorhaben_id</name>
         <default_value/>
         <description/>
@@ -41,6 +31,16 @@
       </parameter>
       <parameter>
         <name>bearbeitende_person_organisationseinheit</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>belegung_integrationsplaetze_kinderkrippe</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>belegung_kinderkrippenplaetze</name>
         <default_value/>
         <description/>
       </parameter>
@@ -65,12 +65,12 @@
         <description/>
       </parameter>
       <parameter>
-        <name>flaeche_gesamtgrundstueck</name>
+        <name>fertigstellungsmonat</name>
         <default_value/>
         <description/>
       </parameter>
       <parameter>
-        <name>flaeche_teilgrundstueck</name>
+        <name>gesamtplaetze_nach_be</name>
         <default_value/>
         <description/>
       </parameter>
@@ -95,6 +95,26 @@
         <description/>
       </parameter>
       <parameter>
+        <name>integrationseinrichtung</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>integrationsplaetze_kinderkrippe</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>integrationsplaetze_kinderkrippe_ke_plus</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>kinderkrippenplaetze_nach_be</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
         <name>last_modified_date_time</name>
         <default_value/>
         <description/>
@@ -110,12 +130,32 @@
         <description/>
       </parameter>
       <parameter>
+        <name>link_ke_plus</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
         <name>longitude</name>
         <default_value/>
         <description/>
       </parameter>
       <parameter>
+        <name>mini_kita</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>muenchner_kitafoerderung</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
         <name>name_einrichtung</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>name_traeger</name>
         <default_value/>
         <description/>
       </parameter>
@@ -135,6 +175,21 @@
         <description/>
       </parameter>
       <parameter>
+        <name>sobon_relevant</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>soll_belegung_kinderkrippenplaetze</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>soll_belegung_kinderkrippenplaetze_ke_plus</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
         <name>status</name>
         <default_value/>
         <description/>
@@ -145,12 +200,17 @@
         <description/>
       </parameter>
       <parameter>
+        <name>ueberregionale_kinderkrippenplaetze</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
         <name>verortung</name>
         <default_value/>
         <description/>
       </parameter>
       <parameter>
-        <name>wohnungsnahe_kinderkrippe_plaetze</name>
+        <name>verteilung_kitaplanungsbereiche</name>
         <default_value/>
         <description/>
       </parameter>
@@ -608,7 +668,7 @@
     </notepad>
     <notepad>
       <note>Row mit neuen Columns an den Folge-Step übergeben</note>
-      <xloc>1376</xloc>
+      <xloc>1488</xloc>
       <yloc>304</yloc>
       <width>373</width>
       <heigth>30</heigth>
@@ -629,7 +689,7 @@
     </notepad>
     <notepad>
       <note>Column "einrichtungstraeger_code" ermitteln</note>
-      <xloc>704</xloc>
+      <xloc>928</xloc>
       <yloc>304</yloc>
       <width>309</width>
       <heigth>30</heigth>
@@ -650,7 +710,7 @@
     </notepad>
     <notepad>
       <note>Column "kategorie" ermitteln</note>
-      <xloc>1120</xloc>
+      <xloc>1264</xloc>
       <yloc>304</yloc>
       <width>205</width>
       <heigth>30</heigth>
@@ -692,7 +752,7 @@
     </notepad>
     <notepad>
       <note>neue Spalten hinzufügen</note>
-      <xloc>448</xloc>
+      <xloc>384</xloc>
       <yloc>304</yloc>
       <width>174</width>
       <heigth>30</heigth>
@@ -714,16 +774,6 @@
   </notepads>
   <order>
     <hop>
-      <from>Get rows from result</from>
-      <to>Add columns</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Add columns</from>
-      <to>TransformationEinrichtungstraegerCode</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>TransformationEinrichtungstraegerCode</from>
       <to>TransformationKategorie</to>
       <enabled>Y</enabled>
@@ -731,6 +781,21 @@
     <hop>
       <from>TransformationKategorie</from>
       <to>Copy rows to result</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Get rows from result</from>
+      <to>Add columns</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Add columns</from>
+      <to>Berechne wohnungsnahe_kinderkrippen_plaetze</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Berechne wohnungsnahe_kinderkrippen_plaetze</from>
+      <to>TransformationEinrichtungstraegerCode</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -780,7 +845,62 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>528</xloc>
+      <xloc>448</xloc>
+      <yloc>224</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Berechne wohnungsnahe_kinderkrippen_plaetze</name>
+    <type>ScriptValueMod</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>//Script here
+
+wohnungsnahe_kinderkrippe_plaetze =
+  (soll_belegung_kinderkrippenplaetze != null &amp;&amp;
+   ueberregionale_kinderkrippenplaetze != null)
+    ? (soll_belegung_kinderkrippenplaetze -
+       ueberregionale_kinderkrippenplaetze)
+    : null;
+if (wohnungsnahe_kinderkrippe_plaetze != null &amp;&amp; wohnungsnahe_kinderkrippe_plaetze &lt; 0) {
+	wohnungsnahe_kinderkrippe_plaetze = 0;
+}	
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>wohnungsnahe_kinderkrippe_plaetze</name>
+        <rename>wohnungsnahe_kinderkrippe_plaetze</rename>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>736</xloc>
       <yloc>224</yloc>
       <draw>Y</draw>
     </GUI>
@@ -805,7 +925,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1552</xloc>
+      <xloc>1648</xloc>
       <yloc>224</yloc>
       <draw>Y</draw>
     </GUI>
@@ -913,18 +1033,6 @@
         <precision>-1</precision>
       </field>
       <field>
-        <name>flaeche_gesamtgrundstueck</name>
-        <type>Number</type>
-        <length>10</length>
-        <precision>2</precision>
-      </field>
-      <field>
-        <name>flaeche_teilgrundstueck</name>
-        <type>Number</type>
-        <length>10</length>
-        <precision>2</precision>
-      </field>
-      <field>
         <name>lfd_nr</name>
         <type>Integer</type>
         <length>-1</length>
@@ -955,6 +1063,12 @@
         <precision>-1</precision>
       </field>
       <field>
+        <name>verteilung_kitaplanungsbereiche</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
         <name>bearbeitende_person_email</name>
         <type>String</type>
         <length>-1</length>
@@ -973,31 +1087,103 @@
         <precision>-1</precision>
       </field>
       <field>
-        <name>anzahl_kinderkrippe_gruppen</name>
-        <type>Integer</type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-      <field>
-        <name>anzahl_kinderkrippe_plaetze</name>
-        <type>Integer</type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-      <field>
         <name>einrichtungstraeger</name>
         <type>String</type>
         <length>-1</length>
         <precision>-1</precision>
       </field>
       <field>
-        <name>wohnungsnahe_kinderkrippe_plaetze</name>
+        <name>id_kibig_web</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>sobon_relevant</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>muenchner_kitafoerderung</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>mini_kita</name>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>integrationseinrichtung</name>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>name_traeger</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>gesamtplaetze_nach_be</name>
         <type>Integer</type>
         <length>-1</length>
         <precision>-1</precision>
       </field>
       <field>
-        <name>id_kibig_web</name>
+        <name>kinderkrippenplaetze_nach_be</name>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>ueberregionale_kinderkrippenplaetze</name>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>belegung_kinderkrippenplaetze</name>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>soll_belegung_kinderkrippenplaetze_ke_plus</name>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>soll_belegung_kinderkrippenplaetze</name>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>integrationsplaetze_kinderkrippe_ke_plus</name>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>integrationsplaetze_kinderkrippe</name>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>belegung_integrationsplaetze_kinderkrippe</name>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>link_ke_plus</name>
         <type>String</type>
         <length>-1</length>
         <precision>-1</precision>
@@ -1083,7 +1269,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>848</xloc>
+      <xloc>1072</xloc>
       <yloc>224</yloc>
       <draw>Y</draw>
     </GUI>
@@ -1159,7 +1345,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1216</xloc>
+      <xloc>1328</xloc>
       <yloc>224</yloc>
       <draw>Y</draw>
     </GUI>

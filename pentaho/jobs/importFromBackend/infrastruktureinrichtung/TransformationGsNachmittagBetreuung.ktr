@@ -155,6 +155,11 @@
         <description/>
       </parameter>
       <parameter>
+        <name>verteilung_grundschulsprengel</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
         <name>wohnungsnahe_hort_plaetze</name>
         <default_value/>
         <description/>
@@ -829,6 +834,12 @@
       </field>
       <field>
         <name>verortung</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>verteilung_grundschulsprengel</name>
         <type>String</type>
         <length>-1</length>
         <precision>-1</precision>

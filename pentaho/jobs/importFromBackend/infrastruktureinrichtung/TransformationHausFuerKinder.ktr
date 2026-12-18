@@ -170,6 +170,16 @@
         <description/>
       </parameter>
       <parameter>
+        <name>verteilung_kitaplanungsbereiche</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>verteilung_grundschulsprengel</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
         <name>wohnungsnahe_hort_plaetze</name>
         <default_value/>
         <description/>
@@ -623,11 +633,6 @@
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>Add columns</from>
-      <to>TransformationEinrichtungstraegerCode</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>TransformationEinrichtungstraegerCode</from>
       <to>TransformationKategorie</to>
       <enabled>Y</enabled>
@@ -635,6 +640,16 @@
     <hop>
       <from>TransformationKategorie</from>
       <to>Copy rows to result</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Add columns</from>
+      <to>Berechne wohnungsnahe_kinderkrippen_kindergarten_hort_plaetze</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Berechne wohnungsnahe_kinderkrippen_kindergarten_hort_plaetze</from>
+      <to>TransformationEinrichtungstraegerCode</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -690,6 +705,94 @@
     </GUI>
   </step>
   <step>
+    <name>Berechne wohnungsnahe_kinderkrippen_kindergarten_hort_plaetze</name>
+    <type>ScriptValueMod</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>//Script here
+
+wohnungsnahe_kinderkrippe_plaetze =
+  (soll_belegung_kinderkrippenplaetze != null &amp;&amp;
+   ueberregionale_kinderkrippenplaetze != null)
+    ? (soll_belegung_kinderkrippenplaetze -
+       ueberregionale_kinderkrippenplaetze)
+    : null;
+if (wohnungsnahe_kinderkrippe_plaetze != null &amp;&amp; wohnungsnahe_kinderkrippe_plaetze &lt; 0) {
+	wohnungsnahe_kinderkrippe_plaetze = 0;
+}	
+wohnungsnahe_kindergarten_plaetze =
+  (soll_belegung_kindergartenplaetze != null &amp;&amp;
+   ueberregionale_kindergartenplaetze != null)
+    ? (soll_belegung_kindergartenplaetze -
+       ueberregionale_kindergartenplaetze)
+    : null;
+if (wohnungsnahe_kindergarten_plaetze != null &amp;&amp; wohnungsnahe_kindergarten_plaetze &lt; 0) {
+	wohnungsnahe_kindergarten_plaetze = 0;
+}
+wohnungsnahe_hortplaetze =
+  (soll_belegung_hortplaetze != null &amp;&amp;
+   ueberregionale_hortplaetze != null)
+    ? (soll_belegung_hortplaetze -
+       ueberregionale_hortplaetze)
+    : null;
+if (wohnungsnahe_hortplaetze != null &amp;&amp; wohnungsnahe_hortplaetze &lt; 0) {
+	wohnungsnahe_hortplaetze = 0;
+}</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>wohnungsnahe_kinderkrippe_plaetze</name>
+        <rename>wohnungsnahe_kinderkrippe_plaetze</rename>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>wohnungsnahe_kindergarten_plaetze</name>
+        <rename>wohnungsnahe_kindergarten_plaetze</rename>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>wohnungsnahe_hortplaetze</name>
+        <rename>wohnungsnahe_hortplaetze</rename>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>784</xloc>
+      <yloc>144</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
     <name>Copy rows to result</name>
     <type>RowsToResult</type>
     <description/>
@@ -709,7 +812,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1136</xloc>
+      <xloc>1840</xloc>
       <yloc>144</yloc>
       <draw>Y</draw>
     </GUI>
@@ -854,6 +957,18 @@
       </field>
       <field>
         <name>verortung</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>verteilung_kitaplanungsbereiche</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>verteilung_grundschulsprengel</name>
         <type>String</type>
         <length>-1</length>
         <precision>-1</precision>
@@ -1023,7 +1138,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>592</xloc>
+      <xloc>1248</xloc>
       <yloc>144</yloc>
       <draw>Y</draw>
     </GUI>
@@ -1099,7 +1214,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>896</xloc>
+      <xloc>1632</xloc>
       <yloc>144</yloc>
       <draw>Y</draw>
     </GUI>

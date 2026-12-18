@@ -683,16 +683,6 @@
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>TransformationKinderkrippe</from>
-      <to>Insert / update Kinderkrippe</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>TransformationKindergarten</from>
-      <to>Insert / update Kindergarten</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>TransformationGsNachmittagBetreuung</from>
       <to>Insert / update GS Nachmittag Betreuung</to>
       <enabled>Y</enabled>
@@ -705,11 +695,6 @@
     <hop>
       <from>TransformationMittelschule</from>
       <to>Insert / update Mittelschule</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>TransformationHausFuerKinder</from>
-      <to>Insert / update Haus für Kinder</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
@@ -783,23 +768,8 @@
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>Insert / update Kinderkrippe</from>
-      <to>Log Insert Kinderkrippe into Reporting</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Insert / update Kindergarten</from>
-      <to>Log Insert Kindergarten into Reporting</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>Insert / update GS Nachmittag Betreuung</from>
       <to>Log Insert GS Nachmittag Betreuung into Reporting</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Insert / update Haus für Kinder</from>
-      <to>Log Insert Haus für Kinder into Reporting</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
@@ -830,6 +800,36 @@
     <hop>
       <from>Log Read from Backend Nachbarschaftstreff</from>
       <to>Insert / update Nachbarschaftstreff</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Log Insert Kinderkrippe into Reporting</from>
+      <to>Insert / update Kinderkrippe</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>TransformationKinderkrippe</from>
+      <to>Log Insert Kinderkrippe into Reporting</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>TransformationKindergarten</from>
+      <to>Log Insert Kindergarten into Reporting</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Log Insert Kindergarten into Reporting</from>
+      <to>Insert / update Kindergarten</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>TransformationHausFuerKinder</from>
+      <to>Log Insert Haus für Kinder into Reporting</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Log Insert Haus für Kinder into Reporting</from>
+      <to>Insert / update Haus für Kinder</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -1020,6 +1020,11 @@
       <value>
         <name>verortung</name>
         <rename>verortung</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>verteilung_grundschulsprengel</name>
+        <rename>verteilung_grundschulsprengel</rename>
         <update>Y</update>
       </value>
       <value>
@@ -1316,7 +1321,7 @@
     <commit>100</commit>
     <update_bypassed>N</update_bypassed>
     <lookup>
-      <schema>${isi-target-schema}</schema>
+      <schema>isidbuser</schema>
       <table>infrastruktureinrichtung</table>
       <key>
         <name>id</name>
@@ -1406,16 +1411,6 @@
         <update>Y</update>
       </value>
       <value>
-        <name>flaeche_gesamtgrundstueck</name>
-        <rename>flaeche_gesamtgrundstueck</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>flaeche_teilgrundstueck</name>
-        <rename>flaeche_teilgrundstueck</rename>
-        <update>Y</update>
-      </value>
-      <value>
         <name>lfd_nr</name>
         <rename>lfd_nr</rename>
         <update>Y</update>
@@ -1441,6 +1436,16 @@
         <update>Y</update>
       </value>
       <value>
+        <name>verteilung_kitaplanungsbereiche</name>
+        <rename>verteilung_kitaplanungsbereiche</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>verteilung_grundschulsprengel</name>
+        <rename>verteilung_grundschulsprengel</rename>
+        <update>Y</update>
+      </value>
+      <value>
         <name>bearbeitende_person_email</name>
         <rename>bearbeitende_person_email</rename>
         <update>Y</update>
@@ -1456,58 +1461,8 @@
         <update>Y</update>
       </value>
       <value>
-        <name>id_kibig_web</name>
-        <rename>id_kibig_web</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>anzahl_hort_gruppen</name>
-        <rename>anzahl_hort_gruppen</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>anzahl_hort_plaetze</name>
-        <rename>anzahl_hort_plaetze</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>anzahl_kindergarten_gruppen</name>
-        <rename>anzahl_kindergarten_gruppen</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>anzahl_kindergarten_plaetze</name>
-        <rename>anzahl_kindergarten_plaetze</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>anzahl_kinderkrippe_gruppen</name>
-        <rename>anzahl_kinderkrippe_gruppen</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>anzahl_kinderkrippe_plaetze</name>
-        <rename>anzahl_kinderkrippe_plaetze</rename>
-        <update>Y</update>
-      </value>
-      <value>
         <name>einrichtungstraeger</name>
         <rename>einrichtungstraeger</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>wohnungsnahe_hort_plaetze</name>
-        <rename>wohnungsnahe_hort_plaetze</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>wohnungsnahe_kindergarten_plaetze</name>
-        <rename>wohnungsnahe_kindergarten_plaetze</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>wohnungsnahe_kinderkrippe_plaetze</name>
-        <rename>wohnungsnahe_kinderkrippe_plaetze</rename>
         <update>Y</update>
       </value>
       <value>
@@ -1521,8 +1476,193 @@
         <update>Y</update>
       </value>
       <value>
+        <name>id_kibig_web</name>
+        <rename>id_kibig_web</rename>
+        <update>Y</update>
+      </value>
+      <value>
         <name>anlass_planung</name>
         <rename>anlass_planung</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>sobon_relevant</name>
+        <rename>sobon_relevant</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>muenchner_kitafoerderung</name>
+        <rename>muenchner_kitafoerderung</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>mini_kita</name>
+        <rename>mini_kita</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>kitz</name>
+        <rename>kitz</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>integrationseinrichtung</name>
+        <rename>integrationseinrichtung</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>name_traeger</name>
+        <rename>name_traeger</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>gesamtplaetze_nach_be</name>
+        <rename>gesamtplaetze_nach_be</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>link_ke_plus</name>
+        <rename>link_ke_plus</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>kinderkrippenplaetze_nach_be</name>
+        <rename>kinderkrippenplaetze_nach_be</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>ueberregionale_kinderkrippenplaetze</name>
+        <rename>ueberregionale_kinderkrippenplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>belegung_kinderkrippenplaetze</name>
+        <rename>belegung_kinderkrippenplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>soll_belegung_kinderkrippenplaetze_ke_plus</name>
+        <rename>soll_belegung_kinderkrippenplaetze_ke_plus</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>soll_belegung_kinderkrippenplaetze</name>
+        <rename>soll_belegung_kinderkrippenplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>integrationsplaetze_kinderkrippe_ke_plus</name>
+        <rename>integrationsplaetze_kinderkrippe_ke_plus</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>integrationsplaetze_kinderkrippe</name>
+        <rename>integrationsplaetze_kinderkrippe</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>belegung_integrationsplaetze_kinderkrippe</name>
+        <rename>belegung_integrationsplaetze_kinderkrippe</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>wohnungsnahe_kinderkrippe_plaetze</name>
+        <rename>wohnungsnahe_kinderkrippe_plaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>kindergartenplaetze_nach_be</name>
+        <rename>kindergartenplaetze_nach_be</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>ueberregionale_kindergartenplaetze</name>
+        <rename>ueberregionale_kindergartenplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>belegung_kindergartenplaetze</name>
+        <rename>belegung_kindergartenplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>soll_belegung_kindergartenplaetze_ke_plus</name>
+        <rename>soll_belegung_kindergartenplaetze_ke_plus</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>soll_belegung_kindergartenplaetze</name>
+        <rename>soll_belegung_kindergartenplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>integrationsplaetze_kindergarten_ke_plus</name>
+        <rename>integrationsplaetze_kindergarten_ke_plus</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>integrationsplaetze_kindergarten</name>
+        <rename>integrationsplaetze_kindergarten</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>belegung_integrationsplaetze_kindergarten</name>
+        <rename>belegung_integrationsplaetze_kindergarten</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>wohnungsnahe_kindergarten_plaetze</name>
+        <rename>wohnungsnahe_kindergarten_plaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>hortplaetze_nach_be</name>
+        <rename>hortplaetze_nach_be</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>ueberregionale_hortplaetze</name>
+        <rename>ueberregionale_hortplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>soll_belegung_hortplaetze_ke_plus</name>
+        <rename>soll_belegung_hortplaetze_ke_plus</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>soll_belegung_hortplaetze</name>
+        <rename>soll_belegung_hortplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>integrationsplaetze_hort_ke_plus</name>
+        <rename>integrationsplaetze_hort_ke_plus</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>integrationsplaetze_hort</name>
+        <rename>integrationsplaetze_hort</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>belegung_integrationsplaetze_hort</name>
+        <rename>belegung_integrationsplaetze_hort</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>wohnungsnahe_hortplaetze</name>
+        <rename>wohnungsnahe_hortplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>fertigstellungsmonat</name>
+        <rename>fertigstellungsmonat</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>belegung_hortplaetze</name>
+        <rename>belegung_hortplaetze</rename>
         <update>Y</update>
       </value>
     </lookup>
@@ -1535,7 +1675,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1536</xloc>
+      <xloc>1792</xloc>
       <yloc>688</yloc>
       <draw>Y</draw>
     </GUI>
@@ -1645,16 +1785,6 @@
         <update>Y</update>
       </value>
       <value>
-        <name>flaeche_gesamtgrundstueck</name>
-        <rename>flaeche_gesamtgrundstueck</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>flaeche_teilgrundstueck</name>
-        <rename>flaeche_teilgrundstueck</rename>
-        <update>Y</update>
-      </value>
-      <value>
         <name>lfd_nr</name>
         <rename>lfd_nr</rename>
         <update>Y</update>
@@ -1680,6 +1810,11 @@
         <update>Y</update>
       </value>
       <value>
+        <name>verteilung_kitaplanungsbereiche</name>
+        <rename>verteilung_kitaplanungsbereiche</rename>
+        <update>Y</update>
+      </value>
+      <value>
         <name>bearbeitende_person_email</name>
         <rename>bearbeitende_person_email</rename>
         <update>Y</update>
@@ -1695,23 +1830,8 @@
         <update>Y</update>
       </value>
       <value>
-        <name>anzahl_kindergarten_gruppen</name>
-        <rename>anzahl_kindergarten_gruppen</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>anzahl_kindergarten_plaetze</name>
-        <rename>anzahl_kindergarten_plaetze</rename>
-        <update>Y</update>
-      </value>
-      <value>
         <name>einrichtungstraeger</name>
         <rename>einrichtungstraeger</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>wohnungsnahe_kindergarten_plaetze</name>
-        <rename>wohnungsnahe_kindergarten_plaetze</rename>
         <update>Y</update>
       </value>
       <value>
@@ -1734,6 +1854,91 @@
         <rename>anlass_planung</rename>
         <update>Y</update>
       </value>
+      <value>
+        <name>sobon_relevant</name>
+        <rename>sobon_relevant</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>wohnungsnahe_kindergarten_plaetze</name>
+        <rename>wohnungsnahe_kindergarten_plaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>muenchner_kitafoerderung</name>
+        <rename>muenchner_kitafoerderung</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>mini_kita</name>
+        <rename>mini_kita</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>integrationseinrichtung</name>
+        <rename>integrationseinrichtung</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>name_traeger</name>
+        <rename>name_traeger</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>gesamtplaetze_nach_be</name>
+        <rename>gesamtplaetze_nach_be</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>link_ke_plus</name>
+        <rename>link_ke_plus</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>kindergartenplaetze_nach_be</name>
+        <rename>kindergartenplaetze_nach_be</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>ueberregionale_kindergartenplaetze</name>
+        <rename>ueberregionale_kindergartenplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>belegung_kindergartenplaetze</name>
+        <rename>belegung_kindergartenplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>soll_belegung_kindergartenplaetze_ke_plus</name>
+        <rename>soll_belegung_kindergartenplaetze_ke_plus</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>soll_belegung_kindergartenplaetze</name>
+        <rename>soll_belegung_kindergartenplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>integrationsplaetze_kindergarten_ke_plus</name>
+        <rename>integrationsplaetze_kindergarten_ke_plus</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>integrationsplaetze_kindergarten</name>
+        <rename>integrationsplaetze_kindergarten</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>belegung_integrationsplaetze_kindergarten</name>
+        <rename>belegung_integrationsplaetze_kindergarten</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>fertigstellungsmonat</name>
+        <rename>fertigstellungsmonat</rename>
+        <update>N</update>
+      </value>
     </lookup>
     <attributes/>
     <cluster_schema/>
@@ -1744,7 +1949,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1536</xloc>
+      <xloc>1792</xloc>
       <yloc>480</yloc>
       <draw>Y</draw>
     </GUI>
@@ -1764,7 +1969,7 @@
     <commit>100</commit>
     <update_bypassed>N</update_bypassed>
     <lookup>
-      <schema>${isi-target-schema}</schema>
+      <schema>isidbuser</schema>
       <table>infrastruktureinrichtung</table>
       <key>
         <name>id</name>
@@ -1814,21 +2019,6 @@
         <update>Y</update>
       </value>
       <value>
-        <name>zone</name>
-        <rename>zone</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>east</name>
-        <rename>east</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>north</name>
-        <rename>north</rename>
-        <update>Y</update>
-      </value>
-      <value>
         <name>hausnummer</name>
         <rename>hausnummer</rename>
         <update>Y</update>
@@ -1851,16 +2041,6 @@
       <value>
         <name>fertigstellungsjahr</name>
         <rename>fertigstellungsjahr</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>flaeche_gesamtgrundstueck</name>
-        <rename>flaeche_gesamtgrundstueck</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>flaeche_teilgrundstueck</name>
-        <rename>flaeche_teilgrundstueck</rename>
         <update>Y</update>
       </value>
       <value>
@@ -1889,6 +2069,11 @@
         <update>Y</update>
       </value>
       <value>
+        <name>verteilung_kitaplanungsbereiche</name>
+        <rename>verteilung_kitaplanungsbereiche</rename>
+        <update>Y</update>
+      </value>
+      <value>
         <name>bearbeitende_person_email</name>
         <rename>bearbeitende_person_email</rename>
         <update>Y</update>
@@ -1904,33 +2089,18 @@
         <update>Y</update>
       </value>
       <value>
-        <name>anzahl_kinderkrippe_gruppen</name>
-        <rename>anzahl_kinderkrippe_gruppen</rename>
+        <name>zone</name>
+        <rename>zone</rename>
         <update>Y</update>
       </value>
       <value>
-        <name>anzahl_kinderkrippe_plaetze</name>
-        <rename>anzahl_kinderkrippe_plaetze</rename>
+        <name>east</name>
+        <rename>east</rename>
         <update>Y</update>
       </value>
       <value>
-        <name>einrichtungstraeger</name>
-        <rename>einrichtungstraeger</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>wohnungsnahe_kinderkrippe_plaetze</name>
-        <rename>wohnungsnahe_kinderkrippe_plaetze</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>einrichtungstraeger_code</name>
-        <rename>einrichtungstraeger_code</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>kategorie</name>
-        <rename>kategorie</rename>
+        <name>north</name>
+        <rename>north</rename>
         <update>Y</update>
       </value>
       <value>
@@ -1943,6 +2113,106 @@
         <rename>anlass_planung</rename>
         <update>Y</update>
       </value>
+      <value>
+        <name>einrichtungstraeger</name>
+        <rename>einrichtungstraeger</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>fertigstellungsmonat</name>
+        <rename>fertigstellungsmonat</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>sobon_relevant</name>
+        <rename>sobon_relevant</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>muenchner_kitafoerderung</name>
+        <rename>muenchner_kitafoerderung</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>mini_kita</name>
+        <rename>mini_kita</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>integrationseinrichtung</name>
+        <rename>integrationseinrichtung</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>name_traeger</name>
+        <rename>name_traeger</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>gesamtplaetze_nach_be</name>
+        <rename>gesamtplaetze_nach_be</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>kinderkrippenplaetze_nach_be</name>
+        <rename>kinderkrippenplaetze_nach_be</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>ueberregionale_kinderkrippenplaetze</name>
+        <rename>ueberregionale_kinderkrippenplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>belegung_kinderkrippenplaetze</name>
+        <rename>belegung_kinderkrippenplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>soll_belegung_kinderkrippenplaetze_ke_plus</name>
+        <rename>soll_belegung_kinderkrippenplaetze_ke_plus</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>soll_belegung_kinderkrippenplaetze</name>
+        <rename>soll_belegung_kinderkrippenplaetze</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>integrationsplaetze_kinderkrippe_ke_plus</name>
+        <rename>integrationsplaetze_kinderkrippe_ke_plus</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>integrationsplaetze_kinderkrippe</name>
+        <rename>integrationsplaetze_kinderkrippe</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>belegung_integrationsplaetze_kinderkrippe</name>
+        <rename>belegung_integrationsplaetze_kinderkrippe</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>link_ke_plus</name>
+        <rename>link_ke_plus</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>kategorie</name>
+        <rename>kategorie</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>einrichtungstraeger_code</name>
+        <rename>einrichtungstraeger_code</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>wohnungsnahe_kinderkrippe_plaetze</name>
+        <rename>wohnungsnahe_kinderkrippe_plaetze</rename>
+        <update>Y</update>
+      </value>
     </lookup>
     <attributes/>
     <cluster_schema/>
@@ -1953,7 +2223,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1536</xloc>
+      <xloc>1792</xloc>
       <yloc>368</yloc>
       <draw>Y</draw>
     </GUI>
@@ -2426,10 +2696,16 @@
     <displayHeader>Y</displayHeader>
     <limitRows>N</limitRows>
     <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
+    <logmessage>Insert/Update Haus für Kinder into infrastruktureinrichtung</logmessage>
     <fields>
       <field>
         <name>id</name>
+      </field>
+      <field>
+        <name>infrastruktureinrichtung_typ</name>
+      </field>
+      <field>
+        <name>name_einrichtung</name>
       </field>
     </fields>
     <attributes/>
@@ -2441,7 +2717,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1792</xloc>
+      <xloc>1536</xloc>
       <yloc>688</yloc>
       <draw>Y</draw>
     </GUI>
@@ -2461,10 +2737,16 @@
     <displayHeader>Y</displayHeader>
     <limitRows>N</limitRows>
     <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
+    <logmessage>Insert/Update Kindergarten into infrastruktureinrichtung</logmessage>
     <fields>
       <field>
         <name>id</name>
+      </field>
+      <field>
+        <name>infrastruktureinrichtung_typ</name>
+      </field>
+      <field>
+        <name>name_einrichtung</name>
       </field>
     </fields>
     <attributes/>
@@ -2476,7 +2758,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1792</xloc>
+      <xloc>1552</xloc>
       <yloc>480</yloc>
       <draw>Y</draw>
     </GUI>
@@ -2496,10 +2778,16 @@
     <displayHeader>Y</displayHeader>
     <limitRows>N</limitRows>
     <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
+    <logmessage>Insert/Update Kinderkrippe into infrastruktureinrichtung</logmessage>
     <fields>
       <field>
         <name>id</name>
+      </field>
+      <field>
+        <name>infrastruktureinrichtung_typ</name>
+      </field>
+      <field>
+        <name>name_einrichtung</name>
       </field>
     </fields>
     <attributes/>
@@ -2511,7 +2799,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1792</xloc>
+      <xloc>1552</xloc>
       <yloc>368</yloc>
       <draw>Y</draw>
     </GUI>
@@ -2566,10 +2854,13 @@
     <displayHeader>Y</displayHeader>
     <limitRows>N</limitRows>
     <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Insert/Update into infrastruktureinrichtung</logmessage>
+    <logmessage>Insert/Update Nachbarschaftstreff into infrastruktureinrichtung</logmessage>
     <fields>
       <field>
         <name>id</name>
+      </field>
+      <field>
+        <name>name_einrichtung</name>
       </field>
     </fields>
     <attributes/>
@@ -2676,6 +2967,9 @@
       <field>
         <name>id</name>
       </field>
+      <field>
+        <name>name_einrichtung</name>
+      </field>
     </fields>
     <attributes/>
     <cluster_schema/>
@@ -2706,10 +3000,13 @@
     <displayHeader>Y</displayHeader>
     <limitRows>N</limitRows>
     <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Read from backend table kindergarten</logmessage>
+    <logmessage>Kindergarten vom Backend gelesen</logmessage>
     <fields>
       <field>
         <name>id</name>
+      </field>
+      <field>
+        <name>name_einrichtung</name>
       </field>
     </fields>
     <attributes/>
@@ -2741,10 +3038,13 @@
     <displayHeader>Y</displayHeader>
     <limitRows>N</limitRows>
     <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Read from backend table kinderkrippe</logmessage>
+    <logmessage>Kinderkrippe vom Backend gelesen</logmessage>
     <fields>
       <field>
         <name>id</name>
+      </field>
+      <field>
+        <name>name_einrichtung</name>
       </field>
     </fields>
     <attributes/>
@@ -2811,10 +3111,13 @@
     <displayHeader>Y</displayHeader>
     <limitRows>N</limitRows>
     <limitRowsNumber>0</limitRowsNumber>
-    <logmessage>Read from backend table nachbarschaftstreff</logmessage>
+    <logmessage>Nachbarschaftstreff vom Backend gelesen</logmessage>
     <fields>
       <field>
         <name>id</name>
+      </field>
+      <field>
+        <name>name_einrichtung</name>
       </field>
     </fields>
     <attributes/>
@@ -2897,8 +3200,6 @@
       , infrastruktureinrichtung.plz
       , infrastruktureinrichtung.strasse
       , infrastruktureinrichtung.fertigstellungsjahr
-      , infrastruktureinrichtung.flaeche_gesamtgrundstueck
-      , infrastruktureinrichtung.flaeche_teilgrundstueck
       , infrastruktureinrichtung.lfd_nr
       , infrastruktureinrichtung.name_einrichtung
       , infrastruktureinrichtung.status
@@ -2909,6 +3210,8 @@
       , infrastruktureinrichtung.bearbeitende_person_organisationseinheit
       , infrastruktureinrichtung.id_kibig_web
 	  , infrastruktureinrichtung.anlass_planung
+	  , infrastruktureinrichtung.flaeche_gesamtgrundstueck
+      , infrastruktureinrichtung.flaeche_teilgrundstueck
       , grundschule.anzahl_klassen
       , grundschule.anzahl_plaetze
       , grundschule.einrichtungstraeger
@@ -3316,52 +3619,6 @@
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
       <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>flaeche_gesamtgrundstueck</name>
-        <length>10</length>
-        <precision>2</precision>
-        <origin>ReadGrundschule</origin>
-        <comments>flaeche_gesamtgrundstueck</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>flaeche_teilgrundstueck</name>
-        <length>10</length>
-        <precision>2</precision>
-        <origin>ReadGrundschule</origin>
-        <comments>flaeche_teilgrundstueck</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
         <name>lfd_nr</name>
@@ -3458,7 +3715,7 @@
         <storagetype>normal</storagetype>
         <name>verortung</name>
         <length>-1</length>
-        <precision>0</precision>
+        <precision>-1</precision>
         <origin>ReadGrundschule</origin>
         <comments>verortung</comments>
         <conversion_Mask/>
@@ -3592,6 +3849,52 @@
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
       <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>flaeche_gesamtgrundstueck</name>
+        <length>10</length>
+        <precision>2</precision>
+        <origin>ReadGrundschule</origin>
+        <comments>flaeche_gesamtgrundstueck</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>flaeche_teilgrundstueck</name>
+        <length>10</length>
+        <precision>2</precision>
+        <origin>ReadGrundschule</origin>
+        <comments>flaeche_teilgrundstueck</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
         <name>anzahl_klassen</name>
@@ -3703,8 +4006,6 @@
       , infrastruktureinrichtung.plz
       , infrastruktureinrichtung.strasse
       , infrastruktureinrichtung.fertigstellungsjahr
-      , infrastruktureinrichtung.flaeche_gesamtgrundstueck
-      , infrastruktureinrichtung.flaeche_teilgrundstueck
       , infrastruktureinrichtung.lfd_nr
       , infrastruktureinrichtung.name_einrichtung
       , infrastruktureinrichtung.status
@@ -3715,6 +4016,9 @@
       , infrastruktureinrichtung.bearbeitende_person_organisationseinheit
       , infrastruktureinrichtung.id_kibig_web
 	  , infrastruktureinrichtung.anlass_planung
+	  , infrastruktureinrichtung.flaeche_gesamtgrundstueck
+      , infrastruktureinrichtung.flaeche_teilgrundstueck
+      , gs_nachmittag_betreuung.verteilung_grundschulsprengel
       , gs_nachmittag_betreuung.anzahl_hort_gruppen
       , gs_nachmittag_betreuung.anzahl_hort_plaetze
       , gs_nachmittag_betreuung.art_gs_nachmittag_betreuung
@@ -4124,52 +4428,6 @@
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
       <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>flaeche_gesamtgrundstueck</name>
-        <length>10</length>
-        <precision>2</precision>
-        <origin>ReadGsNachmittagBetreuung</origin>
-        <comments>flaeche_gesamtgrundstueck</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>flaeche_teilgrundstueck</name>
-        <length>10</length>
-        <precision>2</precision>
-        <origin>ReadGsNachmittagBetreuung</origin>
-        <comments>flaeche_teilgrundstueck</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
         <name>lfd_nr</name>
@@ -4385,6 +4643,52 @@
         <origin>ReadGsNachmittagBetreuung</origin>
         <comments>anlass_planung</comments>
         <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>flaeche_gesamtgrundstueck</name>
+        <length>10</length>
+        <precision>2</precision>
+        <origin>ReadGsNachmittagBetreuung</origin>
+        <comments>flaeche_gesamtgrundstueck</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>flaeche_teilgrundstueck</name>
+        <length>10</length>
+        <precision>2</precision>
+        <origin>ReadGsNachmittagBetreuung</origin>
+        <comments>flaeche_teilgrundstueck</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
         <currency_symbol/>
@@ -4542,23 +4846,18 @@
     </partitioning>
     <connection>isi-backend</connection>
     <sql>SELECT
-      infrastruktureinrichtung.id
-      , infrastruktureinrichtung.infrastruktureinrichtung_typ
+   	    infrastruktureinrichtung.infrastruktureinrichtung_typ      
+	  , infrastruktureinrichtung.id
       , infrastruktureinrichtung.created_date_time
       , infrastruktureinrichtung.last_modified_date_time
       , infrastruktureinrichtung.angabe_lage_ergaenzende_adressinformation
       , infrastruktureinrichtung.latitude
       , infrastruktureinrichtung.longitude
-      , infrastruktureinrichtung.zone
-      , infrastruktureinrichtung.east
-      , infrastruktureinrichtung.north
       , infrastruktureinrichtung.hausnummer
       , infrastruktureinrichtung.ort
       , infrastruktureinrichtung.plz
       , infrastruktureinrichtung.strasse
       , infrastruktureinrichtung.fertigstellungsjahr
-      , infrastruktureinrichtung.flaeche_gesamtgrundstueck
-      , infrastruktureinrichtung.flaeche_teilgrundstueck
       , infrastruktureinrichtung.lfd_nr
       , infrastruktureinrichtung.name_einrichtung
       , infrastruktureinrichtung.status
@@ -4567,8 +4866,15 @@
       , infrastruktureinrichtung.bearbeitende_person_email
       , infrastruktureinrichtung.bearbeitende_person_name
       , infrastruktureinrichtung.bearbeitende_person_organisationseinheit
+      , infrastruktureinrichtung.zone
+      , infrastruktureinrichtung.east
+      , infrastruktureinrichtung.north
       , infrastruktureinrichtung.id_kibig_web
 	  , infrastruktureinrichtung.anlass_planung
+	  , infrastruktureinrichtung.flaeche_gesamtgrundstueck
+      , infrastruktureinrichtung.flaeche_teilgrundstueck
+      , haus_fuer_kinder.verteilung_kitaplanungsbereiche
+      , haus_fuer_kinder.verteilung_grundschulsprengel
       , haus_fuer_kinder.anzahl_hort_gruppen
       , haus_fuer_kinder.anzahl_hort_plaetze
       , haus_fuer_kinder.anzahl_kindergarten_gruppen
@@ -4576,9 +4882,39 @@
       , haus_fuer_kinder.anzahl_kinderkrippe_gruppen
       , haus_fuer_kinder.anzahl_kinderkrippe_plaetze
       , haus_fuer_kinder.einrichtungstraeger
-      , haus_fuer_kinder.wohnungsnahe_hort_plaetze
-      , haus_fuer_kinder.wohnungsnahe_kindergarten_plaetze
-      , haus_fuer_kinder.wohnungsnahe_kinderkrippe_plaetze
+	  , haus_fuer_kinder.fertigstellungsmonat
+	  , haus_fuer_kinder.sobon_relevant
+	  , haus_fuer_kinder.muenchner_kitafoerderung
+	  , haus_fuer_kinder.mini_kita
+	  , haus_fuer_kinder.kitz
+	  , haus_fuer_kinder.integrationseinrichtung
+	  , haus_fuer_kinder.name_traeger
+	  , haus_fuer_kinder.link_ke_plus
+	  , haus_fuer_kinder.gesamtplaetze_nach_be
+	  , haus_fuer_kinder.kinderkrippenplaetze_nach_be
+	  , haus_fuer_kinder.ueberregionale_kinderkrippenplaetze
+	  , haus_fuer_kinder.belegung_kinderkrippenplaetze
+	  , haus_fuer_kinder.soll_belegung_kinderkrippenplaetze_ke_plus
+	  , haus_fuer_kinder.soll_belegung_kinderkrippenplaetze
+	  , haus_fuer_kinder.integrationsplaetze_kinderkrippe_ke_plus
+	  , haus_fuer_kinder.integrationsplaetze_kinderkrippe
+	  , haus_fuer_kinder.belegung_integrationsplaetze_kinderkrippe
+	  , haus_fuer_kinder.kindergartenplaetze_nach_be
+	  , haus_fuer_kinder.ueberregionale_kindergartenplaetze
+	  , haus_fuer_kinder.belegung_kindergartenplaetze
+	  , haus_fuer_kinder.soll_belegung_kindergartenplaetze_ke_plus
+	  , haus_fuer_kinder.soll_belegung_kindergartenplaetze
+	  , haus_fuer_kinder.integrationsplaetze_kindergarten_ke_plus
+	  , haus_fuer_kinder.integrationsplaetze_kindergarten
+	  , haus_fuer_kinder.belegung_integrationsplaetze_kindergarten
+	  , haus_fuer_kinder.hortplaetze_nach_be
+	  , haus_fuer_kinder.belegung_hortplaetze
+	  , haus_fuer_kinder.ueberregionale_hortplaetze
+	  , haus_fuer_kinder.soll_belegung_hortplaetze_ke_plus
+	  , haus_fuer_kinder.soll_belegung_hortplaetze
+	  , haus_fuer_kinder.integrationsplaetze_hort_ke_plus
+	  , haus_fuer_kinder.integrationsplaetze_hort
+	  , haus_fuer_kinder.belegung_integrationsplaetze_hort
       FROM isidbuser.infrastruktureinrichtung
       INNER JOIN isidbuser.haus_fuer_kinder ON
       isidbuser.infrastruktureinrichtung.id=isidbuser.haus_fuer_kinder.id
@@ -4639,11 +4975,11 @@
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
-        <name>id_1</name>
-        <length>36</length>
+        <name>infrastruktureinrichtung_typ_1</name>
+        <length>31</length>
         <precision>-1</precision>
         <origin>ReadHausFuerKinder</origin>
-        <comments>id</comments>
+        <comments>infrastruktureinrichtung_typ</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
@@ -4662,11 +4998,11 @@
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
-        <name>infrastruktureinrichtung_typ_1</name>
-        <length>31</length>
+        <name>id_1</name>
+        <length>36</length>
         <precision>-1</precision>
         <origin>ReadHausFuerKinder</origin>
-        <comments>infrastruktureinrichtung_typ</comments>
+        <comments>id</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
@@ -4800,75 +5136,6 @@
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
-        <name>zone</name>
-        <length>3</length>
-        <precision>-1</precision>
-        <origin>ReadHausFuerKinder</origin>
-        <comments>zone</comments>
-        <conversion_Mask/>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>east</name>
-        <length>-1</length>
-        <precision>-1</precision>
-        <origin>ReadHausFuerKinder</origin>
-        <comments>east</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>north</name>
-        <length>-1</length>
-        <precision>-1</precision>
-        <origin>ReadHausFuerKinder</origin>
-        <comments>north</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>String</type>
-        <storagetype>normal</storagetype>
         <name>hausnummer</name>
         <length>255</length>
         <precision>-1</precision>
@@ -4967,52 +5234,6 @@
         <origin>ReadHausFuerKinder</origin>
         <comments>fertigstellungsjahr</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>flaeche_gesamtgrundstueck</name>
-        <length>10</length>
-        <precision>2</precision>
-        <origin>ReadHausFuerKinder</origin>
-        <comments>flaeche_gesamtgrundstueck</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>flaeche_teilgrundstueck</name>
-        <length>10</length>
-        <precision>2</precision>
-        <origin>ReadHausFuerKinder</origin>
-        <comments>flaeche_teilgrundstueck</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
         <currency_symbol/>
@@ -5214,6 +5435,75 @@
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
+        <name>zone</name>
+        <length>3</length>
+        <precision>-1</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>zone</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>east</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>east</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>north</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>north</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
         <name>id_kibig_web</name>
         <length>255</length>
         <precision>-1</precision>
@@ -5258,144 +5548,6 @@
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
       <value-meta>
-        <type>Integer</type>
-        <storagetype>normal</storagetype>
-        <name>anzahl_hort_gruppen</name>
-        <length>9</length>
-        <precision>0</precision>
-        <origin>ReadHausFuerKinder</origin>
-        <comments>anzahl_hort_gruppen</comments>
-        <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Integer</type>
-        <storagetype>normal</storagetype>
-        <name>anzahl_hort_plaetze</name>
-        <length>9</length>
-        <precision>0</precision>
-        <origin>ReadHausFuerKinder</origin>
-        <comments>anzahl_hort_plaetze</comments>
-        <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Integer</type>
-        <storagetype>normal</storagetype>
-        <name>anzahl_kindergarten_gruppen</name>
-        <length>9</length>
-        <precision>0</precision>
-        <origin>ReadHausFuerKinder</origin>
-        <comments>anzahl_kindergarten_gruppen</comments>
-        <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Integer</type>
-        <storagetype>normal</storagetype>
-        <name>anzahl_kindergarten_plaetze</name>
-        <length>9</length>
-        <precision>0</precision>
-        <origin>ReadHausFuerKinder</origin>
-        <comments>anzahl_kindergarten_plaetze</comments>
-        <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Integer</type>
-        <storagetype>normal</storagetype>
-        <name>anzahl_kinderkrippe_gruppen</name>
-        <length>9</length>
-        <precision>0</precision>
-        <origin>ReadHausFuerKinder</origin>
-        <comments>anzahl_kinderkrippe_gruppen</comments>
-        <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Integer</type>
-        <storagetype>normal</storagetype>
-        <name>anzahl_kinderkrippe_plaetze</name>
-        <length>9</length>
-        <precision>0</precision>
-        <origin>ReadHausFuerKinder</origin>
-        <comments>anzahl_kinderkrippe_plaetze</comments>
-        <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>einrichtungstraeger</name>
@@ -5421,11 +5573,195 @@
       <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
-        <name>wohnungsnahe_hort_plaetze</name>
+        <name>fertigstellungsmonat</name>
         <length>9</length>
         <precision>0</precision>
         <origin>ReadHausFuerKinder</origin>
-        <comments>wohnungsnahe_hort_plaetze</comments>
+        <comments>fertigstellungsmonat</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>sobon_relevant</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>sobon_relevant</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Boolean</type>
+        <storagetype>normal</storagetype>
+        <name>muenchner_kitafoerderung</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>muenchner_kitafoerderung</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Boolean</type>
+        <storagetype>normal</storagetype>
+        <name>mini_kita</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>mini_kita</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Boolean</type>
+        <storagetype>normal</storagetype>
+        <name>kitz</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>kitz</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Boolean</type>
+        <storagetype>normal</storagetype>
+        <name>integrationseinrichtung</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>integrationseinrichtung</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>name_traeger</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>name_traeger</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>link_ke_plus</name>
+        <length>8000</length>
+        <precision>-1</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>link_ke_plus</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>gesamtplaetze_nach_be</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>gesamtplaetze_nach_be</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
@@ -5444,11 +5780,11 @@
       <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
-        <name>wohnungsnahe_kindergarten_plaetze</name>
+        <name>kinderkrippenplaetze_nach_be</name>
         <length>9</length>
         <precision>0</precision>
         <origin>ReadHausFuerKinder</origin>
-        <comments>wohnungsnahe_kindergarten_plaetze</comments>
+        <comments>kinderkrippenplaetze_nach_be</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
@@ -5467,11 +5803,517 @@
       <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
-        <name>wohnungsnahe_kinderkrippe_plaetze</name>
+        <name>ueberregionale_kinderkrippenplaetze</name>
         <length>9</length>
         <precision>0</precision>
         <origin>ReadHausFuerKinder</origin>
-        <comments>wohnungsnahe_kinderkrippe_plaetze</comments>
+        <comments>ueberregionale_kinderkrippenplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>belegung_kinderkrippenplaetze</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>belegung_kinderkrippenplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>soll_belegung_kinderkrippenplaetze_ke_plus</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>soll_belegung_kinderkrippenplaetze_ke_plus</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>soll_belegung_kinderkrippenplaetze</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>soll_belegung_kinderkrippenplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>integrationsplaetze_kinderkrippe_ke_plus</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>integrationsplaetze_kinderkrippe_ke_plus</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>integrationsplaetze_kinderkrippe</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>integrationsplaetze_kinderkrippe</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>belegung_integrationsplaetze_kinderkrippe</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>belegung_integrationsplaetze_kinderkrippe</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>kindergartenplaetze_nach_be</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>kindergartenplaetze_nach_be</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>ueberregionale_kindergartenplaetze</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>ueberregionale_kindergartenplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>belegung_kindergartenplaetze</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>belegung_kindergartenplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>soll_belegung_kindergartenplaetze_ke_plus</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>soll_belegung_kindergartenplaetze_ke_plus</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>soll_belegung_kindergartenplaetze</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>soll_belegung_kindergartenplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>integrationsplaetze_kindergarten_ke_plus</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>integrationsplaetze_kindergarten_ke_plus</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>integrationsplaetze_kindergarten</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>integrationsplaetze_kindergarten</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>belegung_integrationsplaetze_kindergarten</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>belegung_integrationsplaetze_kindergarten</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>hortplaetze_nach_be</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>hortplaetze_nach_be</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>belegung_hortplaetze</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>belegung_hortplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>ueberregionale_hortplaetze</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>ueberregionale_hortplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>soll_belegung_hortplaetze_ke_plus</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>soll_belegung_hortplaetze_ke_plus</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>soll_belegung_hortplaetze</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>soll_belegung_hortplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>integrationsplaetze_hort_ke_plus</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>integrationsplaetze_hort_ke_plus</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>integrationsplaetze_hort</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>integrationsplaetze_hort</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>belegung_integrationsplaetze_hort</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadHausFuerKinder</origin>
+        <comments>belegung_integrationsplaetze_hort</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
@@ -5601,23 +6443,18 @@
     </partitioning>
     <connection>isi-backend</connection>
     <sql>SELECT
-      infrastruktureinrichtung.id
-      , infrastruktureinrichtung.infrastruktureinrichtung_typ
+	    infrastruktureinrichtung.infrastruktureinrichtung_typ      
+	  , infrastruktureinrichtung.id
       , infrastruktureinrichtung.created_date_time
       , infrastruktureinrichtung.last_modified_date_time
       , infrastruktureinrichtung.angabe_lage_ergaenzende_adressinformation
       , infrastruktureinrichtung.latitude
       , infrastruktureinrichtung.longitude
-      , infrastruktureinrichtung.zone
-      , infrastruktureinrichtung.east
-      , infrastruktureinrichtung.north
       , infrastruktureinrichtung.hausnummer
       , infrastruktureinrichtung.ort
       , infrastruktureinrichtung.plz
       , infrastruktureinrichtung.strasse
       , infrastruktureinrichtung.fertigstellungsjahr
-      , infrastruktureinrichtung.flaeche_gesamtgrundstueck
-      , infrastruktureinrichtung.flaeche_teilgrundstueck
       , infrastruktureinrichtung.lfd_nr
       , infrastruktureinrichtung.name_einrichtung
       , infrastruktureinrichtung.status
@@ -5626,16 +6463,34 @@
       , infrastruktureinrichtung.bearbeitende_person_email
       , infrastruktureinrichtung.bearbeitende_person_name
       , infrastruktureinrichtung.bearbeitende_person_organisationseinheit
+      , infrastruktureinrichtung.zone
+      , infrastruktureinrichtung.east
+      , infrastruktureinrichtung.north
       , infrastruktureinrichtung.id_kibig_web
 	  , infrastruktureinrichtung.anlass_planung
-      , kindergarten.anzahl_kindergarten_gruppen
-      , kindergarten.anzahl_kindergarten_plaetze
+      , kindergarten.verteilung_kitaplanungsbereiche
       , kindergarten.einrichtungstraeger
-      , kindergarten.wohnungsnahe_kindergarten_plaetze
+	  , kindergarten.fertigstellungsmonat
+      , kindergarten.sobon_relevant
+      , kindergarten.muenchner_kitafoerderung
+      , kindergarten.mini_kita
+      , kindergarten.integrationseinrichtung
+      , kindergarten.name_traeger
+      , kindergarten.gesamtplaetze_nach_be
+      , kindergarten.kindergartenplaetze_nach_be
+      , kindergarten.ueberregionale_kindergartenplaetze
+      , kindergarten.belegung_kindergartenplaetze
+      , kindergarten.soll_belegung_kindergartenplaetze_ke_plus
+      , kindergarten.soll_belegung_kindergartenplaetze
+      , kindergarten.integrationsplaetze_kindergarten_ke_plus
+      , kindergarten.integrationsplaetze_kindergarten
+      , kindergarten.belegung_integrationsplaetze_kindergarten
+      , kindergarten.link_ke_plus
       FROM isidbuser.infrastruktureinrichtung
       INNER JOIN isidbuser.kindergarten ON
       isidbuser.infrastruktureinrichtung.id=isidbuser.kindergarten.id
-      where isidbuser.infrastruktureinrichtung.id ='${id}';</sql>
+      where isidbuser.infrastruktureinrichtung.id ='${id}';
+</sql>
     <limit>0</limit>
     <lookup/>
     <execute_each_row>N</execute_each_row>
@@ -5692,11 +6547,11 @@
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
-        <name>id_1</name>
-        <length>36</length>
+        <name>infrastruktureinrichtung_typ_1</name>
+        <length>31</length>
         <precision>-1</precision>
         <origin>ReadKindergarten</origin>
-        <comments>id</comments>
+        <comments>infrastruktureinrichtung_typ</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
@@ -5715,11 +6570,11 @@
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
-        <name>infrastruktureinrichtung_typ_1</name>
-        <length>31</length>
+        <name>id_1</name>
+        <length>36</length>
         <precision>-1</precision>
         <origin>ReadKindergarten</origin>
-        <comments>infrastruktureinrichtung_typ</comments>
+        <comments>id</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
@@ -5853,75 +6708,6 @@
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
-        <name>zone</name>
-        <length>3</length>
-        <precision>-1</precision>
-        <origin>ReadKindergarten</origin>
-        <comments>zone</comments>
-        <conversion_Mask/>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>east</name>
-        <length>-1</length>
-        <precision>-1</precision>
-        <origin>ReadKindergarten</origin>
-        <comments>east</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>north</name>
-        <length>-1</length>
-        <precision>-1</precision>
-        <origin>ReadKindergarten</origin>
-        <comments>north</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>String</type>
-        <storagetype>normal</storagetype>
         <name>hausnummer</name>
         <length>255</length>
         <precision>-1</precision>
@@ -6020,52 +6806,6 @@
         <origin>ReadKindergarten</origin>
         <comments>fertigstellungsjahr</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>flaeche_gesamtgrundstueck</name>
-        <length>10</length>
-        <precision>2</precision>
-        <origin>ReadKindergarten</origin>
-        <comments>flaeche_gesamtgrundstueck</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>flaeche_teilgrundstueck</name>
-        <length>10</length>
-        <precision>2</precision>
-        <origin>ReadKindergarten</origin>
-        <comments>flaeche_teilgrundstueck</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
         <currency_symbol/>
@@ -6267,6 +7007,75 @@
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
+        <name>zone</name>
+        <length>3</length>
+        <precision>-1</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>zone</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>east</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>east</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>north</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>north</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
         <name>id_kibig_web</name>
         <length>255</length>
         <precision>-1</precision>
@@ -6311,52 +7120,6 @@
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
       <value-meta>
-        <type>Integer</type>
-        <storagetype>normal</storagetype>
-        <name>anzahl_kindergarten_gruppen</name>
-        <length>9</length>
-        <precision>0</precision>
-        <origin>ReadKindergarten</origin>
-        <comments>anzahl_kindergarten_gruppen</comments>
-        <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Integer</type>
-        <storagetype>normal</storagetype>
-        <name>anzahl_kindergarten_plaetze</name>
-        <length>9</length>
-        <precision>0</precision>
-        <origin>ReadKindergarten</origin>
-        <comments>anzahl_kindergarten_plaetze</comments>
-        <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>einrichtungstraeger</name>
@@ -6382,12 +7145,357 @@
       <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
-        <name>wohnungsnahe_kindergarten_plaetze</name>
+        <name>fertigstellungsmonat</name>
         <length>9</length>
         <precision>0</precision>
         <origin>ReadKindergarten</origin>
-        <comments>wohnungsnahe_kindergarten_plaetze</comments>
+        <comments>fertigstellungsmonat</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>sobon_relevant</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>sobon_relevant</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Boolean</type>
+        <storagetype>normal</storagetype>
+        <name>muenchner_kitafoerderung</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>muenchner_kitafoerderung</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Boolean</type>
+        <storagetype>normal</storagetype>
+        <name>mini_kita</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>mini_kita</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Boolean</type>
+        <storagetype>normal</storagetype>
+        <name>integrationseinrichtung</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>integrationseinrichtung</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>name_traeger</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>name_traeger</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>gesamtplaetze_nach_be</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>gesamtplaetze_nach_be</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>kindergartenplaetze_nach_be</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>kindergartenplaetze_nach_be</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>ueberregionale_kindergartenplaetze</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>ueberregionale_kindergartenplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>belegung_kindergartenplaetze</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>belegung_kindergartenplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>soll_belegung_kindergartenplaetze_ke_plus</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>soll_belegung_kindergartenplaetze_ke_plus</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>soll_belegung_kindergartenplaetze</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>soll_belegung_kindergartenplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>integrationsplaetze_kindergarten_ke_plus</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>integrationsplaetze_kindergarten_ke_plus</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>integrationsplaetze_kindergarten</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>integrationsplaetze_kindergarten</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>belegung_integrationsplaetze_kindergarten</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>belegung_integrationsplaetze_kindergarten</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>link_ke_plus</name>
+        <length>8000</length>
+        <precision>-1</precision>
+        <origin>ReadKindergarten</origin>
+        <comments>link_ke_plus</comments>
+        <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
         <currency_symbol/>
@@ -6430,23 +7538,18 @@
     </partitioning>
     <connection>isi-backend</connection>
     <sql>SELECT
-      infrastruktureinrichtung.id
-      , infrastruktureinrichtung.infrastruktureinrichtung_typ
+   	    infrastruktureinrichtung.infrastruktureinrichtung_typ      
+	  , infrastruktureinrichtung.id
       , infrastruktureinrichtung.created_date_time
       , infrastruktureinrichtung.last_modified_date_time
       , infrastruktureinrichtung.angabe_lage_ergaenzende_adressinformation
       , infrastruktureinrichtung.latitude
       , infrastruktureinrichtung.longitude
-      , infrastruktureinrichtung.zone
-      , infrastruktureinrichtung.east
-      , infrastruktureinrichtung.north
       , infrastruktureinrichtung.hausnummer
       , infrastruktureinrichtung.ort
       , infrastruktureinrichtung.plz
       , infrastruktureinrichtung.strasse
       , infrastruktureinrichtung.fertigstellungsjahr
-      , infrastruktureinrichtung.flaeche_gesamtgrundstueck
-      , infrastruktureinrichtung.flaeche_teilgrundstueck
       , infrastruktureinrichtung.lfd_nr
       , infrastruktureinrichtung.name_einrichtung
       , infrastruktureinrichtung.status
@@ -6455,17 +7558,34 @@
       , infrastruktureinrichtung.bearbeitende_person_email
       , infrastruktureinrichtung.bearbeitende_person_name
       , infrastruktureinrichtung.bearbeitende_person_organisationseinheit
+      , infrastruktureinrichtung.zone
+      , infrastruktureinrichtung.east
+      , infrastruktureinrichtung.north
       , infrastruktureinrichtung.id_kibig_web
 	  , infrastruktureinrichtung.anlass_planung
-      , kinderkrippe.anzahl_kinderkrippe_gruppen
-      , kinderkrippe.anzahl_kinderkrippe_plaetze
+      , kinderkrippe.verteilung_kitaplanungsbereiche
       , kinderkrippe.einrichtungstraeger
-      , kinderkrippe.wohnungsnahe_kinderkrippe_plaetze      
+	  , kinderkrippe.fertigstellungsmonat
+	  , kinderkrippe.sobon_relevant
+	  , kinderkrippe.muenchner_kitafoerderung
+	  , kinderkrippe.mini_kita
+	  , kinderkrippe.integrationseinrichtung
+	  , kinderkrippe.name_traeger
+	  , kinderkrippe.gesamtplaetze_nach_be
+	  , kinderkrippe.kinderkrippenplaetze_nach_be
+	  , kinderkrippe.ueberregionale_kinderkrippenplaetze
+	  , kinderkrippe.belegung_kinderkrippenplaetze
+	  , kinderkrippe.soll_belegung_kinderkrippenplaetze_ke_plus
+	  , kinderkrippe.soll_belegung_kinderkrippenplaetze
+	  , kinderkrippe.integrationsplaetze_kinderkrippe_ke_plus
+	  , kinderkrippe.integrationsplaetze_kinderkrippe
+	  , kinderkrippe.belegung_integrationsplaetze_kinderkrippe
+	  , kinderkrippe.link_ke_plus
       FROM isidbuser.infrastruktureinrichtung
       INNER JOIN isidbuser.kinderkrippe ON
       isidbuser.infrastruktureinrichtung.id=isidbuser.kinderkrippe.id
       where isidbuser.infrastruktureinrichtung.id ='${id}';
-    </sql>
+</sql>
     <limit>0</limit>
     <lookup/>
     <execute_each_row>N</execute_each_row>
@@ -6522,11 +7642,11 @@
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
-        <name>id_1</name>
-        <length>36</length>
+        <name>infrastruktureinrichtung_typ_1</name>
+        <length>31</length>
         <precision>-1</precision>
         <origin>ReadKinderkrippe</origin>
-        <comments>id</comments>
+        <comments>infrastruktureinrichtung_typ</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
@@ -6545,11 +7665,11 @@
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
-        <name>infrastruktureinrichtung_typ_1</name>
-        <length>31</length>
+        <name>id_1</name>
+        <length>36</length>
         <precision>-1</precision>
         <origin>ReadKinderkrippe</origin>
-        <comments>infrastruktureinrichtung_typ</comments>
+        <comments>id</comments>
         <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
@@ -6683,75 +7803,6 @@
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
-        <name>zone</name>
-        <length>3</length>
-        <precision>-1</precision>
-        <origin>ReadKinderkrippe</origin>
-        <comments>zone</comments>
-        <conversion_Mask/>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>east</name>
-        <length>-1</length>
-        <precision>-1</precision>
-        <origin>ReadKinderkrippe</origin>
-        <comments>east</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>north</name>
-        <length>-1</length>
-        <precision>-1</precision>
-        <origin>ReadKinderkrippe</origin>
-        <comments>north</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>String</type>
-        <storagetype>normal</storagetype>
         <name>hausnummer</name>
         <length>255</length>
         <precision>-1</precision>
@@ -6850,52 +7901,6 @@
         <origin>ReadKinderkrippe</origin>
         <comments>fertigstellungsjahr</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>flaeche_gesamtgrundstueck</name>
-        <length>10</length>
-        <precision>2</precision>
-        <origin>ReadKinderkrippe</origin>
-        <comments>flaeche_gesamtgrundstueck</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>flaeche_teilgrundstueck</name>
-        <length>10</length>
-        <precision>2</precision>
-        <origin>ReadKinderkrippe</origin>
-        <comments>flaeche_teilgrundstueck</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
         <currency_symbol/>
@@ -7097,6 +8102,75 @@
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
+        <name>zone</name>
+        <length>3</length>
+        <precision>-1</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>zone</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>east</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>east</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>north</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>north</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
         <name>id_kibig_web</name>
         <length>255</length>
         <precision>-1</precision>
@@ -7141,52 +8215,6 @@
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
       <value-meta>
-        <type>Integer</type>
-        <storagetype>normal</storagetype>
-        <name>anzahl_kinderkrippe_gruppen</name>
-        <length>9</length>
-        <precision>0</precision>
-        <origin>ReadKinderkrippe</origin>
-        <comments>anzahl_kinderkrippe_gruppen</comments>
-        <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Integer</type>
-        <storagetype>normal</storagetype>
-        <name>anzahl_kinderkrippe_plaetze</name>
-        <length>9</length>
-        <precision>0</precision>
-        <origin>ReadKinderkrippe</origin>
-        <comments>anzahl_kinderkrippe_plaetze</comments>
-        <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>einrichtungstraeger</name>
@@ -7212,12 +8240,357 @@
       <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
-        <name>wohnungsnahe_kinderkrippe_plaetze</name>
+        <name>fertigstellungsmonat</name>
         <length>9</length>
         <precision>0</precision>
         <origin>ReadKinderkrippe</origin>
-        <comments>wohnungsnahe_kinderkrippe_plaetze</comments>
+        <comments>fertigstellungsmonat</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>sobon_relevant</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>sobon_relevant</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Boolean</type>
+        <storagetype>normal</storagetype>
+        <name>muenchner_kitafoerderung</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>muenchner_kitafoerderung</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Boolean</type>
+        <storagetype>normal</storagetype>
+        <name>mini_kita</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>mini_kita</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Boolean</type>
+        <storagetype>normal</storagetype>
+        <name>integrationseinrichtung</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>integrationseinrichtung</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>name_traeger</name>
+        <length>255</length>
+        <precision>-1</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>name_traeger</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>gesamtplaetze_nach_be</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>gesamtplaetze_nach_be</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>kinderkrippenplaetze_nach_be</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>kinderkrippenplaetze_nach_be</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>ueberregionale_kinderkrippenplaetze</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>ueberregionale_kinderkrippenplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>belegung_kinderkrippenplaetze</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>belegung_kinderkrippenplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>soll_belegung_kinderkrippenplaetze_ke_plus</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>soll_belegung_kinderkrippenplaetze_ke_plus</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>soll_belegung_kinderkrippenplaetze</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>soll_belegung_kinderkrippenplaetze</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>integrationsplaetze_kinderkrippe_ke_plus</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>integrationsplaetze_kinderkrippe_ke_plus</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>integrationsplaetze_kinderkrippe</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>integrationsplaetze_kinderkrippe</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>belegung_integrationsplaetze_kinderkrippe</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>belegung_integrationsplaetze_kinderkrippe</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>link_ke_plus</name>
+        <length>8000</length>
+        <precision>-1</precision>
+        <origin>ReadKinderkrippe</origin>
+        <comments>link_ke_plus</comments>
+        <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
         <currency_symbol/>
@@ -7275,8 +8648,6 @@
       , infrastruktureinrichtung.plz
       , infrastruktureinrichtung.strasse
       , infrastruktureinrichtung.fertigstellungsjahr
-      , infrastruktureinrichtung.flaeche_gesamtgrundstueck
-      , infrastruktureinrichtung.flaeche_teilgrundstueck
       , infrastruktureinrichtung.lfd_nr
       , infrastruktureinrichtung.name_einrichtung
       , infrastruktureinrichtung.status
@@ -7287,6 +8658,8 @@
       , infrastruktureinrichtung.bearbeitende_person_organisationseinheit
       , infrastruktureinrichtung.id_kibig_web
 	  , infrastruktureinrichtung.anlass_planung
+	  , infrastruktureinrichtung.flaeche_gesamtgrundstueck
+      , infrastruktureinrichtung.flaeche_teilgrundstueck
       , mittelschule.anzahl_klassen
       , mittelschule.anzahl_plaetze
       , mittelschule.einrichtungstraeger
@@ -7695,52 +9068,6 @@
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
       <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>flaeche_gesamtgrundstueck</name>
-        <length>10</length>
-        <precision>2</precision>
-        <origin>ReadMittelschule</origin>
-        <comments>flaeche_gesamtgrundstueck</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Number</type>
-        <storagetype>normal</storagetype>
-        <name>flaeche_teilgrundstueck</name>
-        <length>10</length>
-        <precision>2</precision>
-        <origin>ReadMittelschule</origin>
-        <comments>flaeche_teilgrundstueck</comments>
-        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
-        <decimal_symbol>,</decimal_symbol>
-        <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>en_US</date_format_locale>
-        <date_format_timezone>Europe/Berlin</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
         <name>lfd_nr</name>
@@ -7837,7 +9164,7 @@
         <storagetype>normal</storagetype>
         <name>verortung</name>
         <length>-1</length>
-        <precision>0</precision>
+        <precision>-1</precision>
         <origin>ReadMittelschule</origin>
         <comments>verortung</comments>
         <conversion_Mask/>
@@ -7956,6 +9283,52 @@
         <origin>ReadMittelschule</origin>
         <comments>anlass_planung</comments>
         <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>flaeche_gesamtgrundstueck</name>
+        <length>10</length>
+        <precision>2</precision>
+        <origin>ReadMittelschule</origin>
+        <comments>flaeche_gesamtgrundstueck</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>en_US</date_format_locale>
+        <date_format_timezone>Europe/Berlin</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>flaeche_teilgrundstueck</name>
+        <length>10</length>
+        <precision>2</precision>
+        <origin>ReadMittelschule</origin>
+        <comments>flaeche_teilgrundstueck</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
         <currency_symbol/>
@@ -9341,6 +10714,11 @@
         <input/>
       </variablemapping>
       <variablemapping>
+        <variable>verteilung_grundschulsprengel</variable>
+        <field>verteilung_grundschulsprengel</field>
+        <input/>
+      </variablemapping>
+      <variablemapping>
         <variable>wohnungsnahe_hort_plaetze</variable>
         <field>wohnungsnahe_hort_plaetze</field>
         <input/>
@@ -9511,6 +10889,12 @@
     </result_rows_field>
     <result_rows_field>
       <name>verortung</name>
+      <type>String</type>
+      <length>-1</length>
+      <precision>-1</precision>
+    </result_rows_field>
+    <result_rows_field>
+      <name>verteilung_grundschulsprengel</name>
       <type>String</type>
       <length>-1</length>
       <precision>-1</precision>
@@ -9780,6 +11164,16 @@
         <input/>
       </variablemapping>
       <variablemapping>
+        <variable>verteilung_kitaplanungsbereiche</variable>
+        <field>verteilung_kitaplanungsbereiche</field>
+        <input/>
+      </variablemapping>
+      <variablemapping>
+        <variable>verteilung_grundschulsprengel</variable>
+        <field>verteilung_grundschulsprengel</field>
+        <input/>
+      </variablemapping>
+      <variablemapping>
         <variable>wohnungsnahe_hort_plaetze</variable>
         <field>wohnungsnahe_hort_plaetze</field>
         <input/>
@@ -9826,7 +11220,7 @@
     <execution_exit_status_field>ExecutionExitStatus</execution_exit_status_field>
     <execution_log_text_field>ExecutionLogText</execution_log_text_field>
     <execution_log_channelid_field>ExecutionLogChannelId</execution_log_channelid_field>
-    <result_rows_target_step>Insert / update Haus für Kinder</result_rows_target_step>
+    <result_rows_target_step>Log Insert Haus für Kinder into Reporting</result_rows_target_step>
     <result_rows_field>
       <name>id</name>
       <type>String</type>
@@ -9955,6 +11349,18 @@
     </result_rows_field>
     <result_rows_field>
       <name>verortung</name>
+      <type>String</type>
+      <length>-1</length>
+      <precision>-1</precision>
+    </result_rows_field>
+    <result_rows_field>
+      <name>verteilung_kitaplanungsbereiche</name>
+      <type>String</type>
+      <length>-1</length>
+      <precision>-1</precision>
+    </result_rows_field>
+    <result_rows_field>
+      <name>verteilung_grundschulsprengel</name>
       <type>String</type>
       <length>-1</length>
       <precision>-1</precision>
@@ -10234,6 +11640,11 @@
         <input/>
       </variablemapping>
       <variablemapping>
+        <variable>verteilung_kitaplanungsbereiche</variable>
+        <field>verteilung_kitaplanungsbereiche</field>
+        <input/>
+      </variablemapping>
+      <variablemapping>
         <variable>wohnungsnahe_kindergarten_plaetze</variable>
         <field>wohnungsnahe_kindergarten_plaetze</field>
         <input/>
@@ -10270,7 +11681,7 @@
     <execution_exit_status_field>ExecutionExitStatus</execution_exit_status_field>
     <execution_log_text_field>ExecutionLogText</execution_log_text_field>
     <execution_log_channelid_field>ExecutionLogChannelId</execution_log_channelid_field>
-    <result_rows_target_step>Insert / update Kindergarten</result_rows_target_step>
+    <result_rows_target_step>Log Insert Kindergarten into Reporting</result_rows_target_step>
     <result_rows_field>
       <name>id</name>
       <type>String</type>
@@ -10399,6 +11810,12 @@
     </result_rows_field>
     <result_rows_field>
       <name>verortung</name>
+      <type>String</type>
+      <length>-1</length>
+      <precision>-1</precision>
+    </result_rows_field>
+    <result_rows_field>
+      <name>verteilung_kitaplanungsbereiche</name>
       <type>String</type>
       <length>-1</length>
       <precision>-1</precision>
@@ -10642,6 +12059,11 @@
         <input/>
       </variablemapping>
       <variablemapping>
+        <variable>verteilung_kitaplanungsbereiche</variable>
+        <field>verteilung_kitaplanungsbereiche</field>
+        <input/>
+      </variablemapping>
+      <variablemapping>
         <variable>wohnungsnahe_kinderkrippe_plaetze</variable>
         <field>wohnungsnahe_kinderkrippe_plaetze</field>
         <input/>
@@ -10678,7 +12100,7 @@
     <execution_exit_status_field>ExecutionExitStatus</execution_exit_status_field>
     <execution_log_text_field>ExecutionLogText</execution_log_text_field>
     <execution_log_channelid_field>ExecutionLogChannelId</execution_log_channelid_field>
-    <result_rows_target_step>Insert / update Kinderkrippe</result_rows_target_step>
+    <result_rows_target_step>Log Insert Kinderkrippe into Reporting</result_rows_target_step>
     <result_rows_field>
       <name>id</name>
       <type>String</type>
@@ -10807,6 +12229,12 @@
     </result_rows_field>
     <result_rows_field>
       <name>verortung</name>
+      <type>String</type>
+      <length>-1</length>
+      <precision>-1</precision>
+    </result_rows_field>
+    <result_rows_field>
+      <name>verteilung_kitaplanungsbereiche</name>
       <type>String</type>
       <length>-1</length>
       <precision>-1</precision>

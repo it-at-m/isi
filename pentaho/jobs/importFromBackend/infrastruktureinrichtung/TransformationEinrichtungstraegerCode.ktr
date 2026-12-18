@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <transformation>
   <info>
-    <name>TransformationKategorie</name>
+    <name>TransformationEinrichtungstraegerCode</name>
     <description/>
     <extended_description/>
     <trans_version/>
@@ -474,27 +474,7 @@
     </hop>
     <hop>
       <from>Switch / case</from>
-      <to>EINRICHTUNG_GESAMTSTAEDTISCH_gst</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Switch / case</from>
       <to>ELTERN_KIND_INITIATIVE_eki</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Switch / case</from>
-      <to>STAATLICHE_EINRICHTUNG_sta</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Switch / case</from>
-      <to>PRIVATE_TRAEGERSCHAFT_prv</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Switch / case</from>
-      <to>KIRCHLICHE_TRAEGERSCHAFT_krc</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
@@ -518,27 +498,7 @@
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>EINRICHTUNG_GESAMTSTAEDTISCH_gst</from>
-      <to>Copy rows to result</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>ELTERN_KIND_INITIATIVE_eki</from>
-      <to>Copy rows to result</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>STAATLICHE_EINRICHTUNG_sta</from>
-      <to>Copy rows to result</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>PRIVATE_TRAEGERSCHAFT_prv</from>
-      <to>Copy rows to result</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>KIRCHLICHE_TRAEGERSCHAFT_krc</from>
       <to>Copy rows to result</to>
       <enabled>Y</enabled>
     </hop>
@@ -598,41 +558,7 @@
     </remotesteps>
     <GUI>
       <xloc>752</xloc>
-      <yloc>240</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>EINRICHTUNG_GESAMTSTAEDTISCH_gst</name>
-    <type>SetValueConstant</type>
-    <description/>
-    <distribute>N</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <usevar>N</usevar>
-    <fields>
-      <field>
-        <name>einrichtungstraeger_code</name>
-        <value>gst</value>
-        <mask/>
-        <set_empty_string>N</set_empty_string>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>752</xloc>
-      <yloc>432</yloc>
+      <yloc>416</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -666,7 +592,7 @@
     </remotesteps>
     <GUI>
       <xloc>752</xloc>
-      <yloc>512</yloc>
+      <yloc>704</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -700,7 +626,7 @@
     </remotesteps>
     <GUI>
       <xloc>752</xloc>
-      <yloc>336</yloc>
+      <yloc>560</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -744,108 +670,6 @@
     </GUI>
   </step>
   <step>
-    <name>KIRCHLICHE_TRAEGERSCHAFT_krc</name>
-    <type>SetValueConstant</type>
-    <description/>
-    <distribute>N</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <usevar>N</usevar>
-    <fields>
-      <field>
-        <name>einrichtungstraeger_code</name>
-        <value>krc</value>
-        <mask/>
-        <set_empty_string>N</set_empty_string>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>752</xloc>
-      <yloc>784</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>PRIVATE_TRAEGERSCHAFT_prv</name>
-    <type>SetValueConstant</type>
-    <description/>
-    <distribute>N</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <usevar>N</usevar>
-    <fields>
-      <field>
-        <name>einrichtungstraeger_code</name>
-        <value>prv</value>
-        <mask/>
-        <set_empty_string>N</set_empty_string>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>752</xloc>
-      <yloc>688</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>STAATLICHE_EINRICHTUNG_sta</name>
-    <type>SetValueConstant</type>
-    <description/>
-    <distribute>N</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <usevar>N</usevar>
-    <fields>
-      <field>
-        <name>einrichtungstraeger_code</name>
-        <value>sta</value>
-        <mask/>
-        <set_empty_string>N</set_empty_string>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>752</xloc>
-      <yloc>608</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
     <name>STAEDTISCHE_EINRICHTUNG_lhm</name>
     <type>SetValueConstant</type>
     <description/>
@@ -875,7 +699,7 @@
     </remotesteps>
     <GUI>
       <xloc>752</xloc>
-      <yloc>144</yloc>
+      <yloc>288</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -915,24 +739,8 @@
         <target_step>FREIE_GEMEINNUETZIGE_SONSTIGE_fgs</target_step>
       </case>
       <case>
-        <value>EINRICHTUNG_GESAMTSTAEDTISCH</value>
-        <target_step>EINRICHTUNG_GESAMTSTAEDTISCH_gst</target_step>
-      </case>
-      <case>
         <value>ELTERN_KIND_INITIATIVE</value>
         <target_step>ELTERN_KIND_INITIATIVE_eki</target_step>
-      </case>
-      <case>
-        <value>STAATLICHE_EINRICHTUNG</value>
-        <target_step>STAATLICHE_EINRICHTUNG_sta</target_step>
-      </case>
-      <case>
-        <value>PRIVATE_TRAEGERSCHAFT</value>
-        <target_step>PRIVATE_TRAEGERSCHAFT_prv</target_step>
-      </case>
-      <case>
-        <value>KIRCHLICHE_TRAEGERSCHAFT</value>
-        <target_step>KIRCHLICHE_TRAEGERSCHAFT_krc</target_step>
       </case>
     </cases>
     <attributes/>
@@ -979,7 +787,7 @@
     </remotesteps>
     <GUI>
       <xloc>752</xloc>
-      <yloc>48</yloc>
+      <yloc>144</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <transformation>
   <info>
-    <name>TransformationEinrichtungstraegerCode</name>
+    <name>TransformationKategorie</name>
     <description/>
     <extended_description/>
     <trans_version/>
@@ -15,12 +15,37 @@
         <description/>
       </parameter>
       <parameter>
+        <name>infrastruktureinrichtung_typ</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
         <name>kategorie</name>
         <default_value/>
         <description/>
       </parameter>
       <parameter>
+        <name>soll_belegung_kindergartenplaetze</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>soll_belegung_kinderkrippenplaetze</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
         <name>status</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>ueberregionale_kindergartenplaetze</name>
+        <default_value/>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>ueberregionale_kinderkrippenplaetze</name>
         <default_value/>
         <description/>
       </parameter>
@@ -453,11 +478,6 @@
   </notepads>
   <order>
     <hop>
-      <from>Status</from>
-      <to>Einrichtungstraeger</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>Get rows from result</from>
       <to>Status</to>
       <enabled>Y</enabled>
@@ -494,27 +514,7 @@
     </hop>
     <hop>
       <from>Einrichtungstraeger</from>
-      <to>BESTAND_EINRICHTUNG_GESAMTSTAEDTISCH_14</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Einrichtungstraeger</from>
       <to>BESTAND_ELTERN_KIND_INITIATIVE_15</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Einrichtungstraeger</from>
-      <to>BESTAND_STAATLICHE_EINRICHTUNG_16</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Einrichtungstraeger</from>
-      <to>BESTAND_PRIVATE_TRAEGERSCHAFT_17</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Einrichtungstraeger</from>
-      <to>BESTAND_KIRCHLICHE_TRAEGERSCHAFT_18</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
@@ -543,62 +543,12 @@
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>BESTAND_STAATLICHE_EINRICHTUNG_16</from>
-      <to>Copy rows to result</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>BESTAND_PRIVATE_TRAEGERSCHAFT_17</from>
-      <to>Copy rows to result</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>BESTAND_KIRCHLICHE_TRAEGERSCHAFT_18</from>
-      <to>Copy rows to result</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>Status</from>
       <to>GESICHERTE_PLANUNG_NEUE_EINR_21</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>Status</from>
-      <to>GESICHERTE_PLANUNG_ERW_PLAETZE_BEST_EINR_22</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Status</from>
-      <to>GESICHERTE_PLANUNG_REDUZIERUNG_PLAETZE_24</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Status</from>
-      <to>GESICHERTE_PLANUNG_INTERIMSSTANDORT_25</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>GESICHERTE_PLANUNG_NEUE_EINR_21</from>
-      <to>Copy rows to result</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>GESICHERTE_PLANUNG_ERW_PLAETZE_BEST_EINR_22</from>
-      <to>Copy rows to result</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>GESICHERTE_PLANUNG_TF_KITA_STANDORT_23</from>
-      <to>Copy rows to result</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>GESICHERTE_PLANUNG_REDUZIERUNG_PLAETZE_24</from>
-      <to>Copy rows to result</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>GESICHERTE_PLANUNG_INTERIMSSTANDORT_25</from>
       <to>Copy rows to result</to>
       <enabled>Y</enabled>
     </hop>
@@ -609,22 +559,37 @@
     </hop>
     <hop>
       <from>Status</from>
-      <to>GESICHERTE_PLANUNG_TF_KITA_STANDORT_23</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Status</from>
       <to>UNGESICHERTE_PLANUNG_26</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
       <from>Status</from>
-      <to>UNGESICHERTE_PLANUNG_TF_KITA_STANDORT_27</to>
+      <to>PLANUNG_ZURUECKGEZOGEN_28</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>UNGESICHERTE_PLANUNG_TF_KITA_STANDORT_27</from>
+      <from>PLANUNG_ZURUECKGEZOGEN_28</from>
       <to>Copy rows to result</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>platzzahlenGleich?</from>
+      <to>BESTAND_EINRICHTUNG_GESAMTSTAEDTISCH_14</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>platzzahlenGleich?</from>
+      <to>Einrichtungstraeger</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Status</from>
+      <to>soll_belegung_kinderkrippen-kindergarten-hort-plaetze_equals_ueberregionale_kinderkrippen-kindergarten-hort-plaetze</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>soll_belegung_kinderkrippen-kindergarten-hort-plaetze_equals_ueberregionale_kinderkrippen-kindergarten-hort-plaetze</from>
+      <to>platzzahlenGleich?</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -657,8 +622,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>928</xloc>
-      <yloc>96</yloc>
+      <xloc>1568</xloc>
+      <yloc>176</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -691,8 +656,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>928</xloc>
-      <yloc>256</yloc>
+      <xloc>1568</xloc>
+      <yloc>368</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -725,8 +690,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>928</xloc>
-      <yloc>352</yloc>
+      <xloc>1568</xloc>
+      <yloc>480</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -759,110 +724,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>928</xloc>
-      <yloc>176</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>BESTAND_KIRCHLICHE_TRAEGERSCHAFT_18</name>
-    <type>SetValueConstant</type>
-    <description/>
-    <distribute>N</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <usevar>N</usevar>
-    <fields>
-      <field>
-        <name>kategorie</name>
-        <value>18</value>
-        <mask/>
-        <set_empty_string>N</set_empty_string>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>928</xloc>
-      <yloc>592</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>BESTAND_PRIVATE_TRAEGERSCHAFT_17</name>
-    <type>SetValueConstant</type>
-    <description/>
-    <distribute>N</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <usevar>N</usevar>
-    <fields>
-      <field>
-        <name>kategorie</name>
-        <value>17</value>
-        <mask/>
-        <set_empty_string>N</set_empty_string>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>928</xloc>
-      <yloc>512</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>BESTAND_STAATLICHE_EINRICHTUNG_16</name>
-    <type>SetValueConstant</type>
-    <description/>
-    <distribute>N</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <usevar>N</usevar>
-    <fields>
-      <field>
-        <name>kategorie</name>
-        <value>16</value>
-        <mask/>
-        <set_empty_string>N</set_empty_string>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>928</xloc>
-      <yloc>432</yloc>
+      <xloc>1568</xloc>
+      <yloc>272</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -895,8 +758,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>928</xloc>
-      <yloc>16</yloc>
+      <xloc>1568</xloc>
+      <yloc>64</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -920,8 +783,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>1664</xloc>
-      <yloc>640</yloc>
+      <xloc>2112</xloc>
+      <yloc>608</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -954,8 +817,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>928</xloc>
-      <yloc>720</yloc>
+      <xloc>1584</xloc>
+      <yloc>592</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -995,24 +858,8 @@
         <target_step>BESTAND_FREIE_GEMEINNUETZIGE_SONSTIGE_13</target_step>
       </case>
       <case>
-        <value>EINRICHTUNG_GESAMTSTAEDTISCH</value>
-        <target_step>BESTAND_EINRICHTUNG_GESAMTSTAEDTISCH_14</target_step>
-      </case>
-      <case>
         <value>ELTERN_KIND_INITIATIVE</value>
         <target_step>BESTAND_ELTERN_KIND_INITIATIVE_15</target_step>
-      </case>
-      <case>
-        <value>STAATLICHE_EINRICHTUNG</value>
-        <target_step>BESTAND_STAATLICHE_EINRICHTUNG_16</target_step>
-      </case>
-      <case>
-        <value>PRIVATE_TRAEGERSCHAFT</value>
-        <target_step>BESTAND_PRIVATE_TRAEGERSCHAFT_17</target_step>
-      </case>
-      <case>
-        <value>KIRCHLICHE_TRAEGERSCHAFT</value>
-        <target_step>BESTAND_KIRCHLICHE_TRAEGERSCHAFT_18</target_step>
       </case>
     </cases>
     <attributes/>
@@ -1024,76 +871,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>432</xloc>
-      <yloc>288</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>GESICHERTE_PLANUNG_ERW_PLAETZE_BEST_EINR_22</name>
-    <type>SetValueConstant</type>
-    <description/>
-    <distribute>N</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <usevar>N</usevar>
-    <fields>
-      <field>
-        <name>kategorie</name>
-        <value>22</value>
-        <mask/>
-        <set_empty_string>N</set_empty_string>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>928</xloc>
-      <yloc>912</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>GESICHERTE_PLANUNG_INTERIMSSTANDORT_25</name>
-    <type>SetValueConstant</type>
-    <description/>
-    <distribute>N</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <usevar>N</usevar>
-    <fields>
-      <field>
-        <name>kategorie</name>
-        <value>25</value>
-        <mask/>
-        <set_empty_string>N</set_empty_string>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>928</xloc>
-      <yloc>1168</yloc>
+      <xloc>1136</xloc>
+      <yloc>224</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1126,76 +905,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>928</xloc>
-      <yloc>832</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>GESICHERTE_PLANUNG_REDUZIERUNG_PLAETZE_24</name>
-    <type>SetValueConstant</type>
-    <description/>
-    <distribute>N</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <usevar>N</usevar>
-    <fields>
-      <field>
-        <name>kategorie</name>
-        <value>24</value>
-        <mask/>
-        <set_empty_string>N</set_empty_string>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>928</xloc>
-      <yloc>1088</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>GESICHERTE_PLANUNG_TF_KITA_STANDORT_23</name>
-    <type>SetValueConstant</type>
-    <description/>
-    <distribute>N</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <usevar>N</usevar>
-    <fields>
-      <field>
-        <name>kategorie</name>
-        <value>23</value>
-        <mask/>
-        <set_empty_string>N</set_empty_string>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>928</xloc>
-      <yloc>992</yloc>
+      <xloc>1584</xloc>
+      <yloc>704</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1211,6 +922,12 @@
       <schema_name/>
     </partitioning>
     <fields>
+      <field>
+        <name>infrastruktureinrichtung_typ</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
       <field>
         <name>status</name>
         <type>String</type>
@@ -1229,6 +946,30 @@
         <length>-1</length>
         <precision>-1</precision>
       </field>
+      <field>
+        <name>ueberregionale_kinderkrippenplaetze</name>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>soll_belegung_kinderkrippenplaetze</name>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>ueberregionale_kindergartenplaetze</name>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>soll_belegung_kindergartenplaetze</name>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
     </fields>
     <attributes/>
     <cluster_schema/>
@@ -1241,6 +982,40 @@
     <GUI>
       <xloc>48</xloc>
       <yloc>560</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>PLANUNG_ZURUECKGEZOGEN_28</name>
+    <type>SetValueConstant</type>
+    <description/>
+    <distribute>N</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <usevar>N</usevar>
+    <fields>
+      <field>
+        <name>kategorie</name>
+        <value>28</value>
+        <mask/>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1600</xloc>
+      <yloc>912</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1264,40 +1039,24 @@
     <default_target_step>DEFAULT_EMPTY</default_target_step>
     <cases>
       <case>
+        <value>UNSPECIFIED</value>
+        <target_step>DEFAULT_EMPTY</target_step>
+      </case>
+      <case>
+        <value>BESTAND</value>
+        <target_step>soll_belegung_kinderkrippen-kindergarten-hort-plaetze_equals_ueberregionale_kinderkrippen-kindergarten-hort-plaetze</target_step>
+      </case>
+      <case>
         <value>UNGESICHERTE_PLANUNG</value>
         <target_step>UNGESICHERTE_PLANUNG_26</target_step>
       </case>
       <case>
-        <value>GESICHERTE_PLANUNG_NEUE_EINR</value>
+        <value>GESICHERTE_PLANUNG</value>
         <target_step>GESICHERTE_PLANUNG_NEUE_EINR_21</target_step>
       </case>
       <case>
-        <value>GESICHERTE_PLANUNG_ERW_PLAETZE_BEST_EINR</value>
-        <target_step>GESICHERTE_PLANUNG_ERW_PLAETZE_BEST_EINR_22</target_step>
-      </case>
-      <case>
-        <value>GESICHERTE_PLANUNG_TF_KITA_STANDORT</value>
-        <target_step>GESICHERTE_PLANUNG_TF_KITA_STANDORT_23</target_step>
-      </case>
-      <case>
-        <value>GESICHERTE_PLANUNG_REDUZIERUNG_PLAETZE</value>
-        <target_step>GESICHERTE_PLANUNG_REDUZIERUNG_PLAETZE_24</target_step>
-      </case>
-      <case>
-        <value>GESICHERTE_PLANUNG_INTERIMSSTANDORT</value>
-        <target_step>GESICHERTE_PLANUNG_INTERIMSSTANDORT_25</target_step>
-      </case>
-      <case>
-        <value>UNGESICHERTE_PLANUNG_TF_KITA_STANDORT</value>
-        <target_step>UNGESICHERTE_PLANUNG_TF_KITA_STANDORT_27</target_step>
-      </case>
-      <case>
-        <value>BESTAND</value>
-        <target_step>Einrichtungstraeger</target_step>
-      </case>
-      <case>
-        <value>UNSPECIFIED</value>
-        <target_step>DEFAULT_EMPTY</target_step>
+        <value>PLANUNG_ZURUECKGEZOGEN</value>
+        <target_step>PLANUNG_ZURUECKGEZOGEN_28</target_step>
       </case>
     </cases>
     <attributes/>
@@ -1343,29 +1102,99 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>928</xloc>
-      <yloc>1248</yloc>
+      <xloc>1584</xloc>
+      <yloc>800</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
   <step>
-    <name>UNGESICHERTE_PLANUNG_TF_KITA_STANDORT_27</name>
-    <type>SetValueConstant</type>
+    <name>platzzahlenGleich?</name>
+    <type>SwitchCase</type>
     <description/>
-    <distribute>N</distribute>
+    <distribute>Y</distribute>
     <custom_distribution/>
     <copies>1</copies>
     <partitioning>
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <usevar>N</usevar>
+    <fieldname>platzzahlenGleich</fieldname>
+    <use_contains>N</use_contains>
+    <case_value_type>None</case_value_type>
+    <case_value_format/>
+    <case_value_decimal/>
+    <case_value_group/>
+    <default_target_step/>
+    <cases>
+      <case>
+        <value>Y</value>
+        <target_step>BESTAND_EINRICHTUNG_GESAMTSTAEDTISCH_14</target_step>
+      </case>
+      <case>
+        <value>N</value>
+        <target_step>Einrichtungstraeger</target_step>
+      </case>
+    </cases>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1136</xloc>
+      <yloc>368</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>soll_belegung_kinderkrippen-kindergarten-hort-plaetze_equals_ueberregionale_kinderkrippen-kindergarten-hort-plaetze</name>
+    <type>ScriptValueMod</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>platzzahlenGleich = false;
+
+if (infrastruktureinrichtung_typ == "KINDERKRIPPE") {
+    if (ueberregionale_kinderkrippenplaetze != null &amp;&amp;
+        soll_belegung_kinderkrippenplaetze != null) {
+        platzzahlenGleich = parseFloat(soll_belegung_kinderkrippenplaetze) == parseFloat(ueberregionale_kinderkrippenplaetze);
+    }
+} else if (infrastruktureinrichtung_typ == "KINDERGARTEN") {
+    if (ueberregionale_kindergartenplaetze != null &amp;&amp;
+        soll_belegung_kindergartenplaetze != null) {
+        platzzahlenGleich = parseFloat(soll_belegung_kindergartenplaetze) == parseFloat(ueberregionale_kindergartenplaetze);
+    }
+} else if (infrastruktureinrichtung_typ == "HAUS_FUER_KINDER") {
+    if (ueberregionale_hortplaetze != null &amp;&amp;
+        soll_belegung_hortplaetze != null) {
+        platzzahlenGleich = parseFloat(soll_belegung_hortplaetze) == parseFloat(ueberregionale_hortplaetze);
+    }
+}
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
     <fields>
       <field>
-        <name>kategorie</name>
-        <value>27</value>
-        <mask/>
-        <set_empty_string>N</set_empty_string>
+        <name>platzzahlenGleich</name>
+        <rename>platzzahlenGleich</rename>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
       </field>
     </fields>
     <attributes/>
@@ -1377,8 +1206,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>928</xloc>
-      <yloc>1344</yloc>
+      <xloc>448</xloc>
+      <yloc>368</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
