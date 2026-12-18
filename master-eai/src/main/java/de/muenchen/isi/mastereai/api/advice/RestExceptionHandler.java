@@ -53,7 +53,7 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
 
     protected InformationResponseDto createInformationResponseDtoWithTraceInformationAndTimestampAndOriginalExceptionName(
             final Exception ex) {
-        final var span = this.tracer.currentSpan();
+        final var span = tracer.currentSpan();
         final var errorResponseDto = new InformationResponseDto();
         errorResponseDto.setType(InformationResponseType.ERROR);
         errorResponseDto.setTimestamp(LocalDateTime.now());

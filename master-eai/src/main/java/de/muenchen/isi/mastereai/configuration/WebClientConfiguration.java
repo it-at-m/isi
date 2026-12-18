@@ -9,7 +9,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 public class WebClientConfiguration {
 
     @Bean
-    public WebClient webClient(@Value("${spring.codec.max-in-memory-size}") final int maxInMemorySizeBytes) {
+    public WebClient webClient(@Value("${spring.http.codecs.max-in-memory-size}") final int maxInMemorySizeBytes) {
         return WebClient.builder()
                 .codecs(codecs -> {
                     codecs.defaultCodecs().maxInMemorySize(maxInMemorySizeBytes);

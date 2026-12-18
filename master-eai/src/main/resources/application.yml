@@ -3,14 +3,24 @@ spring:
     name: @project.artifactId@
   banner:
     location: banner.txt
-  codec:
-    max-in-memory-size: 20971520
   security:
     oauth2:
       resourceserver:
         jwt:
           issuer-uri: ${keycloak.auth-server-url}/realms/${realm}
           jwk-set-uri: ${keycloak.auth-server-url}/realms/${realm}/protocol/openid-connect/certs
+  http:
+    codecs:
+      max-in-memory-size: 20971520
+
+  web:
+    error:
+      include-exception: false
+
+      include-stacktrace: never
+
+      whitelabel:
+        enabled: false
 
 # Define the local keycloak realm here
 realm: ISI
@@ -21,11 +31,6 @@ keycloak:
 server:
   shutdown: "graceful"
   port: 8086
-  error:
-    include-exception: false
-    include-stacktrace: never
-    whitelabel:
-      enabled: false
 
 # Config for spring actuator endpoints
 management:
@@ -52,6 +57,10 @@ management:
   info:
     env:
       enabled: true
+  otlp:
+    metrics:
+      export:
+        enabled: false
 
 info.application.name: @project.artifactId@
 info.application.version: @project.version@
@@ -65,3 +74,4 @@ isi:
 springdoc:
   api-docs:
     version: OPENAPI_3_0
+  enable-data-rest: false
