@@ -34,8 +34,9 @@ jobs:
           docs: docs/**
           backend: backend/**
           frontend: frontend/**
-          webcomponent: webcomponent/**
-          eai: eai/**
+          geodata-eai: geodata-eai/**
+          master-eai: master-eai/**
+          reporting-eai: reporting-eai/**
     - run: |
         echo ${{ toJSON(steps.filter.outputs.changes) }}
         

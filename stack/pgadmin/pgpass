@@ -1,1 +1,2 @@
-postgres:5432:*:admin:admin
+postgres_backend:5432:*:isidbuser:isidbuser
+postgres_reporting:5431:*:isidbuser:isidbuser

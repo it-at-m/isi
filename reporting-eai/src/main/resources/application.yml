@@ -1,0 +1,77 @@
+spring:
+  application:
+    name: @project.artifactId@
+  banner:
+    location: banner.txt
+  http:
+    codecs:
+      max-in-memory-size: 20971520
+
+  web:
+    error:
+      include-exception: false
+
+      include-stacktrace: never
+
+      whitelabel:
+        enabled: false
+
+  jpa:
+    # The persistence context ends with the transaction and not only after the response has been written.
+    open-in-view: false
+    properties:
+      hibernate:
+        # Loads lazy collections in batches instead of one by one (prevents N+1 queries).
+        default_batch_fetch_size: 50
+        # Writes similar INSERTs/UPDATEs in batches, e.g. for Wohneinheiten and Bedarfe.
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+
+server:
+  shutdown: "graceful"
+  port: 8088
+
+# Config for spring actuator endpoints
+management:
+  server.port: ${server.port}
+  endpoints:
+    access:
+      default: none
+    web:
+      exposure:
+        include: health, info, prometheus, livenessstate, readinessstate, sbom
+      path-mapping:
+        prometheus: metrics
+  endpoint:
+    health:
+      access: read_only
+      probes:
+        enabled: true
+    info:
+      access: read_only
+    prometheus:
+      access: read_only
+    sbom:
+      access: read_only
+  info:
+    env:
+      enabled: true
+  otlp:
+    metrics:
+      export:
+        enabled: false
+
+info.application.name: @project.artifactId@
+info.application.version: @project.version@
+info.application.commitHash: ${buildNumber}
+
+springdoc:
+  api-docs:
+    version: OPENAPI_3_0
+  enable-data-rest: false
+
+
+
+

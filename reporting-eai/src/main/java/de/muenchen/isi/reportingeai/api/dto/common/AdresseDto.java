@@ -1,0 +1,25 @@
+package de.muenchen.isi.reportingeai.api.dto.common;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class AdresseDto {
+
+    private String plz;
+
+    private String ort;
+
+    private String strasse;
+
+    private String hausnummer;
+
+    private Wgs84Dto coordinate;
+
+    private UtmDto coordinateUtm;
+
+    private String angabeLageErgaenzendeAdressinformation;
+}

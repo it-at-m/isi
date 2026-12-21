@@ -1,0 +1,10 @@
+# Profile "stack" of the isi-master-eai in the container (podman compose --profile app up).
+# The address service is not part of the stack. The URL comes from .env (ISI_MASTER_URL, referenced in application.yml),
+# requirements see ../../../master-eai/README.md.
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://keycloak:8100/auth/realms/ISI
+          jwk-set-uri: http://keycloak:8100/auth/realms/ISI/protocol/openid-connect/certs

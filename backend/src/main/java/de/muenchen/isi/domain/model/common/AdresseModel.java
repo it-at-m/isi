@@ -1,0 +1,19 @@
+package de.muenchen.isi.domain.model.common;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class AdresseModel {
+
+    private String plz;
+    private String ort;
+    private String strasse;
+    private String hausnummer;
+    private Wgs84Model coordinate;
+    private UtmModel coordinateUtm;
+    private String angabeLageErgaenzendeAdressinformation;
+}

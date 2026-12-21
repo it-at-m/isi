@@ -1,13 +1,23 @@
 {
   "Servers": {
     "1": {
-      "Name": "Postgres Docker",
+      "Name": "postgres_backend",
       "Group": "Servers",
-      "Host": "postgres",
+      "Host": "postgres_backend",
       "Port": 5432,
-      "MaintenanceDB": "postgres",
-      "Username": "admin",
-      "PassFile": "/tmp/pgpass",
+      "MaintenanceDB": "postgres_backend",
+      "Username": "isidbuser",
+      "PassFile": "/pgadmin4/pgpass",
+      "SSLMode": "prefer"
+    },
+    "2": {
+      "Name": "postgres_reporting",
+      "Group": "Servers",
+      "Host": "postgres_reporting",
+      "Port": 5431,
+      "MaintenanceDB": "postgres_reporting",
+      "Username": "isidbuser",
+      "PassFile": "/pgadmin4/pgpass",
       "SSLMode": "prefer"
     }
   }

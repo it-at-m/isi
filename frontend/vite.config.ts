@@ -1,78 +1,88 @@
-import { dirname, resolve } from "node:path";
+// Plugins
 import { fileURLToPath, URL } from "node:url";
+import fs from "node:fs";
+import path from "node:path";
+import { execSync } from "node:child_process";
 
-import VueI18nPlugin from "@intlify/unplugin-vue-i18n/vite";
 import vue from "@vitejs/plugin-vue";
-import UnpluginFonts from "unplugin-fonts/vite";
+// Utilities
 import { defineConfig } from "vite";
-import vueDevTools from "vite-plugin-vue-devtools";
 import vuetify, { transformAssetUrls } from "vite-plugin-vuetify";
-import VueRouter from "vue-router/vite";
 
-import { EncodeBracketsPlugin, extendRoute } from "./encode-brackets-plugin.ts";
+const ROOT_DIR = fileURLToPath(new URL(".", import.meta.url));
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
-  const isDevelopment = mode === "development";
+function frontendInfoPlugin() {
   return {
-    plugins: [
-      VueRouter({
-        routesFolder: {
-          src: "src/routes",
+    name: "frontend-info-plugin",
+    closeBundle() {
+      let commitHash = process.env.CI_COMMIT_SHA ?? "";
+      let branch = process.env.CI_COMMIT_REF_NAME ?? "";
+      let version = "";
+
+      try {
+        const packageJson = JSON.parse(fs.readFileSync(path.resolve(ROOT_DIR, "package.json"), "utf-8"));
+        version = packageJson.version ?? "";
+      } catch (error) {
+        console.warn("[frontend-info-plugin] Failed to read package.json version:", error);
+        version = "";
+      }
+
+      if (!commitHash) {
+        try {
+          commitHash = execSync("git rev-parse HEAD").toString().trim();
+        } catch (error) {
+          console.warn("[frontend-info-plugin] Failed to resolve git commit hash:", error);
+          commitHash = "";
+        }
+      }
+
+      if (!branch) {
+        try {
+          branch = execSync("git rev-parse --abbrev-ref HEAD").toString().trim();
+        } catch (error) {
+          console.warn("[frontend-info-plugin] Failed to resolve git branch:", error);
+          branch = "";
+        }
+      }
+
+      const info = {
+        application: {
+          name: "isi-frontend",
+          version,
+          commitHash,
+          branch,
+          buildTime: new Date().toISOString(),
         },
-        dts: "./route-map.d.ts",
-        ...(isDevelopment && { extendRoute }),
-      }),
-      vue({
-        template: { transformAssetUrls },
-        features: {
-          optionsAPI: isDevelopment,
-        },
-      }),
-      vuetify(),
-      UnpluginFonts({
-        inlineFontFace: true,
-        fontsource: {
-          families: [
-            {
-              name: "Roboto",
-              weights: [100, 300, 400, 500, 700, 900],
-              subset: "latin",
-              fallback: {
-                category: "sans-serif",
-              },
-            },
-          ],
-        },
-      }),
-      vueDevTools(),
-      VueI18nPlugin({
-        include: resolve(
-          dirname(fileURLToPath(import.meta.url)),
-          "./src/locales/*.json"
-        ),
-      }),
-      {
-        ...EncodeBracketsPlugin(),
-        apply: "serve", // Ensures plugin is only applied during serve, see https://vite.dev/guide/using-plugins#conditional-application
-      },
-    ],
-    server: {
-      host: true,
-      port: 8081,
-      proxy: {
-        "/api": "http://localhost:8083",
-        "/actuator": "http://localhost:8083",
-      },
-      allowedHosts: ["host.docker.internal"], // required to use frontend behind proxy (e.g. API Gateway)
-      headers: {
-        "x-frame-options": "SAMEORIGIN", // required to use devtools behind proxy (e.g. API Gateway)
-      },
-    },
-    resolve: {
-      alias: {
-        "@": fileURLToPath(new URL("./src", import.meta.url)),
-      },
+      };
+
+      const outDir = path.resolve(ROOT_DIR, "dist");
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.join(outDir, "info.json"), JSON.stringify(info, null, 2), "utf-8");
     },
   };
+}
+
+// https://vitejs.dev/config/
+export default defineConfig({
+  plugins: [
+    vue({
+      template: { transformAssetUrls },
+    }),
+    vuetify({
+      autoImport: true,
+    }),
+    frontendInfoPlugin(),
+  ],
+  server: {
+    host: "0.0.0.0",
+    port: 8081,
+    allowedHosts: ["localhost", "host.docker.internal"],
+  },
+  define: { "process.env": {} },
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+    extensions: [".js", ".json", ".jsx", ".mjs", ".ts", ".tsx", ".vue"],
+  },
 });
