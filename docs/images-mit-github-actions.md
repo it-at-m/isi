@@ -71,16 +71,19 @@ offiziellen Images überschrieben werden. Danach setzt _retag-image_ den Branch-
 
 Secrets, die ConfigMap `isi-frontend-<env>` und der CA-Truststore-Mount bleiben unverändert.
 
-Was beim Build bisher zusätzlich ins Backend-Image kam (umgebungsabhängige Spring-Profile und die Stammdaten-CSVs),
-wird jetzt in OpenShift eingebunden: die Profile als Secret nach `/deployments/config`, die CSVs als ConfigMap nach
-`/deployments/stammdaten/csv`. Damit das Backend die CSVs im Klassenpfad findet, startet es über den
-`PropertiesLauncher` von Spring Boot. Das lässt sich im Red-Hat-OpenJDK-Image allein mit Umgebungsvariablen einstellen:
+Die Spring-Profile der Umgebungen (`application-dev.yml`, `-kon.yml`, `-demo.yml`, `-prod.yml`) liegen wie beim
+Reporting im Image und enthalten nur Einstellungen, die für jede Installation gleich sind. Umgebungsabhängige Werte
+(Hosts, URLs, Mail-Empfänger, S3-Bucket, Metabase-Reports) setzen die Helm-Values als Umgebungsvariablen, Passwörter und
+Schlüssel die Secrets.
+
+Die Stammdaten-CSVs sind nicht öffentlich und kommen als ConfigMap nach `/deployments/stammdaten/csv`. Damit das
+Backend sie im Klassenpfad findet, startet es über den `PropertiesLauncher` von Spring Boot. Das lässt sich im
+Red-Hat-OpenJDK-Image allein mit Umgebungsvariablen einstellen:
 
 ```yaml
 JAVA_MAIN_CLASS: "org.springframework.boot.loader.launch.PropertiesLauncher"
 JAVA_CLASSPATH: "/deployments/application.jar"
 JAVA_OPTS_APPEND: "-Dloader.path=/deployments/stammdaten"
-SPRING_CONFIG_ADDITIONAL_LOCATION: "optional:file:/deployments/config/"
 ```
 
 Alternativen, falls sich die Rahmenbedingungen ändern: ein Proxy-Cache für `ghcr.io/it-at-m/isi` in der internen
