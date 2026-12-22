@@ -40,7 +40,11 @@ src/main/resources/db/migration/R*.sql
 !src/main/resources/db/migration/U*.sql
 !src/test/resources/application-unittest.yml
 !src/main/resources/application-local.yml
-src/**/logback-spring.xml
+# Profiles of the OpenShift environments, without hosts and secrets (see docs/images-mit-github-actions.md)
+!src/main/resources/application-dev.yml
+!src/main/resources/application-kon.yml
+!src/main/resources/application-demo.yml
+!src/main/resources/application-prod.yml
 
 node_modules/
 
